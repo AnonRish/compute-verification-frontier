@@ -1,0 +1,33 @@
+{
+  "schema": "cvf.excluded-large-files/1",
+  "threshold_bytes": 10485760,
+  "rule": "git-tracked source files larger than 10 MiB are not committed to the federated workspace; path, size and SHA-256 are recorded here. The originals stay in the gitignored source clones at the commits named.",
+  "scanned": [
+    {
+      "source_repo": "plan-a-closure",
+      "source_commit": "95b8f5fd44c6033448af77d91450c29d593085b0",
+      "tracked_files": 1473,
+      "over_threshold": 0,
+      "note": "no tracked file is over 1 MiB; results/*/model holds only small .json/.py files, no model weights"
+    },
+    {
+      "source_repo": "ai-hardware-governance",
+      "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+      "tracked_files": 634,
+      "over_threshold": 1
+    }
+  ],
+  "lfs": "neither source repo uses Git LFS (no filter=lfs in .gitattributes). plan-a-closure: '* -text' (byte-exact); ai-hardware-governance: '* text=auto eol=lf', *.pdf/*.bin/... binary. Both .gitattributes files are carried into packages/pilot and packages/silicon; evidence/runs_t4/.gitattributes is a copy of plan-a-closure's.",
+  "excluded": [
+    {
+      "source_repo": "ai-hardware-governance",
+      "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+      "source_path": "docs/AI-2040.pdf",
+      "would_be_destination": "packages/silicon/docs/AI-2040.pdf",
+      "size_bytes": 15109783,
+      "sha256": "2cc4bee463c9825c875011602850289a681707cb4b37fc53f108eb177388e2a9",
+      "git_blob_sha1": "5adcfc1fa34d9af026e71b489012cdad1dd5b0c5",
+      "reason": "larger than 10 MiB (10485760 bytes); not committed to the federated workspace"
+    }
+  ]
+}

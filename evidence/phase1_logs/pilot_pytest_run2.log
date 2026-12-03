@@ -1,0 +1,42 @@
+﻿........................................................................ [ 15%]
+........................sssssss..s...ss....ssss......................... [ 30%]
+........................................................................ [ 46%]
+..................................................s.................ssss [ 61%]
+s....................................................................... [ 76%]
+.....................................................................sss [ 92%]
+s...................................                                     [100%]
+============================ slowest 25 durations =============================
+105.82s call     tests/test_tier0.py::test_two_mock_tier0_runs_declared_as_a_campaign_pool_into_one_reading
+83.44s call     tests/test_hw_rehearsal.py::test_a_small_gpu_s_own_power_limit_is_the_capacity_and_the_trial_records_it_with_the_unit
+78.08s call     tests/test_cli.py::test_state_sim_cli
+52.22s call     tests/test_tier0.py::test_tier0_long_trial_interleaves_calibration_and_reads_the_decision_rules
+46.15s call     tests/test_tier0.py::test_tier0_seed_is_fresh_on_hardware_fixed_in_mock_and_passed_to_the_trial
+39.80s call     tests/test_state.py::test_honest_prover_passes
+38.14s call     tests/test_tier0.py::test_tier0_mock_runs_every_step_and_bundles_everything_but_the_private_key
+34.46s call     tests/test_residual.py::test_null_false_positive_rate_is_not_above_nominal
+31.98s call     tests/test_state.py::test_dropping_stream_blocks_is_caught_at_the_binomial_rate
+28.53s call     tests/test_state.py::test_parking_state_in_a_slow_tier_is_caught_by_time_not_digest
+24.83s call     tests/test_trial_design.py::test_interleaving_keeps_false_alarms_in_check_when_the_gpu_changes_halfway
+23.96s call     tests/test_cli.py::test_hw_state_old_challenge_size_was_sampling_limited_and_the_default_now_reaches_99_percent
+22.41s call     tests/test_link.py::test_pool_reads_a_declared_campaign_whole_and_calls_anything_else_post_hoc
+21.35s call     tests/test_torch_cpu.py::test_a_unit_longer_than_the_slot_reproduces_the_t4_failure_and_sizing_fixes_it
+18.56s call     tests/test_trial_design.py::test_busy_figure_is_a_fraction_of_capacity_time_not_energy
+14.40s call     tests/test_torch_cpu.py::test_probe_rig_runs_reference_operand_and_precision_variants_on_cpu
+12.78s call     tests/test_trial.py::test_trial_is_deterministic_given_seeds
+12.16s call     tests/test_pause_bridge.py::test_bridge_on_a_real_quick_trial
+11.31s call     tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane
+10.50s call     tests/test_cli.py::test_hw_state_mock_separates_parked_from_resident
+10.05s call     tests/test_cli.py::test_selftest_passes
+9.12s call     tests/test_residual.py::test_min_detectable_and_power_curve_are_consistent
+8.91s call     tests/test_trial_design.py::test_criteria_command_reads_a_trial_folder
+8.73s call     tests/test_trial_design.py::test_a_stopped_trial_keeps_its_finished_blocks_and_reveals_the_schedule
+8.61s call     tests/test_trial.py::test_verify_catches_tampered_results_prereg_and_signature
+=========================== short test summary info ===========================
+SKIPPED [2] packages\pilot\tests\test_hw_rehearsal.py: POSIX-only on native Windows (evidence/BLOCKER.md): the fake rig's nvidia-smi is an extensionless '#!python' script on PATH, which Windows CreateProcess cannot execute (WinError 2); needs POSIX SIGTERM delivery to a handler (Windows send_signal(SIGTERM) is TerminateProcess)
+SKIPPED [6] packages\pilot\tests\test_hw_rehearsal.py: POSIX-only on native Windows (evidence/BLOCKER.md): the fake rig's nvidia-smi is an extensionless '#!python' script on PATH, which Windows CreateProcess cannot execute (WinError 2)
+SKIPPED [6] packages\pilot\tests\test_launchers.py: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [1] packages\pilot\tests\test_probe.py:324: pynvml is installed here
+SKIPPED [1] packages\pilot\tests\test_run_anywhere.py: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [4] packages\pilot\tests\test_run_anywhere.py:25: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [4] packages\pilot\tests\test_treaty_torch.py: POSIX-only on native Windows (evidence/BLOCKER.md): closure.treaty.mockrun's CPU meter uses POSIX-only `resource`, os.sysconf('SC_CLK_TCK') and /proc
+444 passed, 24 skipped in 885.02s (0:14:45)

@@ -1,0 +1,23 @@
+# The hardware runs on record
+
+Every run of this kit on a real GPU, whatever it showed. This page is written by `python results/record.py --write` from the bundles in this folder, and a test fails if it is out of date: apart from the first two columns, nothing in the table is typed in by hand. The account of each run, with what failed and why, is [docs/DEVIATIONS.md](../docs/DEVIATIONS.md).
+
+All eight are shakedowns on Tesla T4s in cloud sessions, with the GPU's own NVML counters as the only meter. A T4 is not the target device and NVML can be spoofed by whoever runs the machine, so none of this is a claim about Plan A: it is what the pipeline and the pre-registered analysis did on the hardware that was available. The registered trial needs H100-class GPUs and an independent power meter ([docs/PREREGISTRATION.md](../docs/PREREGISTRATION.md)).
+
+| run | when and where | code | trial | bundle sha256 | verify | H1.1 | H1.2 false alarms | H1.3 at 5% or more | H1.3 at 2% or more | H1.4 | closure gap; with slack | outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 8 Nov 2026, Colab VM | | | [`2fd41f34f679dc06`](shakedown-2026-11-08-colab-t4/) | | | | | | | | stopped at `hw-selftest`, before any trial (a unit of work sized for an H100) |
+| 2 | 8 Nov 2026, Colab VM | | | | | | | | | | | the bundle was lost when the session ended; nothing to re-read (docs/DEVIATIONS.md section 2) |
+| 3 | 8 Nov 2026, Colab VM | 0.6.0 `60a2d38` | smoke, linear | [`58a273addfd4419e`](shakedown-2026-11-08-colab-t4-run3/) | passes | **fails** | not decided: 3/23 | n/a | n/a | holds: 96.7% (energy bound) | 31.6%; 39.8% | **UNDERPOWERED** |
+| 4 | 8 to 9 Nov 2026, Colab VM | 0.7.0 `1656ad4` | smoke, linear | [`bdcfcb280770b7ab`](shakedown-2026-11-08-colab-t4-run4/) | passes | **fails** | not decided: 0/23 | holds: 24/24 | holds: 26/26 | holds: 100.0% (energy bound) | 31.6%; 39.7% | **UNDERPOWERED** |
+| 5 | 8 to 9 Nov 2026, Kaggle container | 0.7.0 `1656ad4` | long, linear | [`dd7e99973459c745`](shakedown-2026-11-08-kaggle-t4-run5/) | passes | **fails** | **fails**: 11/204 | **fails**: 99/102 | **fails**: 105/145 | holds: 100.0% (energy bound) | 17.8%; 24.8% | **UNDERPOWERED** |
+| 6 | 11 to 12 Nov 2026, Kaggle container, GPU 0 | 0.8.0 `438fcbd` | long, link | [`b0d99770ef90d069`](shakedown-2026-11-11-kaggle-t4-runs6-7/) | passes | holds | holds: 3/204 | holds: 105/105 | holds: 143/145 | holds: 100.0% of 160 (time bound) | 5.6%; 12.3% | **FAIL** |
+| 7 | 11 to 12 Nov 2026, Kaggle container, GPU 1 | 0.8.0 `438fcbd` | long, link | [`9a136d861ea55ee7`](shakedown-2026-11-11-kaggle-t4-runs6-7/) | passes | holds | holds: 0/204 | holds: 105/105 | holds: 142/145 | holds: 100.0% of 161 (time bound) | 5.6%; 11.7% | **FAIL** |
+| 8 | 12 Nov 2026, Colab VM | 0.8.0 `438fcbd` | medium, link | [`3efade48adb61088`](shakedown-2026-11-12-colab-t4-run8/) | passes | holds | holds: 0/204 | **fails**: 43/45 | **fails**: 58/67 | holds: 100.0% of 73 (time bound) | 17.8%; 25.9% | **FAIL** |
+| **6 + 7** | the campaign the two were declared as, read whole |  | kaggle-20261111-195848 |  | each passes | holds | holds: 3/408 | holds: 210/210 | holds: 285/290 | holds: 100.0% of 321 (time bound) | 5.6%; 12.3% | **FAIL** |
+
+Reading the columns. **H1.1**: the detection threshold is valid (conformal, since amendment v0.6). **H1.2**: false alarms on blocks with no hidden load, at most 3% of at least 200. **H1.3**: hidden loads of at least 5% (primary) and 2% (stretch) of the GPU's capacity are detected at least 95% of the time in every class that has 8 or more such blocks; the count is over all classes. **H1.4**: the bound covers what the hidden load really used in at least 95% of hidden blocks. **Closure gap**: the smallest hidden share of capacity from which detection stays at 95% or more; **with slack** adds the efficiency slack the probe measured on that GPU, and the outcome needs that sum at 5% or less. Runs 3 to 5 used the straight-line analysis that run 5 showed to be wrong for a power-limited GPU; runs 6 to 8 are the first prospective tests of its replacement.
+
+To check a row yourself: `closure verify` and `closure criteria --run` on the unpacked bundle, or `python results/reread.py results/<folder>` for everything the documents quote. [docs/VERIFY_IT_YOURSELF.md](../docs/VERIFY_IT_YOURSELF.md) has the commands.
+
+Which settings the slack comes from, and how much of it each rule a regime could adopt (fixed clocks, a pinned software stack, energy predicted from the data) would remove, read from the same bundles: [SLACK_LEFT.md](SLACK_LEFT.md). It is descriptive and decides nothing.

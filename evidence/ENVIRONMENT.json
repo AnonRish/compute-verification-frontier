@@ -1,0 +1,276 @@
+{
+  "schema": "cvf.environment.v1",
+  "captured_utc": "2026-12-03T20:38:13.903355+00:00",
+  "probe_script": "scratchpad probe_env.py (shutil.which + version subprocess; no inference)",
+  "host": {
+    "os": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 16,
+    "python_executable": "C:\\Users\\rishu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "python_version": "3.12.10"
+  },
+  "tools": {
+    "wsl": {
+      "on_path": true,
+      "path": "C:\\WINDOWS\\system32\\wsl.EXE",
+      "probes": [
+        {
+          "cmd": "wsl -l -v",
+          "returncode": 0,
+          "output": "NAME              STATE           VERSION\r\n* Ubuntu            Stopped         2\r\n  Ubuntu-24.04      Stopped         2\r\n  docker-desktop    Stopped         2"
+        },
+        {
+          "cmd": "wsl --status",
+          "returncode": 0,
+          "output": "Default Distribution: Ubuntu\r\nDefault Version: 2"
+        }
+      ],
+      "ran_ok": true
+    },
+    "nvidia-smi": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "nvcc": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "modal": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "lean": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.elan\\bin\\lean.EXE",
+      "probes": [
+        {
+          "cmd": "lean --version",
+          "returncode": 0,
+          "output": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+        }
+      ],
+      "ran_ok": true
+    },
+    "lake": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.elan\\bin\\lake.EXE",
+      "probes": [
+        {
+          "cmd": "lake --version",
+          "returncode": 0,
+          "output": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+        }
+      ],
+      "ran_ok": true
+    },
+    "elan": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.elan\\bin\\elan.EXE",
+      "probes": [
+        {
+          "cmd": "elan --version",
+          "returncode": 0,
+          "output": "elan 4.2.4 (227caca13 2026-08-25)"
+        }
+      ],
+      "ran_ok": true
+    },
+    "cargo": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.cargo\\bin\\cargo.EXE",
+      "probes": [
+        {
+          "cmd": "cargo --version",
+          "returncode": 0,
+          "output": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+        }
+      ],
+      "ran_ok": true
+    },
+    "rustc": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.cargo\\bin\\rustc.EXE",
+      "probes": [
+        {
+          "cmd": "rustc --version",
+          "returncode": 0,
+          "output": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+        }
+      ],
+      "ran_ok": true
+    },
+    "sby": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "yosys": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "git": {
+      "on_path": true,
+      "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "probes": [
+        {
+          "cmd": "git --version",
+          "returncode": 0,
+          "output": "git version 2.55.0.windows.3"
+        }
+      ],
+      "ran_ok": true
+    },
+    "gcc": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "g++": {
+      "on_path": false,
+      "path": null,
+      "probes": [],
+      "ran_ok": false
+    },
+    "uv": {
+      "on_path": true,
+      "path": "C:\\Users\\rishu\\.local\\bin\\uv.EXE",
+      "probes": [
+        {
+          "cmd": "uv --version",
+          "returncode": 0,
+          "output": "uv 0.12.5 (210d1f678 2026-08-14 x86_64-pc-windows-msvc)"
+        }
+      ],
+      "ran_ok": true
+    }
+  },
+  "python_packages": {
+    "pytest": {
+      "importable": true,
+      "version": "8.1.1",
+      "error_tail": null
+    },
+    "torch": {
+      "importable": true,
+      "version": "2.13.0+cpu",
+      "error_tail": null
+    },
+    "numpy": {
+      "importable": true,
+      "version": "2.5.2",
+      "error_tail": null
+    },
+    "pynvml": {
+      "importable": true,
+      "version": "unknown",
+      "error_tail": null
+    },
+    "jsonschema": {
+      "importable": true,
+      "version": "4.26.0\r\n<string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.",
+      "error_tail": null
+    },
+    "pydantic": {
+      "importable": true,
+      "version": "2.13.4",
+      "error_tail": null
+    },
+    "cryptography": {
+      "importable": true,
+      "version": "43.0.1",
+      "error_tail": null
+    },
+    "nacl": {
+      "importable": false,
+      "version": null,
+      "error_tail": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\nModuleNotFoundError: No module named 'nacl'"
+    },
+    "yaml": {
+      "importable": true,
+      "version": "6.0.3",
+      "error_tail": null
+    }
+  },
+  "torch_cuda_probe": {
+    "cmd": "C:\\Users\\rishu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -c import torch; print(torch.cuda.is_available(), torch.version.cuda)",
+    "returncode": 0,
+    "output": "False None"
+  },
+  "wsl2_distros": {
+    "probe": "wsl -d <distro> -- bash probe_wsl.sh (command -v per tool)",
+    "Ubuntu": {
+      "default": true,
+      "release": "Ubuntu 26.04 LTS",
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "found": {
+        "g++": "15.2.0 (Ubuntu 15.2.0-16ubuntu1)",
+        "gcc": "/usr/bin/gcc",
+        "python3": "3.14.4"
+      },
+      "missing": [
+        "nvidia-smi",
+        "nvcc",
+        "sby",
+        "yosys",
+        "cargo",
+        "lean",
+        "lake",
+        "pytest",
+        "modal",
+        "clang",
+        "bpftool"
+      ]
+    },
+    "Ubuntu-24.04": {
+      "default": false,
+      "release": "Ubuntu 24.04.5 LTS",
+      "found": {
+        "python3": "3.12.3"
+      },
+      "missing": [
+        "nvidia-smi",
+        "nvcc",
+        "sby",
+        "yosys",
+        "g++",
+        "gcc",
+        "cargo",
+        "lean",
+        "lake",
+        "pytest",
+        "modal",
+        "clang",
+        "bpftool"
+      ]
+    },
+    "docker-desktop": {
+      "probed": false,
+      "reason": "docker-desktop utility distro, not a dev environment"
+    }
+  },
+  "gpu": {
+    "local_nvidia_gpu_visible": false,
+    "evidence": "nvidia-smi absent on Windows PATH and in both WSL distros; torch 2.13.0+cpu reports cuda.is_available()=False",
+    "remote_gpu_route": "modal CLI not installed; no H100/H200 access observed"
+  },
+  "known_issues": [
+    {
+      "id": "MSYS_FORK_FAIL",
+      "observed": "Git Bash (bash.exe) and `git submodule` (MSYS sh) fail: 'dofork: child -1 - forked process died unexpectedly, exit code 0xC0000142, errno 11'",
+      "impact": "Claude Code Bash tool unusable this session; native git.exe/python.exe/PowerShell/wsl.exe work"
+    }
+  ]
+}

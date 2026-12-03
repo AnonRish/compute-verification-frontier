@@ -1,0 +1,505 @@
+﻿........................................................................ [ 15%]
+........................FFFFFFF..F...FF....FFFF......................... [ 30%]
+........................................................................ [ 46%]
+..................................................s.................FFFF [ 61%]
+F.F..................................................................... [ 76%]
+.....................................................................FFF [ 92%]
+F...................................                                     [100%]
+================================== FAILURES ===================================
+___ test_a_signal_mid_probe_unlocks_the_clock_and_restores_the_power_limit ____
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_a_signal_mid_probe_unlock0')
+
+    def test_a_signal_mid_probe_unlocks_the_clock_and_restores_the_power_limit(tmp_path):
+        env = _env(tmp_path)
+        p = subprocess.Popen([sys.executable, "-m", "closure.cli", "hw-probe", "--confirm-hardware", "--gpu", "0",
+                              "--out", str(tmp_path / "probe.json"), "--dim", "64", "--window-s", "2", "--levels", "0,0.5",
+                              "--repeats", "3", "--precisions", "tf32", "--operands", ""],
+                             env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+>       assert _wait_for_lock(tmp_path, p), "the probe never locked a clock"
+E       AssertionError: the probe never locked a clock
+E       assert False
+E        +  where False = _wait_for_lock(WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_a_signal_mid_probe_unlock0'), <Popen: returncode: None args: ['C:\\Users\\rishu\\AppData\\Local\\Programs\...>)
+
+packages\pilot\tests\test_hw_rehearsal.py:73: AssertionError
+______________ test_after_a_sigkill_hw_restore_puts_the_gpu_back ______________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_after_a_sigkill_hw_restor0')
+
+    def test_after_a_sigkill_hw_restore_puts_the_gpu_back(tmp_path):
+        env = _env(tmp_path)
+        p = subprocess.Popen([sys.executable, "-m", "closure.cli", "hw-probe", "--confirm-hardware", "--gpu", "0",
+                              "--out", str(tmp_path / "probe.json"), "--dim", "64", "--window-s", "2", "--levels", "0,0.5",
+                              "--repeats", "3", "--precisions", "tf32", "--operands", "", "--clocks", "900"],
+                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+>       assert _wait_for_lock(tmp_path, p)
+E       AssertionError: assert False
+E        +  where False = _wait_for_lock(WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_after_a_sigkill_hw_restor0'), <Popen: returncode: 1 args: ['C:\\Users\\rishu\\AppData\\Local\\Programs\\Py...>)
+
+packages\pilot\tests\test_hw_rehearsal.py:88: AssertionError
+_ test_without_root_clock_and_power_variants_are_dropped_and_the_rest_is_still_measured _
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_without_root_clock_and_po0')
+
+    def test_without_root_clock_and_power_variants_are_dropped_and_the_rest_is_still_measured(tmp_path):
+        env = _env(tmp_path, FAKEGPU_DENY=1)
+        r = _closure(env, "hw-probe", "--confirm-hardware", "--gpu", "0", "--out", str(tmp_path / "probe.json"), *SMALL,
+                     "--precisions", "tf32,fp16", "--operands", "zeros")
+        assert r.returncode in (0, 1), r.stderr[-2000:]
+        pr = json.loads((tmp_path / "probe.json").read_text())
+        kinds = {v["kind"] for v in pr["variants"]}
+        assert "clock_cap" not in kinds and "power_cap" not in kinds
+>       assert any("needs root" in n for n in pr["notes"]) and pr["s_operand"] is not None
+E       assert (False)
+E        +  where False = any(<generator object test_without_root_clock_and_power_variants_are_dropped_and_the_rest_is_still_measured.<locals>.<genexpr> at 0x00000195DF399220>)
+
+packages\pilot\tests\test_hw_rehearsal.py:105: AssertionError
+_________ test_a_clock_lock_that_does_not_take_effect_is_not_counted __________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_a_clock_lock_that_does_no0')
+
+    def test_a_clock_lock_that_does_not_take_effect_is_not_counted(tmp_path):
+        env = _env(tmp_path, FAKEGPU_LGC_NOOP=1)
+        r = _closure(env, "hw-probe", "--confirm-hardware", "--gpu", "0", "--out", str(tmp_path / "probe.json"), *SMALL,
+                     "--precisions", "tf32", "--operands", "", "--clocks", "1500,1005", "--power-caps", "0.7")
+        pr = json.loads((tmp_path / "probe.json").read_text())
+        names = {v["name"] for v in pr["variants"]}
+>       assert "clock-1500MHz" not in names and "clock-1005MHz" not in names and "powercap-70pct" in names, r.stderr[-1500:]
+E       AssertionError: rror 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -rgc`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         round 1/1  precision-tf32
+E         WARNING: could not undo `nvidia-smi -rgc`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         dropped powercap-70pct: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -rgc`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -rgc`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         round 1/1  reference
+E         WARNING: could not undo `nvidia-smi -rgc`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         WARNING: could not undo `nvidia-smi -pl 700`: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E         
+E       assert ('clock-1500MHz' not in {'kernel-cublaslt', 'null-twin', 'precision-tf32', 'reference'} and 'clock-1005MHz' not in {'kernel-cublaslt', 'null-twin', 'precision-tf32', 'reference'} and 'powercap-70pct' in {'kernel-cublaslt', 'null-twin', 'precision-tf32', 'reference'})
+
+packages\pilot\tests\test_hw_rehearsal.py:115: AssertionError
+__ test_tier0_rehearsal_runs_every_hardware_step_and_leaves_the_gpu_as_found __
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_tier0_rehearsal_runs_ever0')
+
+    def test_tier0_rehearsal_runs_every_hardware_step_and_leaves_the_gpu_as_found(tmp_path):
+        env = _env(tmp_path)
+        out = tmp_path / "t0"
+        r = _closure(env, "tier0", "--confirm-hardware", "--gpu", "0", "--skip-tests", "--out", str(out), timeout=900)
+        assert r.returncode == 0, r.stdout[-3000:]
+        s = (out / "SUMMARY.md").read_text()
+        assert "REHEARSAL" in s and "every step ran" in s
+        for step in ("preflight", "hw-selftest", "hw-probe", "hw-state", "hw-trial", "verify", "hw-restore"):
+            assert f"| {step} |" in s
+        pre = (out / "logs" / "02-preflight.log").read_text()
+        assert UUID0 in pre and "FAIL" not in pre
+        for log in (out / "logs").glob("*.log"):                               # every step ran to its end: no crash
+            assert "Traceback" not in log.read_text(), log.name
+        assert '"r2"' in (out / "logs" / "03-hw-selftest.log").read_text()  # its statistics mean nothing on a fake
+        assert "## Energy tracks verified work (hw-selftest)" in s
+        if "| hw-selftest | energy tracks verified work on this GPU | 0 |" in s:   # its unit is passed on to the trial
+            assert "--dim 128 --mem-elems 65536" in (out / "logs" / "06-hw-trial.log").read_text().splitlines()[0]
+        pr = json.loads((out / "probe.json").read_text())
+        assert pr["status"].startswith("REHEARSAL") and pr["rig"]["nvidia_smi_id"] == UUID0
+>       assert {"clock_cap", "power_cap", "precision", "operand"} <= {v["kind"] for v in pr["variants"]}
+E       AssertionError: assert {'clock_cap',..., 'precision'} <= {'kernel', 'n..., 'reference'}
+E         
+E         Extra items in the left set:
+E         'power_cap'
+E         'clock_cap'
+
+packages\pilot\tests\test_hw_rehearsal.py:138: AssertionError
+_______ test_tier0_without_root_runs_through_and_has_nothing_to_restore _______
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_tier0_without_root_runs_t0')
+
+    def test_tier0_without_root_runs_through_and_has_nothing_to_restore(tmp_path):
+        env = _env(tmp_path, FAKEGPU_DENY=1)
+        out = tmp_path / "t0"
+        r = _closure(env, "tier0", "--confirm-hardware", "--gpu", "0", "--skip-tests", "--out", str(out), timeout=900)
+        assert r.returncode == 0, r.stdout[-3000:]
+        s = (out / "SUMMARY.md").read_text()
+>       assert "every step ran" in s and "| hw-restore | clocks unlocked, power limit as found | 0 |" in s
+E       AssertionError: assert ('every step ran' in '# Tier 0 pilot: summary\n\n- plan-a-closure 0.12.0 (commit 6ddcad629e4e, modified); mode: REHEARSAL (CPU torch agains...hu\\pytest-79\\test_tier0_without_root_runs_t0\\t0\\T1-smoke --csv bus.csv`, then send `results_dcbus.json` as well.\n' and '| hw-restore | clocks unlocked, power limit as found | 0 |' in '# Tier 0 pilot: summary\n\n- plan-a-closure 0.12.0 (commit 6ddcad629e4e, modified); mode: REHEARSAL (CPU torch agains...hu\\pytest-79\\test_tier0_without_root_runs_t0\\t0\\T1-smoke --csv bus.csv`, then send `results_dcbus.json` as well.\n')
+
+packages\pilot\tests\test_hw_rehearsal.py:153: AssertionError
+_ test_tier0_passes_a_signal_to_the_running_step_skips_the_rest_and_still_restores _
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_tier0_passes_a_signal_to_0')
+
+    def test_tier0_passes_a_signal_to_the_running_step_skips_the_rest_and_still_restores(tmp_path):
+        env = _env(tmp_path)
+        out = tmp_path / "t0"
+        p = subprocess.Popen([sys.executable, "-m", "closure.cli", "tier0", "--confirm-hardware", "--gpu", "0",
+                              "--skip-tests", "--out", str(out)], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True)
+>       assert _wait_for_lock(tmp_path, p, seconds=400), "hw-probe never locked a clock"
+E       AssertionError: hw-probe never locked a clock
+E       assert False
+E        +  where False = _wait_for_lock(WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_tier0_passes_a_signal_to_0'), <Popen: returncode: 0 args: ['C:\\Users\\rishu\\AppData\\Local\\Programs\\Py...>, seconds=400)
+
+packages\pilot\tests\test_hw_rehearsal.py:166: AssertionError
+______ test_a_trial_can_lock_sm_clocks_and_records_and_releases_the_lock ______
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_a_trial_can_lock_sm_clock0')
+
+    def test_a_trial_can_lock_sm_clocks_and_records_and_releases_the_lock(tmp_path):
+        env = _env(tmp_path)
+        out = tmp_path / "T1"
+        r = _closure(env, "hw-trial", "--profile", "rehearsal", "--gpus", "0", "--out", str(out), "--confirm-hardware",
+                     "--lock-clock-mhz", "1110")
+        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+>       assert "SM clocks locked at 1110 MHz" in r.stderr
+E       AssertionError: assert 'SM clocks locked at 1110 MHz' in 'GPU: cpu = NVML index 0 (GPU-fa4e0000-0000-4000-8000-000000000000), matched by index (rehearsal without CUDA) [REHEAR...n the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)\n'
+E        +  where 'GPU: cpu = NVML index 0 (GPU-fa4e0000-0000-4000-8000-000000000000), matched by index (rehearsal without CUDA) [REHEAR...n the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)\n' = CompletedProcess(args=['C:\\Users\\rishu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', '-m', 'closure.cli... the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)\n').stderr
+
+packages\pilot\tests\test_hw_rehearsal.py:211: AssertionError
+_____ test_execute_keeps_every_attempt_and_never_returns_the_private_key ______
+
+mt = <module 'modal_tier0_plain' from 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\modal_tier0.py'>
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_execute_keeps_every_attem0')
+
+    def test_execute_keeps_every_attempt_and_never_returns_the_private_key(mt, tmp_path):
+        repo, mount = _fake_repo(tmp_path), tmp_path / "volume"
+        commits = []
+        r1 = mt.execute("pilot", "h100-smoke-1", "smoke", False, True, "H100", root=str(repo), mount=str(mount),
+                        commit=lambda: commits.append(1))
+        r2 = mt.execute("pilot", "h100-smoke-1", "smoke", False, True, "H100", root=str(repo), mount=str(mount))
+        assert (r1["attempt"], r2["attempt"]) == ("attempt-1", "attempt-2") and commits == [1]
+>       assert r1["exit"] == 0 and set(r1["files"]) == {"SUMMARY.md", "tier0_bundle.tar.gz", "mock-run/drill.json",
+                                                        "console.log", "launcher.txt"}
+E       assert (2 == 0)
+
+packages\pilot\tests\test_launchers.py:98: AssertionError
+---------------------------- Captured stdout call -----------------------------
+scripts/run_anywhere.sh: line 10: syntax error: unexpected end of file from `while' command on line 2
+scripts/run_anywhere.sh: line 10: syntax error: unexpected end of file from `while' command on line 2
+_____________________ test_execute_reports_a_failed_pilot _____________________
+
+mt = <module 'modal_tier0_plain' from 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\modal_tier0.py'>
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_execute_reports_a_failed_0')
+
+    def test_execute_reports_a_failed_pilot(mt, tmp_path):
+        r = mt.execute("pilot", "r", "smoke", True, False, "B200", root=str(_fake_repo(tmp_path, exit_code=3)),
+                       mount=str(tmp_path / "v"))
+>       assert r["exit"] == 3 and b"[exit 3]" in r["files"]["console.log"]
+E       assert (2 == 3)
+
+packages\pilot\tests\test_launchers.py:108: AssertionError
+---------------------------- Captured stdout call -----------------------------
+scripts/run_anywhere.sh: line 10: syntax error: unexpected end of file from `while' command on line 2
+__________ test_slurm_script_is_valid_bash_and_asks_for_a_whole_h100 __________
+
+    def test_slurm_script_is_valid_bash_and_asks_for_a_whole_h100():
+>       assert subprocess.run(["bash", "-n", str(SLURM_SCRIPT)]).returncode == 0
+E       AssertionError: assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_tier0.sh'], returncode=127).returncode
+E        +    where CompletedProcess(args=['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_tier0.sh'], returncode=127) = <function run at 0x00000195B5324040>(['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_tier0.sh'])
+E        +      where <function run at 0x00000195B5324040> = subprocess.run
+
+packages\pilot\tests\test_launchers.py:224: AssertionError
+---------------------------- Captured stderr call -----------------------------
+/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsslurm_tier0.sh: No such file or directory
+______________________ test_slurm_dry_run_prints_the_job ______________________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_slurm_dry_run_prints_the_0')
+
+    def test_slurm_dry_run_prints_the_job(tmp_path):
+        r = _slurm("--dry-run", "--profile", "medium", "--mock-run", "--skip-tests",
+                   env={"SLURM_JOB_ID": "4242", "SLURM_SUBMIT_DIR": str(ROOT), "PATH": os.environ["PATH"]})
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: /bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsslurm_tier0.sh: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_...bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsslurm_tier0.sh: No such file or directory\n').returncode
+
+packages\pilot\tests\test_launchers.py:234: AssertionError
+________ test_slurm_job_refuses_a_time_limit_shorter_than_the_profile _________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_slurm_job_refuses_a_time_0')
+
+    def test_slurm_job_refuses_a_time_limit_shorter_than_the_profile(tmp_path):
+        fake = tmp_path / "bin"
+        fake.mkdir()
+        sq = fake / "squeue"
+        sq.write_text("#!/usr/bin/env bash\necho '3:10:00'\n")                  # three hours ten minutes left
+        sq.chmod(sq.stat().st_mode | stat.S_IEXEC)
+        env = {"SLURM_JOB_ID": "7", "SLURM_SUBMIT_DIR": str(ROOT), "PATH": f"{fake}:{os.environ['PATH']}"}
+        r = _slurm("--dry-run", "--profile", "medium", env=env)
+>       assert r.returncode == 1 and "190 minutes left" in r.stderr and "0-08:00" in r.stderr
+E       AssertionError: assert (127 == 1)
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_...bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsslurm_tier0.sh: No such file or directory\n').returncode
+
+packages\pilot\tests\test_launchers.py:250: AssertionError
+_________________ test_slurm_job_needs_a_checkout_and_a_setup _________________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_slurm_job_needs_a_checkou0')
+
+    def test_slurm_job_needs_a_checkout_and_a_setup(tmp_path):
+        r = _slurm("--profile", "smoke", env={"SLURM_SUBMIT_DIR": str(tmp_path), "PATH": os.environ["PATH"]})
+>       assert r.returncode == 1 and "not a plan-a-closure checkout" in r.stderr
+E       AssertionError: assert (127 == 1)
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\slurm_...bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsslurm_tier0.sh: No such file or directory\n').returncode
+
+packages\pilot\tests\test_launchers.py:258: AssertionError
+________________ test_it_parses_and_its_help_names_every_mode _________________
+
+    def test_it_parses_and_its_help_names_every_mode():
+>       assert subprocess.run(["bash", "-n", str(SCRIPT)]).returncode == 0
+E       AssertionError: assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_anywhere.sh'], returncode=127).returncode
+E        +    where CompletedProcess(args=['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_anywhere.sh'], returncode=127) = <function run at 0x00000195B5324040>(['bash', '-n', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_anywhere.sh'])
+E        +      where <function run at 0x00000195B5324040> = subprocess.run
+
+packages\pilot\tests\test_run_anywhere.py:18: AssertionError
+---------------------------- Captured stderr call -----------------------------
+/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory
+_ test_bad_arguments_are_refused_before_anything_is_installed[args0---gpu needs a number] _
+
+args = ('--gpu', 'x'), why = '--gpu needs a number'
+
+    @pytest.mark.parametrize("args,why", [(("--gpu", "x"), "--gpu needs a number"),
+                                          (("--profile", "huge"), "smoke, medium or long"),
+                                          (("--frobnicate",), "unknown option"),
+                                          (("--python", "no-such-python-3"), "not found")])
+    def test_bad_arguments_are_refused_before_anything_is_installed(args, why):
+        r = _run(*args)
+>       assert r.returncode != 0 and why in (r.stdout + r.stderr)
+E       AssertionError: assert (127 != 0 and '--gpu needs a number' in ('' + '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n'))
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').returncode
+E        +  and   '' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stdout
+E        +  and   '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stderr
+
+packages\pilot\tests\test_run_anywhere.py:31: AssertionError
+_ test_bad_arguments_are_refused_before_anything_is_installed[args1-smoke, medium or long] _
+
+args = ('--profile', 'huge'), why = 'smoke, medium or long'
+
+    @pytest.mark.parametrize("args,why", [(("--gpu", "x"), "--gpu needs a number"),
+                                          (("--profile", "huge"), "smoke, medium or long"),
+                                          (("--frobnicate",), "unknown option"),
+                                          (("--python", "no-such-python-3"), "not found")])
+    def test_bad_arguments_are_refused_before_anything_is_installed(args, why):
+        r = _run(*args)
+>       assert r.returncode != 0 and why in (r.stdout + r.stderr)
+E       AssertionError: assert (127 != 0 and 'smoke, medium or long' in ('' + '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n'))
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').returncode
+E        +  and   '' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stdout
+E        +  and   '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stderr
+
+packages\pilot\tests\test_run_anywhere.py:31: AssertionError
+_ test_bad_arguments_are_refused_before_anything_is_installed[args2-unknown option] _
+
+args = ('--frobnicate',), why = 'unknown option'
+
+    @pytest.mark.parametrize("args,why", [(("--gpu", "x"), "--gpu needs a number"),
+                                          (("--profile", "huge"), "smoke, medium or long"),
+                                          (("--frobnicate",), "unknown option"),
+                                          (("--python", "no-such-python-3"), "not found")])
+    def test_bad_arguments_are_refused_before_anything_is_installed(args, why):
+        r = _run(*args)
+>       assert r.returncode != 0 and why in (r.stdout + r.stderr)
+E       AssertionError: assert (127 != 0 and 'unknown option' in ('' + '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n'))
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').returncode
+E        +  and   '' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stdout
+E        +  and   '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stderr
+
+packages\pilot\tests\test_run_anywhere.py:31: AssertionError
+_ test_bad_arguments_are_refused_before_anything_is_installed[args3-not found] _
+
+args = ('--python', 'no-such-python-3'), why = 'not found'
+
+    @pytest.mark.parametrize("args,why", [(("--gpu", "x"), "--gpu needs a number"),
+                                          (("--profile", "huge"), "smoke, medium or long"),
+                                          (("--frobnicate",), "unknown option"),
+                                          (("--python", "no-such-python-3"), "not found")])
+    def test_bad_arguments_are_refused_before_anything_is_installed(args, why):
+        r = _run(*args)
+>       assert r.returncode != 0 and why in (r.stdout + r.stderr)
+E       AssertionError: assert (127 != 0 and 'not found' in ('' + '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n'))
+E        +  where 127 = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').returncode
+E        +  and   '' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stdout
+E        +  and   '/bin/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n' = CompletedProcess(args=['bash', 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\packages\\pilot\\scripts\\run_an...in/bash: C:Usersrishudevcompute-verification-frontierpackagespilotscriptsrun_anywhere.sh: No such file or directory\n').stderr
+
+packages\pilot\tests\test_run_anywhere.py:31: AssertionError
+_______ test_every_bundle_is_the_file_that_came_back_and_passes_verify ________
+
+runs = {'run1': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/run10/tier0/T1-smoke'), 'run3': Wind...': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/run50/tier0-20261108-210349/T1-long'), ...}
+capsys = <_pytest.capture.CaptureFixture object at 0x00000195DF6612E0>
+
+    def test_every_bundle_is_the_file_that_came_back_and_passes_verify(runs, capsys):
+        for name, run in runs.items():
+            if name != "run1":                                          # run 1 stopped before its trial (DEVIATIONS 1)
+                assert main(["verify", str(run)]) == 0, name
+            folder = RESULTS / RECORD[name][0] / RECORD[name][3]
+            seen = 0
+            for f in folder.rglob("*"):                                 # the browsable copy is the bundle's own files
+                if f.is_file():
+                    assert f.read_bytes() == (run.parent / f.relative_to(folder)).read_bytes(), f
+                    seen += 1
+            assert seen > 5, name
+            assert SHA256[name] in (RESULTS / RECORD[name][0] / "README.md").read_text(), name
+>       assert all(SHA256[name] in (RESULTS.parent / "docs" / "DEVIATIONS.md").read_text() for name in SHA256)
+
+packages\pilot\tests\test_runs_on_record.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+packages\pilot\tests\test_runs_on_record.py:85: in <genexpr>
+    assert all(SHA256[name] in (RESULTS.parent / "docs" / "DEVIATIONS.md").read_text() for name in SHA256)
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/rishu/dev/compute-verification-frontier/evidence/docs/DEVIATIONS.md')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\dev\\compute-verification-frontier\\evidence\\docs\\DEVIATIONS.md'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+---------------------------- Captured stdout call -----------------------------
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "probe_hash_ok": true}
+___ test_the_provider_stops_the_job_within_its_budget_and_checks_its_start ____
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_the_provider_stops_the_jo0')
+
+    def test_the_provider_stops_the_job_within_its_budget_and_checks_its_start(tmp_path):
+>       floor = M.cpu_energy_floor()
+
+packages\pilot\tests\test_treaty_torch.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+watts_per_core = 10.0, n = 1024, seconds = 1.0
+
+    def cpu_energy_floor(watts_per_core: float = 10.0, n: int = 1024, seconds: float = 1.0) -> float:
+        """J/FLOP of a large float32 matmul under the CPU meter model: the best this CPU does, so a floor for the drill."""
+>       import resource
+E       ModuleNotFoundError: No module named 'resource'
+
+packages\pilot\src\closure\treaty\mockrun.py:117: ModuleNotFoundError
+______ test_a_floor_that_is_not_a_floor_lets_the_job_run_past_its_budget ______
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_a_floor_that_is_not_a_flo0')
+
+    def test_a_floor_that_is_not_a_floor_lets_the_job_run_past_its_budget(tmp_path):
+>       r = M.run_drill(1e10, 1e-6, M.ProcCpuMeter(), tmp_path / "bad", dim=256, layers=4, batch=64, max_steps=200)
+
+packages\pilot\tests\test_treaty_torch.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <closure.treaty.mockrun.ProcCpuMeter object at 0x00000195EB088B90>
+watts_per_core = 10.0
+
+    def __init__(self, watts_per_core: float = 10.0):
+>       self.w, self.tick, self.pid, self.last = float(watts_per_core), os.sysconf("SC_CLK_TCK"), None, float("nan")
+E       AttributeError: module 'os' has no attribute 'sysconf'
+
+packages\pilot\src\closure\treaty\mockrun.py:84: AttributeError
+__________ test_weights_that_do_not_start_from_the_seed_are_flagged ___________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_weights_that_do_not_start0')
+
+    def test_weights_that_do_not_start_from_the_seed_are_flagged(tmp_path):
+>       r = M.run_drill(4e11, M.cpu_energy_floor(), M.ProcCpuMeter(), tmp_path / "ckpt", dim=256, layers=4, batch=64,
+                        not_from_scratch=True, count_from="start")
+
+packages\pilot\tests\test_treaty_torch.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+watts_per_core = 10.0, n = 1024, seconds = 1.0
+
+    def cpu_energy_floor(watts_per_core: float = 10.0, n: int = 1024, seconds: float = 1.0) -> float:
+        """J/FLOP of a large float32 matmul under the CPU meter model: the best this CPU does, so a floor for the drill."""
+>       import resource
+E       ModuleNotFoundError: No module named 'resource'
+
+packages\pilot\src\closure\treaty\mockrun.py:117: ModuleNotFoundError
+_________ test_charging_from_spawn_counts_start_up_against_the_budget _________
+
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-79/test_charging_from_spawn_count0')
+
+    def test_charging_from_spawn_counts_start_up_against_the_budget(tmp_path):
+>       floor = M.cpu_energy_floor()
+
+packages\pilot\tests\test_treaty_torch.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+watts_per_core = 10.0, n = 1024, seconds = 1.0
+
+    def cpu_energy_floor(watts_per_core: float = 10.0, n: int = 1024, seconds: float = 1.0) -> float:
+        """J/FLOP of a large float32 matmul under the CPU meter model: the best this CPU does, so a floor for the drill."""
+>       import resource
+E       ModuleNotFoundError: No module named 'resource'
+
+packages\pilot\src\closure\treaty\mockrun.py:117: ModuleNotFoundError
+============================ slowest 25 durations =============================
+240.04s call     tests/test_hw_rehearsal.py::test_a_signal_mid_probe_unlocks_the_clock_and_restores_the_power_limit
+171.00s call     tests/test_hw_rehearsal.py::test_tier0_passes_a_signal_to_the_running_step_skips_the_rest_and_still_restores
+139.17s call     tests/test_hw_rehearsal.py::test_tier0_without_root_runs_through_and_has_nothing_to_restore
+133.88s call     tests/test_hw_rehearsal.py::test_tier0_rehearsal_runs_every_hardware_step_and_leaves_the_gpu_as_found
+91.09s call     tests/test_tier0.py::test_two_mock_tier0_runs_declared_as_a_campaign_pool_into_one_reading
+86.60s call     tests/test_hw_rehearsal.py::test_a_small_gpu_s_own_power_limit_is_the_capacity_and_the_trial_records_it_with_the_unit
+70.42s call     tests/test_hw_rehearsal.py::test_after_a_sigkill_hw_restore_puts_the_gpu_back
+70.06s call     tests/test_cli.py::test_state_sim_cli
+64.66s call     tests/test_hw_rehearsal.py::test_a_trial_can_lock_sm_clocks_and_records_and_releases_the_lock
+58.39s call     tests/test_tier0.py::test_tier0_long_trial_interleaves_calibration_and_reads_the_decision_rules
+45.64s call     tests/test_tier0.py::test_tier0_mock_runs_every_step_and_bundles_everything_but_the_private_key
+44.44s call     tests/test_residual.py::test_null_false_positive_rate_is_not_above_nominal
+42.96s call     tests/test_state.py::test_honest_prover_passes
+42.17s call     tests/test_tier0.py::test_tier0_seed_is_fresh_on_hardware_fixed_in_mock_and_passed_to_the_trial
+32.57s call     tests/test_state.py::test_dropping_stream_blocks_is_caught_at_the_binomial_rate
+31.25s call     tests/test_trial_design.py::test_interleaving_keeps_false_alarms_in_check_when_the_gpu_changes_halfway
+29.44s call     tests/test_state.py::test_parking_state_in_a_slow_tier_is_caught_by_time_not_digest
+26.95s call     tests/test_cli.py::test_hw_state_old_challenge_size_was_sampling_limited_and_the_default_now_reaches_99_percent
+23.38s call     tests/test_link.py::test_pool_reads_a_declared_campaign_whole_and_calls_anything_else_post_hoc
+21.56s call     tests/test_trial.py::test_trial_is_deterministic_given_seeds
+21.34s call     tests/test_torch_cpu.py::test_a_unit_longer_than_the_slot_reproduces_the_t4_failure_and_sizing_fixes_it
+18.12s call     tests/test_trial_design.py::test_busy_figure_is_a_fraction_of_capacity_time_not_energy
+17.29s call     tests/test_torch_cpu.py::test_probe_rig_runs_reference_operand_and_precision_variants_on_cpu
+14.55s call     tests/test_cli.py::test_hw_state_mock_separates_parked_from_resident
+13.45s call     tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane
+=========================== short test summary info ===========================
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_a_signal_mid_probe_unlocks_the_clock_and_restores_the_power_limit
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_after_a_sigkill_hw_restore_puts_the_gpu_back
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_without_root_clock_and_power_variants_are_dropped_and_the_rest_is_still_measured
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_a_clock_lock_that_does_not_take_effect_is_not_counted
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_tier0_rehearsal_runs_every_hardware_step_and_leaves_the_gpu_as_found
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_tier0_without_root_runs_through_and_has_nothing_to_restore
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_tier0_passes_a_signal_to_the_running_step_skips_the_rest_and_still_restores
+FAILED packages\pilot\tests\test_hw_rehearsal.py::test_a_trial_can_lock_sm_clocks_and_records_and_releases_the_lock
+FAILED packages\pilot\tests\test_launchers.py::test_execute_keeps_every_attempt_and_never_returns_the_private_key
+FAILED packages\pilot\tests\test_launchers.py::test_execute_reports_a_failed_pilot
+FAILED packages\pilot\tests\test_launchers.py::test_slurm_script_is_valid_bash_and_asks_for_a_whole_h100
+FAILED packages\pilot\tests\test_launchers.py::test_slurm_dry_run_prints_the_job
+FAILED packages\pilot\tests\test_launchers.py::test_slurm_job_refuses_a_time_limit_shorter_than_the_profile
+FAILED packages\pilot\tests\test_launchers.py::test_slurm_job_needs_a_checkout_and_a_setup
+FAILED packages\pilot\tests\test_run_anywhere.py::test_it_parses_and_its_help_names_every_mode
+FAILED packages\pilot\tests\test_run_anywhere.py::test_bad_arguments_are_refused_before_anything_is_installed[args0---gpu needs a number]
+FAILED packages\pilot\tests\test_run_anywhere.py::test_bad_arguments_are_refused_before_anything_is_installed[args1-smoke, medium or long]
+FAILED packages\pilot\tests\test_run_anywhere.py::test_bad_arguments_are_refused_before_anything_is_installed[args2-unknown option]
+FAILED packages\pilot\tests\test_run_anywhere.py::test_bad_arguments_are_refused_before_anything_is_installed[args3-not found]
+FAILED packages\pilot\tests\test_runs_on_record.py::test_every_bundle_is_the_file_that_came_back_and_passes_verify
+FAILED packages\pilot\tests\test_treaty_torch.py::test_the_provider_stops_the_job_within_its_budget_and_checks_its_start
+FAILED packages\pilot\tests\test_treaty_torch.py::test_a_floor_that_is_not_a_floor_lets_the_job_run_past_its_budget
+FAILED packages\pilot\tests\test_treaty_torch.py::test_weights_that_do_not_start_from_the_seed_are_flagged
+FAILED packages\pilot\tests\test_treaty_torch.py::test_charging_from_spawn_counts_start_up_against_the_budget
+SKIPPED [1] packages\pilot\tests\test_probe.py:324: pynvml is installed here
+24 failed, 443 passed, 1 skipped in 1802.04s (0:30:02)

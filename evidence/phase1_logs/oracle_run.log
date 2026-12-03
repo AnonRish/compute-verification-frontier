@@ -1,0 +1,5 @@
+﻿command: "" | python .claude/hooks/verify_oracle.py   (cwd: workspace root, empty stdin)
+exit_code: 0
+elapsed_s: 1128.8
+stdout+stderr:
+

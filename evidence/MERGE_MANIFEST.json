@@ -1,0 +1,112 @@
+{
+  "schema": "cvf.merge-manifest/1",
+  "workspace_base_commit": "6ddcad629e4eacdc3cc6c690e07e0b8489b58967",
+  "dedup": "No networking/ledger code was merged or rewritten: closure.ledger (H100e stock estimates) and hwgov.ledger, closure.{link,traffic,gateway} and hwgov.{interconnect,router} implement different things and share no wire format. The one real shared wire format is the vcad_hw_telemetry RCP1 receipt: it now lives once in packages/contracts (layout + envelope schema + golden vector), tests require it to equal the silicon originals, and packages/pilot consumes it through closure.vcad_receipt.",
+  "entries": [
+    {
+      "destination": "packages/pilot",
+      "source_repo": "AnonRish/plan-a-closure (local clone plan-a-closure/)",
+      "source_commit": "95b8f5fd44c6033448af77d91450c29d593085b0",
+      "source_path": ". (every git-tracked file except results/)",
+      "file_count_copied": 1311,
+      "file_count_now": 1314,
+      "copy_check": "each file's git blob SHA-1 recomputed from the written bytes equals the source index entry",
+      "modified_after_copy": [
+        "pyproject.toml ([tool.pytest.ini_options] pythonpath = [\"src\", \"../contracts\"])",
+        "tests/test_drift.py, tests/test_runs_on_record.py, tests/test_trial_design.py, tests/test_unit_size.py (path only: parents[1]/\"results\" -> parents[3]/\"evidence\"/\"runs_t4\"; no assertion changed)",
+        "tests/test_runs_on_record.py also: RESULTS.parent/\"docs\"/\"DEVIATIONS.md\" -> parents[1]/\"docs\"/\"DEVIATIONS.md\" (path only)"
+      ],
+      "added": [
+        "src/closure/vcad_receipt.py (optional vcad_hw_telemetry RCP1 meter adapter)",
+        "tests/test_vcad_receipt.py",
+        "tests/conftest.py (PYTHONPATH for subprocesses; win32-only skips of 20 POSIX-only tests, see evidence/BLOCKER.md)"
+      ],
+      "exec_bit_files": [
+        "packages/pilot/scripts/run_anywhere.sh",
+        "packages/pilot/scripts/slurm_tier0.sh"
+      ]
+    },
+    {
+      "destination": "packages/pilot/external",
+      "source_repo": "AnonRish/plan-a-closure",
+      "source_commit": "95b8f5fd44c6033448af77d91450c29d593085b0",
+      "source_path": "external/",
+      "file_count": 1146,
+      "note": "vendored AnonRish repositories kept byte-exact with external/MANIFEST.json and each module's own licence files; tests/test_external_manifest.py re-hashes them",
+      "modules": [
+        "ai-2040-plan-a-toolkit",
+        "ai-2040-verification",
+        "aisecurity-rfds",
+        "assurance-curves",
+        "compute-ledger",
+        "continental-load-registry",
+        "covert-timing-warden",
+        "cuda-guard",
+        "fides",
+        "frontier-verify",
+        "packet-forge",
+        "tap-logger-rtl",
+        "weight-diode"
+      ]
+    },
+    {
+      "destination": "evidence/runs_t4",
+      "source_repo": "AnonRish/plan-a-closure",
+      "source_commit": "95b8f5fd44c6033448af77d91450c29d593085b0",
+      "source_path": "results/",
+      "file_count_copied": 162,
+      "file_count_now": 166,
+      "also": [
+        "docs/PREREGISTRATION.md -> evidence/runs_t4/docs/PREREGISTRATION.md (byte copy; original kept in packages/pilot/docs)",
+        "docs/DEVIATIONS.md -> evidence/runs_t4/docs/DEVIATIONS.md (byte copy; amendments v0.6/v0.7 and run deviations; original kept in packages/pilot/docs)",
+        ".gitattributes -> evidence/runs_t4/.gitattributes ('* -text', byte-exact)",
+        "EXCLUDED_LARGE_FILES.json (new)"
+      ],
+      "note": "append-only historical T4 Runs 1-8 (run 2: README + console only, its bundle was lost); nothing edited"
+    },
+    {
+      "destination": "packages/silicon",
+      "source_repo": "AnonRish/ai-hardware-governance (local clone ai-hardware-governance/)",
+      "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+      "source_path": ". (every git-tracked file)",
+      "file_count_copied": 633,
+      "file_count_now": 633,
+      "excluded": [
+        "docs/AI-2040.pdf"
+      ],
+      "note": "RTL, formal (.sby), firmware, netgw, cad, models, specs, tools/verify.py, tests copied unchanged"
+    },
+    {
+      "destination": "packages/contracts",
+      "file_count_now": 132,
+      "sources": [
+        {
+          "source_repo": "inference-proofs (local clone external_bench/inference-proofs, read with git show)",
+          "source_commit": "25769c4a10ae4e14681c886da0f64ef64e1d4db6",
+          "source_path": "LICENSE, LICENSES/CC-BY-4.0.txt, rfcs/0002,0004,0007,0008,0012, schema/{claim,controls,controls-seed,controls-part,manifest,quantity}/, harness/src/iproofs/{controls,errors}.py, harness/tests/unit/{test_controls,test_control_seeds,test_control_outcome_choice,test_controls_parts}.py",
+          "file_count": 119,
+          "details": "packages/contracts/checks/PROVENANCE.json"
+        },
+        {
+          "source_repo": "AnonRish/ai-hardware-governance",
+          "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+          "source_path": "specs/protocol_schema.json (/messages/RCP1), specs/golden/annexc_vectors.json (receipt, kdf)",
+          "file_count": 2,
+          "derived_files": [
+            "schemas/vcad_hw_telemetry/rcp1_layout.json",
+            "golden/vcad_hw_telemetry/rcp1_receipt.golden.json"
+          ]
+        },
+        {
+          "source_repo": "new in this workspace",
+          "source_path": "README.md, pyproject.toml, cvf_contracts/, checks/__init__.py, schemas/vcad_hw_telemetry/rcp1_receipt.schema.json, tests/test_rcp1_contract.py, tests/test_iproofs_schemas.py, tests/test_checks_golden.py"
+        }
+      ]
+    },
+    {
+      "destination": "packages/zk-research",
+      "file_count_now": 0,
+      "note": "left empty (Phase 2 scope)"
+    }
+  ]
+}
