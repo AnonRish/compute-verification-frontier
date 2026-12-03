@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvf-contracts"
+version = "0.1.0"
+description = "Shared wire contracts, golden vectors and the RFC-0008 negative-control harness (stdlib only at runtime)."
+requires-python = ">=3.11"  # checks/errors.py (vendored) uses enum.StrEnum and datetime.UTC
+dependencies = []
+license = { text = "Apache-2.0 (code); vendored RFC texts CC BY 4.0, see checks/PROVENANCE.json" }
+
+[project.optional-dependencies]
+test = ["pytest>=7", "jsonschema>=4.18", "pyyaml>=6"]
+
+[tool.setuptools]
+packages = ["cvf_contracts", "checks"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

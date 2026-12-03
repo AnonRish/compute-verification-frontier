@@ -1,0 +1,896 @@
+{
+  "schema": "cvf.vendored-provenance/1",
+  "upstream": {
+    "repo": "inference-proofs",
+    "local_clone": "external_bench/inference-proofs",
+    "commit": "25769c4a10ae4e14681c886da0f64ef64e1d4db6",
+    "read_with": "git show HEAD:<path> (the clone's working tree is empty)"
+  },
+  "licence": {
+    "code": "Apache-2.0 (checks/LICENSE, schemas/iproofs/LICENSE)",
+    "documents": "CC BY 4.0 (rfcs/: checks/spec/LICENSE-CC-BY-4.0.txt, spec/inference-proofs/LICENSE-CC-BY-4.0.txt)",
+    "upstream_rule": "README.md section Licence: harness/ and schema/ are Apache-2.0; rfcs/ are CC BY 4.0"
+  },
+  "left_out": [
+    {
+      "what": "controls.parts_read()",
+      "why": "reads systems/<name>/system.yaml through iproofs.model.VerifyReads (schema-registry Document); callers build checks.controls.PartsRead(system, read, not_read) directly"
+    },
+    {
+      "what": "controls.runs_read(), _read_json(), _items()",
+      "why": "RFC-0016 OVR-5 release reader: needs the inference-proofs releases/ and results/ tree and iproofs.serialize.load_yaml (YAML); not a negative-control algorithm"
+    },
+    {
+      "what": "iproofs.model, iproofs.serialize, iproofs.schema, iproofs.quantity",
+      "why": "heavy internals (schema registry, typed Documents); controls.py uses System/SystemControl/Workload only as annotations and by attribute access, so they are aliased to typing.Any"
+    },
+    {
+      "what": "harness/src/iproofs/checks.py",
+      "why": "derive/validate checks over a release tree; imports iproofs.model, iproofs.provenance, iproofs.release, iproofs.schema; no negative-control algorithm in it"
+    },
+    {
+      "what": "test_controls.py::test_controls_against_fake_verifier",
+      "why": "runs the upstream systems/fake adapter entrypoint (not vendored)"
+    },
+    {
+      "what": "other upstream control tests (test_controls_classify, test_control_suite, test_controls_split, test_control_map, test_controls_parts_read, test_system_controls, test_controls_property)",
+      "why": "need iproofs.runner/adapter/cli/schema/validate/workloads, systems/fake, hypothesis, or runs_read"
+    }
+  ],
+  "vendored": [
+    {
+      "destination": "packages/contracts/checks/LICENSE",
+      "upstream_path": "LICENSE",
+      "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/checks/spec/LICENSE-CC-BY-4.0.txt",
+      "upstream_path": "LICENSES/CC-BY-4.0.txt",
+      "upstream_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/LICENSE",
+      "upstream_path": "LICENSE",
+      "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/spec/inference-proofs/LICENSE-CC-BY-4.0.txt",
+      "upstream_path": "LICENSES/CC-BY-4.0.txt",
+      "upstream_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/checks/spec/0008-negative-controls.md",
+      "upstream_path": "rfcs/0008-negative-controls.md",
+      "upstream_sha256": "6ef825ba6be6e8a040b933a785929aee8cc1eac9bbdbfb4e3a889425fa50d90e",
+      "sha256": "6ef825ba6be6e8a040b933a785929aee8cc1eac9bbdbfb4e3a889425fa50d90e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/spec/inference-proofs/rfcs/0002-claim-card.md",
+      "upstream_path": "rfcs/0002-claim-card.md",
+      "upstream_sha256": "59fa0a5b6d85cbede72ddc2b4b3b24f409effdbdf7920538b4478222c46ce9eb",
+      "sha256": "59fa0a5b6d85cbede72ddc2b4b3b24f409effdbdf7920538b4478222c46ce9eb",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/spec/inference-proofs/rfcs/0004-metrics-timing-grades.md",
+      "upstream_path": "rfcs/0004-metrics-timing-grades.md",
+      "upstream_sha256": "ab2cfa7eb1506ee68459c4b23b04d097183148e64d32a87a77960b76101a9fa2",
+      "sha256": "ab2cfa7eb1506ee68459c4b23b04d097183148e64d32a87a77960b76101a9fa2",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/spec/inference-proofs/rfcs/0007-evidence-tiers-and-reproduction.md",
+      "upstream_path": "rfcs/0007-evidence-tiers-and-reproduction.md",
+      "upstream_sha256": "2a3806d5fd5db61de5ef8aff894ae74e9e7dbfeaa94ebb148bcc3f847501d57b",
+      "sha256": "2a3806d5fd5db61de5ef8aff894ae74e9e7dbfeaa94ebb148bcc3f847501d57b",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/spec/inference-proofs/rfcs/0012-schemas-and-serialization.md",
+      "upstream_path": "rfcs/0012-schemas-and-serialization.md",
+      "upstream_sha256": "8620f9672c46e223b7f3022d651355f3494f600d7bafa4070ade1876110ed5c9",
+      "sha256": "8620f9672c46e223b7f3022d651355f3494f600d7bafa4070ade1876110ed5c9",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/1.schema.json",
+      "upstream_path": "schema/quantity/1.schema.json",
+      "upstream_sha256": "a154392d698d14fd35036fa961b16e18b4ccd8ccd06ed2df7424136908130e70",
+      "sha256": "a154392d698d14fd35036fa961b16e18b4ccd8ccd06ed2df7424136908130e70",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.derived-no-inputs.json",
+      "upstream_sha256": "a4d1b6bbffefe8bddc273fb1e9e89f0b193f2c6f0d0b808bb797e14f791f55b3",
+      "sha256": "a4d1b6bbffefe8bddc273fb1e9e89f0b193f2c6f0d0b808bb797e14f791f55b3",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.derived-no-inputs.json.reason",
+      "upstream_sha256": "2eb9b57edb63f579d8db8b349b12a6b83f329eb27dca697c003f18bcea393539",
+      "sha256": "2eb9b57edb63f579d8db8b349b12a6b83f329eb27dca697c003f18bcea393539",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.external-from-harness.json",
+      "upstream_sha256": "f3e1c454a4feae8edffcc05d2669b18093aae41c8fdeeff10042261c4858f906",
+      "sha256": "f3e1c454a4feae8edffcc05d2669b18093aae41c8fdeeff10042261c4858f906",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.external-from-harness.json.reason",
+      "upstream_sha256": "15f8e6728d32f487eb6ed0fa8e3cc9ee15e7cdbd62b48f6097d6310a2d75d7e9",
+      "sha256": "15f8e6728d32f487eb6ed0fa8e3cc9ee15e7cdbd62b48f6097d6310a2d75d7e9",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.external-no-upstream-scope.json",
+      "upstream_sha256": "d928a1a088767a260c63dd00bdc7ba3b5dfcc33742faf20767eeccd7960e09b9",
+      "sha256": "d928a1a088767a260c63dd00bdc7ba3b5dfcc33742faf20767eeccd7960e09b9",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.external-no-upstream-scope.json.reason",
+      "upstream_sha256": "7e417f2e0ac3de6074044d5cf000bc9835e628e92de5154fb8bc7b2354a02c26",
+      "sha256": "7e417f2e0ac3de6074044d5cf000bc9835e628e92de5154fb8bc7b2354a02c26",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.inputs-on-harness.json",
+      "upstream_sha256": "da2333032388fa2ce073171d7b381e82ea85896c91e7c4e69c7176b796c63d68",
+      "sha256": "da2333032388fa2ce073171d7b381e82ea85896c91e7c4e69c7176b796c63d68",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.inputs-on-harness.json.reason",
+      "upstream_sha256": "42123854eeab1a33d092fc606150fa0959e5608628d0daecce1e9995f6997bb1",
+      "sha256": "42123854eeab1a33d092fc606150fa0959e5608628d0daecce1e9995f6997bb1",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.measured-from-upstream.json",
+      "upstream_sha256": "f3e959e8a6f0750b3f1ea8a43bf0d53d9e0fb31ac09e04dadd289d3de7cc3b9a",
+      "sha256": "f3e959e8a6f0750b3f1ea8a43bf0d53d9e0fb31ac09e04dadd289d3de7cc3b9a",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.measured-from-upstream.json.reason",
+      "upstream_sha256": "e3ffc97a36dfa9435d1c5b021d81ca0d47eb9ecd5b94599a153d4adaae55adee",
+      "sha256": "e3ffc97a36dfa9435d1c5b021d81ca0d47eb9ecd5b94599a153d4adaae55adee",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.missing-null-reason.json",
+      "upstream_sha256": "b6df96c121f4bbc61dbf36027cfc9ca33526a4b6b25966f772bee2f80bbf2641",
+      "sha256": "b6df96c121f4bbc61dbf36027cfc9ca33526a4b6b25966f772bee2f80bbf2641",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.missing-null-reason.json.reason",
+      "upstream_sha256": "e821ab4eb6b866eac6c30afefa80f2b8a836312070b73bc50f87a2b16fedc854",
+      "sha256": "e821ab4eb6b866eac6c30afefa80f2b8a836312070b73bc50f87a2b16fedc854",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.null-without-reason.json",
+      "upstream_sha256": "438ed6933174eeeebfb714aed16cdcf37068effccd271f5c03999b87e8ff2b37",
+      "sha256": "438ed6933174eeeebfb714aed16cdcf37068effccd271f5c03999b87e8ff2b37",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.null-without-reason.json.reason",
+      "upstream_sha256": "45327641cc2be5e1bd6c6999bf96f11ca82d22504ab23bcb724de5b7f5e724c2",
+      "sha256": "45327641cc2be5e1bd6c6999bf96f11ca82d22504ab23bcb724de5b7f5e724c2",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json",
+      "upstream_sha256": "3facbd75407333ddb6a4e9e97a48d295a7bd5628ef3f34c88c39c6c6f8f2c8fc",
+      "sha256": "3facbd75407333ddb6a4e9e97a48d295a7bd5628ef3f34c88c39c6c6f8f2c8fc",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json.reason",
+      "upstream_sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.quality-on-asserted.json",
+      "upstream_sha256": "62d6dbed4f22358a5b018d13d1f8574ba81e21831d8235e36a1bfe16774f886b",
+      "sha256": "62d6dbed4f22358a5b018d13d1f8574ba81e21831d8235e36a1bfe16774f886b",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.quality-on-asserted.json.reason",
+      "upstream_sha256": "8c8c768f4aeeade52571abb282715e927d8f8777ffbcda5a06c4a878789f319e",
+      "sha256": "8c8c768f4aeeade52571abb282715e927d8f8777ffbcda5a06c4a878789f319e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.time-null-scope.json",
+      "upstream_sha256": "12cca8c83a5ca227266dcc64b080fea36035278d9698ff542fd175b5deebc218",
+      "sha256": "12cca8c83a5ca227266dcc64b080fea36035278d9698ff542fd175b5deebc218",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.time-null-scope.json.reason",
+      "upstream_sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.unknown-unit.json",
+      "upstream_sha256": "4e7b5b6b775e023b648de2483c10915a216c81221b91c00bd069c598b6efd471",
+      "sha256": "4e7b5b6b775e023b648de2483c10915a216c81221b91c00bd069c598b6efd471",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.unknown-unit.json.reason",
+      "upstream_sha256": "d649ad72ba60afe4d9077572bfb33d2643e7e46b621bb336e87d0ca60b026d64",
+      "sha256": "d649ad72ba60afe4d9077572bfb33d2643e7e46b621bb336e87d0ca60b026d64",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.value-with-reason.json",
+      "upstream_sha256": "1ebaccdac6ae6d1bba3574ffa764d8adb2b7e022202e57d8252d95bf3ac9ead8",
+      "sha256": "1ebaccdac6ae6d1bba3574ffa764d8adb2b7e022202e57d8252d95bf3ac9ead8",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.value-with-reason.json.reason",
+      "upstream_sha256": "9d549795610984d8df7251ed451cfb4f5587a3ad6a322ba15bf6b1b1eb0f5988",
+      "sha256": "9d549795610984d8df7251ed451cfb4f5587a3ad6a322ba15bf6b1b1eb0f5988",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.with-stats.json",
+      "upstream_sha256": "5fc4603f9324892b568bcc0386b476b41a4ee05e7fd535abfe2fffd322f18451",
+      "sha256": "5fc4603f9324892b568bcc0386b476b41a4ee05e7fd535abfe2fffd322f18451",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/quantity.with-stats.json.reason",
+      "upstream_sha256": "2233859e61b556b5d594658c1eb42f3f32c96b2081c8a6f415f98231e6139452",
+      "sha256": "2233859e61b556b5d594658c1eb42f3f32c96b2081c8a6f415f98231e6139452",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.n0-value.json",
+      "upstream_sha256": "916bbd2870d8da515b384a5dbbb043007656fa0b63d3caeab1f65c60e31514c0",
+      "sha256": "916bbd2870d8da515b384a5dbbb043007656fa0b63d3caeab1f65c60e31514c0",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.n0-value.json.reason",
+      "upstream_sha256": "044baffff82f118d065d6c2c37661fb8ebfe5e309abae3acbd95d6e563c9c854",
+      "sha256": "044baffff82f118d065d6c2c37661fb8ebfe5e309abae3acbd95d6e563c9c854",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.n1-stdev.json",
+      "upstream_sha256": "c7c5e98d70683cd4d667c0d995f2355f0b9ef919020db9d3bb5097fd72363909",
+      "sha256": "c7c5e98d70683cd4d667c0d995f2355f0b9ef919020db9d3bb5097fd72363909",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.n1-stdev.json.reason",
+      "upstream_sha256": "76f3053747a40c87edcf43cf883fd0ed5833b7dfea8e10dee43258c0f7ad3ad3",
+      "sha256": "76f3053747a40c87edcf43cf883fd0ed5833b7dfea8e10dee43258c0f7ad3ad3",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.unknown-key.json",
+      "upstream_sha256": "ac916b13dca406b17f9851ca551fdf35fa5e97539efcbd2d1f59828c3668cd38",
+      "sha256": "ac916b13dca406b17f9851ca551fdf35fa5e97539efcbd2d1f59828c3668cd38",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json.reason",
+      "upstream_path": "schema/quantity/examples/invalid/statistic.unknown-key.json.reason",
+      "upstream_sha256": "b6dd9d03a2a2b4b5d16d64744849c3d651231ffda6c0e90cafddd77d671559f2",
+      "sha256": "b6dd9d03a2a2b4b5d16d64744849c3d651231ffda6c0e90cafddd77d671559f2",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-price.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.asserted-price.json",
+      "upstream_sha256": "83ab93cbeefe50d8c1ddc24aa6fb1570cc114bf2c62dfef07596ef4877a5cf74",
+      "sha256": "83ab93cbeefe50d8c1ddc24aa6fb1570cc114bf2c62dfef07596ef4877a5cf74",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-weight-bits.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.asserted-weight-bits.json",
+      "upstream_sha256": "0a95836fb7464ebb4e84fee49341947dbee324b7de96dd1a4b032e0cda852582",
+      "sha256": "0a95836fb7464ebb4e84fee49341947dbee324b7de96dd1a4b032e0cda852582",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-bytes-per-weight-bit.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.derived-bytes-per-weight-bit.json",
+      "upstream_sha256": "d4279a892faa990683279790e1113ad0e9f6d6360429c35069da36c241358834",
+      "sha256": "d4279a892faa990683279790e1113ad0e9f6d6360429c35069da36c241358834",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-per-weight-bit.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.derived-per-weight-bit.json",
+      "upstream_sha256": "1fe9c7ba14273221ee1fd92bd4a0598026e5871ac56830b7ac5b2dc5f0ceb80f",
+      "sha256": "1fe9c7ba14273221ee1fd92bd4a0598026e5871ac56830b7ac5b2dc5f0ceb80f",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-with-quality.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.derived-with-quality.json",
+      "upstream_sha256": "2fb6cea23d73a7d820cc2bcc81c662f2660b4040ce042800382c2f3b19211418",
+      "sha256": "2fb6cea23d73a7d820cc2bcc81c662f2660b4040ce042800382c2f3b19211418",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.external.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.external.json",
+      "upstream_sha256": "2ca87980a8c709bea4144cd31d7e21290ea0468313cba54a3e8cb54a32d532c5",
+      "sha256": "2ca87980a8c709bea4144cd31d7e21290ea0468313cba54a3e8cb54a32d532c5",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.measured-time.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.measured-time.json",
+      "upstream_sha256": "5298080d048f1e9d745884017b402012c80835793f237f40d62f1151eda873ad",
+      "sha256": "5298080d048f1e9d745884017b402012c80835793f237f40d62f1151eda873ad",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.null-with-reason.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.null-with-reason.json",
+      "upstream_sha256": "9f52cb5dc53bcb624c65c204d3bbc4858589c2d03d5957fba0b2a5c97e7a345d",
+      "sha256": "9f52cb5dc53bcb624c65c204d3bbc4858589c2d03d5957fba0b2a5c97e7a345d",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.size-without-scope.json",
+      "upstream_path": "schema/quantity/examples/valid/quantity.size-without-scope.json",
+      "upstream_sha256": "f821507ad649516f31abe26ba0201296e2045b836dcc2bf492acd313d7eb8c9c",
+      "sha256": "f821507ad649516f31abe26ba0201296e2045b836dcc2bf492acd313d7eb8c9c",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/statistic.all-failed.json",
+      "upstream_path": "schema/quantity/examples/valid/statistic.all-failed.json",
+      "upstream_sha256": "d1c2c29bd519db41f7e93affd726bfbccb2c46cdb89967aaf00cacc4bf5410a9",
+      "sha256": "d1c2c29bd519db41f7e93affd726bfbccb2c46cdb89967aaf00cacc4bf5410a9",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/quantity/examples/valid/statistic.three-repetitions.json",
+      "upstream_path": "schema/quantity/examples/valid/statistic.three-repetitions.json",
+      "upstream_sha256": "64c04923986cc1111f1b0ee14dad37d33df94a5c38bb6a4b1c055c93ee574ccf",
+      "sha256": "64c04923986cc1111f1b0ee14dad37d33df94a5c38bb6a4b1c055c93ee574ccf",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/1.schema.json",
+      "upstream_path": "schema/claim/1.schema.json",
+      "upstream_sha256": "c6d239e7641375484a34b2432db1bca98fcab2ed3bb600f90e1d07c040471fbb",
+      "sha256": "c6d239e7641375484a34b2432db1bca98fcab2ed3bb600f90e1d07c040471fbb",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml",
+      "upstream_path": "schema/claim/examples/invalid/bad-claim-class.yaml",
+      "upstream_sha256": "244a20da93b97fc949180a4091ef4ab727032fb7a1df5e955dfa62358a607f82",
+      "sha256": "244a20da93b97fc949180a4091ef4ab727032fb7a1df5e955dfa62358a607f82",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/bad-claim-class.yaml.reason",
+      "upstream_sha256": "5f2f919fde94e37e43bd71a56be33ab9fad5c86671a5ad3d202b246b7286c01b",
+      "sha256": "5f2f919fde94e37e43bd71a56be33ab9fad5c86671a5ad3d202b246b7286c01b",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml",
+      "upstream_path": "schema/claim/examples/invalid/date-unquoted.yaml",
+      "upstream_sha256": "aaa303854c70dc27697b1c12291ece0fd1e7e5e27567e223b51b4279815c72fc",
+      "sha256": "aaa303854c70dc27697b1c12291ece0fd1e7e5e27567e223b51b4279815c72fc",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/date-unquoted.yaml.reason",
+      "upstream_sha256": "c7c967db8e541a480e1454763f9632a17294b3c15409ac43962d49bc905bd603",
+      "sha256": "c7c967db8e541a480e1454763f9632a17294b3c15409ac43962d49bc905bd603",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml",
+      "upstream_path": "schema/claim/examples/invalid/empty-assumptions-without-flag.yaml",
+      "upstream_sha256": "5071ab5310961be44d93da1c2576497001dae43976e460997a500137c685ebdd",
+      "sha256": "5071ab5310961be44d93da1c2576497001dae43976e460997a500137c685ebdd",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/empty-assumptions-without-flag.yaml.reason",
+      "upstream_sha256": "624307f3e7867743882d90a4da9483afb7e58015bd60981311bb7b0fc83a66f7",
+      "sha256": "624307f3e7867743882d90a4da9483afb7e58015bd60981311bb7b0fc83a66f7",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml",
+      "upstream_path": "schema/claim/examples/invalid/missing-relation.yaml",
+      "upstream_sha256": "1f39381422ee3756a78e3ab32c1599b5afa9d4056a4b32c44313de6db7e6d235",
+      "sha256": "1f39381422ee3756a78e3ab32c1599b5afa9d4056a4b32c44313de6db7e6d235",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/missing-relation.yaml.reason",
+      "upstream_sha256": "51c0b11c681f2ef4bb53150a0f6bbd6d6929eb1ca68a5530732dcd35b08f693a",
+      "sha256": "51c0b11c681f2ef4bb53150a0f6bbd6d6929eb1ca68a5530732dcd35b08f693a",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml",
+      "upstream_path": "schema/claim/examples/invalid/rounded-level-number.yaml",
+      "upstream_sha256": "c100c84e811700f608463d1873bf300e58b9830eec4b9f5c6852bc9f45d461c2",
+      "sha256": "c100c84e811700f608463d1873bf300e58b9830eec4b9f5c6852bc9f45d461c2",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/rounded-level-number.yaml.reason",
+      "upstream_sha256": "1afb894364f77ef06ac032760dda6992d4392f5b7971a6492567c91babd8214f",
+      "sha256": "1afb894364f77ef06ac032760dda6992d4392f5b7971a6492567c91babd8214f",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml",
+      "upstream_path": "schema/claim/examples/invalid/short-commit.yaml",
+      "upstream_sha256": "7046488133bc905b3457a3492d2b0557ce291608ad8668bfd71d124c3320437b",
+      "sha256": "7046488133bc905b3457a3492d2b0557ce291608ad8668bfd71d124c3320437b",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/short-commit.yaml.reason",
+      "upstream_sha256": "9f952f465dd6442e060b7eb199ac6b25c8017e6de688b7c2e77d42a20188ac8d",
+      "sha256": "9f952f465dd6442e060b7eb199ac6b25c8017e6de688b7c2e77d42a20188ac8d",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml",
+      "upstream_path": "schema/claim/examples/invalid/zk-status-unknown.yaml",
+      "upstream_sha256": "db8f6436b92c862beeac65858837f1206ddd713fdba3e3004cb648c2b0e937b1",
+      "sha256": "db8f6436b92c862beeac65858837f1206ddd713fdba3e3004cb648c2b0e937b1",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml.reason",
+      "upstream_path": "schema/claim/examples/invalid/zk-status-unknown.yaml.reason",
+      "upstream_sha256": "2df4a831dd3523a1db943e3f1b7571703e099b6fc1ad02b69b66512090eedaf3",
+      "sha256": "2df4a831dd3523a1db943e3f1b7571703e099b6fc1ad02b69b66512090eedaf3",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/valid/binding-edges.yaml",
+      "upstream_path": "schema/claim/examples/valid/binding-edges.yaml",
+      "upstream_sha256": "b8eedf447f2e24cf338c8e11197a0aade7d663aac0121a04d25823c49080b418",
+      "sha256": "b8eedf447f2e24cf338c8e11197a0aade7d663aac0121a04d25823c49080b418",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/valid/flashprove-shape.yaml",
+      "upstream_path": "schema/claim/examples/valid/flashprove-shape.yaml",
+      "upstream_sha256": "ced09e312bc03e21d80363ce3df0156dcc34af0d2b5baa5e90ccdee1dbbaf6fc",
+      "sha256": "ced09e312bc03e21d80363ce3df0156dcc34af0d2b5baa5e90ccdee1dbbaf6fc",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/claim/examples/valid/minimal-all-not-stated.yaml",
+      "upstream_path": "schema/claim/examples/valid/minimal-all-not-stated.yaml",
+      "upstream_sha256": "8372546409845210e525812a61f8335a0cf1f22a4c39fb187bb31593538be53b",
+      "sha256": "8372546409845210e525812a61f8335a0cf1f22a4c39fb187bb31593538be53b",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/1.schema.json",
+      "upstream_path": "schema/controls/1.schema.json",
+      "upstream_sha256": "fb5b299d69c1a34abab5781cd84f898863c5f75def60089e654fc4a16e2d4cbd",
+      "sha256": "fb5b299d69c1a34abab5781cd84f898863c5f75def60089e654fc4a16e2d4cbd",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json",
+      "upstream_path": "schema/controls/examples/invalid/part-not-read-without-reason.json",
+      "upstream_sha256": "392dd2b577a3441fcfb62bb3c7fc13fc63f6d1fa9149f7125e5413034c26cbdd",
+      "sha256": "392dd2b577a3441fcfb62bb3c7fc13fc63f6d1fa9149f7125e5413034c26cbdd",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json.reason",
+      "upstream_path": "schema/controls/examples/invalid/part-not-read-without-reason.json.reason",
+      "upstream_sha256": "16041bcbb50208a69861f892a1ce1905784f4b260d21f679d75296dc88abae9c",
+      "sha256": "16041bcbb50208a69861f892a1ce1905784f4b260d21f679d75296dc88abae9c",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json",
+      "upstream_path": "schema/controls/examples/invalid/passed-on-not-applicable.json",
+      "upstream_sha256": "808830a4080f3428f02c02aca13e126400b80729e4b44fbe2ea3c77f8737654e",
+      "sha256": "808830a4080f3428f02c02aca13e126400b80729e4b44fbe2ea3c77f8737654e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json.reason",
+      "upstream_path": "schema/controls/examples/invalid/passed-on-not-applicable.json.reason",
+      "upstream_sha256": "5e5408fdb0a553e953ac416576b9be3c92eb310e6ae9fc0592acd9f0eff67f6e",
+      "sha256": "5e5408fdb0a553e953ac416576b9be3c92eb310e6ae9fc0592acd9f0eff67f6e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json",
+      "upstream_path": "schema/controls/examples/invalid/position-unknown.json",
+      "upstream_sha256": "001ac15dcd7d259cccec384d432b8e3b3ab5893ad42a2f1007098d17d83ca654",
+      "sha256": "001ac15dcd7d259cccec384d432b8e3b3ab5893ad42a2f1007098d17d83ca654",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json.reason",
+      "upstream_path": "schema/controls/examples/invalid/position-unknown.json.reason",
+      "upstream_sha256": "3cd313a1b17f945514911a045d9d50f4e75dc51d0ac743923b41950ae6043637",
+      "sha256": "3cd313a1b17f945514911a045d9d50f4e75dc51d0ac743923b41950ae6043637",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json",
+      "upstream_path": "schema/controls/examples/invalid/seed-as-integer.json",
+      "upstream_sha256": "c96176594114066aee877ae1086ed3bace268d1f12d12fdc462e2bfe233b70fe",
+      "sha256": "c96176594114066aee877ae1086ed3bace268d1f12d12fdc462e2bfe233b70fe",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json.reason",
+      "upstream_path": "schema/controls/examples/invalid/seed-as-integer.json.reason",
+      "upstream_sha256": "1caee28b7fcb0bdf17db9c54822efd07a1943b9909c175d1e90cd23c8f427acc",
+      "sha256": "1caee28b7fcb0bdf17db9c54822efd07a1943b9909c175d1e90cd23c8f427acc",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json",
+      "upstream_path": "schema/controls/examples/invalid/unknown-outcome.json",
+      "upstream_sha256": "a6cbe69ba802cb02c7fb1da2583b816312f5ca1efe77c6deb9ccd747dd49ccb0",
+      "sha256": "a6cbe69ba802cb02c7fb1da2583b816312f5ca1efe77c6deb9ccd747dd49ccb0",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json.reason",
+      "upstream_path": "schema/controls/examples/invalid/unknown-outcome.json.reason",
+      "upstream_sha256": "4692c6e219bb56ce5e7076df7d772373ee947a73097a6a2fa264492dd4842401",
+      "sha256": "4692c6e219bb56ce5e7076df7d772373ee947a73097a6a2fa264492dd4842401",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/valid/fake-part-not-read.json",
+      "upstream_path": "schema/controls/examples/valid/fake-part-not-read.json",
+      "upstream_sha256": "eb18d28f47756e00d0eca198eeb8ea7469726fea9d095dcbc8adaf10bf5eb0a2",
+      "sha256": "eb18d28f47756e00d0eca198eeb8ea7469726fea9d095dcbc8adaf10bf5eb0a2",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/valid/fake.json",
+      "upstream_path": "schema/controls/examples/valid/fake.json",
+      "upstream_sha256": "89b751b5efa80662d0cfe9f87c3c61a31131239c2fdf76bb4667d203e883d282",
+      "sha256": "89b751b5efa80662d0cfe9f87c3c61a31131239c2fdf76bb4667d203e883d282",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls/examples/valid/level-c1-positions.json",
+      "upstream_path": "schema/controls/examples/valid/level-c1-positions.json",
+      "upstream_sha256": "ef3807cea8e244e226cd771231f221c24351689c2a6d49020a62c4a9788da3f3",
+      "sha256": "ef3807cea8e244e226cd771231f221c24351689c2a6d49020a62c4a9788da3f3",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/1.schema.json",
+      "upstream_path": "schema/controls-seed/1.schema.json",
+      "upstream_sha256": "e6b935fbfd8b6d2a0fad550c1283d4253efbfcf0b41db8963d069f9c30e89961",
+      "sha256": "e6b935fbfd8b6d2a0fad550c1283d4253efbfcf0b41db8963d069f9c30e89961",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json",
+      "upstream_path": "schema/controls-seed/examples/invalid/no-drawn-at.json",
+      "upstream_sha256": "b920f50c25ca308af12d5f5922b9acf3e4651ba4362e4ec7aa17100fa3947292",
+      "sha256": "b920f50c25ca308af12d5f5922b9acf3e4651ba4362e4ec7aa17100fa3947292",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json.reason",
+      "upstream_path": "schema/controls-seed/examples/invalid/no-drawn-at.json.reason",
+      "upstream_sha256": "5ec56bdb26727ad1f8db852bc88a4360ed84e7acbc9cd1e0861c55991a64fbc1",
+      "sha256": "5ec56bdb26727ad1f8db852bc88a4360ed84e7acbc9cd1e0861c55991a64fbc1",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json",
+      "upstream_path": "schema/controls-seed/examples/invalid/short-seed.json",
+      "upstream_sha256": "ea8f9306503ef30583fb98f5f27647a48ccbbc682943a6c621f87132d45105ee",
+      "sha256": "ea8f9306503ef30583fb98f5f27647a48ccbbc682943a6c621f87132d45105ee",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json.reason",
+      "upstream_path": "schema/controls-seed/examples/invalid/short-seed.json.reason",
+      "upstream_sha256": "6388763b27efd26a5b1ed0737f15ea55d67bca0cdfc6743f7460a0320122ef64",
+      "sha256": "6388763b27efd26a5b1ed0737f15ea55d67bca0cdfc6743f7460a0320122ef64",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-seed/examples/valid/fake-seed.json",
+      "upstream_path": "schema/controls-seed/examples/valid/fake-seed.json",
+      "upstream_sha256": "1771b249b4b93f59747f2e73ebbe7a4925648e67507fd4328e746a9f291b9910",
+      "sha256": "1771b249b4b93f59747f2e73ebbe7a4925648e67507fd4328e746a9f291b9910",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/1.schema.json",
+      "upstream_path": "schema/controls-part/1.schema.json",
+      "upstream_sha256": "7a516bc7ed8a06cfca30bb4e9d52965ebc6ad54ddc61c1962c8ddea443d84be4",
+      "sha256": "7a516bc7ed8a06cfca30bb4e9d52965ebc6ad54ddc61c1962c8ddea443d84be4",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json",
+      "upstream_path": "schema/controls-part/examples/invalid/empty-subset.json",
+      "upstream_sha256": "7b4413734625d98107924f97976aeb25f7d7f03a9dbcc0ee818c7f5b8f243829",
+      "sha256": "7b4413734625d98107924f97976aeb25f7d7f03a9dbcc0ee818c7f5b8f243829",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json.reason",
+      "upstream_path": "schema/controls-part/examples/invalid/empty-subset.json.reason",
+      "upstream_sha256": "36719b2461da1ff853455347f7c9f9589de1a07387c266af86a678489af7e9db",
+      "sha256": "36719b2461da1ff853455347f7c9f9589de1a07387c266af86a678489af7e9db",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json",
+      "upstream_path": "schema/controls-part/examples/invalid/no-manifest-digest.json",
+      "upstream_sha256": "a3a203523c30b73c145fdd000fdc812e1eb685774de547d51322fc9d2f1f4a7e",
+      "sha256": "a3a203523c30b73c145fdd000fdc812e1eb685774de547d51322fc9d2f1f4a7e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json.reason",
+      "upstream_path": "schema/controls-part/examples/invalid/no-manifest-digest.json.reason",
+      "upstream_sha256": "02ee4714e52b1bfe9296737d171335253c4c802f99a21855f7e29ef6b9815942",
+      "sha256": "02ee4714e52b1bfe9296737d171335253c4c802f99a21855f7e29ef6b9815942",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/controls-part/examples/valid/fake-part.json",
+      "upstream_path": "schema/controls-part/examples/valid/fake-part.json",
+      "upstream_sha256": "6f1d0ad4653ca5a21aa18ab88b5d549c8ccb958681988b7686229bc1e8e2e927",
+      "sha256": "6f1d0ad4653ca5a21aa18ab88b5d549c8ccb958681988b7686229bc1e8e2e927",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/1.schema.json",
+      "upstream_path": "schema/manifest/1.schema.json",
+      "upstream_sha256": "d31f7b5148f31ae78c037f7ea222f416fe577feaa57c61de10d3d80a21b4754d",
+      "sha256": "d31f7b5148f31ae78c037f7ea222f416fe577feaa57c61de10d3d80a21b4754d",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json",
+      "upstream_path": "schema/manifest/examples/invalid/image-by-tag.json",
+      "upstream_sha256": "7832b64d136788deda3e67e5c28886f9dcd29b4a9be5a5e37245cb900ce9a67f",
+      "sha256": "7832b64d136788deda3e67e5c28886f9dcd29b4a9be5a5e37245cb900ce9a67f",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/image-by-tag.json.reason",
+      "upstream_sha256": "c9419526f178d2e4a5be997c686602154b918befc2519c4dc870a6d8af39720e",
+      "sha256": "c9419526f178d2e4a5be997c686602154b918befc2519c4dc870a6d8af39720e",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json",
+      "upstream_path": "schema/manifest/examples/invalid/level-without-session.json",
+      "upstream_sha256": "eaaff21c84d679f4f4f10a3364dfb4a673fee089ed58a0bc7733d179737f6801",
+      "sha256": "eaaff21c84d679f4f4f10a3364dfb4a673fee089ed58a0bc7733d179737f6801",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/level-without-session.json.reason",
+      "upstream_sha256": "9eb9399876a51842e6f2464e2a97236fea43478f2ed6dbe2007118c852a80771",
+      "sha256": "9eb9399876a51842e6f2464e2a97236fea43478f2ed6dbe2007118c852a80771",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json",
+      "upstream_path": "schema/manifest/examples/invalid/missing-self-test.json",
+      "upstream_sha256": "96800201d66c4de2687f96a73fece8aa18186fe83404991f357f6787db9d2122",
+      "sha256": "96800201d66c4de2687f96a73fece8aa18186fe83404991f357f6787db9d2122",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/missing-self-test.json.reason",
+      "upstream_sha256": "3ddcb8b2719a672856de8f6f258713d069851c0c885627b5a64397e0b4623cf4",
+      "sha256": "3ddcb8b2719a672856de8f6f258713d069851c0c885627b5a64397e0b4623cf4",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json",
+      "upstream_path": "schema/manifest/examples/invalid/seed-as-integer.json",
+      "upstream_sha256": "53e52e5bbbc0facebc4d2008ccf537caaab37e07cb2ca5c744bf750a9eeb5eb0",
+      "sha256": "53e52e5bbbc0facebc4d2008ccf537caaab37e07cb2ca5c744bf750a9eeb5eb0",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/seed-as-integer.json.reason",
+      "upstream_sha256": "32e3cbdb213a502f3ca39f51ee78e3f5d90d2cc7d15c0427ec9b61e11fd18874",
+      "sha256": "32e3cbdb213a502f3ca39f51ee78e3f5d90d2cc7d15c0427ec9b61e11fd18874",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json",
+      "upstream_path": "schema/manifest/examples/invalid/short-commit-hash.json",
+      "upstream_sha256": "7a49f424a8941bcff7bc2d3f1727d33c4f34f45093f7d12defa91cffe89e8089",
+      "sha256": "7a49f424a8941bcff7bc2d3f1727d33c4f34f45093f7d12defa91cffe89e8089",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/short-commit-hash.json.reason",
+      "upstream_sha256": "2bf191d8bf07d166619887483959857fd38c56419c1f288f8aea1f96d7b3c442",
+      "sha256": "2bf191d8bf07d166619887483959857fd38c56419c1f288f8aea1f96d7b3c442",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json",
+      "upstream_path": "schema/manifest/examples/invalid/sizing-capture-false.json",
+      "upstream_sha256": "c902a8202f0e189bab5ed94cc181bbcf48429b36527ac47cb88a83da2700121a",
+      "sha256": "c902a8202f0e189bab5ed94cc181bbcf48429b36527ac47cb88a83da2700121a",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json.reason",
+      "upstream_path": "schema/manifest/examples/invalid/sizing-capture-false.json.reason",
+      "upstream_sha256": "b48ebc51b3a533cff95d4e8b29483fc3dd0a2228fa0d0b6c194cd52352b5fbe6",
+      "sha256": "b48ebc51b3a533cff95d4e8b29483fc3dd0a2228fa0d0b6c194cd52352b5fbe6",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/valid/fake-success.json",
+      "upstream_path": "schema/manifest/examples/valid/fake-success.json",
+      "upstream_sha256": "e31b2678325c150bf2072035437741301da543aeaac0fff9836d4fa4c75fdc44",
+      "sha256": "e31b2678325c150bf2072035437741301da543aeaac0fff9836d4fa4c75fdc44",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/valid/level-session.json",
+      "upstream_path": "schema/manifest/examples/valid/level-session.json",
+      "upstream_sha256": "de95c603e2588a1fee87a02ceaa52d4be3cc14f2425ec7224e0e142a77109d0d",
+      "sha256": "de95c603e2588a1fee87a02ceaa52d4be3cc14f2425ec7224e0e142a77109d0d",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/schemas/iproofs/manifest/examples/valid/reference-null-commitment.json",
+      "upstream_path": "schema/manifest/examples/valid/reference-null-commitment.json",
+      "upstream_sha256": "cc360acbc1a083d2f4644907b47d023e9bd45f90996b6bf2d5d27de42714a5d9",
+      "sha256": "cc360acbc1a083d2f4644907b47d023e9bd45f90996b6bf2d5d27de42714a5d9",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/checks/errors.py",
+      "upstream_path": "harness/src/iproofs/errors.py",
+      "upstream_sha256": "3ab12cd4ca8cff6a7eb3c1d730f9ac60143f126aa51603c2f9d07d458ae9de31",
+      "sha256": "3ab12cd4ca8cff6a7eb3c1d730f9ac60143f126aa51603c2f9d07d458ae9de31",
+      "byte_identical": true
+    },
+    {
+      "destination": "packages/contracts/checks/controls.py",
+      "upstream_path": "harness/src/iproofs/controls.py",
+      "upstream_sha256": "17603ec3c8d4a5c90a1b3a08d6475268b7b666f9c91054613153e35c7e947c8b",
+      "sha256": "1dc701e9c0bf4fa8fb2f01384e2ee0f069fdf1d8eb383b43e0ef9d5fe8f61aac",
+      "byte_identical": false,
+      "diff": "packages/contracts/checks/controls.upstream.diff"
+    },
+    {
+      "destination": "packages/contracts/tests/test_checks_controls.py",
+      "upstream_path": "harness/tests/unit/test_controls.py",
+      "upstream_sha256": "d8f041905f523f06b77ef44e19b910f97abaae9d763f9569b1a20ca95dd71b29",
+      "sha256": "e2b0565b5a3164c2020888e28223ecaa5ebcf5b824cb14f5a8478a5cd81cbf1b",
+      "byte_identical": false,
+      "edits": [
+        "'from iproofs import controls as ctl' -> 'from checks import controls as ctl'",
+        "'from iproofs.controls import' -> 'from checks.controls import'",
+        "'from iproofs.errors import' -> 'from checks.errors import'",
+        "'ROOT = Path(__file__).resolve().parents[3]\\nFAKE = ROOT / \"systems/fake\"\\n' -> ''",
+        "dropped from 'def fake(io: Path, sub: str, job: dict[str, object])' to end of file"
+      ]
+    },
+    {
+      "destination": "packages/contracts/tests/test_checks_control_seeds.py",
+      "upstream_path": "harness/tests/unit/test_control_seeds.py",
+      "upstream_sha256": "e6dbfe5cc2038eb57a914e2bde9235c7c42eaf25f7914275f372fe83a937ac15",
+      "sha256": "faf4a3a2f52aab6bcbda6204293d5cbee2193c6641ab82f7c8119835458fa0bf",
+      "byte_identical": false,
+      "edits": [
+        "'from iproofs.controls import' -> 'from checks.controls import'",
+        "'there = subprocess.run([sys.executable, \"-c\", code], capture_output=True, text=True, check=True)' -> 'there = subprocess.run([sys.executable, \"-c\", code], capture_output=True, text=True, check=True,\\n                           cwd=Path(__file__).resolve().parents[1])  # checks/ importable in the child'",
+        "'import sys\\n\\nimport pytest' -> 'import sys\\nfrom pathlib import Path\\n\\nimport pytest'"
+      ]
+    },
+    {
+      "destination": "packages/contracts/tests/test_checks_control_outcome_choice.py",
+      "upstream_path": "harness/tests/unit/test_control_outcome_choice.py",
+      "upstream_sha256": "52d6e6dbcb25b99401f95f9b46c8749ec015a41c654acc33499219272b1b05dd",
+      "sha256": "021f9ed0269c4e2cd87ff60abd732bf64f812bdcbdb5b1536caa04cec0c6895c",
+      "byte_identical": false,
+      "edits": [
+        "'from iproofs.controls import' -> 'from checks.controls import'",
+        "'from iproofs.errors import' -> 'from checks.errors import'"
+      ]
+    },
+    {
+      "destination": "packages/contracts/tests/test_checks_controls_parts.py",
+      "upstream_path": "harness/tests/unit/test_controls_parts.py",
+      "upstream_sha256": "05a5879ba43bf459fe5d17bacefc36c79509775518beb231a8b379d66bd5fb5a",
+      "sha256": "6eaa334a4d67090595924f5e7a34f530e05d98696efaecebdb7fda71e9c4713d",
+      "byte_identical": false,
+      "edits": [
+        "'from iproofs import controls as ctl' -> 'from checks import controls as ctl'",
+        "'from iproofs.errors import' -> 'from checks.errors import'"
+      ]
+    }
+  ]
+}

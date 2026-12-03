@@ -1,0 +1,91 @@
+{
+  "schema": "cvf.vcad_hw_telemetry.rcp1_layout/1",
+  "provenance": {
+    "source_repo": "ai-hardware-governance",
+    "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+    "source_path": "specs/protocol_schema.json",
+    "source_pointer": "/messages/RCP1",
+    "source_sha256": "f48ddeb19c23732bc393dead856553940bb3b2d427dc639c55b7447350b59056",
+    "note": "RCP1 entry copied verbatim; tests/test_rcp1_contract.py requires equality with packages/silicon/specs/protocol_schema.json"
+  },
+  "byte_order": "big",
+  "message": {
+    "title": "Hardware workload receipt (cumulative meter reading)",
+    "context": "HWGOV-VCAD-RECEIPT-v1",
+    "auth": "hmac-sha256(K_tel) by silicon, then ed25519 by the device attestation key",
+    "size": 176,
+    "fields": [
+      {
+        "name": "magic",
+        "offset": 0,
+        "size": 4,
+        "type": "magic",
+        "value": "RCP1"
+      },
+      {
+        "name": "chip_id",
+        "offset": 4,
+        "size": 32,
+        "type": "bytes"
+      },
+      {
+        "name": "authorization_id",
+        "offset": 36,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "receipt_seq",
+        "offset": 44,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "ckpt_epoch",
+        "offset": 52,
+        "size": 4,
+        "type": "u32"
+      },
+      {
+        "name": "ckpt_digest",
+        "offset": 56,
+        "size": 32,
+        "type": "bytes"
+      },
+      {
+        "name": "active_cycles",
+        "offset": 88,
+        "size": 64,
+        "type": "u64[8]"
+      },
+      {
+        "name": "whole_chip_idle_cycles",
+        "offset": 152,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "stalled_cycles",
+        "offset": 160,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "total_cycles",
+        "offset": 168,
+        "size": 8,
+        "type": "u64"
+      }
+    ],
+    "constraints": [
+      "sum(active_cycles) + whole_chip_idle_cycles <= total_cycles",
+      "stalled_cycles <= total_cycles"
+    ]
+  },
+  "device_binding": {
+    "rule": "chip_id == sha256(label || attest_public)",
+    "label": "flexheg/device-id",
+    "source_path": "src/hwgov/annexc/lease.py (device_id_of, DEVICE_ID_LABEL)",
+    "signature": "Ed25519 (RFC 8032) by the device attestation key over context || body (src/hwgov/wire.py sign/verify)"
+  }
+}

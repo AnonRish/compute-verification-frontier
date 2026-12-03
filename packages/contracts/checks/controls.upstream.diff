@@ -1,0 +1,117 @@
+--- a/harness/src/iproofs/controls.py@25769c4a10ae
++++ b/packages/contracts/checks/controls.py
+@@ -4,6 +4,11 @@
+ INV-CTRL-3: every mutation is a deterministic function of `control_seed`, the control id and
+ the honest inputs.
+ """
++
++# Vendored from inference-proofs @ 25769c4a10ae4e14681c886da0f64ef64e1d4db6 harness/src/iproofs/controls.py (Apache-2.0,
++# checks/LICENSE). Local edits only: imports made package-relative, iproofs.model and iproofs.serialize
++# dropped, parts_read() and the RFC-0016 OVR-5 release reader (runs_read) left out. See
++# checks/PROVENANCE.json and checks/controls.upstream.diff.
+ 
+ import hashlib
+ import json
+@@ -18,9 +23,11 @@
+ from types import MappingProxyType
+ from typing import Any
+ 
+-from iproofs.errors import ErrorKind, IProofsError
+-from iproofs.model import System, SystemControl, VerifyReads, Workload
+-from iproofs.serialize import load_yaml
++from .errors import ErrorKind, IProofsError
++
++# iproofs.model is not vendored (it needs iproofs.schema, iproofs.quantity and the schema registry). Below,
++# System, SystemControl and Workload are used only as annotations and by attribute access (duck typing).
++System = SystemControl = Workload = Any
+ 
+ CONTROL_SEED_RE = re.compile(r"^0x[0-9a-f]{16}$")
+ 
+@@ -156,25 +163,6 @@
+ 
+ 
+ EVERY_PART = PartsRead()
+-
+-
+-def parts_read(system: System | None) -> PartsRead:
+-    """The declaration of `system.yaml` `proofs.verify_reads`; absent or "all": every part.
+-    A part both read and not read, or not read twice, is a `config` error."""
+-    declared = system.proofs.verify_reads if system and system.proofs else None
+-    if not isinstance(declared, VerifyReads):
+-        return PartsRead(system.name if system else "")
+-    assert system is not None
+-    names = [n.part for n in declared.not_read]
+-    twice = sorted({n for n in names if names.count(n) > 1} | (set(declared.read) & set(names)))
+-    if twice:
+-        raise IProofsError(
+-            ErrorKind.CONFIG,
+-            f"systems/{system.name}/system.yaml proofs.verify_reads places "
+-            f"{', '.join(twice)} twice",
+-        )
+-    not_read = tuple(sorted((n.part, n.reason) for n in declared.not_read))
+-    return PartsRead(system.name, frozenset(declared.read), not_read)
+ 
+ 
+ def _parts(proof_dir: Path) -> list[Path]:
+@@ -1217,61 +1205,3 @@
+     "P1": "model_bound",
+     "P2": "model_bound",
+ })  # fmt: skip
+-
+-
+-def runs_read(root: Path, release: str | None, system: str, configuration: str) -> list[str]:
+-    """RFC-0016 OVR-5: the run directories read for one card row, as `release.yaml` lists them.
+-
+-    The runs listed in `releases/<release>/release.yaml` and in every earlier release (by
+-    version number), in release order then listed order, whose `run.json` `claim` names
+-    `system` and `configuration`, or, where `run.json` holds a null `claim`, whose
+-    `manifest.json` `claim` does (the record release eligibility checks against the release's
+-    `claim_cards`, RFC-0014); less every run a read release supersedes and every run a read
+-    run `replaces`. No release reads no run.
+-    """
+-    if release is None:
+-        return []
+-    named = root / "releases" / release / "release.yaml"
+-    if not named.is_file():
+-        raise IProofsError(ErrorKind.INTEGRITY, f"OVR-5: no releases/{release}/release.yaml")
+-
+-    def version(rid: object) -> tuple[int, ...]:
+-        return tuple(int(x) for x in str(rid).removeprefix("v").split("."))
+-
+-    docs = [load_yaml(path) for path in sorted((root / "releases").glob("*/release.yaml"))]
+-    read = sorted(
+-        (d for d in docs if version(d["release"]) <= version(release)),
+-        key=lambda d: version(d["release"]),
+-    )
+-    dropped = {str(s["run_id"]) for d in read for s in _items(d.get("superseded_runs"))}
+-    kept: list[tuple[str, str]] = []  # (run directory, run id)
+-    for doc in read:
+-        for run_dir in _items(doc.get("runs")):
+-            run = _read_json(root / str(run_dir) / "run.json")
+-            claim = run.get("claim")
+-            if claim is None and (root / str(run_dir) / "manifest.json").is_file():
+-                claim = _read_json(root / str(run_dir) / "manifest.json").get("claim")
+-            claim = claim or {}
+-            if (claim.get("system"), claim.get("configuration")) != (system, configuration):
+-                continue
+-            if replaces := run.get("replaces"):
+-                dropped.add(str(replaces["run_id"]))
+-            if str(run_dir) not in (k for k, _ in kept):
+-                kept.append((str(run_dir), str(run["run_id"])))
+-    return [run_dir for run_dir, run_id in kept if run_id not in dropped]
+-
+-
+-def _read_json(path: Path) -> dict[str, Any]:
+-    """A run document OVR-5 reads; one that cannot be read is an error, never a pass."""
+-    try:
+-        doc = json.loads(path.read_text(encoding="utf-8"))
+-    except (OSError, ValueError) as e:
+-        raise IProofsError(ErrorKind.ENVIRONMENT, f"OVR-5: cannot read {path}: {e}") from e
+-    if not isinstance(doc, dict):
+-        raise IProofsError(ErrorKind.ENVIRONMENT, f"OVR-5: {path} is not an object")
+-    return doc
+-
+-
+-def _items(node: object) -> list[Any]:
+-    """A YAML list, or no items when the key is absent."""
+-    return node if isinstance(node, list) else []

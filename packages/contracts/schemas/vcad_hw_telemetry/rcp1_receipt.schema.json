@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cvf:contracts/vcad_hw_telemetry/rcp1_receipt/1",
+  "title": "vcad_hw_telemetry RCP1 signed receipt envelope",
+  "description": "One RCP1 body (layout: rcp1_layout.json) as produced by rtl/flexheg/vcad_hw_telemetry.sv, its silicon HMAC-SHA256 tag under K_tel (optional here: only a holder of K_tel can check it) and the device attestation key's Ed25519 countersignature over context || body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "message",
+    "body_hex",
+    "countersignature_hex",
+    "attest_public_hex"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "cvf.vcad_hw_telemetry.rcp1_receipt/1"
+    },
+    "message": {
+      "type": "string",
+      "const": "RCP1"
+    },
+    "body_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{352}$"
+    },
+    "tag_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "countersignature_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    },
+    "attest_public_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "cvf.vcad_hw_telemetry.rcp1_golden/1",
+  "label": "[SIMULATED_ONLY: deterministic golden vector from the Python reference generator; no silicon, no hardware measurement]",
+  "provenance": {
+    "source_repo": "ai-hardware-governance",
+    "source_commit": "25eaacc97f63fac384e4609dbd857375e1b44d41",
+    "source_path": "specs/golden/annexc_vectors.json",
+    "source_sha256": "bde3f14ae0130b6cc9f4885ccc718dd39aab66dbff8921d9a3ae1900c989a545",
+    "generator": "python -m hwgov.annexc.golden --write",
+    "expected_decoded_by": "hwgov.annexc.lease.verify_receipt_signature (silicon Python reference)"
+  },
+  "receipt": {
+    "schema": "cvf.vcad_hw_telemetry.rcp1_receipt/1",
+    "message": "RCP1",
+    "body_hex": "5243503161b88b5d8cc3a5c964be81752fd4f552e328e17d18fab62e1e83074a7d897d3900000000000000020000000000000001000000007f8efafd62e957a4091f465f52a8fdf913baa8372ad2a0d7bd4c9219f9e2321700000000000003e800000000000000320000000000000000000000000000000000000000000000c800000000000002bc000000000000000000000000000000000000000000000190000000000000012c0000000000000a5a",
+    "tag_hex": "249e2a11ea8787add96865a7dd12cd89bea2ebfcfa6e1fe929137ee88823df1d",
+    "countersignature_hex": "5747e905b2ef7fe4a42132efaf254f8065def4c1e8ade0f74b98bee2441e5fbd7d8228ed2d039d660f43643260e3e500265645c52caed4463eda3f9db90bf809",
+    "attest_public_hex": "60f45fd9e7568bbb902d170875da8d65a104aef29c1479cc96e997b4ee93d652"
+  },
+  "k_tel_hex": "c523790695466defed4cfbaccbc8f2c532728c784db534f5c45860b6bfb66073",
+  "device_id_hex": "61b88b5d8cc3a5c964be81752fd4f552e328e17d18fab62e1e83074a7d897d39",
+  "expected": {
+    "chip_id": "61b88b5d8cc3a5c964be81752fd4f552e328e17d18fab62e1e83074a7d897d39",
+    "authorization_id": 2,
+    "receipt_seq": 1,
+    "ckpt_epoch": 0,
+    "ckpt_digest": "7f8efafd62e957a4091f465f52a8fdf913baa8372ad2a0d7bd4c9219f9e23217",
+    "active_cycles": [
+      1000,
+      50,
+      0,
+      0,
+      200,
+      700,
+      0,
+      0
+    ],
+    "whole_chip_idle_cycles": 400,
+    "stalled_cycles": 300,
+    "total_cycles": 2650
+  }
+}

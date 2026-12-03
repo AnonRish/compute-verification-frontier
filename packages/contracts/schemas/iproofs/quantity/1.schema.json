@@ -1,0 +1,591 @@
+{
+  "$defs": {
+    "commit": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "configurationId": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,47}$",
+      "type": "string"
+    },
+    "controlId": {
+      "pattern": "^(C[1-8]|P[1-2]|[a-z0-9-]{3,64})$",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "metricId": {
+      "$comment": "RFC-0004 §Recorded metrics, the repetition-level derived ids and the release-level ids (D-OVERHEAD-S, D-OVERHEAD-HIGH-S, D-OVERHEAD-WARM, D-AGREE, D-PROVIDER-SPREAD; RFC-0015 RC-5 counts); RFC-0017 per-request ids (D-TPR, D-GSPR-S, D-COST-REQ-S, D-BPR, D-VSPR)",
+      "pattern": "^(info_seconds|setup_seconds|commit_seconds|prove_session_seconds|prove_steady_seconds|whole_wall_seconds|prove_call_seconds|proofs_count|requests_count|tokens_covered_total|tokens_covered_prompt|tokens_covered_output|tokens_covered_steady|proof_bytes|proof_bytes_total|verifier_download_bytes|prover_keep_bytes|verify_seconds|verify_seconds_total|verify_single_thread_seconds|verify_host_memory_peak_anon|verdicts_accept_count|commit_seconds_per_token_h1|commit_seconds_per_token_h1000|proof_bytes_per_token|verify_seconds_per_token|proof_bytes_per_active_weight_bit_token|verify_seconds_per_active_weight_bit_token|verify_single_thread_seconds_per_token|tokens_covered_per_proof|tokens_covered_per_request|proof_bytes_per_request|verify_seconds_per_request|(commit|prove)_(gpu_memory_peak|gpu_util_mean|gpu_util_p95|gpu_energy|host_memory_peak_kernel|host_memory_peak_anon|cpu_seconds)|agreement_positions|disagreement_positions|agreement_rate|overhead_vs_production_warm|(rate|seconds_per_token|cost_per_1k_tokens|active_param_tokens_per_second|seconds_per_active_weight_bit_token|gpu_seconds_per_token|gpu_seconds_per_request|cost_per_request|overhead_vs_production_high|overhead_vs_production|provider_spread)_(setup|commit|prove\\.steady|prove\\.session|whole_wall|verify|verify\\.single_thread|primitive))$",
+      "type": "string"
+    },
+    "profileId": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,31}$",
+      "type": "string"
+    },
+    "proofId": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$",
+      "type": "string"
+    },
+    "quantity": {
+      "$ref": "#/$defs/quantityCore",
+      "unevaluatedProperties": false
+    },
+    "quantityCore": {
+      "allOf": [
+        {
+          "$comment": "INV-QTY-2: value is null iff null_reason is non-null",
+          "else": {
+            "properties": {
+              "null_reason": {
+                "const": null
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "null_reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "INV-QTY-3: time-based units name a scope",
+          "if": {
+            "properties": {
+              "unit": {
+                "enum": [
+                  "s",
+                  "ns",
+                  "token/s",
+                  "s/token",
+                  "USD",
+                  "USD/1k_token",
+                  "param_token/s",
+                  "s/bit_token",
+                  "gpu_s/token",
+                  "gpu_s/request",
+                  "USD/request",
+                  "s/request",
+                  "request/gpu_s",
+                  "token/gpu_s",
+                  "gpu_s"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "INV-QTY-5: external figures keep their upstream scope and mapping",
+          "if": {
+            "properties": {
+              "grade": {
+                "const": "external"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "upstream_scope",
+              "mapping"
+            ]
+          }
+        },
+        {
+          "$comment": "INV-QTY-5, INV-QTY-6, INV-QTY-7, RFC-0004 grades: allowed source.kind per grade",
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "grade": {
+                    "const": "measured"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "harness",
+                          "adapter"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "grade": {
+                    "const": "derived"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "derivation"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "grade": {
+                    "const": "projected"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "derivation"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "grade": {
+                    "const": "external"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "upstream"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "grade": {
+                    "const": "asserted"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "reference_file"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$comment": "INV-QTY-9: quality only on measured and derived quantities",
+          "if": {
+            "required": [
+              "quality"
+            ]
+          },
+          "then": {
+            "properties": {
+              "grade": {
+                "enum": [
+                  "measured",
+                  "derived"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "grade": {
+          "enum": [
+            "measured",
+            "derived",
+            "projected",
+            "external",
+            "asserted"
+          ]
+        },
+        "mapping": {
+          "enum": [
+            "exact",
+            "approximate",
+            "none"
+          ]
+        },
+        "note": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "null_reason": {
+          "enum": [
+            null,
+            "not_externally_observable",
+            "fewer_than_two_proofs",
+            "not_applicable",
+            "step_failed",
+            "not_measurable_on_profile",
+            "missing_input",
+            "setup_reused"
+          ]
+        },
+        "pairs": {
+          "$comment": "RFC-0004 INV-DERIVE-9: the range of an overhead over every pair of repetitions; min is the smallest system value over the largest serving value, max the largest over the smallest",
+          "additionalProperties": false,
+          "properties": {
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "n_serving": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "n_system": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n_system",
+            "n_serving",
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        "quality": {
+          "additionalProperties": false,
+          "properties": {
+            "degraded": {
+              "type": "boolean"
+            },
+            "precision_substituted": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "scope": {
+          "enum": [
+            null,
+            "setup",
+            "commit",
+            "prove.steady",
+            "prove.session",
+            "whole_wall",
+            "verify",
+            "verify.single_thread",
+            "primitive"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "tier": {
+          "enum": [
+            "reported",
+            "peer-reviewed",
+            "reproduced"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "s",
+            "ns",
+            "B",
+            "MiB",
+            "J",
+            "count",
+            "token",
+            "token/s",
+            "s/token",
+            "B/token",
+            "B/bit_token",
+            "USD",
+            "USD/1k_token",
+            "USD/gpu_hour",
+            "%",
+            "param_token/s",
+            "s/bit_token",
+            "gpu_s/token",
+            "bit/weight",
+            "ratio",
+            "token/request",
+            "gpu_s/request",
+            "USD/request",
+            "B/request",
+            "s/request",
+            "request/gpu_s",
+            "nat/token",
+            "token/gpu_s",
+            "gpu_s"
+          ]
+        },
+        "upstream_grade": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "upstream_scope": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "scope",
+        "grade",
+        "tier",
+        "source",
+        "null_reason"
+      ],
+      "type": "object"
+    },
+    "releaseId": {
+      "pattern": "^v\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "runId": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9][a-z0-9-]*-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "source": {
+      "additionalProperties": false,
+      "else": {
+        "not": {
+          "required": [
+            "inputs"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "derivation"
+          }
+        }
+      },
+      "properties": {
+        "inputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "harness",
+            "adapter",
+            "derivation",
+            "upstream",
+            "reference_file"
+          ]
+        },
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "then": {
+        "required": [
+          "inputs"
+        ]
+      },
+      "type": "object"
+    },
+    "statistic": {
+      "$ref": "#/$defs/quantityCore",
+      "allOf": [
+        {
+          "$comment": "INV-QTY-8: no successful repetition means a null value with step_failed",
+          "if": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "n": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "null_reason": {
+                "const": "step_failed"
+              },
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "stats": {
+          "$ref": "#/$defs/stats"
+        }
+      },
+      "required": [
+        "stats"
+      ],
+      "unevaluatedProperties": false
+    },
+    "stats": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$comment": "INV-QTY-8: stdev is null when n < 2",
+          "if": {
+            "properties": {
+              "n": {
+                "maximum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stdev": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median": {
+          "$comment": "RFC-0017 ST-1: optional, so documents written before it stay valid",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "n": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_failed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stdev": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "n",
+        "n_failed",
+        "mean",
+        "stdev",
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "systemId": {
+      "pattern": "^[a-z][a-z0-9-]{1,31}$",
+      "type": "string"
+    },
+    "workloadId": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "type": "string"
+    },
+    "workloadVersion": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "$id": "https://inference-proofs.org/schema/quantity/1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Shared $defs only; no document has schema quantity/1.",
+  "title": "Labelled quantity and shared definitions (RFC-0012 §Labelled quantity)"
+}
