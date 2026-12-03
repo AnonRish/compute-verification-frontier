@@ -1,0 +1,57 @@
+[package]
+name = "flexheg-fw"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0"
+publish = false
+description = "Reference FlexHEG secure-processor firmware: fail-closed state machine, quorum continue-heartbeat, offline licensing, anti-rollback counter, PUF-bound key derivation, AWIC batch ticketing."
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "flexheg-sim"
+path = "src/bin/flexheg_sim.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "ct-bench"
+path = "src/bin/ct_bench.rs"
+required-features = ["std"]
+
+[features]
+default = ["std"]
+# `std` only enables the host simulator binary and std-based test helpers; the library core is no_std.
+std = []
+
+[dependencies]
+# Exact pins (all published >= 2 weeks before integration; see VERIFICATION_REPORT.md).
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["zeroize"] }
+sha2 = { version = "=0.10.9", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+hkdf = { version = "=0.12.4", default-features = false }
+zeroize = { version = "=1.9.1", default-features = false }
+subtle = { version = "=2.6.1", default-features = false }
+
+[profile.release]
+opt-level = 2
+debug = false
+overflow-checks = true
+
+# `subtle`'s masked selects negate a 0/1 `Choice`: with overflow checks that negation compiles to a branch on the
+# secret bit (never taken, but a secret-dependent branch all the same, checklist item #29). The constant-time
+# crate is built as its authors intend; overflow checks stay on for this crate's own code.
+[profile.release.package.subtle]
+overflow-checks = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"

@@ -1,0 +1,311 @@
+== sha256_stream []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    sha256_stream
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hmac_sha256 []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hmac_sha256
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== awic_top []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    awic_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== awic_top ['AWIC_DFT_BUILD']
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    awic_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_top []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== flexheg_zeroize_fsm []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    flexheg_zeroize_fsm
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== monotonic_counter []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    monotonic_counter
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== pod_rate_limiter []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    pod_rate_limiter
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== cycle_lease_core []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    cycle_lease_core
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== cycle_auth_gate []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    cycle_auth_gate
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== vcad_meter []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    vcad_meter
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== vcad_hw_telemetry []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    vcad_hw_telemetry
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== cycle_guard_top []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    cycle_guard_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== awic_leased_top []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    awic_leased_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== op_limits_gate []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    op_limits_gate
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== link_latency_floor []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    link_latency_floor
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== guaranteeable_mem_ctrl []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    guaranteeable_mem_ctrl
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== conf_net_logger []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    conf_net_logger
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== gov_compose_top []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    gov_compose_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== act_tile []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    act_tile
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== act_telemetry []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    act_telemetry
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== act_node []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    act_node
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fp32_add []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fp32_add
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fp32_from_int []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fp32_from_int
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== verif_native_tile []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    verif_native_tile
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_wq []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_wq
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_wk []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_wk
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_wv []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_wv
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_wo []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_wo
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_w1 []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_w1
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_w2 []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_w2
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_cm_wu []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_cm_wu
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_lut_e []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_lut_e
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== hwic_lut_p []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    hwic_lut_p
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fx_split_head_partial_sums []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fx_split_head_partial_sums
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fx_debug_score_readout []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fx_debug_score_readout
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fx_writable_k_operand []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fx_writable_k_operand
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fx_jtag_tap []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fx_jtag_tap
+
+
+Build succeeded: 0 errors, 0 warnings
+
+== fx_unauthenticated_weights []
+HWGOV_LINT_SUMMARY {"errors": 0, "warnings": 0}
+Top level design units:
+    fx_unauthenticated_weights
+
+
+Build succeeded: 0 errors, 0 warnings
