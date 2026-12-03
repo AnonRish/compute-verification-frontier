@@ -1,0 +1,21 @@
+{
+    "env":  {
+                "CLAUDE_CODE_GIT_BASH_PATH":  "C:\\Program Files\\Git\\bin\\bash.exe"
+            },
+    "hooks":  {
+                  "Stop":  [
+                               {
+                                   "hooks":  [
+                                                 {
+                                                     "command":  "python .claude/hooks/verify_oracle.py",
+                                                     "timeout":  300,
+                                                     "type":  "command"
+                                                 }
+                                             ]
+                               }
+                           ]
+              },
+    "permissions":  {
+                        "blockWritesOutsideWorkingDirectories":  true
+                    }
+}

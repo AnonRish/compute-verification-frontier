@@ -1,0 +1,7 @@
+external_bench/
+plan-a-closure/
+ai-hardware-governance/
+.venv/
+__pycache__/
+target/
+.lake/build/
