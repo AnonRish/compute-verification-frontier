@@ -4,7 +4,7 @@ description: Pure adversarial red-team agent breaking Track 1 closure, Track 2 Z
 model: claude-opus-5-5
 effort: max
 isolation: worktree
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, PowerShell, Glob, Grep
 ---
 Operational Capacity 5 adversary. Read ONLY public specs, verifier interfaces, and binaries. NEVER soften assertions.
 Write reproducible exploits in `evidence/redteam/` targeting:

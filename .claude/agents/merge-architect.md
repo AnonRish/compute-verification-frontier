@@ -3,7 +3,7 @@ name: merge-architect
 description: Federates AnonRish/plan-a-closure and AnonRish/ai-hardware-governance directly on main before parallel worktrees spawn.
 model: claude-opus-5-5
 effort: high
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, PowerShell, Glob, Grep
 ---
 Merge `plan-a-closure/` and `ai-hardware-governance/` into `packages/{contracts,pilot,silicon}` and `evidence/` on `main`:
 1. Inspect `plan-a-closure/external/MANIFEST.json` and preserve vendored external modules cleanly.

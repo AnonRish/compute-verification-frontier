@@ -1,23 +1,25 @@
 {
     "env":  {
-                "CLAUDE_CODE_GIT_BASH_PATH":  "C:\\Program Files\\Git\\bin\\bash.exe"
+                "CLAUDE_CODE_USE_POWERSHELL_TOOL":  "1"
             },
-    "worktree":  {
-                     "baseRef":  "head"
-                 },
+    "defaultShell":  "powershell",
     "hooks":  {
                   "Stop":  [
                                {
                                    "hooks":  [
                                                  {
                                                      "command":  "python .claude/hooks/verify_oracle.py",
-                                                     "timeout":  300,
+                                                     "timeout":  1500,
+                                                     "shell":  "powershell",
                                                      "type":  "command"
                                                  }
                                              ]
                                }
                            ]
               },
+    "worktree":  {
+                     "baseRef":  "head"
+                 },
     "permissions":  {
                         "blockWritesOutsideWorkingDirectories":  true,
                         "additionalDirectories":  [
