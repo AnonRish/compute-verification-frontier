@@ -23,28 +23,30 @@ def main() -> int:
         if d.exists():
             for f in d.rglob("*"):
                 if f.is_file() and f.suffix in {".lean", ".rs", ".py", ".cu", ".cpp", ".c", ".sh", ".ps1"}:
-                    txt = f.read_text(errors="ignore")
-                    if bad_pat.search(txt):
-                        errors.append(f"FAIL: Forbidden token (sorry/admit/--unsound-skip-) found in {f}")
+                    if bad_pat.search(f.read_text(errors="ignore")):
+                        errors.append(f"FAIL: Forbidden token (sorry/admit/--unsound-skip-) in {f}")
 
     pilot_tests = pathlib.Path("packages/pilot/tests")
     if pilot_tests.exists() and any(pilot_tests.iterdir()):
         res = subprocess.run([sys.executable, "-m", "pytest", "-q", str(pilot_tests)], capture_output=True, text=True)
-        if res.returncode != 0 and "No module named pytest" not in res.stderr:
-            errors.append(f"FAIL: packages/pilot pytest failed:\n{res.stdout[-1200:]}\n{res.stderr[-1200:]}")
+        if res.returncode != 0:
+            errors.append(f"FAIL: packages/pilot pytest failed (or pytest missing):\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
 
     verify_py = pathlib.Path("packages/silicon/tools/verify.py")
     if verify_py.exists():
         res = subprocess.run([sys.executable, str(verify_py), "--gate", "1"], capture_output=True, text=True)
         if res.returncode != 0:
-            errors.append(f"FAIL: packages/silicon Gate 1 failed:\n{res.stdout[-1200:]}\n{res.stderr[-1200:]}")
+            errors.append(f"FAIL: packages/silicon Gate 1 failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
 
     zk_root = pathlib.Path("packages/zk-research")
-    if (zk_root / "lakefile.lean").exists() or (zk_root / "lakefile.toml").exists():
+    has_lean = any(zk_root.rglob("*.lean")) if zk_root.exists() else False
+    if has_lean:
         if shutil.which("lake"):
             res = subprocess.run(["lake", "build"], cwd=str(zk_root), capture_output=True, text=True)
             if res.returncode != 0:
-                errors.append(f"FAIL: Lean 4 `lake build` failed:\n{res.stdout[-1200:]}\n{res.stderr[-1200:]}")
+                errors.append(f"FAIL: Lean 4 `lake build` failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
+        else:
+            errors.append("FAIL: .lean files exist in packages/zk-research but `lake` is not on PATH (install elan or run via WSL2 and record BLOCKER.md).")
 
     ev = pathlib.Path("evidence")
     tag_re = re.compile(r"\[(MEASURED_HW|LEAN_PROVED|SBY_PROVED|SIMULATED_ONLY)")

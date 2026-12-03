@@ -1,0 +1,3 @@
+external_bench/
+.env
+.env.local

@@ -5,3 +5,5 @@ ai-hardware-governance/
 __pycache__/
 target/
 .lake/build/
+.claude/worktrees/
+

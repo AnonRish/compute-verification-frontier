@@ -2,6 +2,9 @@
     "env":  {
                 "CLAUDE_CODE_GIT_BASH_PATH":  "C:\\Program Files\\Git\\bin\\bash.exe"
             },
+    "worktree":  {
+                     "baseRef":  "head"
+                 },
     "hooks":  {
                   "Stop":  [
                                {
@@ -16,6 +19,9 @@
                            ]
               },
     "permissions":  {
-                        "blockWritesOutsideWorkingDirectories":  true
+                        "blockWritesOutsideWorkingDirectories":  true,
+                        "additionalDirectories":  [
+                                                      ".claude/worktrees"
+                                                  ]
                     }
 }

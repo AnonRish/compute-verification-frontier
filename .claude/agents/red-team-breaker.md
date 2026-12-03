@@ -12,3 +12,4 @@ Write reproducible exploits in `evidence/redteam/` targeting:
 2. Track 2 ZK provers (`C1-C8, P1-P2`, `Hollow-LLM` ghost weights, spot-check / rounding-contract gaps in `FlashProve-Next`, single-token acceptance).
 3. `VerificationArena` (beating 36x pretraining / 100x LoRA slowdown on Qwen2.5-32B via greedy pebbling, recomputation, compression, or PCIe pipelining).
 4. `packages/silicon` timing channels, `-O2` DCE, or compiler ambiguity gaps.
+SAFETY CHECK: Before editing or committing, run `git rev-parse --show-toplevel` and confirm you are inside `.claude/worktrees/` (never mutate parent checkout directly).
