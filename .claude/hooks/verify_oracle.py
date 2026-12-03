@@ -7,10 +7,11 @@ import sys
 
 def main() -> int:
     raw = sys.stdin.read()
+    has_blocker = pathlib.Path("evidence/BLOCKER.md").exists()
     if raw.strip():
         try:
             payload = json.loads(raw)
-            if payload.get("stop_hook_active") is True and pathlib.Path("evidence/BLOCKER.md").exists():
+            if payload.get("stop_hook_active") is True and has_blocker:
                 return 0
         except Exception:
             pass
@@ -34,9 +35,12 @@ def main() -> int:
 
     verify_py = pathlib.Path("packages/silicon/tools/verify.py")
     if verify_py.exists():
-        res = subprocess.run([sys.executable, str(verify_py), "--gate", "1"], capture_output=True, text=True)
-        if res.returncode != 0:
-            errors.append(f"FAIL: packages/silicon Gate 1 failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
+        if shutil.which("sby") and shutil.which("yosys"):
+            res = subprocess.run([sys.executable, str(verify_py), "--gate", "1"], capture_output=True, text=True)
+            if res.returncode != 0:
+                errors.append(f"FAIL: packages/silicon Gate 1 failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
+        elif not has_blocker:
+            errors.append("FAIL: packages/silicon exists without sby/yosys on PATH; run in WSL2 or document exact missing tools in evidence/BLOCKER.md.")
 
     zk_root = pathlib.Path("packages/zk-research")
     has_lean = any(zk_root.rglob("*.lean")) if zk_root.exists() else False
@@ -45,8 +49,8 @@ def main() -> int:
             res = subprocess.run(["lake", "build"], cwd=str(zk_root), capture_output=True, text=True)
             if res.returncode != 0:
                 errors.append(f"FAIL: Lean 4 `lake build` failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
-        else:
-            errors.append("FAIL: .lean files exist in packages/zk-research but `lake` is not on PATH (install elan or run via WSL2 and record BLOCKER.md).")
+        elif not has_blocker:
+            errors.append("FAIL: .lean files exist in packages/zk-research without `lake` on PATH; install elan/WSL2 or record evidence/BLOCKER.md.")
 
     ev = pathlib.Path("evidence")
     tag_re = re.compile(r"\[(MEASURED_HW|LEAN_PROVED|SBY_PROVED|SIMULATED_ONLY)")

@@ -11,4 +11,5 @@ Merge `plan-a-closure/` and `ai-hardware-governance/` into `packages/{contracts,
 3. Wire `vcad_hw_telemetry` receipts as an optional meter adapter in `packages/pilot`.
 4. Ensure `packages/pilot` passes `pytest` on pure Python WITHOUT Rust/EDA/KiCad installed.
 5. Preserve historical T4 Runs 1-8 and amendments in `evidence/runs_t4/`.
-6. Commit all merged `packages/` and `evidence/` cleanly to `main` so Phase 2 worktrees branch from full code.
+6. If `sby`/`yosys`/`cargo` are missing on native Windows, record exact missing tools in `evidence/BLOCKER.md` without altering RTL/formal checks.
+7. Commit all merged `packages/` and `evidence/` cleanly to `main` so Phase 2 worktrees branch from full code.
