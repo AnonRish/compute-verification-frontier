@@ -72,6 +72,61 @@ def increasing : List (Nat × Nat) → Bool
   | a :: b :: rest => decide (a.1 < b.1) && increasing (b :: rest)
   | _ => true
 
+/-- The order check is strict increase of the row indices. -/
+theorem increasing_pairwise :
+    ∀ l : List (Nat × Nat), increasing l = true → l.Pairwise (fun a b => a.1 < b.1)
+  | [], _ => List.Pairwise.nil
+  | [_], _ => List.pairwise_singleton _ _
+  | a :: b :: rest, h => by
+    simp only [increasing, Bool.and_eq_true, decide_eq_true_eq] at h
+    have ih := increasing_pairwise (b :: rest) h.2
+    refine List.pairwise_cons.mpr ⟨fun e he => ?_, ih⟩
+    rcases List.mem_cons.mp he with rfl | he'
+    · exact h.1
+    · exact Nat.lt_trans h.1 ((List.pairwise_cons.mp ih).1 e he')
+
+/-- **Accepted proofs are canonical and unique.** `verifyCmd` accepts iff
+`decision fr xs ys prf [a1, a2, a3]` holds with `fr.orderOK = increasing prf`. Two proofs accepted
+that way (any claims, framings and challenges) whose expansions name the same table values the
+same number of times are the same list of entries; neither has an entry of multiplicity 0
+(`decision_mults_pos`). -/
+theorem accepted_unique (fr fr' : Framing) (xs ys xs' ys' : List Nat) (p q : LookupProof)
+    (a1 a2 a3 b1 b2 b3 : Fin GP) (hfo : fr.orderOK = increasing p)
+    (hfo' : fr'.orderOK = increasing q)
+    (hp : decision fr xs ys p [a1, a2, a3] = true) (hq : decision fr' xs' ys' q [b1, b2, b3] = true)
+    (hc : ∀ t, (expand hsTable p).count t = (expand hsTable q).count t) : p = q := by
+  have hop : increasing p = true := by
+    rw [← hfo]
+    simp only [decision, Bool.and_eq_true] at hp
+    exact hp.1.1.2
+  have hoq : increasing q = true := by
+    rw [← hfo']
+    simp only [decision, Bool.and_eq_true] at hq
+    exact hq.1.1.2
+  exact decision_canonical_unique fr fr' xs ys xs' ys' p q _ _ (List.cons_ne_nil _ _)
+    (List.cons_ne_nil _ _) hp hq (increasing_pairwise p hop) (increasing_pairwise q hoq) hc
+
+/-- **One accepted proof per claim, except with probability 2^-128.** For a fixed claim, two
+proofs that `verifyCmd` accepts (with `fr.orderOK = increasing prf`), each on more than a 2^-128
+fraction of the p^3 challenge triples, are equal. -/
+theorem accepted_unique_whp (fr fr' : Framing) (xs ys : List Nat) (p q : LookupProof)
+    (hfo : fr.orderOK = increasing p) (hfo' : fr'.orderOK = increasing q)
+    (hp : GP ^ 3 < ((tuples (List.finRange GP) 3).filter (decision fr xs ys p)).length * 2 ^ 128)
+    (hq : GP ^ 3 < ((tuples (List.finRange GP) 3).filter (decision fr' xs ys q)).length * 2 ^ 128) :
+    p = q := by
+  obtain ⟨αs, _, hpa⟩ := decision_accepts_some fr xs ys p hp
+  obtain ⟨βs, _, hqa⟩ := decision_accepts_some fr' xs ys q hq
+  have hop : increasing p = true := by
+    rw [← hfo]
+    simp only [decision, Bool.and_eq_true] at hpa
+    exact hpa.1.1.2
+  have hoq : increasing q = true := by
+    rw [← hfo']
+    simp only [decision, Bool.and_eq_true] at hqa
+    exact hqa.1.1.2
+  exact decision_unique_whp fr fr' xs ys p q (increasing_pairwise p hop)
+    (increasing_pairwise q hoq) hp hq
+
 /-- A uniform element of F_p by rejection from 8 OS random bytes (fails after 64 rejections,
 probability about 2^-2048; a failure is no verdict, never an accept). -/
 def sampleGF : Nat → IO (Fin GP)
@@ -110,6 +165,7 @@ def verifyCmd (commit reqPath claimPath proofDir : String) : IO UInt32 := do
   else if !fr.commitmentOK then no "commitment is not the canonical table's, or not the proof's"
   else if !fr.sizeOK then no "declared sizes do not match the claim or mult.bin"
   else if !fr.orderOK then no "rows not strictly increasing"
+  else if !multsPos prf then no "zero-multiplicity entry (non-canonical proof)"
   else if !hsGuards xs ys then no "claim out of range or lengths differ"
   else no "lookup check failed"
 
