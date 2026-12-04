@@ -1,0 +1,72 @@
+{
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186:<see commit in README> / FlashProve 9e2bdd8]",
+ "variant": "gcov",
+ "build": {
+  "variant": "gcov",
+  "step": "build",
+  "cmd": "g++ -O0 --coverage -U_FORTIFY_SOURCE -ftrivial-auto-var-init=zero -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST=\"93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595\" -o /var/tmp/cvf-phase2c/gcov/cp_verify.gcov cp_verify.cpp",
+  "exit": 0,
+  "terminated_by_signal": null,
+  "wall_s": 47.5,
+  "peak_rss_kib": 1386272,
+  "mem_available_kib_before": 15310688,
+  "mem_available_kib_after": 15279164,
+  "dmesg_oom_tail": [],
+  "built": true,
+  "exe": "/var/tmp/cvf-phase2c/gcov/cp_verify.gcov",
+  "sha256": "8a08593845dfdf8df9dd5ba5cbe98257d8557455b412cf3b75a07e39d7782035",
+  "warnings": [
+   {
+    "site": "../../blocks/frame/lin_frame.h:176:151",
+    "flag": "-Wdangling-reference"
+   }
+  ],
+  "dangling_reference_warnings": 3,
+  "stderr_tail": "omega_serves), std::make_pair(&x.own, own_serves)})\n      |                                                                                                                                    ^~~~~~\n\tCommand being timed: \"g++ -O0 --coverage -U_FORTIFY_SOURCE -ftrivial-auto-var-init=zero -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST=\"93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595\" -o /var/tmp/cvf-phase2c/gcov/cp_verify.gcov cp_verify.cpp\"\n\tUser time (seconds): 43.84\n\tSystem time (seconds): 2.86\n\tPercent of CPU this job got: 98%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:47.50\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 1386272\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 476112\n\tVoluntary context switches: 989\n\tInvoluntary context switches: 147\n\tSwaps: 0\n\tFile system inputs: 136\n\tFile system outputs: 59256\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+ },
+ "stock": "/var/tmp/cvf-bridge/bin-x/cp_verify",
+ "stock_sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b",
+ "stock_sha256_matches_phase2b": true,
+ "n_inputs": 9,
+ "jobs": 1,
+ "run_wall_s": 88.4,
+ "stock_honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "3f469754fe174a16",
+  "san": ""
+ },
+ "variant_honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "c6725b34c2b50bcf",
+  "san": ""
+ },
+ "variant_verdict_counts": {
+  "accept": 1,
+  "reject": 8
+ },
+ "verdict_divergences_vs_stock": 0,
+ "divergence_detail": [],
+ "stdout_byte_divergences_vs_stock": 1,
+ "byte_divergence_detail": [
+  {
+   "tag": "honest",
+   "stock": "3f469754fe174a16",
+   "gcov": "c6725b34c2b50bcf"
+  }
+ ],
+ "sanitizer_reports": 0,
+ "sanitizer_detail": [],
+ "warned_line_coverage": {
+  "gcda": [
+   "/var/tmp/cvf-phase2c/gcov/cp_verify.gcov-cp_verify.gcda"
+  ],
+  "gcov_exit": 0,
+  "gcov_files": [
+   "lin_frame.h.gcov"
+  ]
+ }
+}

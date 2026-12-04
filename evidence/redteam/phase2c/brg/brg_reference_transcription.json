@@ -1,0 +1,469 @@
+{
+  "schema": "cvf.phase2c.brg_reference_transcription.v1",
+  "tag": "[SIMULATED_ONLY] Python transcription of core.c index_alpha (one lane, pass 0); the reference C was not compiled or run",
+  "reference_repo": "https://github.com/antiparallel-drsbrg-argon/Antiparallel-DRS-BRG",
+  "reference_commit": "d2fe11d0697c8d798a398506c62d9705d9a6c517",
+  "core_c_sha256": "84a6de03ca131cbdf7c31677e70902de9811f446a14efb306e4e7ba6c968c0f2",
+  "rand_after_srand_123456_msvc_lcg": [
+    9977,
+    22818
+  ],
+  "sizes": [
+    {
+      "m": 1024,
+      "reference_transcription": {
+        "brg_branch_first_block": 515,
+        "brg_branch_blocks": 509,
+        "brg_refs_forward_or_self(ref>=a)": 0,
+        "brg_refs_in_first_half": 254,
+        "brg_refs_even": 509,
+        "brg_distinct_refs": 2,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 512,
+        "brg_nodes": 512,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 512,
+        "brg_distinct_refs": 512,
+        "indegree_in_second_half": 3
+      }
+    },
+    {
+      "m": 4096,
+      "reference_transcription": {
+        "brg_branch_first_block": 2051,
+        "brg_branch_blocks": 2045,
+        "brg_refs_forward_or_self(ref>=a)": 384,
+        "brg_refs_in_first_half": 1022,
+        "brg_refs_even": 2045,
+        "brg_distinct_refs": 32,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 512,
+            "distinct_offsets": 1
+          },
+          "10": {
+            "blocks": 1024,
+            "distinct_offsets": 1
+          },
+          "11": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 2048,
+        "brg_nodes": 2048,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 2048,
+        "brg_distinct_refs": 2048,
+        "indegree_in_second_half": 3
+      }
+    },
+    {
+      "m": 16384,
+      "reference_transcription": {
+        "brg_branch_first_block": 8195,
+        "brg_branch_blocks": 8189,
+        "brg_refs_forward_or_self(ref>=a)": 1920,
+        "brg_refs_in_first_half": 4094,
+        "brg_refs_even": 8189,
+        "brg_distinct_refs": 512,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 512,
+            "distinct_offsets": 1
+          },
+          "10": {
+            "blocks": 1024,
+            "distinct_offsets": 1
+          },
+          "11": {
+            "blocks": 2048,
+            "distinct_offsets": 1
+          },
+          "12": {
+            "blocks": 4096,
+            "distinct_offsets": 1
+          },
+          "13": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 8192,
+        "brg_nodes": 8192,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 8192,
+        "brg_distinct_refs": 8192,
+        "indegree_in_second_half": 3
+      }
+    },
+    {
+      "m": 65536,
+      "reference_transcription": {
+        "brg_branch_first_block": 32771,
+        "brg_branch_blocks": 32765,
+        "brg_refs_forward_or_self(ref>=a)": 8064,
+        "brg_refs_in_first_half": 16382,
+        "brg_refs_even": 32765,
+        "brg_distinct_refs": 8192,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 512,
+            "distinct_offsets": 1
+          },
+          "10": {
+            "blocks": 1024,
+            "distinct_offsets": 1
+          },
+          "11": {
+            "blocks": 2048,
+            "distinct_offsets": 1
+          },
+          "12": {
+            "blocks": 4096,
+            "distinct_offsets": 1
+          },
+          "13": {
+            "blocks": 8192,
+            "distinct_offsets": 1
+          },
+          "14": {
+            "blocks": 16384,
+            "distinct_offsets": 1
+          },
+          "15": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 32768,
+        "brg_nodes": 32768,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 32768,
+        "brg_distinct_refs": 32768,
+        "indegree_in_second_half": 3
+      }
+    },
+    {
+      "m": 131072,
+      "reference_transcription": {
+        "brg_branch_first_block": 65539,
+        "brg_branch_blocks": 65533,
+        "brg_refs_forward_or_self(ref>=a)": 16256,
+        "brg_refs_in_first_half": 32766,
+        "brg_refs_even": 65533,
+        "brg_distinct_refs": 32767,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 512,
+            "distinct_offsets": 1
+          },
+          "10": {
+            "blocks": 1024,
+            "distinct_offsets": 1
+          },
+          "11": {
+            "blocks": 2048,
+            "distinct_offsets": 1
+          },
+          "12": {
+            "blocks": 4096,
+            "distinct_offsets": 1
+          },
+          "13": {
+            "blocks": 8192,
+            "distinct_offsets": 1
+          },
+          "14": {
+            "blocks": 16384,
+            "distinct_offsets": 1
+          },
+          "15": {
+            "blocks": 32768,
+            "distinct_offsets": 1
+          },
+          "16": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 65536,
+        "brg_nodes": 65536,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 65536,
+        "brg_distinct_refs": 65536,
+        "indegree_in_second_half": 3
+      }
+    },
+    {
+      "m": 262144,
+      "reference_transcription": {
+        "brg_branch_first_block": 131075,
+        "brg_branch_blocks": 131069,
+        "brg_refs_forward_or_self(ref>=a)": 32640,
+        "brg_refs_in_first_half": 65535,
+        "brg_refs_even": 131069,
+        "brg_distinct_refs": 131069,
+        "indegree_in_brg_branch": 2,
+        "drs_branch_distinct_long_edge_offsets_per_dyadic_band": {
+          "1": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          },
+          "2": {
+            "blocks": 4,
+            "distinct_offsets": 4
+          },
+          "3": {
+            "blocks": 8,
+            "distinct_offsets": 1
+          },
+          "4": {
+            "blocks": 16,
+            "distinct_offsets": 1
+          },
+          "5": {
+            "blocks": 32,
+            "distinct_offsets": 20
+          },
+          "6": {
+            "blocks": 64,
+            "distinct_offsets": 1
+          },
+          "7": {
+            "blocks": 128,
+            "distinct_offsets": 1
+          },
+          "8": {
+            "blocks": 256,
+            "distinct_offsets": 1
+          },
+          "9": {
+            "blocks": 512,
+            "distinct_offsets": 1
+          },
+          "10": {
+            "blocks": 1024,
+            "distinct_offsets": 1
+          },
+          "11": {
+            "blocks": 2048,
+            "distinct_offsets": 1
+          },
+          "12": {
+            "blocks": 4096,
+            "distinct_offsets": 1
+          },
+          "13": {
+            "blocks": 8192,
+            "distinct_offsets": 1
+          },
+          "14": {
+            "blocks": 16384,
+            "distinct_offsets": 1
+          },
+          "15": {
+            "blocks": 32768,
+            "distinct_offsets": 1
+          },
+          "16": {
+            "blocks": 65536,
+            "distinct_offsets": 1
+          },
+          "17": {
+            "blocks": 2,
+            "distinct_offsets": 1
+          }
+        }
+      },
+      "ours_drsbrg_overlay": {
+        "brg_first_node": 131072,
+        "brg_nodes": 131072,
+        "brg_refs_forward_or_self": 0,
+        "brg_refs_in_first_half": 131072,
+        "brg_distinct_refs": 131072,
+        "indegree_in_second_half": 3
+      }
+    }
+  ]
+}

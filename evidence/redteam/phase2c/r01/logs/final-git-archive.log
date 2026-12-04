@@ -1,0 +1,8 @@
+# id final-git-archive
+# start_utc 2026-12-04T19:25:01.251045+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", "-o", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\zk-dcc7aee.tar", "dcc7aee", "packages/zk-research"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+
+# exit 0 outcome ok wall_s 0.296

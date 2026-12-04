@@ -1,0 +1,162 @@
+{
+ "calls": 8083,
+ "wall_s": 58.2,
+ "seed": 61862,
+ "field_modulus_p": 18446744069414584321,
+ "families_jsonl_sha256": "fb0f915615bc7e24b8863b588954b97ee758c9372691af4c2e4041eb3a72b5d7",
+ "layout_note": "mult.bin entries are (u32 LE row, u32 LE multiplicity); m+p, m+2^32 and r+p do not fit in 4 bytes, so mod-p / mod-2^32 aliases of a field are not encodable",
+ "by_family": {
+  "drop-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "drop-part": {
+   "calls": 2,
+   "verdicts": {
+    "reject": 2
+   },
+   "reasons": {
+    "NO: proof part mult.bin missing": 1,
+    "NO: proof part meta.txt missing": 1
+   }
+  },
+  "duplicate-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 511
+   }
+  },
+  "empty-part": {
+   "calls": 2,
+   "verdicts": {
+    "reject": 2
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 1,
+    "NO: meta.txt is not in canonical form": 1
+   }
+  },
+  "extend-mult": {
+   "calls": 192,
+   "verdicts": {
+    "reject": 192
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 192
+   }
+  },
+  "insert-many-zero-mult": {
+   "calls": 5,
+   "verdicts": {
+    "reject": 5
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 5
+   }
+  },
+  "insert-zero-mult": {
+   "calls": 200,
+   "verdicts": {
+    "reject": 200
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 200
+   }
+  },
+  "meta-variant": {
+   "calls": 17,
+   "verdicts": {
+    "reject": 17
+   },
+   "reasons": {
+    "NO: meta.txt is not in canonical form": 15,
+    "NO: commitment is not the canonical table's, or not the proof's": 1,
+    "NO: meta.txt is not text": 1
+   }
+  },
+  "move-mass-to-neighbour": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 510
+   }
+  },
+  "mult+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "row+2^16": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "row+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "split-mult-same-row": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 1
+   }
+  },
+  "swap-adjacent": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510
+   }
+  },
+  "truncate-mult": {
+   "calls": 4088,
+   "verdicts": {
+    "reject": 4088
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 4088
+   }
+  },
+  "zero-mult-row-2^16": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 1
+   }
+  }
+ },
+ "accepted": [],
+ "neither": []
+}

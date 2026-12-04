@@ -1,0 +1,557 @@
+{
+ "code_commit": "dcc7aee0a4fc2306f6755af5f8f15470487a70a5",
+ "checks": {
+  "lake_build_native": {
+   "status": "PASS",
+   "exit": 0,
+   "binary_sha256": "9fc825d4fef69c798faa58a39ed6cc285d2aaee98812169aecf65c68d0622f89",
+   "packages_dirty": false,
+   "log": "logs/final-lake-build-native.log"
+  },
+  "lake_build_wsl": {
+   "status": "PASS",
+   "exit": 0,
+   "binary_sha256": "d70fdb3a493af354dce24e3c137315ebe7eb7bb6fb3f0de1a470cd7aa063fb6a",
+   "log": "logs/final-wsl-lean-build.log"
+  },
+  "forbidden_tokens": {
+   "status": "PASS",
+   "source_hits": 0,
+   "build_log_hits": 0,
+   "build_logs_searched": 2
+  },
+  "forbidden_tokens_positive_control": {
+   "status": "PASS",
+   "run": "scan-forbidden-positive-control-2",
+   "source_hits": 7,
+   "kinds": [
+    "admit",
+    "axiom declaration",
+    "extern",
+    "implemented_by",
+    "native_decide",
+    "sorry",
+    "unsound-skip"
+   ],
+   "build_log_hits": 1,
+   "note": "scanner run on a scratch tree with one planted token per pattern + a sorry build-log line; must exit 1 with 7 distinct source hits and 1 log hit"
+  },
+  "axiom_audit": {
+   "status": "PASS",
+   "declarations": 59,
+   "print_axioms_commands_in_script": 59,
+   "outside_standard": {},
+   "axioms": {
+    "ZkResearch.decision_sound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.hswish_lookup_sound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.challenge_space_card": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.three_challenges_bound": [],
+    "ZkResearch.verifyAt_count_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.verifyRep_count_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.roots_count_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.count_tuples_all": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.lookup_sound_GF": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.powMod_eq": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.lucas_surj": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.gen_pow_full": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.gen_pow_part": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.GF_noZeroDiv": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.instFiniteDomainGF": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.two_not_cube": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.Ext.instCommRing": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.E3.nrm_ne_zero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.E3.noZeroDiv": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.E3.length_all": [
+     "propext"
+    ],
+    "ZkResearch.instFiniteDomainE3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpChain_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpChainFast_eq": [],
+    "ZkResearch.cpChain_planes": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpTie_iff_lookup": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpTie_count_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpTieAcceptFast_eq": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.linprod_agree_count_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.cpTie_sound_E3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.E3_card": [
+     "propext"
+    ],
+    "ZkResearch.not_in_table": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.keySide_honest": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.pwFast_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.multsPos": [],
+    "ZkResearch.decision_mults_pos": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_rejects_zero_mult": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.rowMult_cons": [
+     "propext"
+    ],
+    "ZkResearch.rowMult_eq_zero": [
+     "propext"
+    ],
+    "ZkResearch.eq_of_rowMult_eq": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.count_expand": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.canonical_unique": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.canonical_unique_perm": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.hsTable_inj": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_indicesOK": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_canonical_unique": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CvfMain.increasing_pairwise": [
+     "Quot.sound",
+     "propext"
+    ],
+    "CvfMain.accepted_unique": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.length_of_mem_tuples": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.prodR_perm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.zero_mem_of_prodR_eq_zero": [],
+    "ZkResearch.perm_of_prodR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.verifyAt_count_le_of_not_perm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.verifyRep_count_le_of_not_perm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.hswish_lookup_sound_perm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_sound_perm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_accepts_some": [
+     "Quot.sound",
+     "propext"
+    ],
+    "ZkResearch.decision_unique_whp": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CvfMain.accepted_unique_whp": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "R01_before_native": {
+   "status": "FAIL",
+   "line": "R01 lean-zero-mult-malleability: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED (exit 0, 'YES'); a non-canonical proof of the same statement is accepted",
+   "binary": "# cvf-lookup under test: native C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\packages\\zk-research\\.lake\\build\\bin\\cvf-lookup.exe sha256=f237d7eaecc3735656ed035babbc7ca66f68acf7d883bdafe915f47998ab044b",
+   "git_head": "da22735114f3a08af405e244f35bb232acca52d4"
+  },
+  "R01_after_native": {
+   "status": "PASS",
+   "line": "R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')",
+   "binary": "# cvf-lookup under test: native C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\packages\\zk-research\\.lake\\build\\bin\\cvf-lookup.exe sha256=9fc825d4fef69c798faa58a39ed6cc285d2aaee98812169aecf65c68d0622f89",
+   "git_head": "dcc7aee0a4fc2306f6755af5f8f15470487a70a5"
+  },
+  "R01_after_wsl": {
+   "status": "PASS",
+   "line": "R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')",
+   "binary": "# cvf-lookup under test: CVF_LOOKUP_EXE=/var/tmp/cvf-p2c-r01/lean-dcc7aee/packages/zk-research/.lake/build/bin/cvf-lookup sha256=d70fdb3a493af354dce24e3c137315ebe7eb7bb6fb3f0de1a470cd7aa063fb6a",
+   "git_head": "dcc7aee0a4fc2306f6755af5f8f15470487a70a5"
+  },
+  "R01_before_wsl": {
+   "status": "FAIL",
+   "line": "R01 lean-zero-mult-malleability: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED (exit 0, 'YES'); a non-canonical proof of the same statement is accepted",
+   "binary": "# cvf-lookup under test: CVF_LOOKUP_EXE=/var/tmp/cvf-lean/packages/zk-research/.lake/build/bin/cvf-lookup sha256=fd48303a76b53a53bf38fde777783f40f9725ada18ecdd0105857119010c130d",
+   "git_head": "dcc7aee0a4fc2306f6755af5f8f15470487a70a5"
+  },
+  "controls_C1_C8_P1_P2": {
+   "status": "PASS",
+   "summary": {
+    "run": 10,
+    "passed": 9,
+    "rejected": 8,
+    "accepted": 0,
+    "no_verdict": 0,
+    "invalid_call": 0,
+    "void": 0,
+    "not_applicable": 1,
+    "error": 0,
+    "prover_failed": 1
+   },
+   "outcomes": {
+    "C1": [
+     "rejected",
+     true
+    ],
+    "C2": [
+     "rejected",
+     true
+    ],
+    "C3": [
+     "rejected",
+     true
+    ],
+    "C4": [
+     "rejected",
+     true
+    ],
+    "C5": [
+     "rejected",
+     true
+    ],
+    "C6": [
+     "rejected",
+     true
+    ],
+    "C7": [
+     "rejected",
+     true
+    ],
+    "C8": [
+     "rejected",
+     true
+    ],
+    "P1": [
+     "prover_failed",
+     true
+    ],
+    "P2": [
+     "not_applicable",
+     null
+    ]
+   },
+   "honest": [
+    "accept",
+    "accept",
+    "accept",
+    "accept"
+   ]
+  },
+  "tamper_512": {
+   "status": "PASS",
+   "honest": "accept",
+   "trials_rejected": 3,
+   "sweep": "512/512"
+  },
+  "diff_cp": {
+   "status": "PASS",
+   "verdict": "PASS",
+   "agree": {
+    "e3": "20000/20000",
+    "tie": "1203/1203"
+   },
+   "sha256_identical_to_phase2a": {
+    "e3": true,
+    "tie": true
+   },
+   "cp_ref_sha256_measured": "cd8613616b24cefd65ca5acab6307a56c51382dcde64f78d6026e965e700e4e5",
+   "cp_ref_sha256_in_phase2a_tools_json": true
+  },
+  "t1a_families": {
+   "status": "PASS",
+   "calls": 8083,
+   "accepted": 0,
+   "neither": 0,
+   "zero_mult_families": {
+    "insert-zero-mult": {
+     "reject": 200
+    },
+    "insert-many-zero-mult": {
+     "reject": 5
+    }
+   },
+   "by_family": {
+    "drop-entry": {
+     "reject": 511
+    },
+    "drop-part": {
+     "reject": 2
+    },
+    "duplicate-entry": {
+     "reject": 511
+    },
+    "empty-part": {
+     "reject": 2
+    },
+    "extend-mult": {
+     "reject": 192
+    },
+    "insert-many-zero-mult": {
+     "reject": 5
+    },
+    "insert-zero-mult": {
+     "reject": 200
+    },
+    "meta-variant": {
+     "reject": 17
+    },
+    "move-mass-to-neighbour": {
+     "reject": 510
+    },
+    "mult+2^31": {
+     "reject": 511
+    },
+    "row+2^16": {
+     "reject": 511
+    },
+    "row+2^31": {
+     "reject": 511
+    },
+    "split-mult-same-row": {
+     "reject": 1
+    },
+    "swap-adjacent": {
+     "reject": 510
+    },
+    "truncate-mult": {
+     "reject": 4088
+    },
+    "zero-mult-row-2^16": {
+     "reject": 1
+    }
+   }
+  },
+  "t1a_case_honest": {
+   "status": "PASS",
+   "honest": {
+    "exit": 0,
+    "verdict": "accept",
+    "last": "YES",
+    "stderr_bytes": 0,
+    "stderr_head": "",
+    "wall_s": 0.0232
+   },
+   "sha256": {
+    "request.txt": "d9770daa65cfbc13a30da1ec37665162d6b47b1df3c2f71186acc116997c43aa",
+    "claimed.txt": "9ff9e4528f3b885620cba3029d30ebfcd075640c6e255d248155ec4611a3f874",
+    "proof/meta.txt": "cc8d764a6d478ac1e9c1f1c444a40fe2ae34ed48c5b870a638cd26a5f05d261e",
+    "proof/mult.bin": "7d388394e02935918b664a8a5fa9846bf1298e0d4d08654ca2816b3a480f9de4"
+   }
+  },
+  "t1a_flips": {
+   "status": "PASS",
+   "calls": 58352,
+   "non_reject": 0,
+   "by_region": {
+    "mult.bin": {
+     "reject": 32704
+    },
+    "meta.txt": {
+     "reject": 1072
+    },
+    "claimed.txt": {
+     "invalid": 16620,
+     "reject": 7956
+    }
+   }
+  },
+  "final_runs_at_code_commit_clean": {
+   "status": "PASS",
+   "final_runs": 23,
+   "violations": []
+  }
+ },
+ "runs_logged": 44,
+ "runs_nonzero_or_failed": [
+  {
+   "id": "baseline-R01-native",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "R01 before the fix: native build of unmodified HEAD; expected FAIL (bypass present)"
+  },
+  {
+   "id": "dev-probe4",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "dev: scratch file (outside the repo), signatures of ite_eq_left/ite_eq_right replacing deprecated if_pos/if_neg"
+  },
+  {
+   "id": "dev-build-all-2",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "dev: full build after the fix (multsPos in decision, new reject message) and the new theorems in Lookup/HSwish/Verifier/Main"
+  },
+  {
+   "id": "scan-forbidden-positive-control",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "positive control of scan_forbidden.py: a scratch tree (not the repo) with one planted token of each kind and a build log reporting sorry; expected exit 1 and 6 "
+  },
+  {
+   "id": "git-commit-1-failed",
+   "exit_code": "nonzero (git: pathspec did not match)",
+   "outcome": "nonzero",
+   "note": "manual record (append-only): the first git commit of the fix passed the message as a PowerShell here-string argument; PowerShell 5.1 split it at embedded double"
+  },
+  {
+   "id": "baseline-R01-wsl-old-build",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "R01 before the fix on Linux: inside WSL2 with CVF_LOOKUP_EXE = the Phase 2A Linux build in /var/tmp/cvf-lean (sha256 fd48303a..., built from Lean sources identi"
+  },
+  {
+   "id": "scan-forbidden-positive-control-2",
+   "exit_code": 1,
+   "outcome": "nonzero",
+   "note": "complete positive control of scan_forbidden.py at dcc7aee: a scratch tree (outside the repo) with one planted token for EACH of the 7 patterns (the first contro"
+  }
+ ]
+}

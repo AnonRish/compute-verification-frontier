@@ -69,6 +69,16 @@ theorem not_in_table (x y : Nat) (hx : x < CODES) (hy : y < CODES) (hwrong : y �
   obtain ⟨rfl, h2⟩ := hjx
   exact hwrong h2.symm
 
+/-- Distinct rows of the table are distinct field elements, so a proof is determined by the
+table values it names (`decision_canonical_unique`). -/
+theorem hsTable_inj (i j : Nat) (hi : i < CODES) (hj : j < CODES) (h : hsTable i = hsTable j) :
+    i = j := by
+  have hv := congrArg Fin.val h
+  simp only [hsTable] at hv
+  rw [pack_val i (hswish i) hi (hswish_lt i hi), pack_val j (hswish j) hj (hswish_lt j hj)] at hv
+  unfold CODES at *
+  omega
+
 /-- The checks on the claim itself: lengths agree, at most `MAXN` values, every code in range. -/
 def hsGuards (xs ys : List Nat) : Bool :=
   decide (xs.length = ys.length) && decide (xs.length ≤ MAXN) &&
@@ -102,6 +112,38 @@ theorem hswish_lookup_sound (xs ys : List Nat) (prf : LookupProof) (i : Nat)
       exact this
     have hcount := lookup_sound_GF hsTable CODES (List.zipWith pack xs ys) prf hbad 3
     rw [List.length_zipWith, ← hlen, Nat.min_self] at hcount
+    rw [hfun]
+    exact Nat.le_trans (Nat.mul_le_mul_right _ hcount) (three_challenges_bound _ hn)
+  · have hnil : (tuples (List.finRange GP) 3).filter (verifyHS xs ys prf) = [] := by
+      apply List.filter_eq_nil_iff.mpr
+      intro αs _
+      simp [verifyHS, hg]
+    rw [hnil]
+    exact Nat.zero_le _
+
+/-- **Soundness for the multiset.** If a proof's expansion is not a permutation of the packed
+claim, the verifier accepts it on at most a 2^-128 fraction of the p^3 challenge triples. Unlike
+`hswish_lookup_sound` this needs no wrong output: for a true claim it covers every proof that does
+not name exactly the claim's pairs. -/
+theorem hswish_lookup_sound_perm (xs ys : List Nat) (prf : LookupProof)
+    (hperm : ¬ (expand hsTable prf).Perm (List.zipWith pack xs ys)) :
+    ((tuples (List.finRange GP) 3).filter (verifyHS xs ys prf)).length * 2 ^ 128 ≤ GP ^ 3 := by
+  by_cases hg : hsGuards xs ys = true
+  · have hfun : verifyHS xs ys prf = verifyRep hsTable CODES (List.zipWith pack xs ys) prf := by
+      funext αs; simp only [verifyHS, hg, Bool.true_and]
+    simp only [hsGuards, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hg
+    obtain ⟨⟨⟨hlen, hn⟩, _⟩, _⟩ := hg
+    have hvlen : (List.zipWith pack xs ys).length = xs.length := by
+      rw [List.length_zipWith, ← hlen, Nat.min_self]
+    have hsize : (List.zipWith pack xs ys).length + 1 ≤
+        (FiniteDomain.elems (R := Fin GP)).length := by
+      rw [hvlen, elems_GF, List.length_finRange]
+      have hmax : MAXN = 2097152 := by decide
+      unfold GP
+      omega
+    have hcount := verifyRep_count_le_of_not_perm hsTable CODES (List.zipWith pack xs ys) prf
+      hsize hperm 3
+    rw [elems_GF, hvlen] at hcount
     rw [hfun]
     exact Nat.le_trans (Nat.mul_le_mul_right _ hcount) (three_challenges_bound _ hn)
   · have hnil : (tuples (List.finRange GP) 3).filter (verifyHS xs ys prf) = [] := by

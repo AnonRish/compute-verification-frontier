@@ -15,6 +15,44 @@ Latency caveat: two heavy campaigns (pebbling on Windows, cp_verify in WSL) and 
 Stop hook may run concurrently, so wall-clock numbers are perturbed. Counts (accepts, rejects,
 labels recomputed, invariant violations) do not depend on the clock.
 
+## Phase 2C addendum (hardening; this section supersedes the statements it names)
+
+This section was added in Phase 2C. The Phase 2B text below it is kept unchanged as the historical
+record. Full register: `RESIDUALS.md`. Run index: `phase2c/README.md`.
+
+- **R01 / T1a-MALLEABILITY: CLOSED.** `decision` rejects multiplicity-0 entries. Canonicity and
+  uniqueness are proved in Lean (`decision_mults_pos`, `accepted_unique`, ...)
+  `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. R01 FAIL -> PASS (`phase2c/r01/`).
+- **R02 / T3-CLAIRVOYANT: CLOSED** for the benchmark. Challenges come from a fresh OS-CSPRNG nonce
+  drawn after the kept set is committed. R02 FAIL -> PASS (`phase2c/r02/`). It is a single-process
+  benchmark, not a two-party protocol (see `RESIDUALS.md`).
+- **3a BRG fidelity: no longer fully UNVERIFIED.** The reference code (Antiparallel-DRS-BRG `d2fe11d`)
+  REPLACES the DRSample long edge with the BRG edge (indegree 2). Our `drsample+brg` ADDS it
+  (indegree 3), so it is now tagged as an overlay variant, and a `drsample+brg-replace` variant was
+  added. The paper's text is still unread. Details: `packages/zk-research/crates/pebbling/PROVENANCE.md`.
+- **3b "best-vs-best BRG penalty ~1.37x at 1/4" is superseded.** That figure came from ONE fixed
+  public challenge set. With fresh challenges (2 independent draws x 1,000 challenges per answer,
+  n = 2^16, built clean from `c36ebe1`), the overlay variant's best-vs-best at 1/4 is **1.81x
+  (1.66x and 1.96x)**; at 1/2 it is 1.47x; at 1/8 and 1/16 it is 1.05x and 0.99x. Greedy-vs-greedy
+  at 1/4 is 5.32x. The reference-structure replace variant is **cheaper than plain DRSample** for the
+  best strategy (spaced) at every budget from 1/4 down: 0.79x at 1/4, 0.64x at 1/8, 0.66x at 1/16.
+  At 1/2 it is 0.95x. In this labels-recomputed metric it therefore adds no recomputation penalty
+  over DRSample against a spaced prover `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]`
+  (`phase2c/r02/rebench_1000/`). A 5 x 100-challenge run
+  (`phase2c/r02/rebench/`) gave 2.02x [1.06-2.94] for the overlay variant at 1/4: 100 challenges per
+  answer is too few for this heavy-tailed metric.
+- **T1d sanitizer differential: RUN (was NOT RUN).** UBSan, ASan (use-after-scope/return),
+  pattern-init and gcov builds were done one at a time. Each built (peak RSS 1.37-1.88 GB, no OOM).
+  Each gave 0 sanitizer reports and 0 verdict divergences on honest + 120 mutations, and gcov shows
+  `lin_frame.h:176` executed. So the false-positive verdict now has runtime corroboration
+  (`runs/t1d/phase2c/`).
+- **T4-POWERCAP: wording corrected.** The statements above that the deployed time-channel defence
+  "was not broken" (Changes item 3, Headline) and "held in my probe (T4-TIMECHANNEL / T4-DCBUS)"
+  (T4-POWERCAP section) overstate the evidence. No time-channel probe was ever run: T4-DCBUS
+  simulated the bus-energy channel only. The cited 321/321 is the repo's own non-adaptive Kaggle T4
+  shakedown, not an H100 result and not a red-team result. Status: **`OPEN_UNTESTED_ON_GPU`**. The
+  "Low" severity holds only if that defence survives an adversarial GPU test.
+
 ## Changes since commit 2660d3d (orchestrator review)
 
 This commit addresses the review of `2660d3d`. Measurements here are tagged `2660d3d` (the pebbling

@@ -1,0 +1,20 @@
+# id final-harness-setup
+# start_utc 2026-12-04T19:21:50.170979+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["python", "harness/hswish_lookup.py", "setup", "work/p2c-r01"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+  "commitment": "10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e",
+  "perturbed_commitment": "019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3",
+  "perturbation": {
+    "file": "hswish_q88.safetensors",
+    "tensor": "table",
+    "dtype": "U16",
+    "before": "0080",
+    "after": "0180"
+  },
+  "model_bytes": 131152
+}
+
+# exit 0 outcome ok wall_s 0.496

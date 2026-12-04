@@ -9,11 +9,21 @@
 //!   v - 1 keeps the long parent a node: r = v would point before node 0.
 //!   The random choices come from `WordStream`, our own SHA-256 counter-mode stream, with
 //!   bitmask rejection sampling.
-//! * DRSample+BRG: DRSample on n = 2^k nodes with a bit-reversal graph overlaid on the second
-//!   half: node n/2 + j also has parent bitrev_(k-1)(j). This is our reading of Blocki, Harsha,
-//!   Kang, Lee, Xing, Zhou, ePrint 2018/944 (CRYPTO 2019); it was not checked against the paper's
-//!   text in this run.
+//! * DRSample+BRG, OVERLAY VARIANT (`Graph::DrsBrg`, "drsample+brg"): DRSample on n = 2^k nodes
+//!   with a bit-reversal edge ADDED in the second half: node n/2 + j keeps both DRSample parents
+//!   and also gets bitrev_(k-1)(j), so the indegree there is 3. This is NOT the construction in the
+//!   reference implementation of Blocki, Harsha, Kang, Lee, Xing, Zhou (ePrint 2018/944,
+//!   CRYPTO 2019), where the BRG edge REPLACES the DRSample long edge (see PROVENANCE.md).
+//! * DRSample+BRG, REPLACE VARIANT (`Graph::DrsBrgReplace`, "drsample+brg-replace"): the
+//!   reference's structure: the first half is DRSample; node n/2 + j has exactly the parents
+//!   n/2 + j - 1 and bitrev_(k-1)(j) (indegree 2). It uses the size-generic bijective bit reversal,
+//!   not the reference code's hard-coded 18-bit reversal, and our seeded DRSample sampler, not the
+//!   reference's per-call `srand(123456)`. Both of those are defects of the reference code (PROVENANCE.md).
 //! * Labels: label(i) = SHA-256(0x4c || seed || i as u64 LE || labels of the parents in order).
+//!
+//! * Challenges (Phase 2C): drawn from a nonce taken from the OS CSPRNG after the prover's kept
+//!   set is committed (`os_random`, `commit_kept`, `challenge_seed_from_nonce`), not from a
+//!   public constant.
 //!
 //! All memory figures are of this CPU process. Nothing here says anything about GPU memory.
 pub mod sha256;
@@ -102,7 +112,11 @@ pub fn drs_long_edge(seed: &Hash, i: usize) -> LongEdge {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Graph {
     Drs,
+    /// Overlay variant: second-half nodes keep both DRSample parents and gain a BRG parent.
     DrsBrg,
+    /// Replace variant (the reference implementation's structure): second-half nodes have
+    /// parents i - 1 and the BRG parent only.
+    DrsBrgReplace,
 }
 
 impl Graph {
@@ -110,14 +124,20 @@ impl Graph {
         match self {
             Graph::Drs => "drsample",
             Graph::DrsBrg => "drsample+brg",
+            Graph::DrsBrgReplace => "drsample+brg-replace",
         }
     }
     pub fn parse(s: &str) -> Option<Graph> {
         match s {
             "drsample" | "drs" => Some(Graph::Drs),
             "drsample+brg" | "drsbrg" => Some(Graph::DrsBrg),
+            "drsample+brg-replace" | "drsbrg-replace" => Some(Graph::DrsBrgReplace),
             _ => None,
         }
+    }
+    /// The BRG graphs are defined only for n a power of two.
+    pub fn needs_power_of_two(self) -> bool {
+        self != Graph::Drs
     }
 }
 
@@ -155,13 +175,19 @@ pub fn bitrev(x: usize, bits: u32) -> usize {
     }
 }
 
-/// Parents of `node` in a graph of `n` nodes (`n` a power of two for DrsBrg).
+/// Parents of `node` in a graph of `n` nodes (`n` a power of two for the BRG graphs).
 pub fn parents(g: Graph, seed: &Hash, n: usize, node: usize) -> Parents {
     let mut ps = drs_parents(seed, node);
-    if g == Graph::DrsBrg && node >= n / 2 && n >= 2 {
-        let k = n.trailing_zeros();
-        ps.p[ps.len] = bitrev(node - n / 2, k - 1);
-        ps.len += 1;
+    if g != Graph::Drs && node >= n / 2 && n >= 2 {
+        let b = bitrev(node - n / 2, n.trailing_zeros() - 1);
+        match g {
+            Graph::DrsBrg => {
+                ps.p[ps.len] = b;
+                ps.len += 1;
+            }
+            Graph::DrsBrgReplace => ps = Parents { p: [node - 1, b, 0], len: 2 },
+            Graph::Drs => unreachable!(),
+        }
     }
     ps
 }
@@ -179,7 +205,7 @@ pub fn label(seed: &Hash, node: usize, parent_labels: &[&Hash]) -> Hash {
 
 /// Every label, in order (the honest prover's state).
 pub fn all_labels(g: Graph, seed: &Hash, n: usize) -> Vec<Hash> {
-    assert!(n >= 2 && (g == Graph::Drs || n.is_power_of_two()));
+    assert!(n >= 2 && (!g.needs_power_of_two() || n.is_power_of_two()));
     let mut out: Vec<Hash> = Vec::with_capacity(n);
     for i in 0..n {
         let ps = parents(g, seed, n, i);
@@ -340,4 +366,57 @@ pub fn parse_hex32(s: &str) -> Option<Hash> {
 pub fn challenges(seed: &Hash, n: usize, count: usize) -> Vec<usize> {
     let mut s = WordStream::new(b"challenges", seed, 0);
     (0..count).map(|_| s.below(n as u64) as usize).collect()
+}
+
+/// 32 bytes from the operating system's CSPRNG (BCryptGenRandom with the system-preferred RNG).
+#[cfg(windows)]
+pub fn os_random() -> std::io::Result<Hash> {
+    #[link(name = "bcrypt")]
+    extern "system" {
+        fn BCryptGenRandom(alg: *mut core::ffi::c_void, buf: *mut u8, len: u32, flags: u32) -> i32;
+    }
+    const BCRYPT_USE_SYSTEM_PREFERRED_RNG: u32 = 0x0000_0002;
+    let mut out = [0u8; 32];
+    // SAFETY: a null algorithm handle is allowed with BCRYPT_USE_SYSTEM_PREFERRED_RNG; the buffer
+    // is valid for 32 writable bytes.
+    let status = unsafe { BCryptGenRandom(core::ptr::null_mut(), out.as_mut_ptr(), 32, BCRYPT_USE_SYSTEM_PREFERRED_RNG) };
+    if status == 0 {
+        Ok(out)
+    } else {
+        Err(std::io::Error::other(format!("BCryptGenRandom failed, NTSTATUS {status:#x}")))
+    }
+}
+
+/// 32 bytes from the operating system's CSPRNG (/dev/urandom).
+#[cfg(not(windows))]
+pub fn os_random() -> std::io::Result<Hash> {
+    use std::io::Read;
+    let mut out = [0u8; 32];
+    std::fs::File::open("/dev/urandom")?.read_exact(&mut out)?;
+    Ok(out)
+}
+
+/// Commitment to a space-saving prover's state: the graph, n, and every kept index and label.
+pub fn commit_kept(g: Graph, n: usize, kept: &Kept) -> Hash {
+    let mut h = sha256::Sha256::new();
+    h.update(b"cvf-pebbling/kept-commitment/v1");
+    h.update(&[g.name().len() as u8]);
+    h.update(g.name().as_bytes());
+    h.update(&(n as u64).to_le_bytes());
+    h.update(&(kept.len() as u64).to_le_bytes());
+    for (i, l) in kept.idx.iter().zip(&kept.labels) {
+        h.update(&i.to_le_bytes());
+        h.update(l);
+    }
+    h.finalize()
+}
+
+/// The challenge seed for a nonce drawn from the OS CSPRNG AFTER the prover's state is committed.
+/// (Before Phase 2C the bench used the public constant SHA-256("cvf-pebbling challenge seed v1"),
+/// so a prover could keep exactly the challenged labels: red-team finding T3-CLAIRVOYANT, R02.)
+pub fn challenge_seed_from_nonce(nonce: &Hash) -> Hash {
+    let mut h = sha256::Sha256::new();
+    h.update(b"cvf-pebbling challenge seed v2");
+    h.update(nonce);
+    h.finalize()
 }

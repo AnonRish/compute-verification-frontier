@@ -1,0 +1,21 @@
+# id dev-probe4
+# start_utc 2026-12-04T19:10:13.664985+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\probe4.lean"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty True
+@ite_eq_left : ∀ {c : Prop} {h : Decidable c}, c → ∀ {α : Sort u_1} {t e : α}, (if c then t else e) = t
+@ite_eq_right : ∀ {c : Prop} {h : Decidable c}, ¬c → ∀ {α : Sort u_1} {t e : α}, (if c then t else e) = e
+C:\Users\rishu\AppData\Local\Temp\claude\s\350626880485\scratchpad\probe4.lean:3:8: warning: `ite_cond_eq_true` has been deprecated: Use `ite_eq_left_of_eq_true` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲_̲o̲f̲_̲e̲q̲_̲t̲r̲u̲e̲
+@ite_cond_eq_true : ∀ {α : Sort u_1} {c : Prop} {x : Decidable c} (a b : α), c = True → (if c then a else b) = a
+C:\Users\rishu\AppData\Local\Temp\claude\s\350626880485\scratchpad\probe4.lean:4:8: error(lean.unknownIdentifier): Unknown identifier `reduceIte`
+C:\Users\rishu\AppData\Local\Temp\claude\s\350626880485\scratchpad\probe4.lean:5:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+@if_pos : ∀ {c : Prop} {h : Decidable c}, c → ∀ {α : Sort u_1} {t e : α}, (if c then t else e) = t
+
+# exit 1 outcome nonzero wall_s 2.254

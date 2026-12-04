@@ -1,0 +1,49 @@
+# id final-tamper
+# start_utc 2026-12-04T19:22:11.748088+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["python", "harness/hswish_lookup.py", "tamper", "work/p2c-r01", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\tamper.json"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+ "request_seed": "0x8636eb5e2bf79bab",
+ "n": 512,
+ "honest_verdict": "accept",
+ "trials_rejected": 3,
+ "sweep_positions": 512,
+ "sweep_rejected": 512,
+ "sweep_other": {},
+ "trials": [
+  {
+   "trial": 0,
+   "seed": "0xc9bea5e504efda2a",
+   "index": 8,
+   "from": 32768,
+   "to": 32769,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 1,
+   "seed": "0x53a464bda9bdb6b7",
+   "index": 110,
+   "from": 35661,
+   "to": 35662,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 2,
+   "seed": "0x617789a5b9d9ffb3",
+   "index": 412,
+   "from": 60734,
+   "to": 60735,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  }
+ ]
+}
+
+# exit 0 outcome ok wall_s 62.157

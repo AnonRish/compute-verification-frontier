@@ -1,0 +1,48 @@
+# id final-wsl-lean-build
+# start_utc 2026-12-04T19:25:15.267662+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "nice", "-n", "10", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af945427b55b1c924/packages/zk-research/bridge/wsl_lean_build.sh", "/mnt/c/Users/rishu/AppData/Local/Temp/claude/s/350626880485/scratchpad/zk-dcc7aee.tar", "/var/tmp/cvf-p2c-r01/lean-dcc7aee"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+toolchain file: leanprover/lean4:v4.36.0
+elan 4.5.0 (36ddaff58 2026-11-30)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+✔ [2/39] Built ZkResearch.NatMod (5.7s)
+✔ [4/39] Built ZkResearch.Basic (6.1s)
+✔ [6/39] Built ZkResearch.Basic:c.o (286ms)
+✔ [7/39] Built ZkResearch.NatMod:c.o (626ms)
+✔ [8/39] Built ZkResearch.Poly (1.7s)
+✔ [10/39] Built ZkResearch.Lucas (1.8s)
+✔ [12/39] Built ZkResearch.Poly:c.o (290ms)
+✔ [13/39] Built ZkResearch.Lucas:c.o (181ms)
+✔ [14/39] Built ZkResearch.Lookup (1.9s)
+✔ [16/39] Built ZkResearch.Lookup:c.o (639ms)
+✔ [17/39] Built ZkResearch.CpTie (1.4s)
+✔ [19/39] Built ZkResearch.Goldilocks (1.5s)
+✔ [21/39] Built ZkResearch.Goldilocks:c.o (171ms)
+✔ [22/39] Built ZkResearch.CpTie:c.o (564ms)
+✔ [23/39] Built ZkResearch.HSwish (1.2s)
+✔ [25/39] Built ZkResearch.HSwish:c.o (491ms)
+✔ [26/39] Built ZkResearch.Ext3 (3.3s)
+✔ [28/39] Built ZkResearch.Ext3:c.o (491ms)
+✔ [29/39] Built ZkResearch.Verifier (660ms)
+✔ [31/39] Built ZkResearch.Verifier:c.o (150ms)
+✔ [32/39] Built ZkResearch (373ms)
+✔ [35/39] Built ZkResearch:c.o (112ms)
+✔ [36/39] Built Main (1.5s)
+✔ [38/39] Built Main:c.o (3.0s)
+✔ [39/39] Built «cvf-lookup»:exe (1.2s)
+Build completed successfully (39 jobs).
+lake build exit: 0  wall_s: 22
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+d70fdb3a493af354dce24e3c137315ebe7eb7bb6fb3f0de1a470cd7aa063fb6a
+.lake/build/bin/cvf-lookup: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+	linux-vdso.so.1 (0x00007c06ba791000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007c06b9e00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c06ba793000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007c06ba77f000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007c06ba77a000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007c06ba775000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007c06ba64f000)
+
+# exit 0 outcome ok wall_s 23.226

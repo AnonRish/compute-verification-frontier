@@ -1,0 +1,29 @@
+# id final-t1a-case512-wsl
+# start_utc 2026-12-04T19:26:24.800101+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "env", "PYTHONDONTWRITEBYTECODE=1", "python3", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af945427b55b1c924/evidence/redteam/poc/t1_lean_mutate.py", "case", "--exe", "/var/tmp/cvf-p2c-r01/lean-dcc7aee/packages/zk-research/.lake/build/bin/cvf-lookup", "--work", "/var/tmp/cvf-p2c-r01/t1a", "--n", "512"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+ "n": 512,
+ "seed": 6221082,
+ "distinct_rows": 511,
+ "mult_bytes": 4088,
+ "meta_bytes": 134,
+ "sha256": {
+  "request.txt": "d9770daa65cfbc13a30da1ec37665162d6b47b1df3c2f71186acc116997c43aa",
+  "claimed.txt": "9ff9e4528f3b885620cba3029d30ebfcd075640c6e255d248155ec4611a3f874",
+  "proof/meta.txt": "cc8d764a6d478ac1e9c1f1c444a40fe2ae34ed48c5b870a638cd26a5f05d261e",
+  "proof/mult.bin": "7d388394e02935918b664a8a5fa9846bf1298e0d4d08654ca2816b3a480f9de4"
+ },
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0232
+ }
+}
+
+# exit 0 outcome ok wall_s 2.001

@@ -1,0 +1,4 @@
+﻿# built pebble_bench from C:\Users\rishu\dev\compute-verification-frontier\packages\zk-research\crates\pebbling; CH_SEED=sha256('cvf-pebbling challenge seed v1')=cfd54c7e67f3f724..
+# drsample n=2^10 spaced 8, 32 challenges; recompute fingerprint (total, median, p90, max): public seed (7496, 185, 540, 644) correct=32/32; wrong seed (8860, 339, 544, 637); bench sweep (9619, 326, 519, 683)
+R02 pebbling-predictable-challenges: PASS -- the sweep result (9619, 326, 519, 683) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+

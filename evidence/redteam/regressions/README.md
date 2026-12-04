@@ -20,6 +20,23 @@ findings are fixed. `runs/run_all.out.txt` holds the saved output at the final c
 Both FAIL at this commit, as expected. R01 FAILs on two independent builds: the WSL Linux build
 (SHA-256 `fd48303a...`) and the native Windows build (`8961327c...`).
 
+**T1a-MALLEABILITY fix status (Phase 2C): FIXED at `dcc7aee`; R01 PASSes.** `decision` now rejects
+any proof entry of multiplicity 0 (`multsPos`, computed from the proof inside the pure function).
+R01 PASSes on the native Windows build (SHA-256 `9fc825d4...`) and the WSL Linux build
+(`d70fdb3a...`, reproduced bit-for-bit by a second build) of `dcc7aee`. It still FAILs on the
+pre-fix builds: the native build of `da22735` (`f237d7ea...`) and the Linux build `fd48303a...`
+above, which has the same Lean sources. Proofs, runs and logs: `../phase2c/r01/README.md`
+`[MEASURED_CPU:Intel64 Family 6 Model 186:dcc7aee]`. (The R01 work did not re-run R02; R02 is covered
+below.)
+
+**T3-CLAIRVOYANT fix status (Phase 2C): FIXED at `c36ebe1`; R02 PASSes.** `pebble_bench answer`
+hashes the kept set first. Only then does it draw a 32-byte OS-CSPRNG nonce, and the challenges come
+from SHA-256("cvf-pebbling challenge seed v2" || nonce). `sweep` no longer passes a public seed. R02
+was not modified. On the fixed checkout the bench's own sweep fingerprint `(9619, 326, 519, 683)` no
+longer matches the fingerprint computed from the public constant `(7496, 185, 540, 644)`, which is
+unchanged from Phase 2B. Logs: `../phase2c/r02/`; the run on `main` is in `../phase2c/README.md`
+`[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]`.
+
 Findings that are not verifier bypasses have no failing regression, by design. The reason for each
 is stated in `../REDTEAM_REPORT.md`:
 
@@ -28,4 +45,7 @@ is stated in `../REDTEAM_REPORT.md`:
 - T4-OPERAND: a detection-floor capacity, not a bypass. `residual.audit` behaves as specified.
 - T4-POWERCAP: reclassified as a documented, hardware-measured, already-mitigated limitation (Low).
   The deployed defence is the time channel, which held.
+  **Phase 2C correction:** "which held" overstates it. The time channel was never red-team tested,
+  and 321/321 is the repo's own non-adaptive T4 shakedown. Status: `OPEN_UNTESTED_ON_GPU`; see
+  `../RESIDUALS.md`.
 - T3-DOS: reclassified as a hardening note (Info). The SUT never reaches the n = 0 panic.

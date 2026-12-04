@@ -1,0 +1,10 @@
+# id dev-R01-native-uncommitted
+# start_utc 2026-12-04T19:12:19.787833+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\regressions\\R01_lean_zero_mult_malleability.py"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty True
+# cvf-lookup under test: native C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research\.lake\build\bin\cvf-lookup.exe sha256=3d4d1da205fe0ad0df492be512ed3c05385b90f8263ec852f6edb1254e561462
+R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')
+
+# exit 0 outcome ok wall_s 3.027

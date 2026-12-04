@@ -1,0 +1,30 @@
+# id final-scan-forbidden-2
+# start_utc 2026-12-04T19:25:53.748684+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\scan_forbidden.py", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\packages\\zk-research", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\sorry-scan.txt", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\logs\\final-lake-build-native.log", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\logs\\final-wsl-lean-build.log"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+# scan: every .lean file under packages/zk-research/lean and packages/zk-research/scripts
+# pattern: \bsorry\b | \badmit\b | --unsound-skip- | native_decide | axiom declarations | implemented_by | \bextern\b
+# commit: dcc7aee0a4fc2306f6755af5f8f15470487a70a5  (packages/zk-research uncommitted changes: none)
+# files scanned: 13
+#   lean/Main.lean
+#   lean/ZkResearch/Basic.lean
+#   lean/ZkResearch/CpTie.lean
+#   lean/ZkResearch/Ext3.lean
+#   lean/ZkResearch/Goldilocks.lean
+#   lean/ZkResearch/HSwish.lean
+#   lean/ZkResearch/Lookup.lean
+#   lean/ZkResearch/Lucas.lean
+#   lean/ZkResearch/NatMod.lean
+#   lean/ZkResearch/Poly.lean
+#   lean/ZkResearch/Verifier.lean
+#   lean/ZkResearch.lean
+#   scripts/AxiomAudit.lean
+# hits: 0
+# build logs searched for 'sorry' (case-insensitive): 2
+#   final-lake-build-native.log
+#   final-wsl-lean-build.log
+# build-log hits: 0
+
+# exit 0 outcome ok wall_s 0.372

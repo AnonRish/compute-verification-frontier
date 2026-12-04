@@ -1,0 +1,11 @@
+﻿cpu_name: Intel(R) Core(TM) 7 240H
+cpu_caption: Intel64 Family 6 Model 186 Stepping 2
+cores: 10 logical: 16
+os: Microsoft Windows 11 Pro 10.0.26300
+windows_lake: Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+windows_lean: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+windows_python: Python 3.12.10
+wsl: 6.18.33.2-microsoft-standard-WSL2 |  | Python 3.14.4 | elan 4.5.0 (36ddaff58 2026-11-30)
+display_adapters: Intel(R) Graphics
+nvidia-smi on PATH: False
+wsl_os_release: PRETTY_NAME="Ubuntu 26.04 LTS"

@@ -2,14 +2,28 @@
 //!
 //!   pebble_bench setup GRAPH LOG2N SEED_HEX DIR
 //!       label every node; write DIR/labels.bin (n x 32 bytes) and DIR/fanout.bin (n x u32 LE)
-//!   pebble_bench answer GRAPH LOG2N SEED_HEX DIR STRATEGY PARAM COUNT CHALLENGE_SEED_HEX
+//!   pebble_bench answer GRAPH LOG2N SEED_HEX DIR STRATEGY PARAM COUNT [REPLAY_CHALLENGE_SEED_HEX]
+//!       GRAPH drsample | drsample+brg (overlay variant) | drsample+brg-replace (reference structure)
 //!       STRATEGY honest (PARAM ignored) | spaced (keep every PARAM-th label)
 //!              | greedy (keep the n / PARAM labels with the most children)
-//!       load only the kept labels, answer COUNT seeded challenges, check every answer against
-//!       labels.bin, print one JSON line with latencies, hashes and process memory
+//!       load only the kept labels and COMMIT to them (SHA-256 over graph, n, kept indices and
+//!       labels); only THEN draw a 32-byte nonce from the OS CSPRNG and derive the challenge seed
+//!       SHA-256("cvf-pebbling challenge seed v2" || nonce); answer COUNT challenges, check every
+//!       answer against labels.bin, print one JSON line with the commitment, the revealed nonce and
+//!       seed, latencies, hashes and process memory.
+//!       With REPLAY_CHALLENGE_SEED_HEX the given seed is used instead and the line is marked
+//!       "challenge_source":"replay": only for reproducing a revealed seed from an earlier run.
 //!   pebble_bench sweep OUTDIR LOG2N[,LOG2N..] COUNT
 //!       one setup per graph and size, then one answer process per strategy (so that each peak
-//!       working set is that of one configuration); JSON lines to stdout and OUTDIR/pebbling.jsonl
+//!       working set is that of one configuration), each drawing its own fresh challenges; JSON
+//!       lines to stdout and OUTDIR/pebbling.jsonl
+//!
+//! Challenge generation (Phase 2C, closes red-team R02 / T3-CLAIRVOYANT): until Phase 2C every
+//! challenge came from the public constant SHA-256("cvf-pebbling challenge seed v1"), so a prover
+//! could keep exactly the challenged labels before setup. Challenges are now unpredictable before
+//! the prover's state is committed. In this benchmark the prover and the challenger share one
+//! process, so "commit" means the kept set is fixed and hashed before the nonce exists; it is not a
+//! two-party protocol.
 //!
 //! Clock: std::time::Instant (monotonic). One latency is one call of `recompute` for one
 //! challenge, labels already in memory; reading the reference label for the check is outside it.
@@ -126,7 +140,7 @@ fn greedy_from_file(path: &Path, n: usize, d: usize) -> Vec<u32> {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, param: usize, count: usize, chseed: &Hash) {
+fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, param: usize, count: usize, replay: Option<Hash>) {
     let n = 1usize << log2n;
     let labels_path = dir.join("labels.bin");
     let t_load = Instant::now();
@@ -139,7 +153,16 @@ fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, par
     let labels = load_labels(&labels_path, &idx);
     let kept = Kept { idx, labels };
     let load_ns = t_load.elapsed().as_nanos();
-    let ch = challenges(chseed, n, count);
+    // Commit first; the nonce does not exist until the kept set is fixed.
+    let commitment = commit_kept(graph, n, &kept);
+    let (source, nonce, chseed) = match replay {
+        Some(s) => ("replay", None, s),
+        None => {
+            let nonce = os_random().unwrap_or_else(|e| die(&format!("OS CSPRNG: {e}")));
+            ("os-csprng-after-commit", Some(nonce), challenge_seed_from_nonce(&nonce))
+        }
+    };
+    let ch = challenges(&chseed, n, count);
     let mut reference = File::open(&labels_path).unwrap_or_else(|e| die(&e.to_string()));
     let mut lat: Vec<u128> = Vec::with_capacity(count);
     let mut hashes: Vec<u64> = Vec::with_capacity(count);
@@ -162,8 +185,11 @@ fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, par
     let mean_ns = lat.iter().sum::<u128>() as f64 / count as f64;
     let total_h: u64 = hashes.iter().sum();
     println!(
-        "{{\"phase\":\"answer\",\"graph\":\"{}\",\"log2n\":{log2n},\"n\":{n},\"strategy\":\"{strategy}\",\"param\":{param},\"kept_labels\":{},\"kept_bytes\":{},\"kept_fraction\":{:.6},\"load_ns\":{load_ns},\"challenges\":{count},\"correct\":{correct},\"latency_ns\":{{\"min\":{},\"p10\":{},\"median\":{},\"p90\":{},\"max\":{},\"mean\":{:.1}}},\"hashes\":{{\"median\":{},\"p90\":{},\"max\":{},\"total\":{total_h},\"mean\":{:.2}}},{}}}",
+        "{{\"phase\":\"answer\",\"graph\":\"{}\",\"log2n\":{log2n},\"n\":{n},\"strategy\":\"{strategy}\",\"param\":{param},\"challenge_source\":\"{source}\",\"kept_commitment\":\"{}\",\"nonce\":{},\"challenge_seed\":\"{}\",\"kept_labels\":{},\"kept_bytes\":{},\"kept_fraction\":{:.6},\"load_ns\":{load_ns},\"challenges\":{count},\"correct\":{correct},\"latency_ns\":{{\"min\":{},\"p10\":{},\"median\":{},\"p90\":{},\"max\":{},\"mean\":{:.1}}},\"hashes\":{{\"median\":{},\"p90\":{},\"max\":{},\"total\":{total_h},\"mean\":{:.2}}},{}}}",
         graph.name(),
+        hex(&commitment),
+        nonce.map_or("null".to_string(), |x| format!("\"{}\"", hex(&x))),
+        hex(&chseed),
         kept.len(),
         kept.bytes(),
         kept.len() as f64 / n as f64,
@@ -209,7 +235,6 @@ fn sweep(outdir: &Path, sizes: &[u32], count: usize) {
     std::fs::create_dir_all(outdir).unwrap_or_else(|e| die(&e.to_string()));
     let mut log = File::create(outdir.join("pebbling.jsonl")).unwrap_or_else(|e| die(&e.to_string()));
     let seed_hex = hex(&sha256::sha256(b"cvf-pebbling graph seed v1"));
-    let ch_hex = hex(&sha256::sha256(b"cvf-pebbling challenge seed v1"));
     let configs: Vec<(&str, usize)> = vec![
         ("honest", 1),
         ("spaced", 2),
@@ -221,7 +246,7 @@ fn sweep(outdir: &Path, sizes: &[u32], count: usize) {
         ("greedy", 8),
         ("greedy", 16),
     ];
-    for graph in ["drsample", "drsample+brg"] {
+    for graph in ["drsample", "drsample+brg", "drsample+brg-replace"] {
         for &log2n in sizes {
             let state: PathBuf = outdir.join(format!("state-{}-{log2n}", graph.replace('+', "-")));
             let s = |x: &str| x.to_string();
@@ -239,7 +264,6 @@ fn sweep(outdir: &Path, sizes: &[u32], count: usize) {
                         s(strategy),
                         param.to_string(),
                         count.to_string(),
-                        ch_hex.clone(),
                     ],
                     &mut log,
                 );
@@ -256,10 +280,12 @@ fn main() {
     let num = |s: &str| s.parse::<usize>().unwrap_or_else(|_| die("not a number"));
     match a.iter().map(|s| s.as_str()).collect::<Vec<_>>().as_slice() {
         ["setup", g, l, sd, dir] => setup(graph(g), num(l) as u32, &seed(sd), Path::new(dir)),
-        ["answer", g, l, sd, dir, st, p, c, chs] => {
-            answer(graph(g), num(l) as u32, &seed(sd), Path::new(dir), st, num(p), num(c), &seed(chs))
+        ["answer", g, l, sd, dir, st, p, c] => {
+            answer(graph(g), num(l) as u32, &seed(sd), Path::new(dir), st, num(p), num(c), None)
         }
-        ["sweep", out, sizes, c] => {
+        ["answer", g, l, sd, dir, st, p, c, chs] => {
+            answer(graph(g), num(l) as u32, &seed(sd), Path::new(dir), st, num(p), num(c), Some(seed(chs)))
+        }        ["sweep", out, sizes, c] => {
             let sizes: Vec<u32> = sizes.split(',').map(|x| num(x) as u32).collect();
             sweep(Path::new(out), &sizes, num(c))
         }

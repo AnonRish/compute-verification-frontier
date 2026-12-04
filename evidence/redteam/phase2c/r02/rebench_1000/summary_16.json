@@ -1,0 +1,230 @@
+{
+ "schema": "cvf.phase2c.pebbling_rebench.v1",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]",
+ "commit": "c36ebe1eae4dd60973cea081885937ebb559a3fa",
+ "crate_tree": "b67d8a6f6fcc85ce27a0ede1cf3cb2c76bfbedcf",
+ "pebble_bench_sha256": "0dad91a4f48f11f2571a673bde0d2a01fbdeec305445cbc17a5915e982dc15d9",
+ "sizes": [
+  16
+ ],
+ "repeats": 2,
+ "challenges_per_answer": 1000,
+ "answer_lines": 54,
+ "failed_lines": 0,
+ "answers_not_all_correct": 0,
+ "challenge_sources": [
+  "os-csprng-after-commit"
+ ],
+ "distinct_challenge_seeds": 54,
+ "metric": "labels recomputed per challenge (hashes.mean); clock-independent",
+ "table": [
+  {
+   "log2n": 16,
+   "budget": "1/2",
+   "drsample": {
+    "spaced_mean": 1.165,
+    "greedy_mean": 294.89,
+    "best_per_rep": [
+     1.08,
+     1.25
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 1.7,
+    "greedy_mean": 579.1949999999999,
+    "best_per_rep": [
+     1.77,
+     1.63
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 1.1,
+    "greedy_mean": 8158.77,
+    "best_per_rep": [
+     1.13,
+     1.07
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 1.4714444444444443,
+    "best_vs_best_min": 1.3039999999999998,
+    "best_vs_best_max": 1.6388888888888888,
+    "greedy_vs_greedy_mean": 1.9625152013242797
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.9511481481481481,
+    "best_vs_best_min": 0.8560000000000001,
+    "best_vs_best_max": 1.046296296296296,
+    "greedy_vs_greedy_mean": 27.977007662393007
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/4",
+   "drsample": {
+    "spaced_mean": 3862.3500000000004,
+    "greedy_mean": 2364.75,
+    "best_per_rep": [
+     2556.64,
+     2172.86
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 4245.58,
+    "greedy_mean": 12510.314999999999,
+    "best_per_rep": [
+     4241.52,
+     4249.64
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 1843.445,
+    "greedy_mean": 14584.645,
+    "best_per_rep": [
+     1794.03,
+     1892.86
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 1.8074014980198547,
+    "best_vs_best_min": 1.6590212153451407,
+    "best_vs_best_max": 1.9557817806945685,
+    "greedy_vs_greedy_mean": 5.320631674798248
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.7864257736883631,
+    "best_vs_best_min": 0.7017139683334377,
+    "best_vs_best_max": 0.8711375790432885,
+    "greedy_vs_greedy_mean": 6.21476092377133
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/8",
+   "drsample": {
+    "spaced_mean": 19937.64,
+    "greedy_mean": 18706.739999999998,
+    "best_per_rep": [
+     18864.01,
+     18549.47
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 20970.635000000002,
+    "greedy_mean": 19592.985,
+    "best_per_rep": [
+     20583.09,
+     18602.88
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 11960.085,
+    "greedy_mean": 19400.675,
+    "best_per_rep": [
+     12271.85,
+     11648.32
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 1.0470047371605355,
+    "best_vs_best_min": 1.0028793275495202,
+    "best_vs_best_max": 1.0911301467715508,
+    "greedy_vs_greedy_mean": 1.0470047371605355
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.639251369421012,
+    "best_vs_best_min": 0.6279597206820464,
+    "best_vs_best_max": 0.6505430181599777,
+    "greedy_vs_greedy_mean": 1.0373715358501823
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/16",
+   "drsample": {
+    "spaced_mean": 26925.690000000002,
+    "greedy_mean": 25956.17,
+    "best_per_rep": [
+     25521.94,
+     26390.4
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 27054.089999999997,
+    "greedy_mean": 25717.489999999998,
+    "best_per_rep": [
+     25470.98,
+     25964.0
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 17129.635000000002,
+    "greedy_mean": 26422.405,
+    "best_per_rep": [
+     17265.65,
+     16993.62
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 0.9909229480088735,
+    "best_vs_best_min": 0.9838426094337335,
+    "best_vs_best_max": 0.9980032865840136,
+    "greedy_vs_greedy_mean": 0.9909229480088735
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.660217070405739,
+    "best_vs_best_min": 0.6439318843215714,
+    "best_vs_best_max": 0.6765022564899065,
+    "greedy_vs_greedy_mean": 1.0182271465184853
+   }
+  }
+ ]
+}

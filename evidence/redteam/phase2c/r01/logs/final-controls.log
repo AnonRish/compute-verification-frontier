@@ -1,0 +1,84 @@
+# id final-controls
+# start_utc 2026-12-04T19:21:56.887904+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["python", "harness/hswish_lookup.py", "controls", "work/p2c-r01", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\controls.json"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+ "summary": {
+  "run": 10,
+  "passed": 9,
+  "rejected": 8,
+  "accepted": 0,
+  "no_verdict": 0,
+  "invalid_call": 0,
+  "void": 0,
+  "not_applicable": 1,
+  "error": 0,
+  "prover_failed": 1
+ },
+ "controls": [
+  [
+   "C1",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C2",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C3",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C4",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C5",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C6",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C7",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C8",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "P1",
+   "prover_failed",
+   true,
+   "adapter: prove: the model file's SHA-256 is not the commitment | log: model sha256 019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3 != commitment 10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e"
+  ],
+  [
+   "P2",
+   "not_applicable",
+   null,
+   "one precision: the model is a single U16 table of Q8.8 codes"
+  ]
+ ]
+}
+
+# exit 0 outcome ok wall_s 2.775
