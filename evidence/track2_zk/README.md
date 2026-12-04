@@ -576,3 +576,11 @@ What the oracle covers:
 - It runs the contracts tests, `lake build` and `cargo test`.
 - It checks that `evidence/**/*.md` files that report rates or slowdowns carry an epistemic tag.
 - It skips the pilot suite, because nothing under `packages/pilot` or `packages/contracts` changed.
+
+## 10. After the merge: licence rewrite and worktree cleanup (2026-12-03)
+
+See `housekeeping/README.md`.
+
+- Section 6 says the DRSample parent rule is ported. That is no longer true at HEAD. The rule was rewritten, and the random choices changed with it, so HEAD builds different graphs and challenges.
+- Every pebbling number in section 6 remains tagged `[MEASURED_CPU:Intel64 Family 6 Model 186:6880328]` and is reproducible only at `6880328`.
+- The pebbling sweep was not re-run at HEAD.

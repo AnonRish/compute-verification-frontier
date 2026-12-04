@@ -10,3 +10,9 @@ Nothing listed here was stubbed, faked or reported as passing. Anything that did
 | B4 | P2 (precision change, prover side) | NOT APPLICABLE | The model is one U16 table of Q8.8 codes at one precision. The harness raises `checks.controls.NotApplicable` with that reason. |
 | B5 | BRG overlay checked against the paper | NOT DONE | The DRSample+BRG overlay is our reading of ePrint 2018/944. The paper's text was not available to check it in this run (`packages/zk-research/crates/pebbling/PROVENANCE.md`). |
 | B6 | Licence for the ported lines of DRSample parent sampling: about 25 lines of `uniform` and `drs_parents`, plus the 7-line `tagged` helper, which was found to be ported too after the first commit | OPEN | poc-memory-exhaustion has no licence file at `ad5a14a` (`crates/pebbling/PROVENANCE.md`). The orchestrator should decide. |
+
+## Updates
+
+| Date | Item | New state | Detail |
+|---|---|---|---|
+| 2026-12-03 | B6 | RESOLVED at HEAD | At the user's request, the ported `uniform`, `tagged` and `drs_parents` were removed. They were replaced by new code written from the statement of Algorithm 1: `WordStream`, `drs_long_edge` and `drs_parents`, with a different sampling construction. This is a rewrite by someone who had read the port, not a clean room. The ported lines are still in git history before the rewrite commit. The paper's PDF returned HTTP 403 from eprint.iacr.org and from dl.acm.org, so the rule was not re-read against the paper (see B5 for the same limit). See `crates/pebbling/PROVENANCE.md` and `housekeeping/README.md`. |
