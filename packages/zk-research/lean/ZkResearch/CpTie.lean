@@ -15,8 +15,9 @@ sum cannot wrap in the field". That no-wrap claim is not proved here.
 
 Not modeled at all: the transcript and Fiat-Shamir, the commitments and their openings, the
 sumchecks that reduce the product trees and the planes to the values above, the shift θ that
-separates several calls, the masks. No theorem here is about the C++ code; `cp-diff` tests
-(does not prove) that cp_verify's E arithmetic agrees with `E3`.
+separates several calls, the masks. No theorem here is about the C++ code. The differential
+test (harness/diff_cp.py against bridge/cp_ref.cpp, which runs cp_verify's own E arithmetic)
+checks, but does not prove, that the two agree on the inputs it draws.
 
 Results: `cpTie_iff_lookup` (with bits that are bits, the tie at α is the multiplicity lookup of
 `Lookup.lean` with m_r = Σ_j 2^j b_(r,j), times the padding factor) and `cpTie_count_le` (if a
