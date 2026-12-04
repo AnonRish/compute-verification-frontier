@@ -39,7 +39,8 @@ and sanitizer code is byte-identical to `7f739e4`; only `evidence/redteam/` chan
 5. **T2 tolerance arithmetic corrected.** The excess is measured against the full `Elem_f` bound
    `u_f|f|+η_silu`: 257x (bf16), 2056x (fp16), 1.68e7x (fp32), i.e. ~1/u_f, NOT 2^117. Qualitative
    conclusion unchanged.
-6. **Hygiene.** T1d row now cites `runs/t1d/sanitizer.json` (created); the T1c summary note was
+6. **Hygiene.** T1d row now cites `runs/t1d/sanitizer.log` (no `sanitizer.json` exists: the run was
+   OOM-reaped, see item 8); the T1c summary note was
    corrected (it wrongly said "A/B/C complete; D partial") and the report says so; six `runs.jsonl`
    entries got append-only correction lines; the "What was NOT RUN" list is now explicit.
 7. **T1c finished** (SHOULD DO): all planned families run, 6,580 calls, 0 accept (`--jobs 6`, memory-
@@ -67,7 +68,7 @@ and sanitizer code is byte-identical to `7f739e4`; only `evidence/redteam/` chan
 | T3-BRG-NONP2 | 3 | DrsBrg parents for non-power-of-two n | REFUTED (in-range, backward) | Info | - | crate test |
 | T3-PENALTY | 3 | Can the BRG penalty be cut? (best-vs-best; hub+spacing hybrid) | Best-vs-best penalty is about 1.37x at 1/4 (the 4x figure is greedy-vs-greedy); the hybrid does not beat the best single strategy | Info | - | `runs/t3-head.jsonl`, `runs/t3-hybrid.jsonl` |
 | T4-OPERAND | 4 | Operand/precision slack doubles covert FLOPs under audit | CONFIRMED (sim) | Medium | - (detection floor, not a bypass) | `runs/t4-closure-sim.json` |
-| T4-POWERCAP | 4 | `hidden_ub` blind at the power cap | LIMITATION (sim; documented + HW-measured + mitigated) | Low | - (mitigation held, see T4-DCBUS) | `runs/t4-closure-sim.json`, DEVIATIONS.md:289-291,355-357 |
+| T4-POWERCAP | 4 | `hidden_ub` blind at the power cap | LIMITATION (sim; documented + HW-measured + mitigated) | Low | - (documented limitation; the repo's own time-channel coverage, 321/321, is cited; not re-tested here) | `runs/t4-closure-sim.json`, DEVIATIONS.md:289-291,355-357 |
 | T4-DCBUS | 4 | Hide covert work via thermal lag / window alignment | REFUTED (sim) | - | - | `runs/t4-dcbus-sim.json` |
 | T5-TB | 5 | Token-bucket policer overflow / rate bypass | REFUTED | - | - | `runs/t5-tb.json` |
 | T5-FW | 5 | Firmware crypto/replay/wire constant-time & parsing | REFUTED / CANDIDATE | Info | - | this report |
@@ -182,7 +183,11 @@ Assembled from two runs (review item 7): regions A and B from the first run (`--
 3000 s wrapper timeout at 77%, after A and B were complete), and regions C and D from a rerun of only
 the missing families (`--only tail-flip,truncate,extend,stratified --jobs 6`, exit 0, 1,493 s). The
 merged corpus is `runs/t1c/cp.jsonl` (889 KB, SHA-256 `c2ba412c...b1049`); the summary is
-`runs/t1c/cp-summary.json`. **Correction:** the summary committed in `2660d3d` carried the note
+`runs/t1c/cp-summary.json`. The merged `cp.jsonl` is derived (the merge step rewrote it); the first
+run's raw records are in `runs/t1c/cp-run1-2660d3d.jsonl`, restored byte-for-byte from `2660d3d`
+(git blob `882f77c9...`), including its header line and the 229 tail-flip records
+`[MEASURED_CPU:Intel64 Family 6 Model 186:7f739e4]` that the merge did not carry over.
+**Correction:** the summary committed in `2660d3d` carried the note
 "regions A/B/C complete; D=stratified partial", which contradicted its own data (C was 229/512;
 truncate/extend and D were not run). The regenerated summary replaces it and says so in its `note`.
 The interrupted attempts are kept for the record: `runs/t1c/cp-full-interrupted.jsonl` (1,125
