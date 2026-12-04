@@ -5,6 +5,7 @@
     python3 wsl_bridge.py ysweep  WORK JOBS                every claimed next token y in 0..511 against the stored proof
     python3 wsl_bridge.py tools   SRC WORK                 build bridge/cp_ref.cpp (against FlashProve's headers) and opentrace.c
     python3 wsl_bridge.py trace   WORK CVF_LOOKUP CASE     run `cvf-lookup verify` under opentrace with no model on disk
+    python3 wsl_bridge.py tracectl WORK CVF_LOOKUP         positive control: the tracer sees a model file written and read
 
 Every step writes WORK/logs/<step>.json; commands, exit codes and last lines are recorded for
 failed runs as for passing ones. Paths printed are below WORK only.
@@ -275,8 +276,40 @@ def step_trace(work: Path, exe: Path, case: Path) -> int:
     return 0 if summary["pass"] else 1
 
 
+def step_tracectl(work: Path, exe: Path) -> int:
+    """Positive control of the tracer and of the weight-file filter: a run that writes the model file
+    (cvf-lookup dump-table) and one that reads it (cat) must both show up as weight-like opens."""
+    d = work / "tracectl"
+    if d.exists():
+        shutil.rmtree(d)
+    (d / "model").mkdir(parents=True)
+    env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "HOME": str(d)}
+    ot = str(work / "tools" / "opentrace")
+    runs = {
+        "write_model": [ot, str(d / "write.jsonl"), "--", str(exe), "dump-table", "model/hswish_q88.safetensors"],
+        "read_model": [ot, str(d / "read.jsonl"), "--", "/bin/sh", "-c", "cat model/hswish_q88.safetensors > /dev/null"],
+    }
+    out = {}
+    ok = True
+    for name, cmd in runs.items():
+        r = measured(cmd, d, env=env)
+        log = d / ("write.jsonl" if name == "write_model" else "read.jsonl")
+        events = [json.loads(x) for x in log.read_text().splitlines()]
+        opened = [e for e in events if e.get("syscall") not in (None, "execve", "execveat")]
+        hits = sorted({e["resolved"] for e in opened if e["resolved"].lower().endswith(WEIGHTY) and e["ret"] >= 0})
+        out[name] = {"exit": r["exit"], "weight_like_opens": [h.replace(str(d), "<dir>") for h in hits],
+                     "events": len(events) - 1}
+        ok &= r["exit"] == 0 and len(hits) == 1
+    out["model_sha256"] = hashlib.sha256((d / "model" / "hswish_q88.safetensors").read_bytes()).hexdigest()
+    out["pass"] = ok
+    write(work, "tracectl", out)
+    return 0 if ok else 1
+
+
 def main() -> int:
     a = sys.argv[1:]
+    if a[:1] == ["tracectl"] and len(a) == 3:
+        return step_tracectl(Path(a[1]), Path(a[2]))
     if a[:1] == ["build"] and len(a) == 3:
         return step_build(Path(a[1]), Path(a[2]))
     if a[:1] == ["example"] and len(a) == 2:
