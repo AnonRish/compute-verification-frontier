@@ -144,8 +144,93 @@ fn brg_overlay() {
 }
 
 #[test]
+fn brg_replace_variant() {
+    // The reference implementation's structure: BRG REPLACES the DRSample long edge in the second half.
+    let seed = [7u8; 32];
+    let n = 1usize << 10;
+    let half = n / 2;
+    let mut seen = vec![false; half];
+    for i in 0..n {
+        let p = parents(Graph::DrsBrgReplace, &seed, n, i);
+        if i < half {
+            assert_eq!(p, drs_parents(&seed, i), "first half is plain DRSample");
+        } else {
+            assert_eq!(p.as_slice(), &[i - 1, bitrev(i - half, 9)], "second half: i - 1 and the BRG parent only");
+            seen[p.p[1]] = true;
+        }
+        assert!(p.len <= 2);
+        for &q in p.as_slice() {
+            assert!(q < i);
+        }
+    }
+    assert!(seen.iter().all(|&x| x), "bit reversal is a permutation of the first half");
+    assert_eq!(Graph::parse("drsample+brg-replace"), Some(Graph::DrsBrgReplace));
+}
+
+#[test]
+fn os_random_is_fresh() {
+    let a = os_random().expect("OS CSPRNG");
+    let b = os_random().expect("OS CSPRNG");
+    assert_ne!(a, b);
+    assert_ne!(a, [0u8; 32]);
+    assert_ne!(challenge_seed_from_nonce(&a), challenge_seed_from_nonce(&b));
+}
+
+#[test]
+fn commitment_binds_kept_set() {
+    let seed = [3u8; 32];
+    let n = 1 << 10;
+    let all = all_labels(Graph::DrsBrg, &seed, n);
+    let k = kept_from(&all, spaced_indices(n, 4));
+    let c = commit_kept(Graph::DrsBrg, n, &k);
+    assert_eq!(c, commit_kept(Graph::DrsBrg, n, &kept_from(&all, spaced_indices(n, 4))));
+    assert_ne!(c, commit_kept(Graph::DrsBrgReplace, n, &k), "graph is bound");
+    let mut k2 = kept_from(&all, spaced_indices(n, 4));
+    k2.labels[7][0] ^= 1;
+    assert_ne!(c, commit_kept(Graph::DrsBrg, n, &k2), "labels are bound");
+    let mut k3 = kept_from(&all, spaced_indices(n, 4));
+    k3.idx[7] += 1;
+    assert_ne!(c, commit_kept(Graph::DrsBrg, n, &k3), "indices are bound");
+}
+
+/// R02 / T3-CLAIRVOYANT after the fix: a prover that pre-computes the 100 challenges from the
+/// old public constant and keeps only those labels answers them with zero recomputation, but the
+/// challenges drawn after it commits are fresh, so its kept set almost never covers them and it
+/// pays recomputation instead.
+#[test]
+fn precomputed_challenges_do_not_survive_fresh_draw() {
+    let seed = sha256::sha256(b"cvf-pebbling graph seed v1");
+    let old_public = sha256::sha256(b"cvf-pebbling challenge seed v1");
+    let n = 1usize << 12;
+    for g in [Graph::Drs, Graph::DrsBrg, Graph::DrsBrgReplace] {
+        let all = all_labels(g, &seed, n);
+        let mut idx: Vec<u32> = challenges(&old_public, n, 100).into_iter().map(|c| c as u32).collect();
+        idx.sort_unstable();
+        idx.dedup();
+        let kept = kept_from(&all, idx);
+        // under the old public seed the clairvoyant prover recomputes nothing
+        let pre: u64 = challenges(&old_public, n, 100).into_iter().map(|c| recompute(g, &seed, n, &kept, c).1).sum();
+        assert_eq!(pre, 0);
+        // the commitment is made, THEN the nonce is drawn
+        let _commitment = commit_kept(g, n, &kept);
+        let fresh = challenges(&challenge_seed_from_nonce(&os_random().unwrap()), n, 100);
+        let hits = fresh.iter().filter(|&&c| kept.get(c).is_some()).count();
+        let mut total = 0u64;
+        for &c in &fresh {
+            let (l, h) = recompute(g, &seed, n, &kept, c);
+            assert_eq!(l, all[c]);
+            total += h;
+        }
+        // kept <= 100 of 4096 nodes: expected hits about 2.4; P(hits >= 25) is far below 1e-15.
+        assert!(hits < 25, "{g:?}: {hits} of 100 fresh challenges were pre-kept");
+        assert!(total >= 100 * 50, "{g:?}: fresh challenges cost only {total} recomputed labels");
+        eprintln!("{g:?}: pre-known seed 0 labels; fresh seed {hits}/100 pre-kept, {total} labels recomputed");
+    }
+}
+
+#[test]
 fn labels_deterministic_and_seeded() {
-    for g in [Graph::Drs, Graph::DrsBrg] {
+    for g in [Graph::Drs, Graph::DrsBrg, Graph::DrsBrgReplace] {
         let a = all_labels(g, &[1; 32], 256);
         let b = all_labels(g, &[1; 32], 256);
         let c = all_labels(g, &[2; 32], 256);
@@ -159,7 +244,7 @@ fn labels_deterministic_and_seeded() {
 fn honest_answers_verify() {
     let seed = [9u8; 32];
     let n = 1 << 12;
-    for g in [Graph::Drs, Graph::DrsBrg] {
+    for g in [Graph::Drs, Graph::DrsBrg, Graph::DrsBrgReplace] {
         let all = all_labels(g, &seed, n);
         let honest = kept_from(&all, (0..n as u32).collect());
         for c in challenges(&[5; 32], n, 64) {
@@ -174,7 +259,7 @@ fn honest_answers_verify() {
 fn space_saving_answers_verify_but_recompute() {
     let seed = [11u8; 32];
     let n = 1 << 12;
-    for g in [Graph::Drs, Graph::DrsBrg] {
+    for g in [Graph::Drs, Graph::DrsBrg, Graph::DrsBrgReplace] {
         let all = all_labels(g, &seed, n);
         let fan = fanout(g, &seed, n);
         for kept in [
