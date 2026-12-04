@@ -1,0 +1,16 @@
+# Standalone red-team crate. Empty [workspace] so it does NOT join the zk-research workspace.
+# Depends on the unmodified cvf-pebbling by path (read-only); does not modify it.
+[workspace]
+
+[package]
+name = "t3adv"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cvf-pebbling = { path = "../../../../packages/zk-research/crates/pebbling" }
+
+[profile.release]
+debug = false
+opt-level = 3

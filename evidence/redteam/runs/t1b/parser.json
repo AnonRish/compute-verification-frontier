@@ -1,0 +1,529 @@
+[
+ {
+  "case": "honest",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0209,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "crlf-one-per-line",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0092,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": true,
+   "claimed.txt:split": true,
+   "claimed.txt:lines": true
+  }
+ },
+ {
+  "case": "cr-only",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.009,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": true,
+   "claimed.txt:split": true,
+   "claimed.txt:lines": true
+  }
+ },
+ {
+  "case": "tabs",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0126,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "blank-lines",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0085,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": true
+  }
+ },
+ {
+  "case": "no-final-newline",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0092,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "leading-ws",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0084,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "bom",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.005,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "leading-zero",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0056,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "plus-sign",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.005,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "negative",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0058,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "trailing-junk",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0057,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "trailing-nul",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0055,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "vtab-sep",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0052,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": true
+  }
+ },
+ {
+  "case": "formfeed-sep",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0065,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": true
+  }
+ },
+ {
+  "case": "nbsp-sep",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0064,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "unicode-digits",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0054,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "fullwidth-digits",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0058,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "underscore",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0049,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "hex-literal",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0053,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "float",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0054,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "exp",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0063,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "value-2^16",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0086,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "value-2^16+y",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.008,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "value-p+y",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0066,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "req-2^16+x",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0092,
+  "python_reads_same_as_honest": {
+   "request.txt:split": false,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "req-p+x",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0127,
+  "python_reads_same_as_honest": {
+   "request.txt:split": false,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "huge-token-1e3",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.009,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "missing-last",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0091,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "duplicate-last",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0067,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "claim-two-tokens-per-line",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0172,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": true,
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "invalid-utf8",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0079,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt": "UnicodeDecodeError"
+  }
+ },
+ {
+  "case": "utf16le",
+  "exit": 2,
+  "verdict": "invalid",
+  "last": "INVALID: claimed output unreadable or not decimal codes",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0056,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": "ValueError",
+   "claimed.txt:lines": "ValueError"
+  }
+ },
+ {
+  "case": "empty-claim",
+  "exit": 1,
+  "verdict": "reject",
+  "last": "NO: claim out of range or lengths differ",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0076,
+  "python_reads_same_as_honest": {
+   "request.txt:split": true,
+   "request.txt:lines": "ValueError",
+   "claimed.txt:split": false,
+   "claimed.txt:lines": false
+  }
+ },
+ {
+  "case": "n=0 empty request/claim/proof",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.005
+ },
+ {
+  "case": "n=0 whitespace-only files",
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0049
+ }
+]

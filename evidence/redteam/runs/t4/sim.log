@@ -1,0 +1,18 @@
+# id T4-sim
+# start_utc 2026-12-04T07:36:32.898894+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-ae72cde9c5e22a539\\evidence\\redteam\\poc\\t4_closure_sim.py", "--out", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-ae72cde9c5e22a539\\evidence\\redteam\\runs\\t4-closure-sim.json"]
+cv=0.002 sd=8.9J thr_excess=22.0J evade(detect<=50%)=22.9J hidden_frac=0.027% int8_h100h/wk=0.1
+cv=0.005 sd=21.1J thr_excess=46.7J evade(detect<=50%)=47.3J hidden_frac=0.056% int8_h100h/wk=0.1
+cv=0.010 sd=45.5J thr_excess=114.1J evade(detect<=50%)=115.4J hidden_frac=0.137% int8_h100h/wk=0.3
+cv=0.020 sd=90.0J thr_excess=226.1J evade(detect<=50%)=227.8J hidden_frac=0.271% int8_h100h/wk=0.5
+cv=0.050 sd=215.4J thr_excess=504.2J evade(detect<=50%)=515.3J hidden_frac=0.613% int8_h100h/wk=1.2
+power-cap saturation:
+  covert=0.00x headroom -> flagged=0.0% meanS=-116.0J
+  covert=0.10x headroom -> flagged=100.0% meanS=567.1J
+  covert=0.25x headroom -> flagged=100.0% meanS=567.1J
+  covert=0.50x headroom -> flagged=100.0% meanS=567.1J
+  covert=1.00x headroom -> flagged=100.0% meanS=567.1J
+  covert=2.00x headroom -> flagged=100.0% meanS=567.1J
+
+# exit 0 outcome ok wall_s 1.172

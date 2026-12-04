@@ -1,0 +1,8 @@
+﻿================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      FAIL    R01 lean-zero-mult-malleability: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED (exit 0, 'YES'); a non-canonical proof of the same statement is accepted
+R02_pebbling_predictable_challenges.py  FAIL    R02 pebbling-predictable-challenges: FAIL (bypass present) -- clairvoyant keeps 100 labels of n=65536 (<= 100), answers 100/100, recomputes 0 labels: the fixed public challenge seed lets a prover precompute all answers with o(n) memory
+================================================================================
+2 regressions: 2 FAIL, 0 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)

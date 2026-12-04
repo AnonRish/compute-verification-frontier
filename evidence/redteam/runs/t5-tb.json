@@ -1,0 +1,129 @@
+{
+ "builds": [
+  {
+   "cmd": [
+    "gcc",
+    "-O0",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I.",
+    "test_tb_core.c",
+    "-o",
+    "tb_test_O0"
+   ],
+   "exit": 0,
+   "out": "",
+   "name": "test_O0"
+  },
+  {
+   "cmd": [
+    "gcc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I.",
+    "test_tb_core.c",
+    "-o",
+    "tb_test_O2"
+   ],
+   "exit": 0,
+   "out": "",
+   "name": "test_O2"
+  },
+  {
+   "cmd": [
+    "gcc",
+    "-O0",
+    "-Wall",
+    "-Wextra",
+    "-I.",
+    "t5_tb_fuzz.c",
+    "-o",
+    "tb_fuzz_O0"
+   ],
+   "exit": 0,
+   "out": "",
+   "name": "fuzz_O0"
+  },
+  {
+   "cmd": [
+    "gcc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-I.",
+    "t5_tb_fuzz.c",
+    "-o",
+    "tb_fuzz_O2"
+   ],
+   "exit": 0,
+   "out": "",
+   "name": "fuzz_O2"
+  },
+  {
+   "cmd": [
+    "gcc",
+    "-O1",
+    "-fsanitize=undefined,address",
+    "-fno-sanitize-recover=all",
+    "-I.",
+    "t5_tb_fuzz.c",
+    "-o",
+    "tb_fuzz_ubsan"
+   ],
+   "exit": 0,
+   "out": "",
+   "name": "fuzz_ubsan"
+  }
+ ],
+ "runs": [
+  {
+   "cmd": [
+    "./tb_test_O0"
+   ],
+   "exit": 0,
+   "out": "TB_CORE_TESTS passed=29 failed=0",
+   "name": "test_O0"
+  },
+  {
+   "cmd": [
+    "./tb_test_O2"
+   ],
+   "exit": 0,
+   "out": "TB_CORE_TESTS passed=29 failed=0",
+   "name": "test_O2"
+  },
+  {
+   "cmd": [
+    "./tb_fuzz_O0",
+    "500000",
+    "0x1234"
+   ],
+   "exit": 0,
+   "out": "TB_FUZZ trials=500000 violations I1=0 I2=0 I3=0 total=0",
+   "name": "fuzz_O0"
+  },
+  {
+   "cmd": [
+    "./tb_fuzz_O2",
+    "500000",
+    "0x1234"
+   ],
+   "exit": 0,
+   "out": "TB_FUZZ trials=500000 violations I1=0 I2=0 I3=0 total=0",
+   "name": "fuzz_O2"
+  },
+  {
+   "cmd": [
+    "./tb_fuzz_ubsan",
+    "200000",
+    "0xBEEF"
+   ],
+   "exit": 0,
+   "out": "TB_FUZZ trials=200000 violations I1=0 I2=0 I3=0 total=0",
+   "name": "fuzz_ubsan"
+  }
+ ]
+}

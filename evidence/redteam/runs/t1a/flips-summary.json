@@ -1,0 +1,97 @@
+{
+ "calls": 58352,
+ "wall_s": 242.9,
+ "jobs": 8,
+ "flips_jsonl_sha256": "f51e72fe2105f60e27ea4778b56465a77504055076249d8b5b3140c0ec565710",
+ "regions": {
+  "mult.bin": {
+   "bytes": 4088,
+   "calls": 32704,
+   "by_field_byte": {
+    "0": {
+     "reject": 4088
+    },
+    "1": {
+     "reject": 4088
+    },
+    "2": {
+     "reject": 4088
+    },
+    "3": {
+     "reject": 4088
+    },
+    "4": {
+     "reject": 4088
+    },
+    "5": {
+     "reject": 4088
+    },
+    "6": {
+     "reject": 4088
+    },
+    "7": {
+     "reject": 4088
+    }
+   },
+   "by_field": {
+    "mult": {
+     "reject": 16352
+    },
+    "row": {
+     "reject": 16352
+    }
+   },
+   "by_verdict": {
+    "reject": 32704
+   },
+   "by_reason": {
+    "reject|NO: rows not strictly increasing": 12928,
+    "reject|NO: lookup check failed": 19776
+   }
+  },
+  "meta.txt": {
+   "bytes": 134,
+   "calls": 1072,
+   "by_line": {
+    "1": {
+     "reject": 152
+    },
+    "2": {
+     "reject": 168
+    },
+    "3": {
+     "reject": 608
+    },
+    "4": {
+     "reject": 48
+    },
+    "5": {
+     "reject": 96
+    }
+   },
+   "by_verdict": {
+    "reject": 1072
+   },
+   "by_reason": {
+    "reject|NO: meta.txt is not in canonical form": 748,
+    "reject|NO: meta.txt is not text": 134,
+    "reject|NO: commitment is not the canonical table's, or not the proof's": 169,
+    "reject|NO: declared sizes do not match the claim or mult.bin": 21
+   }
+  },
+  "claimed.txt": {
+   "bytes": 3072,
+   "calls": 24576,
+   "by_verdict": {
+    "reject": 7956,
+    "invalid": 16620
+   },
+   "by_reason": {
+    "reject|NO: lookup check failed": 6839,
+    "invalid|INVALID: claimed output unreadable or not decimal codes": 16620,
+    "reject|NO: claim out of range or lengths differ": 1117
+   }
+  }
+ },
+ "non_reject": []
+}

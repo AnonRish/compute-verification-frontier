@@ -1,0 +1,2008 @@
+{
+ "calls": 8083,
+ "wall_s": 23.6,
+ "seed": 61862,
+ "field_modulus_p": 18446744069414584321,
+ "families_jsonl_sha256": "390a71b05135e6a3493ca3d857a8e3e6bdc9d13255072ea785b8d6b6bc7a751c",
+ "layout_note": "mult.bin entries are (u32 LE row, u32 LE multiplicity); m+p, m+2^32 and r+p do not fit in 4 bytes, so mod-p / mod-2^32 aliases of a field are not encodable",
+ "by_family": {
+  "drop-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "drop-part": {
+   "calls": 2,
+   "verdicts": {
+    "reject": 2
+   },
+   "reasons": {
+    "NO: proof part mult.bin missing": 1,
+    "NO: proof part meta.txt missing": 1
+   }
+  },
+  "duplicate-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 511
+   }
+  },
+  "empty-part": {
+   "calls": 2,
+   "verdicts": {
+    "reject": 2
+   },
+   "reasons": {
+    "NO: meta.txt is not in canonical form": 1,
+    "NO: declared sizes do not match the claim or mult.bin": 1
+   }
+  },
+  "extend-mult": {
+   "calls": 192,
+   "verdicts": {
+    "reject": 192
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 192
+   }
+  },
+  "insert-many-zero-mult": {
+   "calls": 5,
+   "verdicts": {
+    "accept": 5
+   },
+   "reasons": {
+    "YES": 5
+   }
+  },
+  "insert-zero-mult": {
+   "calls": 200,
+   "verdicts": {
+    "accept": 200
+   },
+   "reasons": {
+    "YES": 200
+   }
+  },
+  "meta-variant": {
+   "calls": 17,
+   "verdicts": {
+    "reject": 17
+   },
+   "reasons": {
+    "NO: meta.txt is not in canonical form": 15,
+    "NO: commitment is not the canonical table's, or not the proof's": 1,
+    "NO: meta.txt is not text": 1
+   }
+  },
+  "move-mass-to-neighbour": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: lookup check failed": 510
+   }
+  },
+  "mult+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "row+2^16": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "row+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "split-mult-same-row": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 1
+   }
+  },
+  "swap-adjacent": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510
+   }
+  },
+  "truncate-mult": {
+   "calls": 4088,
+   "verdicts": {
+    "reject": 4088
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 4088
+   }
+  },
+  "zero-mult-row-2^16": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: lookup check failed": 1
+   }
+  }
+ },
+ "accepted": [
+  {
+   "family": "insert-many-zero-mult",
+   "k": 16,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0134
+  },
+  {
+   "family": "insert-many-zero-mult",
+   "k": 2,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0123
+  },
+  {
+   "family": "insert-many-zero-mult",
+   "k": 256,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0138
+  },
+  {
+   "family": "insert-many-zero-mult",
+   "k": 4096,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0219
+  },
+  {
+   "family": "insert-many-zero-mult",
+   "k": 65025,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.1626
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 11318,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0132
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 11433,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0151
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 11488,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0129
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 12015,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0143
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1234,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0258
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 12398,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0159
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 12890,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0129
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 13100,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0106
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 135,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.034
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 13945,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0107
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 14880,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0091
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 149,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0313
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 15095,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1560,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0226
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 15697,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 15860,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16067,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0101
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16076,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0115
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16411,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0096
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16488,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0144
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16573,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16608,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0127
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 16667,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0132
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 17055,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0107
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 17201,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0188
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 17232,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0127
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1744,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0283
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 17443,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0113
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 17484,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1817,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0223
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1846,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0227
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 18525,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0145
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 18742,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0095
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1892,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0196
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1914,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0248
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 19464,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0138
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 1966,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0215
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 19675,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0125
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 20288,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.013
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 20400,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0125
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 20630,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0134
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 20638,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.011
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 21110,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0114
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 21399,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0179
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 21481,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0112
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 2199,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0245
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 22387,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0121
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 22510,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.011
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 22566,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0146
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 23379,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0122
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 23588,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 23899,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0116
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 24221,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0119
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 24257,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0119
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 24905,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0139
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 25025,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0141
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 25252,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0095
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 25455,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0127
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 25550,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0137
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 25742,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.01
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 26276,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0116
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 26304,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0152
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 2711,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0206
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 27529,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0161
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 27892,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0132
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28045,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0126
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28123,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28154,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0136
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28299,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0126
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28786,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0126
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 28974,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0098
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 29250,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0115
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 29509,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.013
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 29686,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0124
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 29827,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0094
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 29845,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0106
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 30014,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 30431,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0127
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 3052,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0206
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 30668,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0099
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 30681,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 31053,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0105
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 31193,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0097
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 31611,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0107
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 31932,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0123
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 32584,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0118
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 32682,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 32731,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0145
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 32771,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0114
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 33622,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0116
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 33661,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0113
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 33683,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0107
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 33701,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0106
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 34417,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 34479,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0099
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 34553,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0106
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 35110,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0093
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 35358,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0121
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 36261,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0098
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 36461,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0133
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 36710,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0116
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 36841,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38015,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0107
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38294,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0118
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38490,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.01
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38844,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0118
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38872,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0118
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 38912,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0154
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39040,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0113
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39427,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0123
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39617,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0101
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39663,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0137
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39695,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0109
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 39904,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0103
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 40418,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0124
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 40457,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 40694,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.011
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 40872,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0137
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 40881,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 41383,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 42084,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.01
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 42145,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0122
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 42173,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0112
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 42186,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0103
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 43300,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0093
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 43479,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0105
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 44439,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0129
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 44637,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0108
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 44910,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0111
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 45174,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0129
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 45384,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.013
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 45394,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0111
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 46131,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0104
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 4647,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0156
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 46790,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0124
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 47439,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0103
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 48286,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0112
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 49138,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.013
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 49582,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0122
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 49699,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.011
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 50043,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0105
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 50924,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.011
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 51506,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0108
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 5159,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0147
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 52042,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0123
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 52141,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0106
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 52149,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0125
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 53107,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0126
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 53141,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0143
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 5352,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0183
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 53566,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0115
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 53728,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0101
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 54613,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0103
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 55071,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 55213,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0133
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 55613,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0119
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 55772,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 56139,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0108
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 56177,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0128
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 56186,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0137
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 56638,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0124
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 56925,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0124
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 57407,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0121
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 57692,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0119
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 57699,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0125
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 57808,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0121
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 58083,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0122
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 58134,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0109
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 58938,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0144
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 59546,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0149
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 60222,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.015
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 61228,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0112
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 61281,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0108
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 61422,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0109
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 61566,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0158
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 62215,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0121
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63012,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.012
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63153,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0115
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63323,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0165
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63461,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0158
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63552,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0117
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63737,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0178
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 6379,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0151
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 63863,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0118
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 65084,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0123
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 65429,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0127
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 6614,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0165
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 6704,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0182
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 6724,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.017
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7193,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0143
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 721,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.023
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7438,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0198
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7584,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0183
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7798,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0148
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7810,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0153
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 7896,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0164
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 8011,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0141
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 804,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0225
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 8995,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0134
+  },
+  {
+   "family": "insert-zero-mult",
+   "row": 9644,
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "wall_s": 0.0129
+  }
+ ],
+ "neither": []
+}

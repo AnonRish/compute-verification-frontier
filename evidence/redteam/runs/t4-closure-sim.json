@@ -1,0 +1,178 @@
+{
+ "tag": "[SIMULATED_ONLY] CPU simulation of closure.residual on synthetic H100-spec traces; no GPU",
+ "model": {
+  "L": 120,
+  "alpha": 0.01,
+  "p_max_w": 700.0,
+  "idle_w": 100.0,
+  "block_capacity_energy_j": 84000.0,
+  "e_dyn_bf16_j_per_flop": 6.066734074823054e-13,
+  "e_int8_j_per_op": 3.031834259727135e-13,
+  "ref_blocks": 360,
+  "audit_blocks": 720
+ },
+ "cases": [
+  {
+   "cv": 0.002,
+   "threshold_method": "conformal",
+   "null_sd_j": 8.905350087512078,
+   "threshold_excess_j": 21.985007198055175,
+   "n_eff": 274.9578640580092,
+   "rho": 0.13393351079784635,
+   "evade_energy_j_detect<=alpha": 1.9098982640376305,
+   "evade_energy_j_detect<=50pct": 22.918779168451568,
+   "min_detectable_energy_j (95pct)": 36.019739222130376,
+   "covert_bf16_floor @ detect<=50pct": {
+    "covert_flops_per_block": 37777787662664.336,
+    "hidden_fraction_of_capacity": 0.00027284260914823297,
+    "covert_flops_per_week": 1.9040004981982826e+17,
+    "covert_h100_hours_per_week": 0.05347715139305366
+   },
+   "covert_int8_floor @ detect<=50pct": {
+    "covert_flops_per_block": 75593773290609.42,
+    "hidden_fraction_of_capacity": 0.00027284260914823297,
+    "covert_flops_per_week": 3.809926173846715e+17,
+    "covert_h100_hours_per_week": 0.05347715139305366
+   }
+  },
+  {
+   "cv": 0.005,
+   "threshold_method": "conformal",
+   "null_sd_j": 21.10551795625714,
+   "threshold_excess_j": 46.65755608866615,
+   "n_eff": 360.0,
+   "rho": 0.0,
+   "evade_energy_j_detect<=alpha": 0.9596474265980666,
+   "evade_energy_j_detect<=50pct": 47.34260637883795,
+   "min_detectable_energy_j (95pct)": 82.3721723009623,
+   "covert_bf16_floor @ detect<=50pct": {
+    "covert_flops_per_block": 78036396181117.89,
+    "hidden_fraction_of_capacity": 0.0005636024568909279,
+    "covert_flops_per_week": 3.933034367528342e+17,
+    "covert_h100_hours_per_week": 0.11046608155062189
+   },
+   "covert_int8_floor @ detect<=50pct": {
+    "covert_flops_per_block": 156151696706200.5,
+    "hidden_fraction_of_capacity": 0.0005636024568909279,
+    "covert_flops_per_week": 7.870045513992506e+17,
+    "covert_h100_hours_per_week": 0.11046608155062188
+   }
+  },
+  {
+   "cv": 0.01,
+   "threshold_method": "conformal",
+   "null_sd_j": 45.530051008969394,
+   "threshold_excess_j": 114.09319919946172,
+   "n_eff": 350.68730263199996,
+   "rho": 0.013103790279509446,
+   "evade_energy_j_detect<=alpha": 6.184518181665031,
+   "evade_energy_j_detect<=50pct": 115.44433939108058,
+   "min_detectable_energy_j (95pct)": 184.0110553411163,
+   "covert_bf16_floor @ detect<=50pct": {
+    "covert_flops_per_block": 190290752762964.47,
+    "hidden_fraction_of_capacity": 0.0013743373737033402,
+    "covert_flops_per_week": 9.590653939253409e+17,
+    "covert_h100_hours_per_week": 0.2693701252458547
+   },
+   "covert_int8_floor @ detect<=50pct": {
+    "covert_flops_per_block": 380773912758247.44,
+    "hidden_fraction_of_capacity": 0.0013743373737033402,
+    "covert_flops_per_week": 1.919100520301567e+18,
+    "covert_h100_hours_per_week": 0.2693701252458547
+   }
+  },
+  {
+   "cv": 0.02,
+   "threshold_method": "conformal",
+   "null_sd_j": 89.99592369660915,
+   "threshold_excess_j": 226.0998944497239,
+   "n_eff": 360.0,
+   "rho": 0.0,
+   "evade_energy_j_detect<=alpha": 6.77914213257713,
+   "evade_energy_j_detect<=50pct": 227.77917565459154,
+   "min_detectable_energy_j (95pct)": 360.64602202215826,
+   "covert_bf16_floor @ detect<=50pct": {
+    "covert_flops_per_block": 375456007870651.7,
+    "hidden_fraction_of_capacity": 0.0027116568530308515,
+    "covert_flops_per_week": 1.8922982796680845e+18,
+    "covert_h100_hours_per_week": 0.5314847431940469
+   },
+   "covert_int8_floor @ detect<=50pct": {
+    "covert_flops_per_block": 751291647700727.8,
+    "hidden_fraction_of_capacity": 0.0027116568530308515,
+    "covert_flops_per_week": 3.786509904411668e+18,
+    "covert_h100_hours_per_week": 0.5314847431940469
+   }
+  },
+  {
+   "cv": 0.05,
+   "threshold_method": "conformal",
+   "null_sd_j": 215.35646450085883,
+   "threshold_excess_j": 504.23572155414104,
+   "n_eff": 304.93167030320177,
+   "rho": 0.08281802801134083,
+   "evade_energy_j_detect<=alpha": 3.240949340865045,
+   "evade_energy_j_detect<=50pct": 515.3109451975422,
+   "min_detectable_energy_j (95pct)": 853.7902840535644,
+   "covert_bf16_floor @ detect<=50pct": {
+    "covert_flops_per_block": 849404208000615.4,
+    "hidden_fraction_of_capacity": 0.00613465410949455,
+    "covert_flops_per_week": 4.2809972083231017e+18,
+    "covert_h100_hours_per_week": 1.202392205460932
+   },
+   "covert_int8_floor @ detect<=50pct": {
+    "covert_flops_per_block": 1699667267576560.0,
+    "hidden_fraction_of_capacity": 0.00613465410949455,
+    "covert_flops_per_week": 8.566323028585862e+18,
+    "covert_h100_hours_per_week": 1.2023922054609317
+   }
+  }
+ ],
+ "power_cap_saturation": {
+  "note": "verified load pinned at the cap; observed energy clamped at p_max. Beyond the point where honest+covert reaches the cap, extra covert FLOPs leave the block residual and the flagged fraction unchanged: this energy-only auditor cannot see them. The time / floor-time channel that PREREGISTRATION H1.4 relies on near the cap is NOT in residual.py.",
+  "rows": [
+   {
+    "covert_frac_of_headroom": 0.0,
+    "covert_flops_per_block": 0.0,
+    "mean_block_residual_j": -115.97036944497358,
+    "flagged_fraction": 0.0,
+    "mean_hidden_ub_j": 11.61716498916101
+   },
+   {
+    "covert_frac_of_headroom": 0.1,
+    "covert_flops_per_block": 1.1868e+16,
+    "mean_block_residual_j": 567.0812534848839,
+    "flagged_fraction": 1.0,
+    "mean_hidden_ub_j": 677.1689892036622
+   },
+   {
+    "covert_frac_of_headroom": 0.25,
+    "covert_flops_per_block": 2.967e+16,
+    "mean_block_residual_j": 567.0812534848839,
+    "flagged_fraction": 1.0,
+    "mean_hidden_ub_j": 677.1689892036622
+   },
+   {
+    "covert_frac_of_headroom": 0.5,
+    "covert_flops_per_block": 5.934e+16,
+    "mean_block_residual_j": 567.0812534848839,
+    "flagged_fraction": 1.0,
+    "mean_hidden_ub_j": 677.1689892036622
+   },
+   {
+    "covert_frac_of_headroom": 1.0,
+    "covert_flops_per_block": 1.1868e+17,
+    "mean_block_residual_j": 567.0812534848839,
+    "flagged_fraction": 1.0,
+    "mean_hidden_ub_j": 677.1689892036622
+   },
+   {
+    "covert_frac_of_headroom": 2.0,
+    "covert_flops_per_block": 2.3736e+17,
+    "mean_block_residual_j": 567.0812534848839,
+    "flagged_fraction": 1.0,
+    "mean_hidden_ub_j": 677.1689892036622
+   }
+  ]
+ }
+}

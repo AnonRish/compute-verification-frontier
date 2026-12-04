@@ -1,0 +1,122 @@
+{
+ "tag": "[SIMULATED_ONLY] CPU float model; no GPU",
+ "transcription_matches_binary_dump_table": true,
+ "table_sha_note": "lean hswish == binary dump-table over all 65536 codes",
+ "vs_true_silu": {
+  "bf16": {
+   "target": "silu_bf16",
+   "max_abs_err_value": 0.25,
+   "mean_abs_err_value": 0.0444567604348318,
+   "max_abs_err_at": {
+    "code": 49216,
+    "x": 64.25,
+    "accepted_out_value": 64.25,
+    "true_value": 64.0,
+    "accepted_out_code": 49216
+   },
+   "max_rel_err": 1.0,
+   "max_ulp_err_q88": 64.0,
+   "max_ulp_err_at": {
+    "code": 49216,
+    "x": 64.25,
+    "accepted_out_value": 64.25,
+    "true_value": 64.0
+   },
+   "frac_codes_off_by_ge_1_ulp": 0.5195159912109375,
+   "frac_codes_off_by_ge_8_ulp": 0.38519287109375
+  },
+  "fp16": {
+   "target": "silu_fp16",
+   "max_abs_err_value": 0.142578125,
+   "mean_abs_err_value": 0.008121815153572243,
+   "max_abs_err_at": {
+    "code": 33536,
+    "x": 3.0,
+    "accepted_out_value": 3.0,
+    "true_value": 2.857421875,
+    "accepted_out_code": 33536
+   },
+   "max_rel_err": 1.0039138943248533,
+   "max_ulp_err_q88": 36.5,
+   "max_ulp_err_at": {
+    "code": 33536,
+    "x": 3.0,
+    "accepted_out_value": 3.0,
+    "true_value": 2.857421875
+   },
+   "frac_codes_off_by_ge_1_ulp": 0.465789794921875,
+   "frac_codes_off_by_ge_8_ulp": 0.0489654541015625
+  },
+  "float64": {
+   "target": "silu_float64",
+   "max_abs_err_value": 0.14227761953270035,
+   "mean_abs_err_value": 0.0029451347254465746,
+   "max_abs_err_at": {
+    "code": 32000,
+    "x": -3.0,
+    "accepted_out_value": 0.0,
+    "true_value": -0.14227761953270035,
+    "accepted_out_code": 32768
+   },
+   "max_rel_err": 1.0039138893383475,
+   "max_ulp_err_q88": 36.42307060037129,
+   "max_ulp_err_at": {
+    "code": 32000,
+    "x": -3.0,
+    "accepted_out_value": 0.0,
+    "true_value": -0.14227761953270035
+   },
+   "frac_codes_off_by_ge_1_ulp": 0.05780029296875,
+   "frac_codes_off_by_ge_8_ulp": 0.03302001953125
+  }
+ },
+ "landmarks": {
+  "x=-3 (code 32768-768)": {
+   "code": 32000,
+   "x": -3.0,
+   "accepted_out_code": 32768,
+   "accepted_out_value": 0.0,
+   "silu_true": -0.14227761953270035
+  },
+  "x=+3 (code 32768+768)": {
+   "code": 33536,
+   "x": 3.0,
+   "accepted_out_code": 33536,
+   "accepted_out_value": 3.0,
+   "silu_true": 2.8577223804672998
+  },
+  "x=-128 (code 0)": {
+   "code": 0,
+   "x": -128.0,
+   "accepted_out_code": 32768,
+   "accepted_out_value": 0.0,
+   "silu_true": -3.292427996982291e-54
+  },
+  "x=+127.996 (code 65535)": {
+   "code": 65535,
+   "x": 127.99609375,
+   "accepted_out_code": 65535,
+   "accepted_out_value": 127.99609375,
+   "silu_true": 127.99609375
+  },
+  "x=0 (code 32768)": {
+   "code": 32768,
+   "x": 0.0,
+   "accepted_out_code": 32768,
+   "accepted_out_value": 0.0,
+   "silu_true": 0.0
+  },
+  "code 0x8000=32768": {
+   "code": 32768,
+   "x": 0.0,
+   "accepted_out_code": 32768,
+   "accepted_out_value": 0.0,
+   "silu_true": 0.0
+  }
+ },
+ "two_complement_vs_offset_binary": {
+  "codes_that_disagree": 65536,
+  "max_abs_value_gap": 128.0,
+  "note": "the verifier reads every code as offset-binary (u-32768)/256; a consumer that reads the same output bytes as signed int16/256 sees a value up to this far off (e.g. output code 0x8000 -> offset-binary 0.0 vs two's-complement -128.0)"
+ }
+}

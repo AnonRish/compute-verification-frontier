@@ -1,0 +1,46 @@
+{
+ "note": "PARTIAL: campaign hit the 3000s runlog wrapper timeout; cp-summary.json was not written by the driver. Computed post-hoc from the 4753 incrementally-written cp.jsonl records (regions A/B/C complete; D=stratified partial).",
+ "honest_record": {
+  "honest": {
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "wall_s": 2.094
+  },
+  "exe_sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b",
+  "proof_bytes": 4145300,
+  "field_count": 1575
+ },
+ "calls": 4753,
+ "by_region": {
+  "element": {
+   "reject": 428
+  },
+  "leading": {
+   "reject": 4096
+  },
+  "tail-flip": {
+   "reject": 229
+  }
+ },
+ "reasons_by_region": {
+  "element": {
+   "NO: proof-refused": 220,
+   "NO: chain-refused": 208
+  },
+  "leading": {
+   "NO: cp-proof-head": 64,
+   "NO: cp-entry-missing": 32,
+   "NO: proof-refused": 4000
+  },
+  "tail-flip": {
+   "NO: proof-refused": 229
+  }
+ },
+ "accepts": [],
+ "neither_or_timeout": [],
+ "n_accepts": 0,
+ "n_neither_or_timeout": 0,
+ "cp_jsonl_sha256": "3fdac0c4f9525661fe547243353bb09c04f8c1d7c5b78110582672ae8c50f8f4",
+ "cp_jsonl_bytes": 618936
+}

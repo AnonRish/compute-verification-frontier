@@ -1,0 +1,42 @@
+# id T1b-parser
+# start_utc 2026-12-04T07:25:24.486242+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc", "cd /var/tmp/cvf-redteam && env PYTHONDONTWRITEBYTECODE=1 python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/t1_lean_mutate.py parser --exe /var/tmp/cvf-redteam/bin/cvf-lookup --case /var/tmp/cvf-redteam/lean/case512 --out /var/tmp/cvf-redteam/lean/out; cp /var/tmp/cvf-redteam/lean/out/parser.json /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/runs/t1b/parser.json"]
+honest                           accept   YES
+crlf-one-per-line                accept   YES
+cr-only                          accept   YES
+tabs                             accept   YES
+blank-lines                      accept   YES
+no-final-newline                 accept   YES
+leading-ws                       accept   YES
+bom                              invalid  INVALID: claimed output unreadable or not decimal codes
+leading-zero                     invalid  INVALID: claimed output unreadable or not decimal codes
+plus-sign                        invalid  INVALID: claimed output unreadable or not decimal codes
+negative                         invalid  INVALID: claimed output unreadable or not decimal codes
+trailing-junk                    invalid  INVALID: claimed output unreadable or not decimal codes
+trailing-nul                     invalid  INVALID: claimed output unreadable or not decimal codes
+vtab-sep                         invalid  INVALID: claimed output unreadable or not decimal codes
+formfeed-sep                     invalid  INVALID: claimed output unreadable or not decimal codes
+nbsp-sep                         invalid  INVALID: claimed output unreadable or not decimal codes
+unicode-digits                   invalid  INVALID: claimed output unreadable or not decimal codes
+fullwidth-digits                 invalid  INVALID: claimed output unreadable or not decimal codes
+underscore                       invalid  INVALID: claimed output unreadable or not decimal codes
+hex-literal                      invalid  INVALID: claimed output unreadable or not decimal codes
+float                            invalid  INVALID: claimed output unreadable or not decimal codes
+exp                              invalid  INVALID: claimed output unreadable or not decimal codes
+value-2^16                       reject   NO: claim out of range or lengths differ
+value-2^16+y                     reject   NO: claim out of range or lengths differ
+value-p+y                        reject   NO: claim out of range or lengths differ
+req-2^16+x                       reject   NO: claim out of range or lengths differ
+req-p+x                          reject   NO: claim out of range or lengths differ
+huge-token-1e3                   reject   NO: claim out of range or lengths differ
+missing-last                     reject   NO: claim out of range or lengths differ
+duplicate-last                   reject   NO: claim out of range or lengths differ
+claim-two-tokens-per-line        accept   YES
+invalid-utf8                     invalid  INVALID: claimed output unreadable or not decimal codes
+utf16le                          invalid  INVALID: claimed output unreadable or not decimal codes
+empty-claim                      reject   NO: claim out of range or lengths differ
+n=0 empty request/claim/proof    accept   YES
+n=0 whitespace-only files        accept   YES
+
+# exit 0 outcome ok wall_s 1.454

@@ -1,0 +1,25 @@
+# id T1a-flips
+# start_utc 2026-12-04T07:16:55.141081+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc", "cd /var/tmp/cvf-redteam && env PYTHONDONTWRITEBYTECODE=1 python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/t1_lean_mutate.py flips --exe /var/tmp/cvf-redteam/bin/cvf-lookup --case /var/tmp/cvf-redteam/lean/case512 --out /var/tmp/cvf-redteam/lean/out --jobs 8"]
+{
+ "calls": 58352,
+ "wall_s": 242.9,
+ "jobs": 8,
+ "flips_jsonl_sha256": "f51e72fe2105f60e27ea4778b56465a77504055076249d8b5b3140c0ec565710",
+ "non_reject": [],
+ "by_region": {
+  "mult.bin": {
+   "reject": 32704
+  },
+  "meta.txt": {
+   "reject": 1072
+  },
+  "claimed.txt": {
+   "reject": 7956,
+   "invalid": 16620
+  }
+ }
+}
+
+# exit 0 outcome ok wall_s 245.492
