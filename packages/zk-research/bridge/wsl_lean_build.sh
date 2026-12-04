@@ -3,7 +3,8 @@
 # commit under test, with a private elan in /var/tmp/cvf-elan (nothing in the user's home).
 #   bash wsl_lean_build.sh ZK_TAR OUT_DIR
 # ZK_TAR: git archive --format=tar -o zk.tar HEAD packages/zk-research   (made on the Windows side)
-# Prints the toolchain, the lake build output and the SHA-256 of the built cvf-lookup.
+# Prints the toolchain, the whole lake build output (so a `declaration uses 'sorry'` warning would
+# show) and the SHA-256 of the built cvf-lookup.
 set -euo pipefail
 tar_in=$1
 out=$2
@@ -23,8 +24,12 @@ echo "toolchain file: $(cat lean-toolchain)"
 elan --version
 lake --version
 start=$(date +%s)
-lake build 2>&1 | tail -5
-echo "lake build exit: ${PIPESTATUS[0]}  wall_s: $(( $(date +%s) - start ))"
+set +e
+lake build 2>&1
+rc=$?
+set -e
+echo "lake build exit: $rc  wall_s: $(( $(date +%s) - start ))"
+[ "$rc" -eq 0 ] || exit "$rc"
 lean --version
 sha256sum .lake/build/bin/cvf-lookup | cut -c1-64
 file .lake/build/bin/cvf-lookup 2>/dev/null || true
