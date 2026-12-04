@@ -1,0 +1,38 @@
+{
+ "cp_ref": {
+  "cmd": "g++ -std=c++17 -O2 -fno-ipa-modref -pthread -Wall -Wextra -DDIGEST_WORDS=8 -DBLK_FIELD=2 -DBLK_HASH=1 -I . -I ../../blocks -I ../../prover /var/tmp/cvf-bridge/tools/cp_ref.cpp -o /var/tmp/cvf-bridge/tools/cp_ref",
+  "exit": 0,
+  "wall_s": 3.5605,
+  "cpu_user_s": 2.8096,
+  "cpu_sys_s": 0.3962,
+  "children_maxrss_kib_so_far": 225960,
+  "last_lines": [
+   ""
+  ],
+  "stderr_last": [
+   "./vf_accounting_record.h:88:13: warning: \u2018bool acctReadH(const std::string&, blk::Accounting&)\u2019 defined but not used [-Wunused-function]",
+   "   88 | static bool acctReadH(const std::string &out, blk::Accounting &a) {",
+   "      |             ^~~~~~~~~"
+  ],
+  "sha256": "cd8613616b24cefd65ca5acab6307a56c51382dcde64f78d6026e965e700e4e5",
+  "source_sha256": "56ddd9786713ea57216b15014f9f7c2d37dca04fb9ffb71c8e9d4a4becd65b4a"
+ },
+ "opentrace": {
+  "cmd": "gcc -O2 -Wall -Wextra -o /var/tmp/cvf-bridge/tools/opentrace /var/tmp/cvf-bridge/tools/opentrace.c",
+  "exit": 0,
+  "wall_s": 0.5138,
+  "cpu_user_s": 0.1611,
+  "cpu_sys_s": 0.0636,
+  "children_maxrss_kib_so_far": 225960,
+  "last_lines": [
+   ""
+  ],
+  "stderr_last": [
+   "      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "   70 |                                    __va_arg_pack ());",
+   "      |                                    ~~~~~~~~~~~~~~~~~"
+  ],
+  "sha256": "6f6a20b17376b326e51ad7cbed72104e842518824b204ba623ff01545aad9670",
+  "source_sha256": "4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a"
+ }
+}

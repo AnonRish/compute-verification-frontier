@@ -1,0 +1,20 @@
+{
+ "stored_y": 199,
+ "candidates": 512,
+ "jobs": 8,
+ "wall_s": 458.3,
+ "accepted": [
+  199
+ ],
+ "rejected_count": 511,
+ "neither": [],
+ "exit_codes": {
+  "1": 511,
+  "0": 1
+ },
+ "last_line_of_rejections": {
+  "NO: reply-differs": 511
+ },
+ "correct_verdicts": 512,
+ "pass": true
+}

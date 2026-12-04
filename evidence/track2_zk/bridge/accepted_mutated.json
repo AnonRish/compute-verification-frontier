@@ -1,0 +1,482 @@
+{
+ "accepted_mutated": 34,
+ "explained_by_a_root_alpha": 34,
+ "rows": [
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": false,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": false
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    9223372034707292160,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    2,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    15187125182612108530,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    10251589665156173223,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    1,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    1072770919062777690,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    1617665720700598294,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    15377035412231288822,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    7,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    15,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    12305607986698372293,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    947884582619902545,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    17385724211768024938,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    9586258352137662405,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    4166290182575909943,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    41,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    4294967297,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:row_changed",
+   "alpha": [
+    18,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    19,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    4184084854537647871,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    6583052688531877724,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:move_mult",
+   "alpha": [
+    11732259007912153473,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": true,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": true,
+   "P0_zero": true
+  },
+  {
+   "category": "tie:key_outside",
+   "alpha": [
+    0,
+    0,
+    0
+   ],
+   "alpha_in_base_field": true,
+   "alpha_is_padding_key": false,
+   "alpha_is_key": true,
+   "Z_zero": true,
+   "a_zero": false,
+   "P0_zero": true
+  }
+ ]
+}

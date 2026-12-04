@@ -1,0 +1,52 @@
+{
+ "commit": "93f2e27",
+ "checks": [
+  {
+   "check": "lake clean",
+   "exit": 0,
+   "wall_s": 5.5,
+   "log": "final/lake-clean.log"
+  },
+  {
+   "check": "lake build",
+   "exit": 0,
+   "wall_s": 52.3,
+   "log": "final/lake-build.log"
+  },
+  {
+   "check": "cvf-lookup.exe sha256",
+   "value": "ffd4c4921735aa962920532374053526f05d5bbb0d1db58fb50753b5b22835d0"
+  },
+  {
+   "check": "axiom audit",
+   "exit": 0,
+   "wall_s": 1.3,
+   "log": "final/print-axioms.txt"
+  },
+  {
+   "check": "sorry-scan",
+   "exit": 0,
+   "hits": 0,
+   "files": 13,
+   "log": "final/sorry-scan.txt"
+  },
+  {
+   "check": "cargo test",
+   "exit": 0,
+   "wall_s": 10.4,
+   "log": "pebbling/cargo-test.log"
+  },
+  {
+   "check": "pytest contracts",
+   "exit": 0,
+   "wall_s": 3.0,
+   "log": "final/pytest-contracts.log"
+  },
+  {
+   "check": "verify_oracle",
+   "exit": 0,
+   "wall_s": 4.7,
+   "log": "final/verify-oracle.log"
+  }
+ ]
+}

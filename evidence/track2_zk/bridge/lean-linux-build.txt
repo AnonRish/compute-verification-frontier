@@ -1,0 +1,49 @@
+# command: bash packages/zk-research/bridge/wsl_lean_build.sh zk-final.tar /var/tmp/cvf-lean-head
+# zk-final.tar: git -c core.autocrlf=false -c core.eol=lf archive --format=tar 93f2e27 packages/zk-research
+# zk-final.tar sha256: 21945d5dfbb228669a3cf3b07af35bd5e68c4c1fa29585bc5d9a1d2c9a6115d1
+# started: 2026-12-04T02:58:47Z
+toolchain file: leanprover/lean4:v4.36.0
+elan 4.5.0 (36ddaff58 2026-11-30)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+✔ [2/39] Built ZkResearch.NatMod (2.1s)
+✔ [4/39] Built ZkResearch.Basic (2.2s)
+✔ [6/39] Built ZkResearch.Basic:c.o (101ms)
+✔ [7/39] Built ZkResearch.NatMod:c.o (218ms)
+✔ [8/39] Built ZkResearch.Poly (639ms)
+✔ [10/39] Built ZkResearch.Lucas (732ms)
+✔ [12/39] Built ZkResearch.Poly:c.o (104ms)
+✔ [13/39] Built ZkResearch.Lucas:c.o (68ms)
+✔ [14/39] Built ZkResearch.Lookup (407ms)
+✔ [16/39] Built ZkResearch.Lookup:c.o (165ms)
+✔ [17/39] Built ZkResearch.Goldilocks (572ms)
+✔ [19/39] Built ZkResearch.CpTie (538ms)
+✔ [21/39] Built ZkResearch.Goldilocks:c.o (60ms)
+✔ [22/39] Built ZkResearch.CpTie:c.o (207ms)
+✔ [23/39] Built ZkResearch.HSwish (485ms)
+✔ [25/39] Built ZkResearch.HSwish:c.o (184ms)
+✔ [26/39] Built ZkResearch.Ext3 (1.4s)
+✔ [28/39] Built ZkResearch.Verifier (232ms)
+✔ [30/39] Built ZkResearch.Ext3:c.o (236ms)
+✔ [31/39] Built ZkResearch.Verifier:c.o (57ms)
+✔ [32/39] Built ZkResearch (189ms)
+✔ [35/39] Built ZkResearch:c.o (65ms)
+✔ [36/39] Built Main (575ms)
+✔ [38/39] Built Main:c.o (782ms)
+✔ [39/39] Built «cvf-lookup»:exe (540ms)
+Build completed successfully (39 jobs).
+lake build exit: 0  wall_s: 8
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fd48303a76b53a53bf38fde777783f40f9725ada18ecdd0105857119010c130d
+.lake/build/bin/cvf-lookup: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+	linux-vdso.so.1 (0x0000782df6746000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000782df5e00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000782df6748000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x0000782df6734000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x0000782df672f000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x0000782df672a000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x0000782df6604000)
+# time: wall_s 8.378 user_s 12.807 sys_s 3.056
+# script exit: 0
+# cvf-lookup used by the trace (built from e9ee6e8 in /var/tmp/cvf-lean):
+fd48303a76b53a53bf38fde777783f40f9725ada18ecdd0105857119010c130d
+# lines above with a sorry warning or the word admit: 0

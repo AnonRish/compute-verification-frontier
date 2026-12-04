@@ -1,0 +1,32 @@
+# command: lake build
+# cwd: <worktree>/packages/zk-research
+# stdin: empty
+# commit: 93f2e27; uncommitted changes under packages/ and .claude/: none
+# started: 2026-12-03T22:00:03-05:00
+# exit: 0   wall_s: 52.3
+✔ [2/39] Built ZkResearch.NatMod (40s)
+✔ [4/39] Built ZkResearch.Basic (40s)
+✔ [6/39] Built ZkResearch.Poly (1.2s)
+✔ [8/39] Built ZkResearch.Lucas (1.2s)
+✔ [10/39] Built ZkResearch.Basic:c.o (2.1s)
+✔ [11/39] Built ZkResearch.NatMod:c.o (2.2s)
+✔ [12/39] Built ZkResearch.Lucas:c.o (868ms)
+✔ [13/39] Built ZkResearch.Poly:c.o (1.2s)
+✔ [14/39] Built ZkResearch.Lookup (1.2s)
+✔ [16/39] Built ZkResearch.CpTie (1.4s)
+✔ [18/39] Built ZkResearch.Lookup:c.o (1.4s)
+✔ [19/39] Built ZkResearch.Goldilocks (1.4s)
+✔ [21/39] Built ZkResearch.CpTie:c.o (345ms)
+✔ [22/39] Built ZkResearch.HSwish (2.2s)
+✔ [24/39] Built ZkResearch.Goldilocks:c.o (2.2s)
+✔ [25/39] Built ZkResearch.Ext3 (2.3s)
+✔ [27/39] Built ZkResearch.HSwish:c.o (312ms)
+✔ [28/39] Built ZkResearch.Ext3:c.o (808ms)
+✔ [29/39] Built ZkResearch.Verifier (860ms)
+✔ [31/39] Built ZkResearch.Verifier:c.o (823ms)
+✔ [32/39] Built ZkResearch (885ms)
+✔ [35/39] Built Main (1.4s)
+✔ [37/39] Built ZkResearch:c.o (1.3s)
+✔ [38/39] Built Main:c.o (1.1s)
+✔ [39/39] Built «cvf-lookup»:exe (1.3s)
+Build completed successfully (39 jobs).

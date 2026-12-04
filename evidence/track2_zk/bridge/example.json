@@ -1,0 +1,206 @@
+{
+ "honest": [
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 0,
+   "wall_s": 1.5204,
+   "cpu_user_s": 2.27,
+   "cpu_sys_s": 0.2263,
+   "children_maxrss_kib_so_far": 157636,
+   "last_lines": [
+    "proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits",
+    "result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+    "YES"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "verdict": "YES"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 0,
+   "wall_s": 1.3496,
+   "cpu_user_s": 2.0355,
+   "cpu_sys_s": 0.1153,
+   "children_maxrss_kib_so_far": 157664,
+   "last_lines": [
+    "proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits",
+    "result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+    "YES"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "verdict": "YES"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 0,
+   "wall_s": 1.3203,
+   "cpu_user_s": 2.0112,
+   "cpu_sys_s": 0.1158,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits",
+    "result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+    "YES"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "verdict": "YES"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 0,
+   "wall_s": 1.3608,
+   "cpu_user_s": 2.027,
+   "cpu_sys_s": 0.1328,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits",
+    "result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+    "YES"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "verdict": "YES"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 0,
+   "wall_s": 1.3339,
+   "cpu_user_s": 2.0124,
+   "cpu_sys_s": 0.1199,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits",
+    "result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+    "YES"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "verdict": "YES"
+  }
+ ],
+ "mutations": [
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/mut/proof_flip0.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 0.7821,
+   "cpu_user_s": 1.6364,
+   "cpu_sys_s": 0.0673,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "---- the call ----",
+    "refused by the stage request: a nonce does not give the proof of work that its round asks for",
+    "NO: proof-refused"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "proof byte 717165 bit 1 flipped",
+   "verdict": "NO: proof-refused"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/mut/proof_flip1.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 0.7545,
+   "cpu_user_s": 1.4751,
+   "cpu_sys_s": 0.0961,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "---- the call ----",
+    "refused by the stage request: an opening does not lead to its root",
+    "NO: proof-refused"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "proof byte 1126533 bit 1 flipped",
+   "verdict": "NO: proof-refused"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/mut/proof_flip2.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 0.6886,
+   "cpu_user_s": 1.365,
+   "cpu_sys_s": 0.1168,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "---- the call ----",
+    "refused by the stage request: an opening does not lead to its root",
+    "NO: proof-refused"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "proof byte 132444 bit 5 flipped",
+   "verdict": "NO: proof-refused"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/mut/y_plus1.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 1.3703,
+   "cpu_user_s": 2.0267,
+   "cpu_sys_s": 0.1396,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "---- the call ----",
+    "refused by the stage request: the proof is about another reply",
+    "NO: reply-differs"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "claimed token y 199 -> 200",
+   "verdict": "NO: reply-differs"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/mut/req_token10.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 0.7674,
+   "cpu_user_s": 1.7863,
+   "cpu_sys_s": 0.0579,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "---- the call ----",
+    "refused by the stage request: a nonce does not give the proof of work that its round asks for",
+    "NO: proof-refused"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "request token 10 117 -> 118",
+   "verdict": "NO: proof-refused"
+  },
+  {
+   "cmd": "/var/tmp/cvf-bridge/FlashProve/bin/cp_verify /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/config /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/ivk /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.req /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.y /var/tmp/cvf-bridge/FlashProve/examples/accepted-proof/example.proof -id 09a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+   "exit": 1,
+   "wall_s": 0.3757,
+   "cpu_user_s": 1.071,
+   "cpu_sys_s": 0.0323,
+   "children_maxrss_kib_so_far": 157704,
+   "last_lines": [
+    "id: these are not the files of the commitment that you named; nothing in them was checked",
+    "id: take the commitment ID from your own record of where it was published, never from these files",
+    "NO: model-statement"
+   ],
+   "stderr_last": [
+    ""
+   ],
+   "mutation": "commitment id first hex digit changed",
+   "verdict": "NO: model-statement"
+  }
+ ],
+ "summary": {
+  "honest_yes": 5,
+  "honest_runs": 5,
+  "mutations_rejected": 6,
+  "mutations": 6,
+  "pass": true
+ }
+}

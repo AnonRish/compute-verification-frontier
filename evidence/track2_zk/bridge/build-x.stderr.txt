@@ -1,0 +1,345 @@
++ set -euo pipefail
++ unset CDPATH
++++ dirname verifier/build.sh
+++ cd verifier
+++ pwd -P
++ here=/var/tmp/cvf-bridge/FlashProve/verifier
++ dw=8
++ field=2
++ [[ - == --field ]]
++ clang=0
++ [[ - == --clang ]]
++ [[ 2 -eq 0 ]]
++ [[ 2 -eq 2 ]]
++ [[ - == - ]]
++ [[ -n /var/tmp/cvf-bridge/bin-x ]]
++ named=/var/tmp/cvf-bridge/bin-x
++ out=/var/tmp/cvf-bridge/bin-x
++ itself=
++ excused=
++ made=
++ [[ /var/tmp/cvf-bridge/bin-x == /* ]]
++ [[ /var/tmp/cvf-bridge/bin-x == */ ]]
++ [[ /var/tmp/cvf-bridge/bin-x == *
+* ]]
++ '[' '!' -e /var/tmp/cvf-bridge/bin-x ']'
++ '[' '!' -L /var/tmp/cvf-bridge/bin-x ']'
++ '[' -n /var/tmp/cvf-bridge/bin-x ']'
++ open_above /var/tmp/cvf-bridge/
++ parts=()
++ local at=/ here=/ part target owner mode kind me links=0 parts
++ place=
++ why=
++ cure=
++ real=
+++ id -u
++ me=1000
++ [[ /var/tmp/cvf-bridge/ != /* ]]
++ IFS=/
++ read -r -d '' -a parts
+++ printf '%s\0' /var/tmp/cvf-bridge/
++ set -- '' var tmp cvf-bridge
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/
++ :
++ (( 4 ))
++ part=
++ shift
++ case $part in
++ :
++ (( 3 ))
++ part=var
++ shift
++ case $part in
++ break
++ here=/var
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var
++ :
++ (( 2 ))
++ part=tmp
++ shift
++ case $part in
++ break
++ here=/var/tmp
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var/tmp
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#1777 & 8#22 ))
++ (( 8#1777 & 8#1000 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var/tmp
++ :
++ (( 1 ))
++ part=cvf-bridge
++ shift
++ case $part in
++ break
++ here=/var/tmp/cvf-bridge
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var/tmp/cvf-bridge
++ '[' 1000 '!=' 0 ']'
++ '[' 1000 '!=' 1000 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var/tmp/cvf-bridge
++ :
++ (( 0 ))
++ real=/var/tmp/cvf-bridge
++ return 1
++ out=/var/tmp/cvf-bridge/bin-x
++ umask go-w
++ mkdir -- /var/tmp/cvf-bridge/bin-x
++ made=1
++ open_above /var/tmp/cvf-bridge/bin-x/
++ parts=()
++ local at=/ here=/ part target owner mode kind me links=0 parts
++ place=
++ why=
++ cure=
++ real=
+++ id -u
++ me=1000
++ [[ /var/tmp/cvf-bridge/bin-x/ != /* ]]
++ IFS=/
++ read -r -d '' -a parts
+++ printf '%s\0' /var/tmp/cvf-bridge/bin-x/
++ set -- '' var tmp cvf-bridge bin-x
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/
++ :
++ (( 5 ))
++ part=
++ shift
++ case $part in
++ :
++ (( 4 ))
++ part=var
++ shift
++ case $part in
++ break
++ here=/var
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var
++ :
++ (( 3 ))
++ part=tmp
++ shift
++ case $part in
++ break
++ here=/var/tmp
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var/tmp
++ '[' 0 '!=' 0 ']'
++ '[' directory = directory ']'
++ (( 8#1777 & 8#22 ))
++ (( 8#1777 & 8#1000 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var/tmp
++ :
++ (( 2 ))
++ part=cvf-bridge
++ shift
++ case $part in
++ break
++ here=/var/tmp/cvf-bridge
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var/tmp/cvf-bridge
++ '[' 1000 '!=' 0 ']'
++ '[' 1000 '!=' 1000 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var/tmp/cvf-bridge
++ :
++ (( 1 ))
++ part=bin-x
++ shift
++ case $part in
++ break
++ here=/var/tmp/cvf-bridge/bin-x
++ :
++ IFS=' '
++ read -r owner mode kind
+++ LC_ALL=C
+++ stat -c '%u %a %F' -- /var/tmp/cvf-bridge/bin-x
++ '[' 1000 '!=' 0 ']'
++ '[' 1000 '!=' 1000 ']'
++ '[' directory = directory ']'
++ (( 8#755 & 8#22 ))
++ '[' -n '' ']'
++ '[' directory = directory ']'
++ at=/var/tmp/cvf-bridge/bin-x
++ :
++ (( 0 ))
++ real=/var/tmp/cvf-bridge/bin-x
++ return 1
++ out=/var/tmp/cvf-bridge/bin-x
++ [[ /var/tmp/cvf-bridge/bin-x == *
+* ]]
+++ LC_ALL=C
+++ stat -c %a -- /var/tmp/cvf-bridge/bin-x
++ mode=755
++ '[' -z '' ']'
++ (( 8#755 & 8#1022 ))
+++ id -u
++ upper=1000
++ '[' 1000 = 0 ']'
++ found=
++ searched=
++ for _ in 1 2 3
++ '[' -n '' ']'
+++ find /var/tmp/cvf-bridge/bin-x -ignore_readdir_race -mindepth 1 '(' -uid +0 -uid -1000 -o -uid +1000 -o -type d -perm /022 ')' -print -quit
++ found=
++ searched=yes
++ for _ in 1 2 3
++ '[' -n yes ']'
++ break
++ [[ -z yes ]]
++ [[ -n '' ]]
++ umask go-w
+++ printf %q /var/tmp/cvf-bridge/bin-x
++ where=/var/tmp/cvf-bridge/bin-x
++ [[ -n 1 ]]
+++ id -u
++ [[ 1000 == 0 ]]
+++ mktemp -d -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.XXXXXX
++ work=/var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
+++ stat -c %d:%i -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++ work_id=2096:96476
++ export TMPDIR=/var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++ TMPDIR=/var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++ unset DEPENDENCIES_OUTPUT SUNPRO_DEPENDENCIES CC_PRINT_OPTIONS_FILE CC_PRINT_HEADERS_FILE CC_LOG_DIAGNOSTICS_FILE CC_PRINT_PROC_STAT_FILE CC_PRINT_INTERNAL_STAT_FILE
+++ in_work ls -Aq
+++ cd -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++++ stat -c %d:%i ./
+++ [[ 2096:96476 == 2096\:96476 ]]
+++ ls -Aq
++ found=
++ [[ -n '' ]]
++ trap finish EXIT
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ trap 'exit 129' HUP
++ cd /var/tmp/cvf-bridge/FlashProve/verifier/src
++ export LC_ALL=C
++ LC_ALL=C
+++ sha256sum
+++ cut -c1-64
+++ sha256sum cp_configured.h cp_verify.cpp vf_accounting_record.h vf_attention_check.h vf_attention_shape.h vf_common.h vf_digest_words.h vf_earlier_hash.h vf_earlier_hash_f.h vf_input_files.h vf_layers_check.inc vf_layers_plan.inc vf_lookup_argument.h vf_lookup_helpers.h vf_norm_digit_rows.h vf_output_head_check.inc vf_output_head_plan.inc vf_rejection_names.txt vf_request_chain.h vf_segments.inc vf_smallness_matrices.h vf_smallness_packing.h vf_smallness_test.h vf_smallness_test_members.inc vf_subproof_engine.h vf_subproof_segment.h vf_sumcheck_attention.h vf_sumcheck_psc.h vf_sumcheck_receive.h vf_sumcheck_token.h vf_transcript_calls.h vf_transcript_channel.h vf_weights_layout.h vf_weights_merge.h vf_weights_pending_claim.h vf_widths_and_bounds.h ../../prover/attn/plan_rounds.h ../../prover/head/plan_rounds.h ../../prover/prover/plan_rounds.h ../../prover/hiding/token_plan.h
+++ cd ../../blocks
+++ find . -type f -name '*.h' '!' -path '*/tests/*'
+++ sort
+++ xargs sha256sum
++ build_word=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595
++ echo 'build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8'
++ echo 'compiling cp_verify.cpp: one compiler call of one to two minutes, which prints nothing while it runs'
++ cxx=(g++ -O2 -fno-ipa-modref)
++ [[ 0 == 1 ]]
++ harden=(-D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack)
+++ uname -m
++ [[ x86_64 == x86_64 ]]
++ harden+=(-fcf-protection=full)
++ g++ -O2 -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 '-DVF_SOURCE_DIGEST="93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"' -o /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0/cp_verify cp_verify.cpp
+In file included from ../../blocks/frame/files.h:28,
+                 from ../../blocks/frame/configure.h:22,
+                 from ../../blocks/frame/check.h:31,
+                 from cp_verify.cpp:79:
+../../blocks/frame/lin_frame.h: In function 'blk::LinSized blk::lin_sized(const Setting&, const LinLines&, const TableSize&, Codes&)':
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:50: note: 'blk::TestSizes*' temporary created here
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                  ^~~~~~~~~
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:92: note: 'blk::TestSizes*' temporary created here
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                            ^~~~~~~~
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:132: note: 'blk::TestSizes*' temporary created here
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                    ^~~~~~
++ trap '' INT TERM HUP PIPE
++ had=0
++ [[ -e /var/tmp/cvf-bridge/bin-x/cp_verify ]]
++ [[ -L /var/tmp/cvf-bridge/bin-x/cp_verify ]]
++ in_work mv -fT -- cp_verify /var/tmp/cvf-bridge/bin-x/cp_verify
++ cd -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
+++ stat -c %d:%i ./
++ [[ 2096:96476 == 2096\:96476 ]]
++ mv -fT -- cp_verify /var/tmp/cvf-bridge/bin-x/cp_verify
++ [[ 0 == 1 ]]
+++ realpath -- /var/tmp/cvf-bridge/bin-x/cp_verify
++ echo 'THE VERIFIER IS BUILT: /var/tmp/cvf-bridge/bin-x/cp_verify'
++ finish
++ local status=0
++ set +e
++ in_work rm -f -- cp_verify
++ cd -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
+++ stat -c %d:%i ./
++ [[ 2096:96476 == 2096\:96476 ]]
++ rm -f -- cp_verify
+++ stat -c %d:%i -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++ [[ 2096:96476 == 2096\:96476 ]]
++ rmdir -- /var/tmp/cvf-bridge/bin-x/cp_verify.building.frpmB0
++ [[ 0 -eq 0 ]]
++ return

@@ -1,0 +1,11 @@
+# second clean build: lake clean ; lake build   (cwd packages/zk-research)
+# started: 2026-12-03T22:02:19-05:00
+# lake clean: exit 0 wall_s 0.3
+# lake build: exit 0 wall_s 11.4
+#   last line: Build completed successfully (39 jobs).
+# first build : sha256 ffd4c4921735aa962920532374053526f05d5bbb0d1db58fb50753b5b22835d0 bytes 5160960 coff_timestamp 0x6b122ce7 (2026-12-04T03:00:55+00:00)
+# second build: sha256 cc1ff9de70eb9a4a64dfdf6cca8d761574752497d93e058c4498151da5aaa288 bytes 5160960 coff_timestamp 0x6b122d46 (2026-12-04T03:02:30+00:00)
+# differing bytes: 4 in 2 runs
+#   offset 0x80..0x81: e72c -> 462d COFF header TimeDateStamp
+#   offset 0x33dc04..0x33dc05: e72c -> 462d holds the first build's link timestamp (debug directory)
+# identical after zeroing every copy of each build's own link timestamp: True

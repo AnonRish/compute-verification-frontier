@@ -1,0 +1,36 @@
+{
+ "env": {
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "os": "Ubuntu 26.04 LTS",
+  "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "python": "3.14.4",
+  "nproc": 16,
+  "cpu_model": "Intel(R) Core(TM) 7 240H",
+  "dev_nvidia": [],
+  "dev_dxg_present": true,
+  "dev_dri": [],
+  "nvidia_smi_on_path": null,
+  "CUDA_VISIBLE_DEVICES": null
+ },
+ "tar_sha256": "b4af4c3070fece9b5264fd02cae3a9a1c27f215c052c783bc949ce7dbab56c48",
+ "build": {
+  "cmd": "bash verifier/build.sh",
+  "exit": 0,
+  "wall_s": 116.705,
+  "cpu_user_s": 112.9659,
+  "cpu_sys_s": 2.5673,
+  "children_maxrss_kib_so_far": 1365084,
+  "last_lines": [
+   "build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8",
+   "compiling cp_verify.cpp: one compiler call of one to two minutes, which prints nothing while it runs",
+   "THE VERIFIER IS BUILT: /var/tmp/cvf-bridge/FlashProve/bin/cp_verify"
+  ],
+  "stderr_last": [
+   "../../blocks/frame/lin_frame.h:176:132: note: 'blk::TestSizes*' temporary created here",
+   "  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})",
+   "      |                                                                                                                                    ^~~~~~"
+  ]
+ },
+ "cp_verify_sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b"
+}

@@ -1,0 +1,17 @@
+# scan: every .lean file under packages/zk-research/lean and scripts
+# pattern: \bsorry\b | \badmit\b | --unsound-skip- | native_decide | axiom declarations | implemented_by | extern
+# files scanned: 13
+#   lean\ZkResearch\Basic.lean
+#   lean\ZkResearch\CpTie.lean
+#   lean\ZkResearch\Ext3.lean
+#   lean\ZkResearch\Goldilocks.lean
+#   lean\ZkResearch\HSwish.lean
+#   lean\ZkResearch\Lookup.lean
+#   lean\ZkResearch\Lucas.lean
+#   lean\ZkResearch\NatMod.lean
+#   lean\ZkResearch\Poly.lean
+#   lean\ZkResearch\Verifier.lean
+#   lean\Main.lean
+#   lean\ZkResearch.lean
+#   scripts\AxiomAudit.lean
+# hits: 0

@@ -1,0 +1,6 @@
+# command: python .claude/hooks/verify_oracle.py
+# cwd: <worktree>
+# stdin: empty
+# commit: 93f2e27; uncommitted changes under packages/ and .claude/: none
+# started: 2026-12-03T22:01:10-05:00
+# exit: 0   wall_s: 4.7

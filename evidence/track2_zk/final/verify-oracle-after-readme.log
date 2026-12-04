@@ -1,0 +1,8 @@
+# command: python .claude/hooks/verify_oracle.py
+# cwd: <worktree>
+# stdin: empty
+# note: second run, after this README and the evidence files were complete, before the evidence commit
+# commit: 93f2e27; uncommitted changes under packages/ and .claude/: none
+# uncommitted paths anywhere: 1 (evidence/track2_zk)
+# started: 2026-12-03T22:07:44-05:00
+# exit: 0   wall_s: 5.3
