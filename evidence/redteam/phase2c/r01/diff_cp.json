@@ -1,0 +1,151 @@
+{
+ "seed": "c333bf0c7ed23c66e877d72849810492",
+ "p": 18446744069414584321,
+ "suites": {
+  "e3": {
+   "cases": 20000,
+   "agree": 20000,
+   "pass": true,
+   "lean": {
+    "cmd": ".lake/build/bin/cvf-lookup.exe eval-e3",
+    "exit": 0,
+    "wall_s": 6.431,
+    "lines": 20000
+   },
+   "ref": {
+    "cmd": "wsl.exe -e /var/tmp/cvf-bridge/tools/cp_ref e3",
+    "exit": 0,
+    "wall_s": 0.482,
+    "lines": 20000
+   },
+   "input_sha256": "fc70b121141b762b6a3c666c1bc5e2bb71050c6f06d4c2b40dfb93c7da6faad6",
+   "lean_out_sha256": "8fec64c47ca29cd9caf9a171e5ceb2e2d449fe23caa5063612a596d5ca52510a",
+   "ref_out_sha256": "8fec64c47ca29cd9caf9a171e5ceb2e2d449fe23caa5063612a596d5ca52510a",
+   "categories": {
+    "e3:inv": {
+     "n": 5777,
+     "agree": 5777,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "e3:mul": {
+     "n": 5676,
+     "agree": 5676,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "e3:pow": {
+     "n": 2872,
+     "agree": 2872,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "e3:add": {
+     "n": 2837,
+     "agree": 2837,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "e3:sub": {
+     "n": 2838,
+     "agree": 2838,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    }
+   },
+   "mismatches": []
+  },
+  "tie": {
+   "cases": 1203,
+   "agree": 1203,
+   "pass": true,
+   "lean": {
+    "cmd": ".lake/build/bin/cvf-lookup.exe eval-tie",
+    "exit": 0,
+    "wall_s": 53.602,
+    "lines": 1203
+   },
+   "ref": {
+    "cmd": "wsl.exe -e /var/tmp/cvf-bridge/tools/cp_ref tie",
+    "exit": 0,
+    "wall_s": 0.536,
+    "lines": 1203
+   },
+   "input_sha256": "487a1072aa3ae9dfb5756019f9b21ca17051703ec0ed6cdf29e42841a688c788",
+   "lean_out_sha256": "331cf451f2126fc57d946d3c1712fcc23fba88c14f421c43a23865e4752017d8",
+   "ref_out_sha256": "331cf451f2126fc57d946d3c1712fcc23fba88c14f421c43a23865e4752017d8",
+   "categories": {
+    "tie:honest": {
+     "n": 602,
+     "agree": 602,
+     "lean_accept": 602,
+     "ref_accept": 602,
+     "err_both": 0
+    },
+    "tie:alpha_at_bad_key": {
+     "n": 80,
+     "agree": 80,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "tie:move_mult": {
+     "n": 72,
+     "agree": 72,
+     "lean_accept": 10,
+     "ref_accept": 10,
+     "err_both": 0
+    },
+    "tie:non_bit": {
+     "n": 87,
+     "agree": 87,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "tie:bit_flip": {
+     "n": 94,
+     "agree": 94,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "tie:row_changed": {
+     "n": 98,
+     "agree": 98,
+     "lean_accept": 10,
+     "ref_accept": 10,
+     "err_both": 0
+    },
+    "tie:extra_key": {
+     "n": 77,
+     "agree": 77,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 0
+    },
+    "tie:key_outside": {
+     "n": 90,
+     "agree": 90,
+     "lean_accept": 14,
+     "ref_accept": 14,
+     "err_both": 0
+    },
+    "tie:malformed": {
+     "n": 3,
+     "agree": 3,
+     "lean_accept": 0,
+     "ref_accept": 0,
+     "err_both": 3
+    }
+   },
+   "mismatches": []
+  }
+ },
+ "verdict": "PASS"
+}

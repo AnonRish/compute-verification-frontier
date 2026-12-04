@@ -1,0 +1,10 @@
+# id baseline-R01-wsl-old-build
+# start_utc 2026-12-04T19:35:40.737634+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "env", "PYTHONDONTWRITEBYTECODE=1", "CVF_LOOKUP_EXE=/var/tmp/cvf-lean/packages/zk-research/.lake/build/bin/cvf-lookup", "python3", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af945427b55b1c924/evidence/redteam/regressions/R01_lean_zero_mult_malleability.py"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+# cvf-lookup under test: CVF_LOOKUP_EXE=/var/tmp/cvf-lean/packages/zk-research/.lake/build/bin/cvf-lookup sha256=fd48303a76b53a53bf38fde777783f40f9725ada18ecdd0105857119010c130d
+R01 lean-zero-mult-malleability: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED (exit 0, 'YES'); a non-canonical proof of the same statement is accepted
+
+# exit 1 outcome nonzero wall_s 0.834

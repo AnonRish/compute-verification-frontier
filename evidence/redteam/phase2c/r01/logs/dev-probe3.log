@@ -1,0 +1,20 @@
+# id dev-probe3
+# start_utc 2026-12-04T19:08:42.024179+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\probe3.lean"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty False
+@List.exists_mem_of_ne_nil : ∀ {α : Type u_1} (l : List α), l ≠ [] → ∃ x, x ∈ l
+@List.mem_cons : ∀ {α : Type u_1} {b : α} {l : List α} {a : α}, a ∈ b :: l ↔ a = b ∨ a ∈ l
+Nat.lt_trichotomy : ∀ (a b : Nat), a < b ∨ a = b ∨ b < a
+Fin.instLinearOrderPackage.toBEq
+Fin.instLinearOrderPackage.toBEq
+Std.LawfulBEqOrd.lawfulBEq
+@List.Pairwise.nil : ∀ {α : Type u_1} {R : α → α → Prop}, List.Pairwise R []
+@List.mem_cons_of_mem : ∀ {α : Type u_1} (y : α) {a : α} {l : List α}, a ∈ l → a ∈ y :: l
+@List.flatMap_nil : ∀ {α : Type u_1} {β : Type u_2} {f : α → List β}, List.flatMap f [] = []
+@List.count_eq_zero : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {l : List α}, List.count a l = 0 ↔ ¬a ∈ l
+@List.Nodup.length_le_of_subset : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Nodup → l₁ ⊆ l₂ → l₁.length ≤ l₂.length
+@List.prod : {α : Type u_1} → [Mul α] → [One α] → List α → α
+
+# exit 0 outcome ok wall_s 2.121

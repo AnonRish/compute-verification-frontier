@@ -1,0 +1,17 @@
+# id dev-build-all-6
+# start_utc 2026-12-04T19:18:31.093567+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "build"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty True
+✔ [14/39] Built ZkResearch.Lookup (3.2s)
+✔ [17/39] Built ZkResearch.CpTie (2.7s)
+✔ [20/39] Built ZkResearch.Goldilocks (2.8s)
+✔ [23/39] Built ZkResearch.HSwish (6.7s)
+✔ [26/39] Built ZkResearch.Ext3 (6.8s)
+✔ [29/39] Built ZkResearch.Verifier (3.1s)
+✔ [32/39] Built ZkResearch (2.2s)
+✔ [36/39] Built Main (3.4s)
+Build completed successfully (39 jobs).
+
+# exit 0 outcome ok wall_s 21.651

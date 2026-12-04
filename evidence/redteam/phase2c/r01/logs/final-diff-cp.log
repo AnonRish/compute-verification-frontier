@@ -1,0 +1,10 @@
+# id final-diff-cp
+# start_utc 2026-12-04T19:23:26.971483+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["python", "harness/diff_cp.py", "--seed", "c333bf0c7ed23c66e877d72849810492", "--lean", ".lake/build/bin/cvf-lookup.exe", "--ref", "wsl.exe -e /var/tmp/cvf-bridge/tools/cp_ref", "--work", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\diffcp", "--out", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\diff_cp.json"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{"e3": {"cases": 20000, "agree": 20000, "pass": true}, "tie": {"cases": 1203, "agree": 1203, "pass": true}}
+PASS
+
+# exit 0 outcome ok wall_s 63.942

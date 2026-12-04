@@ -1,0 +1,363 @@
+{
+  "schema": "controls/1",
+  "run_id": "cvf-hswish-lookup",
+  "control_seed": "0x26757e2c5dabb514",
+  "image": "cvf-lookup (Windows AMD64)",
+  "verifier_profile": "default",
+  "perturbed_commitment": {
+    "commitment_id": "019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3"
+  },
+  "controls": [
+    {
+      "id": "C1",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "index": 511,
+            "token": 35887
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: lookup check failed",
+          "seconds": 0.07733890000235988
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C2",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "position": 158,
+            "token": 8893
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: lookup check failed",
+          "seconds": 0.07018110000353772
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C3",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "commitment": "perturbed"
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: commitment is not the canonical table's, or not the proof's",
+          "seconds": 0.05605250000371598
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C4",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "request_of": "p1"
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: lookup check failed",
+          "seconds": 0.06189749999612104
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C5",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "part": "mult.bin",
+            "bytes": 2048
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: declared sizes do not match the claim or mult.bin",
+          "seconds": 0.06491699999605771
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C6",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "part": "meta.txt",
+            "bit_offset": 896
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: commitment is not the canonical table's, or not the proof's",
+          "seconds": 0.06261059999815188
+        },
+        {
+          "seed_index": 1,
+          "mutation": {
+            "part": "mult.bin",
+            "bit_offset": 10504
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: rows not strictly increasing",
+          "seconds": 0.07237339999846881
+        },
+        {
+          "seed_index": 2,
+          "mutation": {
+            "part": "meta.txt",
+            "bit_offset": 1054
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: meta.txt is not in canonical form",
+          "seconds": 0.06281079999462236
+        },
+        {
+          "seed_index": 3,
+          "mutation": {
+            "part": "mult.bin",
+            "bit_offset": 27247
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: lookup check failed",
+          "seconds": 0.06464409999898635
+        },
+        {
+          "seed_index": 4,
+          "mutation": {
+            "part": "meta.txt",
+            "bit_offset": 318
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: meta.txt is not in canonical form",
+          "seconds": 0.060902599994733464
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C7",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "request_of": "p0",
+            "proof_of": "p1"
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: lookup check failed",
+          "seconds": 0.05492489999596728
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "C8",
+      "side": "verifier",
+      "source": "shared",
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "twin": {
+        "verdict": "accept",
+        "raw_exit_code": 0
+      },
+      "trials": [
+        {
+          "seed_index": 0,
+          "mutation": {
+            "dropped": "meta.txt"
+          },
+          "verdict": "reject",
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "NO: proof part meta.txt missing",
+          "seconds": 0.056549000000813976
+        }
+      ],
+      "outcome": "rejected",
+      "passed": true,
+      "note": null
+    },
+    {
+      "id": "P1",
+      "side": "prover",
+      "source": "shared",
+      "expected": [
+        "prover_failed",
+        "rejected"
+      ],
+      "twin": null,
+      "trials": [],
+      "outcome": "prover_failed",
+      "passed": true,
+      "note": "adapter: prove: the model file's SHA-256 is not the commitment | log: model sha256 019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3 != commitment 10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e"
+    },
+    {
+      "id": "P2",
+      "side": "prover",
+      "source": "shared",
+      "expected": [
+        "prover_failed",
+        "rejected"
+      ],
+      "twin": null,
+      "trials": [],
+      "outcome": "not_applicable",
+      "passed": null,
+      "note": "one precision: the model is a single U16 table of Q8.8 codes"
+    }
+  ],
+  "summary": {
+    "run": 10,
+    "passed": 9,
+    "rejected": 8,
+    "accepted": 0,
+    "no_verdict": 0,
+    "invalid_call": 0,
+    "void": 0,
+    "not_applicable": 1,
+    "error": 0,
+    "prover_failed": 1
+  },
+  "disclosure_pending": false,
+  "honest_proofs": [
+    {
+      "proof_id": "p0",
+      "verdict": "accept",
+      "batch": 0,
+      "n": 512,
+      "proof_bytes": 4230
+    },
+    {
+      "proof_id": "p1",
+      "verdict": "accept",
+      "batch": 0,
+      "n": 512,
+      "proof_bytes": 4206
+    },
+    {
+      "proof_id": "p2",
+      "verdict": "accept",
+      "batch": 1,
+      "n": 512,
+      "proof_bytes": 4206
+    },
+    {
+      "proof_id": "p3",
+      "verdict": "accept",
+      "batch": 1,
+      "n": 512,
+      "proof_bytes": 4222
+    }
+  ]
+}
