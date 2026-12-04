@@ -152,7 +152,8 @@ def step_example(work: Path) -> int:
         r["verdict"] = r["last_lines"][-1] if r["last_lines"] else ""
         out["mutations"].append(r)
     honest_ok = all(h["exit"] == 0 and h["verdict"] == "YES" for h in out["honest"])
-    rejected = sum(1 for m in out["mutations"] if m["exit"] != 0 and m["verdict"] != "YES")
+    # a rejection is exit 1 with "NO: <name>" (verifier/docs/output.md); other codes are no verdict
+    rejected = sum(1 for m in out["mutations"] if m["exit"] == 1 and m["verdict"].startswith("NO: "))
     out["summary"] = {"honest_yes": sum(h["verdict"] == "YES" for h in out["honest"]), "honest_runs": 5,
                       "mutations_rejected": rejected, "mutations": len(muts),
                       "pass": honest_ok and rejected == len(muts)}
@@ -190,8 +191,10 @@ def step_ysweep(work: Path, jobs: int) -> int:
             lines = (yd / f"y{v}.out").read_bytes().decode(errors="replace").rstrip("\n").split("\n")
             results[v] = {"exit": p.returncode, "last": lines[-1] if lines else ""}
     wall = time.perf_counter() - t0
+    # verifier/docs/output.md: exit 0 + YES accepts; exit 1 + "NO: <name>" rejects; 2, 5, 14, 15 are
+    # no verdict and are counted under "neither".
     accepted = sorted(v for v, r in results.items() if r["exit"] == 0 and r["last"] == "YES")
-    rejected = sorted(v for v, r in results.items() if r["exit"] != 0 and r["last"] != "YES")
+    rejected = sorted(v for v, r in results.items() if r["exit"] == 1 and r["last"].startswith("NO: "))
     other = sorted(set(results) - set(accepted) - set(rejected))
     exits = {}
     for r in results.values():
