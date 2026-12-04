@@ -10,6 +10,7 @@ Subcommands (run from anywhere; paths are explicit):
   controls  WORK OUT_JSON       C1-C8 (run_shared_controls) and P1, P2 (prover_side_record)
   tamper    WORK OUT_JSON       3 seeded single-element tamper trials and the 512/512 sweep
   timing    WORK OUT_JSON       prover and verifier CPU time over repeated runs, proof bytes
+  case      WORK OUT_DIR        one honest verifier input with no model in it (for the no-weights trace)
 Every number this module writes is a CPU measurement of this machine; nothing touches a GPU.
 """
 
@@ -325,14 +326,35 @@ def run_timing(work: Path, out_json: Path, sizes: tuple[int, ...] = (512, 4096, 
     return doc
 
 
+def make_case(work: Path, out_dir: Path, n: int = 4096) -> dict:
+    """A verifier's input with no model in it, for the no-weights trace: commit.txt, request.txt,
+    claimed.txt, proof/meta.txt, proof/mult.bin. The prover side reads WORK/model; OUT_DIR gets
+    no copy of it."""
+    s = json.loads((work / "setup.json").read_text())
+    commit = s["commitment"]
+    rng = random.Random(f"no-weights-case:{n}")
+    req = tuple(rng.randrange(CODES) for _ in range(n))
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    claimed = prove(work / "model", commit, req, out_dir / "proof")
+    (out_dir / "commit.txt").write_text(commit + "\n")
+    write_codes(out_dir / "request.txt", req)
+    write_codes(out_dir / "claimed.txt", claimed)
+    return {"n": n, "files": sorted(str(p.relative_to(out_dir)) for p in out_dir.rglob("*") if p.is_file()),
+            "proof_bytes": proof_bytes(out_dir / "proof")}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["setup", "controls", "tamper", "timing"])
+    ap.add_argument("cmd", choices=["setup", "controls", "tamper", "timing", "case"])
     ap.add_argument("work", type=Path)
     ap.add_argument("out", type=Path, nargs="?")
     a = ap.parse_args()
     if a.cmd == "setup":
         print(json.dumps(setup(a.work), indent=2))
+    elif a.cmd == "case":
+        print(json.dumps(make_case(a.work, a.out), indent=1))
     elif a.cmd == "controls":
         doc = run_controls(a.work, a.out)
         print(json.dumps({"summary": doc["summary"], "controls": [(r["id"], r["outcome"], r["passed"], r["note"]) for r in doc["controls"]]}, indent=1))
