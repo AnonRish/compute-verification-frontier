@@ -17,6 +17,7 @@ The top level is inside `C:/Users/rishu/dev/compute-verification-frontier/.claud
 - Tracked writes: only `evidence/redteam/**` in this worktree.
 - Untracked, gitignored build output: `target/` of the red-team crate under `evidence/redteam/poc/` and of `packages/silicon/firmware/flexheg` (cargo), `packages/zk-research/.lake/build/` (lake), `__pycache__/`.
 - WSL scratch: `/var/tmp/cvf-redteam/` only. `/var/tmp/cvf-bridge/` and `/var/tmp/cvf-lean/` were read and copied from, never written.
+- Flag-only rebuilds (review item 8): the FlashProve `verifier`/`blocks`/`prover` source was copied from the read-only bridge to `/var/tmp/cvf-redteam/fp-build/` and `cp_verify.cpp` was rebuilt there UNMODIFIED with only two flag changes (`+ -fsanitize=address,undefined -fno-sanitize-recover=all`; and `-ftrivial-auto-var-init=zero` -> `=pattern`), per the task's "build an unmodified copy with different flags only in `/var/tmp/cvf-redteam/`". R02 likewise builds `pebble_bench` from an isolated temp copy of the pebbling crate; `packages/` is never written.
 - Windows temp: the session scratchpad under `%LOCALAPPDATA%\Temp\claude\...` and `tempfile` directories made by the regression tests.
 
 ## Read scope used

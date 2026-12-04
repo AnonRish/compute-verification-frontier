@@ -120,6 +120,31 @@ fn nonuniform_idx(n: usize, denom: usize) -> Vec<u32> {
     idx
 }
 
+/// Hub+spacing hybrid: half the 1/denom budget as the highest-fanout nodes (like greedy, to cover
+/// the deep DRSample reuse) and half as a spaced skeleton over the whole graph (to shorten BRG
+/// recomputation). The question (review item 9) is whether combining beats the best single strategy.
+fn hybrid_idx(fan: &[u32], n: usize, denom: usize) -> Vec<u32> {
+    let budget = n / denom.max(1);
+    let hub = budget / 2;
+    let skel_target = budget - hub;
+    let mut idx = greedy_indices(fan, hub);
+    let skel_k = (n / skel_target.max(1)).max(1);
+    idx.extend(spaced_indices(n, skel_k));
+    idx.sort_unstable();
+    idx.dedup();
+    idx
+}
+
+fn do_hybrid(g: Graph, n: usize, count: usize, denom: usize) {
+    let seed = graph_seed();
+    let all = all_labels(g, &seed, n);
+    let fan = fanout(g, &seed, n);
+    let ch = challenges(&challenge_seed(), n, count);
+    evaluate(g, &seed, n, &all, spaced_indices(n, denom), &ch, &format!("spaced 1/{denom}")).print(g, n);
+    evaluate(g, &seed, n, &all, greedy_indices(&fan, n / denom), &ch, &format!("greedy 1/{denom}")).print(g, n);
+    evaluate(g, &seed, n, &all, hybrid_idx(&fan, n, denom), &ch, &format!("hybrid 1/{denom}")).print(g, n);
+}
+
 fn do_rebaseline(g: Graph, n: usize, count: usize) {
     let seed = graph_seed();
     let all = all_labels(g, &seed, n);
@@ -160,15 +185,17 @@ fn main() {
         ["rebaseline", gr, l, c] => do_rebaseline(g(gr), 1 << num(l), num(c)),
         ["clairvoyant", gr, l, c] => do_clairvoyant(g(gr), 1 << num(l), num(c)),
         ["nonuniform", gr, l, c, d] => do_nonuniform(g(gr), 1 << num(l), num(c), num(d)),
+        ["hybrid", gr, l, c, d] => do_hybrid(g(gr), 1 << num(l), num(c), num(d)),
         ["all", gr, l, c] => {
             do_rebaseline(g(gr), 1 << num(l), num(c));
             do_clairvoyant(g(gr), 1 << num(l), num(c));
             for d in [4usize, 8, 16] {
                 do_nonuniform(g(gr), 1 << num(l), num(c), d);
+                do_hybrid(g(gr), 1 << num(l), num(c), d);
             }
         }
         _ => {
-            eprintln!("usage: t3adv rebaseline|clairvoyant|nonuniform|all GRAPH LOG2N COUNT [DENOM]");
+            eprintln!("usage: t3adv rebaseline|clairvoyant|nonuniform|hybrid|all GRAPH LOG2N COUNT [DENOM]");
             std::process::exit(2);
         }
     }
@@ -224,6 +251,20 @@ mod tests {
         let r = evaluate(Graph::Drs, &seed, n, &all, clairvoyant_idx(&ch), &ch, "c");
         assert_eq!(r.correct, r.count);
         assert!(r.kept_labels <= n);
+    }
+
+    /// item 9: the hub+spacing hybrid stays near its 1/denom budget and answers every challenge.
+    #[test]
+    fn hybrid_within_budget_and_correct() {
+        let n = 1usize << 14;
+        let seed = graph_seed();
+        let all = all_labels(Graph::DrsBrg, &seed, n);
+        let fan = fanout(Graph::DrsBrg, &seed, n);
+        let ch = challenges(&challenge_seed(), n, 50);
+        let idx = hybrid_idx(&fan, n, 4);
+        assert!(idx.len() <= n / 4 + 1, "hybrid keeps about the 1/denom budget, got {}", idx.len());
+        let r = evaluate(Graph::DrsBrg, &seed, n, &all, idx, &ch, "hybrid");
+        assert_eq!(r.correct, r.count, "hybrid answers every challenge");
     }
 
     /// 3c: for DrsBrg with n NOT a power of two, `parents` still returns in-range, backward edges

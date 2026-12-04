@@ -1,0 +1,27 @@
+# id T1c-rest
+# start_utc 2026-12-04T12:43:48.241449+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc", "cd /var/tmp/cvf-redteam && env PYTHONDONTWRITEBYTECODE=1 python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/t1c_cpverify.py run --bridge /var/tmp/cvf-bridge --exe /var/tmp/cvf-redteam/bin/cp_verify --plan /var/tmp/cvf-redteam/plan.txt --out /var/tmp/cvf-redteam/cpout-rest --jobs 6 --only tail-flip,truncate,extend,stratified; cp /var/tmp/cvf-redteam/cpout-rest/cp.jsonl /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/runs/t1c/cp-rest.jsonl; echo DONE_REST"]
+{
+ "calls": 2056,
+ "wall_s": 1484.3,
+ "by_region": {
+  "tail-flip": {
+   "reject": 512
+  },
+  "truncate": {
+   "reject": 4
+  },
+  "extend": {
+   "reject": 4
+  },
+  "stratified": {
+   "reject": 1536
+  }
+ },
+ "accepts": 0,
+ "neither": 0
+}
+DONE_REST
+
+# exit 0 outcome ok wall_s 1493.367

@@ -1,26 +1,35 @@
 {
- "note": "PARTIAL: campaign hit the 3000s runlog wrapper timeout; cp-summary.json was not written by the driver. Computed post-hoc from the 4753 incrementally-written cp.jsonl records (regions A/B/C complete; D=stratified partial).",
- "honest_record": {
+ "note": "COMPLETE corpus, merged (review item 7): leading(A) + element(B) from the committed jobs=8 run; tail-flip(C) + truncate/extend + stratified(D) from the jobs=6 missing-families rerun. Supersedes the earlier partial summary whose note ('regions A/B/C complete; D partial') was inaccurate and is corrected here.",
+ "honest_record_new_run": {
   "honest": {
    "exit": 0,
    "verdict": "accept",
    "last": "YES",
-   "wall_s": 2.094
+   "wall_s": 2.185
   },
   "exe_sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b",
   "proof_bytes": 4145300,
   "field_count": 1575
  },
- "calls": 4753,
+ "calls": 6580,
  "by_region": {
   "element": {
    "reject": 428
   },
+  "extend": {
+   "reject": 4
+  },
   "leading": {
    "reject": 4096
   },
+  "stratified": {
+   "reject": 1536
+  },
   "tail-flip": {
-   "reject": 229
+   "reject": 512
+  },
+  "truncate": {
+   "reject": 4
   }
  },
  "reasons_by_region": {
@@ -28,19 +37,28 @@
    "NO: proof-refused": 220,
    "NO: chain-refused": 208
   },
+  "extend": {
+   "NO: proof-refused": 4
+  },
   "leading": {
    "NO: cp-proof-head": 64,
    "NO: cp-entry-missing": 32,
    "NO: proof-refused": 4000
   },
+  "stratified": {
+   "NO: proof-refused": 1536
+  },
   "tail-flip": {
-   "NO: proof-refused": 229
+   "NO: proof-refused": 512
+  },
+  "truncate": {
+   "NO: proof-refused": 4
   }
  },
- "accepts": [],
- "neither_or_timeout": [],
  "n_accepts": 0,
+ "accepts": [],
  "n_neither_or_timeout": 0,
- "cp_jsonl_sha256": "3fdac0c4f9525661fe547243353bb09c04f8c1d7c5b78110582672ae8c50f8f4",
- "cp_jsonl_bytes": 618936
+ "neither_or_timeout": [],
+ "cp_jsonl_sha256": "c2ba412c0f7aa846c122584f468c31f2b91645e7a97ad53af08227a6a98b1049",
+ "cp_jsonl_bytes": 889263
 }

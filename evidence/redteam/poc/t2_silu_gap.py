@@ -114,6 +114,30 @@ def main() -> None:
             "frac_codes_off_by_ge_8_ulp": float(np.mean(ulp >= 8.0)),
         }
 
+    # FlashProve-Next Elem_f contract |f^(x) - f(x)| <= u_f|f(x)| + eta_f  (specs/06-tolerance-and-
+    # cheats.md:33). f^ := verifier-accepted output (out_val); f := true SiLU (silu64, exact float64);
+    # eta_f := eta_silu = 2^-120 (line 33). Unit roundoffs u_f (line 30): bf16 2^-8, fp16 2^-11,
+    # fp32 2^-24. The excess ratio = |f^-f| / (u_f|f| + eta_f); >1 means the contract is violated.
+    ETA_SILU = 2.0 ** -120
+
+    def elem_f_excess(u_f):
+        bound = u_f * np.abs(silu64) + ETA_SILU
+        excess = np.abs(out_val - silu64) / bound
+        i = int(np.argmax(excess))
+        return {"u_f": u_f, "max_excess_ratio": float(excess.max()),
+                "max_excess_at": {"code": int(u[i]), "x": float(x[i]),
+                                  "accepted": float(out_val[i]), "true_silu": float(silu64[i]),
+                                  "abs_err": float(abs(out_val[i] - silu64[i])), "bound": float(bound[i])},
+                "frac_codes_over_bound": float(np.mean(np.abs(out_val - silu64) > bound))}
+
+    elem_f = {"note": "excess>1 => hard-SiLU violates the Elem_f contract at that store format; the "
+                      "max excess is ~1/u_f (at x=-3 the relative error is ~100%, so the relative "
+                      "term u_f|f| dominates eta_f and the ratio -> 1/u_f), NOT 2^117.",
+              "eta_silu": ETA_SILU,
+              "bf16_u=2^-8": elem_f_excess(2.0 ** -8),
+              "fp16_u=2^-11": elem_f_excess(2.0 ** -11),
+              "fp32_u=2^-24": elem_f_excess(2.0 ** -24)}
+
     # specific landmark codes
     def landmark(u0):
         return {"code": u0, "x": float(code_to_val(np.array([u0]))[0]),
@@ -145,6 +169,7 @@ def main() -> None:
         "vs_true_silu": {"bf16": report("silu_bf16", silu_bf16),
                          "fp16": report("silu_fp16", silu_fp16),
                          "float64": report("silu_float64", silu64)},
+        "flashprove_next_elem_f": elem_f,
         "landmarks": corners,
         "two_complement_vs_offset_binary": {
             "codes_that_disagree": int(disagree.sum()),
@@ -154,10 +179,12 @@ def main() -> None:
                     "(e.g. output code 0x8000 -> offset-binary 0.0 vs two's-complement -128.0)"},
     }
     a.out.write_text(json.dumps(doc, indent=1))
-    print(json.dumps({"bf16": doc["vs_true_silu"]["bf16"]["max_abs_err_value"],
-                      "bf16_max_ulp": doc["vs_true_silu"]["bf16"]["max_ulp_err_q88"],
-                      "bf16_max_at": doc["vs_true_silu"]["bf16"]["max_abs_err_at"],
-                      "fp16_max_abs": doc["vs_true_silu"]["fp16"]["max_abs_err_value"],
+    print(json.dumps({"float64_max_abs": doc["vs_true_silu"]["float64"]["max_abs_err_value"],
+                      "float64_max_ulp": doc["vs_true_silu"]["float64"]["max_ulp_err_q88"],
+                      "elem_f_excess_bf16": elem_f["bf16_u=2^-8"]["max_excess_ratio"],
+                      "elem_f_excess_fp16": elem_f["fp16_u=2^-11"]["max_excess_ratio"],
+                      "elem_f_excess_fp32": elem_f["fp32_u=2^-24"]["max_excess_ratio"],
+                      "elem_f_excess_at": elem_f["bf16_u=2^-8"]["max_excess_at"],
                       "twos_complement_max_gap": max_wrap}, indent=1))
 
 

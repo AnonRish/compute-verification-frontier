@@ -1,0 +1,120 @@
+{
+ "tag": "[SIMULATED_ONLY] CPU simulation of closure.dcbus (align_offset, window_energy); no GPU, no real meter",
+ "hypothesis": "thermal lag / window lag / clock-skew slack hide covert compute from the independent DC-bus energy meter",
+ "result": "REFUTED in simulation: a unit-area lag kernel and trapezoid integration conserve energy, so the bus accounts for ~all injected covert energy over the horizon and align_offset recovers the skew; lag only shifts WHEN covert energy is attributed, by about one time constant at window edges, not WHETHER it is seen.",
+ "worst_covert_energy_recovery_ratio": 0.9637317574903067,
+ "worst_skew_recovery_error_s": 3.6937237572315014,
+ "tokens_note": "closure energy auditor works in FLOPs/ops; no FLOP-per-token constant in residual.py/dcbus.py/link.py, so covert work is reported in FLOPs/joules.",
+ "rows": [
+  {
+   "tau_s": 0.0,
+   "skew_s": 0.0,
+   "recovered_skew_s": 0.19564584224121276,
+   "skew_error_s": 0.19564584224121276,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25227.279735080694,
+   "covert_energy_recovery_ratio": 1.0010825291698688,
+   "worst_single_window_covert_shortfall_j": 19.163925496206502,
+   "worst_single_window_shortfall_frac_of_window": 0.1596993791350542
+  },
+  {
+   "tau_s": 0.0,
+   "skew_s": 7.3,
+   "recovered_skew_s": 7.489325280271144,
+   "skew_error_s": 0.18932528027114426,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25226.086987639137,
+   "covert_energy_recovery_ratio": 1.0010351979221879,
+   "worst_single_window_covert_shortfall_j": 18.50512558214541,
+   "worst_single_window_shortfall_frac_of_window": 0.15420937985121175
+  },
+  {
+   "tau_s": 0.05,
+   "skew_s": 0.0,
+   "recovered_skew_s": 0.2337241433198804,
+   "skew_error_s": 0.2337241433198804,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25225.388599723112,
+   "covert_energy_recovery_ratio": 1.0010074841159966,
+   "worst_single_window_covert_shortfall_j": 18.209198459473555,
+   "worst_single_window_shortfall_frac_of_window": 0.15174332049561295
+  },
+  {
+   "tau_s": 0.05,
+   "skew_s": 7.3,
+   "recovered_skew_s": 7.533261389178866,
+   "skew_error_s": 0.23326138917886574,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25224.79754213718,
+   "covert_energy_recovery_ratio": 1.0009840294498882,
+   "worst_single_window_covert_shortfall_j": 17.84225547897222,
+   "worst_single_window_shortfall_frac_of_window": 0.1486854623247685
+  },
+  {
+   "tau_s": 0.25,
+   "skew_s": 0.0,
+   "recovered_skew_s": 0.42303634640845117,
+   "skew_error_s": 0.42303634640845117,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25223.864915978775,
+   "covert_energy_recovery_ratio": 1.0009470204753481,
+   "worst_single_window_covert_shortfall_j": 22.28749455086654,
+   "worst_single_window_shortfall_frac_of_window": 0.18572912125722116
+  },
+  {
+   "tau_s": 0.25,
+   "skew_s": 7.3,
+   "recovered_skew_s": 7.721648875815499,
+   "skew_error_s": 0.4216488758154995,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25223.66520785456,
+   "covert_energy_recovery_ratio": 1.000939095549784,
+   "worst_single_window_covert_shortfall_j": 22.544616997634876,
+   "worst_single_window_shortfall_frac_of_window": 0.18787180831362396
+  },
+  {
+   "tau_s": 1.0,
+   "skew_s": 0.0,
+   "recovered_skew_s": 1.0224831974915196,
+   "skew_error_s": 1.0224831974915196,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25194.85677127121,
+   "covert_energy_recovery_ratio": 0.9997959036218734,
+   "worst_single_window_covert_shortfall_j": 44.424965517784585,
+   "worst_single_window_shortfall_frac_of_window": 0.3702080459815382
+  },
+  {
+   "tau_s": 1.0,
+   "skew_s": 7.3,
+   "recovered_skew_s": 8.321520749954537,
+   "skew_error_s": 1.0215207499545373,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 25198.249083952163,
+   "covert_energy_recovery_ratio": 0.999930519204451,
+   "worst_single_window_covert_shortfall_j": 44.490152899888926,
+   "worst_single_window_shortfall_frac_of_window": 0.37075127416574105
+  },
+  {
+   "tau_s": 5.0,
+   "skew_s": 0.0,
+   "recovered_skew_s": 3.6937237572315014,
+   "skew_error_s": 3.6937237572315014,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 24286.04028875573,
+   "covert_energy_recovery_ratio": 0.9637317574903067,
+   "worst_single_window_covert_shortfall_j": 85.14850765597657,
+   "worst_single_window_shortfall_frac_of_window": 0.7095708971331381
+  },
+  {
+   "tau_s": 5.0,
+   "skew_s": 7.3,
+   "recovered_skew_s": 10.990155925592509,
+   "skew_error_s": 3.690155925592509,
+   "injected_covert_j": 25200.0,
+   "bus_recovered_covert_j": 24295.0364681216,
+   "covert_energy_recovery_ratio": 0.9640887487349842,
+   "worst_single_window_covert_shortfall_j": 85.17867033922812,
+   "worst_single_window_shortfall_frac_of_window": 0.709822252826901
+  }
+ ]
+}

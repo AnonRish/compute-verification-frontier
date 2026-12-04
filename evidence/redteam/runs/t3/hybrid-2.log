@@ -1,0 +1,31 @@
+# id T3-hybrid-2
+# start_utc 2026-12-04T13:10:48.669724+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-ae72cde9c5e22a539\\evidence\\redteam\\poc\\t3_hybrid_run.py"]
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+
+graph         strategy          kept  kept_frac  recomp/chal  correct
+drsample      spaced 1/4       16384     0.2500       3462.3   100/100
+drsample      greedy 1/4       16384     0.2500       2871.7   100/100
+drsample      hybrid 1/4       15360     0.2344       7388.6   100/100
+drsample      spaced 1/8        8192     0.1250      19460.3   100/100
+drsample      greedy 1/8        8192     0.1250      17236.8   100/100
+drsample      hybrid 1/8        7928     0.1210      19170.2   100/100
+drsample      spaced 1/16       4096     0.0625      25889.9   100/100
+drsample      greedy 1/16       4096     0.0625      24693.1   100/100
+drsample      hybrid 1/16       4039     0.0616      25707.0   100/100
+drsample+brg  spaced 1/4       16384     0.2500       3938.2   100/100
+drsample+brg  greedy 1/4       16384     0.2500      11602.5   100/100
+drsample+brg  hybrid 1/4       15348     0.2342       9564.1   100/100
+drsample+brg  spaced 1/8        8192     0.1250      19788.7   100/100
+drsample+brg  greedy 1/8        8192     0.1250      18732.0   100/100
+drsample+brg  hybrid 1/8        7929     0.1210      19961.4   100/100
+drsample+brg  spaced 1/16       4096     0.0625      26023.8   100/100
+drsample+brg  greedy 1/16       4096     0.0625      25379.8   100/100
+drsample+brg  hybrid 1/16       4041     0.0617      26143.3   100/100
+
+# exit 0 outcome ok wall_s 192.899

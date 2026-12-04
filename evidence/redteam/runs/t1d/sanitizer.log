@@ -1,0 +1,4 @@
+# id T1d-sanitizer
+# start_utc 2026-12-04T13:15:59.505871+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc", "cd /var/tmp/cvf-redteam && env PYTHONDONTWRITEBYTECODE=1 python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/t1d_sanitizer.py --n 120 --jobs 4 --out /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/runs/t1d/sanitizer.json"]

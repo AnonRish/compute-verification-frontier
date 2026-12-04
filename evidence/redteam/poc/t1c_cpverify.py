@@ -179,6 +179,7 @@ def main():
     ap.add_argument("--strata", type=int, default=64)
     ap.add_argument("--per-stratum", type=int, default=24)
     ap.add_argument("--seed", type=lambda x: int(x, 0), default=0x5EEDC0DE)
+    ap.add_argument("--only", default="", help="comma list of regions to keep (leading,element,tail-flip,truncate,extend,stratified); empty = all")
     a = ap.parse_args()
     ex = Path(a.bridge) / "FlashProve" / "examples" / "accepted-proof"
     config, ivk = str(ex / "config"), str(ex / "ivk")
@@ -200,6 +201,9 @@ def main():
     base = w._run(w._proof_path())
     assert base["verdict"] == "accept", base
     items = build_items(fields, honest, a.lead, a.strata, a.per_stratum, a.seed)
+    if a.only:
+        keep = set(a.only.split(","))
+        items = [it for it in items if it[0].get("region") in keep]
 
     def do(it):
         label, kind, payload = it
@@ -210,12 +214,18 @@ def main():
 
     t0 = time.perf_counter()
     recs = []
+    # as_completed + flush: cp.jsonl is live, and if the wrapper kills us (timeout) every completed
+    # record is already on disk (a slow item cannot stall the writer, unlike pool.map's in-order yield).
     with open(out / "cp.jsonl", "w", encoding="utf-8") as fh, cf.ThreadPoolExecutor(a.jobs) as pool:
         fh.write(json.dumps({"honest": base, "exe_sha256": exe_sha, "proof_bytes": len(honest),
                              "field_count": len(fields)}) + "\n")
-        for rec in pool.map(do, items):
+        fh.flush()
+        futures = [pool.submit(do, it) for it in items]
+        for fut in cf.as_completed(futures):
+            rec = fut.result()
             recs.append(rec)
             fh.write(json.dumps(rec) + "\n")
+            fh.flush()
     wall = time.perf_counter() - t0
     shutil.rmtree(scratch, ignore_errors=True)
 

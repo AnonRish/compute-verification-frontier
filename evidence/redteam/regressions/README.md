@@ -1,29 +1,31 @@
 # Red-team regression tests (Phase 2B)
 
-One standalone failing test per CONFIRMED bypass. Each asserts the SECURE behaviour, so it exits
-non-zero (`FAIL (bypass present)`) while the bypass exists and will pass once the finding is fixed.
-Each prints exactly one line, writes only to a temp directory, needs no network, and prints `SKIP`
-(never `PASS`) if a prerequisite is missing. They are named `R<nn>_<slug>.py` so no `pytest`/`cargo`
-suite collects them.
+There is one standalone failing test per CONFIRMED bypass. Each asserts the SECURE behaviour, so it
+exits non-zero with `FAIL (bypass present)` while the bypass exists, and it is built to turn `PASS`
+once the finding is fixed. Each test exercises the system under test (SUT) built from the current
+checkout, not a pinned vulnerable binary or a red-team re-implementation. Each prints one result
+line (plus `#` provenance lines), writes only to a temp directory, needs no network, and prints
+`SKIP` (never `PASS`) if a prerequisite is missing or its own sanity check cannot discriminate. They
+are named `R<nn>_<slug>.py` so that no `pytest` or `cargo` suite collects them.
 
-Run all: `python run_all.py` (Windows Python 3.12 or WSL python3 3.14, stdlib only). `run_all.py`
-exits non-zero while any regression FAILs, which is the intended state until the findings are fixed.
+Run all of them with `python run_all.py` (Windows Python 3.12 or WSL python3 3.14, stdlib only).
+`run_all.py` exits non-zero while any regression FAILs, which is the intended state until the
+findings are fixed. `runs/run_all.out.txt` holds the saved output at the final commit.
 
-| Test | Finding | Asserts (secure behaviour) | Prerequisite |
+| Test | Finding | Asserts (secure behaviour) | SUT and prerequisites |
 |---|---|---|---|
-| `R01_lean_zero_mult_malleability.py` | T1a-MALLEABILITY (Medium) | `cvf-lookup verify` rejects a proof padded with a zero-multiplicity row for an unused table row | Linux `cvf-lookup` (HEAD), SHA-256 `fd48303a...0c130d`; on Windows it is called through `wsl.exe -d Ubuntu`. Set `CVF_LOOKUP_EXE` to override. |
-| `R02_pebbling_predictable_challenges.py` | T3-CLAIRVOYANT (Medium; fully defeats the memory-hardness demonstration's premise) | a prover keeping only o(n) labels cannot answer the fixed public challenge set with zero recomputation | `cargo` (builds the standalone `poc/t3_pebbling` crate, which depends on the unmodified `cvf-pebbling` by path) |
+| `R01_lean_zero_mult_malleability.py` | T1a-MALLEABILITY (Medium) | `cvf-lookup verify` rejects an otherwise-honest proof padded with a multiplicity-0 entry for an unused table row | The verifier built from the current checkout. Resolution order: `$CVF_LOOKUP_EXE`; then `<repo>/packages/zk-research/.lake/build/bin/cvf-lookup[.exe]` (native); then, on Windows only, the WSL build via `wsl.exe` as a fallback. It prints the path and SHA-256 as provenance; the SHA is not pinned, so a fixed rebuild can PASS. Sanity: SKIP if `dump-table` does not give the pinned table commitment or the honest proof does not accept. |
+| `R02_pebbling_predictable_challenges.py` | T3-CLAIRVOYANT (Medium; defeats the memory-hardness demonstration's premise) | the per-challenge results of `pebble_bench sweep` must NOT be reproducible from a public constant computed before any prover state exists | `pebble_bench` built from the current checkout (an isolated temp copy of `packages/zk-research/crates/pebbling`, so nothing under `packages/` is written), driven only by its CLI. It hashes the two public seed strings from `pebble_bench.rs`, runs `answer` (drsample, n=2^10, `spaced 8`, 32 challenges) with the public challenge seed, and compares the deterministic recompute fingerprint `(total, median, p90, max)` with the bench's own `sweep` line for the same config. Sanity: SKIP if a wrong seed gives the same fingerprint (not discriminating). It turns PASS once the bench draws challenges from fresh randomness or from a seed bound to a commitment made after setup. Needs `cargo`. |
 
-Both are EXPECTED to FAIL at this commit (the bypasses are present). `runs/run_all.out.txt` is the
-saved output at the final commit.
+Both FAIL at this commit, as expected. R01 FAILs on two independent builds: the WSL Linux build
+(SHA-256 `fd48303a...`) and the native Windows build (`8961327c...`).
 
-Findings that are NOT verifier bypasses have no failing regression, by design, and are documented in
-`../REDTEAM_REPORT.md` with their reproducers under `../poc/` and raw results under `../runs/`:
+Findings that are not verifier bypasses have no failing regression, by design. The reason for each
+is stated in `../REDTEAM_REPORT.md`:
 
-- T2 (hard-SiLU vs true SiLU gap) is a correct property of a sound verifier plus a spec gap, not a
-  bypass. Reproducer: `poc/t2_silu_gap.py`.
-- T4 (covert-compute capacity; power-cap `hidden_ub` saturation) is `[SIMULATED_ONLY]` and a spec
-  gap in an energy-only auditor whose own docstring disclaims validity when additivity (A1) fails;
-  asserting a bound the code never claims would be unfair. Reproducer: `poc/t4_closure_sim.py`.
-- T1a exhaustive single-bit flips, T1b parser differentials, T1c cp_verify, T5 tb_core were REFUTED
-  (defences held); counts are in `../REDTEAM_REPORT.md`.
+- T2-SILU: a spec gap. The Lean verifier soundly proves `hswish`, so a test of it would assert a
+  property it already has.
+- T4-OPERAND: a detection-floor capacity, not a bypass. `residual.audit` behaves as specified.
+- T4-POWERCAP: reclassified as a documented, hardware-measured, already-mitigated limitation (Low).
+  The deployed defence is the time channel, which held.
+- T3-DOS: reclassified as a hardening note (Info). The SUT never reaches the n = 0 panic.

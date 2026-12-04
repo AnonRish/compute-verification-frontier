@@ -1,0 +1,6 @@
+# id T1c-full
+# start_utc 2026-12-04T08:54:27.087663+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc", "cd /var/tmp/cvf-redteam && env PYTHONDONTWRITEBYTECODE=1 python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/t1c_cpverify.py run --bridge /var/tmp/cvf-bridge --exe /var/tmp/cvf-redteam/bin/cp_verify --plan /var/tmp/cvf-redteam/plan.txt --out /var/tmp/cvf-redteam/cpout --jobs 16; cp /var/tmp/cvf-redteam/cpout/cp.jsonl /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/runs/t1c/cp.jsonl; python3 /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-ae72cde9c5e22a539/evidence/redteam/poc/../../../evidence/redteam/poc/t1c_cpverify.py --help >/dev/null 2>&1; echo DONE_T1C"]
+
+# exit 1 outcome nonzero wall_s 1828.596

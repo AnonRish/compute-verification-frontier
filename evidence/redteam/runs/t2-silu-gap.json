@@ -70,6 +70,49 @@
    "frac_codes_off_by_ge_8_ulp": 0.03302001953125
   }
  },
+ "flashprove_next_elem_f": {
+  "note": "excess>1 => hard-SiLU violates the Elem_f contract at that store format; the max excess is ~1/u_f (at x=-3 the relative error is ~100%, so the relative term u_f|f| dominates eta_f and the ratio -> 1/u_f), NOT 2^117.",
+  "eta_silu": 7.52316384526264e-37,
+  "bf16_u=2^-8": {
+   "u_f": 0.00390625,
+   "max_excess_ratio": 257.00195567061695,
+   "max_excess_at": {
+    "code": 32767,
+    "x": -0.00390625,
+    "accepted": -0.00390625,
+    "true_silu": -0.001949310307585006,
+    "abs_err": 0.001956939692414994,
+    "bound": 7.6144933890039295e-06
+   },
+   "frac_codes_over_bound": 0.363739013671875
+  },
+  "fp16_u=2^-11": {
+   "u_f": 0.00048828125,
+   "max_excess_ratio": 2056.0156453649356,
+   "max_excess_at": {
+    "code": 32767,
+    "x": -0.00390625,
+    "accepted": -0.00390625,
+    "true_silu": -0.001949310307585006,
+    "abs_err": 0.001956939692414994,
+    "bound": 9.518116736254912e-07
+   },
+   "frac_codes_over_bound": 0.37213134765625
+  },
+  "fp32_u=2^-24": {
+   "u_f": 5.960464477539063e-08,
+   "max_excess_ratio": 16842880.166829553,
+   "max_excess_at": {
+    "code": 32767,
+    "x": -0.00390625,
+    "accepted": -0.00390625,
+    "true_silu": -0.001949310307585006,
+    "abs_err": 0.001956939692414994,
+    "bound": 1.1618794844061172e-10
+   },
+   "frac_codes_over_bound": 0.4073486328125
+  }
+ },
  "landmarks": {
   "x=-3 (code 32768-768)": {
    "code": 32000,

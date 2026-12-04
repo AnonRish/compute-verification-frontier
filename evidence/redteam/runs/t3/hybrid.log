@@ -1,0 +1,22 @@
+# id T3-hybrid
+# start_utc 2026-12-04T13:10:20.742675+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-ae72cde9c5e22a539\\evidence\\redteam\\poc\\t3_hybrid_run.py"]
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+
+Traceback (most recent call last):
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam\poc\t3_hybrid_run.py", line 45, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ae72cde9c5e22a539\evidence\redteam\poc\t3_hybrid_run.py", line 31, in main
+    r = subprocess.run([str(exe), "hybrid", g, str(LOG2N), str(COUNT), str(d)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rishu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-ae72cde9c5e22a539\\evidence\\redteam\\poc\\t3_pebbling\\target\\release\\t3adv.exe', 'hybrid', 'drsample', '16', '100', '4']' returned non-zero exit status 2.
+
+# exit 1 outcome nonzero wall_s 6.843
