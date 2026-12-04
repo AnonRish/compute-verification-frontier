@@ -1,0 +1,10 @@
+﻿================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      PASS    R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (8423, 241, 527, 686) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+================================================================================
+2 regressions: 0 FAIL, 2 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
+
+run_all exit=0

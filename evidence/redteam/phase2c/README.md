@@ -21,4 +21,12 @@ Logged corrections and failures in this phase:
 
 ## On `main` after the merge
 
-_filled in after the merge_
+Merge commit `da8fcdf` (`main`). These runs were made on that tree `[MEASURED_CPU:Intel64 Family 6 Model 186:da8fcdf]`:
+
+| Check | Result | Log |
+|---|---|---|
+| `lake build` (native, Lean 4.36.0) | exit 0, 39 jobs, 0 `sorry` in the output; `cvf-lookup.exe` SHA-256 `e60a8c5c...2731` (the Windows build is not bit-reproducible) | `main_lake_build.log` |
+| R01 (native build above) | **PASS**: padded proof rejected (exit 1, `NO: zero-multiplicity entry (non-canonical proof)`) | `main_run_all.out.txt` |
+| R02 (`pebble_bench` built from the checkout) | **PASS**: the sweep fingerprint `(8423, 241, 527, 686)` differs from the public-constant fingerprint `(7496, 185, 540, 644)` | `main_run_all.out.txt` |
+| `run_all.py` | 2 regressions: 0 FAIL, 2 PASS, 0 SKIP; exit 0 | `main_run_all.out.txt` |
+| `.claude/hooks/verify_oracle.py` | exit 0, no FAIL line (contracts pytest, `lake build`, `cargo test`, forbidden-token scan, tag lint), 18 s | `main_verify_oracle.log` |
