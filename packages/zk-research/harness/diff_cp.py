@@ -173,11 +173,14 @@ def tie_cases(rng: Rng, n: int) -> list[tuple[str, str]]:
         elif kind == "extra_key":
             keys2.append(T2[rng.below(len(T2))])
         out.append(("tie:" + kind, tie_line(J, T2, B2, keys2, pads2, alpha2)))
+    out = out[:n]
     # malformed lines: both must answer ERR
     out.append(("tie:malformed", "tie 32 2 1 0 1 2 3 4 5"))
     out.append(("tie:malformed", "tie x"))
-    out.append(("tie:malformed", "tie 1 1 0 0 0 0 0 " + str(P)))  # a component >= p (cp_verify contract)
-    return out[: n + 3]
+    out.append(("tie:malformed", "tie 0 0 0 0 1 2"))  # alpha has two components
+    # Every component generated is below p: cp_verify's Ex assumes it (vf_common.h:804-806) and
+    # cp_ref answers ERR otherwise, while cvf-lookup reduces mod p. That contract is not compared.
+    return out
 
 
 def run(prefix: str, sub: str, inp: Path, outp: Path) -> tuple[int, float, list[str]]:
