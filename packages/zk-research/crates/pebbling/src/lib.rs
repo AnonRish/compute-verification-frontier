@@ -2,7 +2,8 @@
 //! every label and by space-saving provers that keep a fraction and recompute on challenge.
 //!
 //! * DRSample: Algorithm 1 of Alwen, Blocki, Harsha, ePrint 2017/443, with the zero-based parent
-//!   rule of poc-memory-exhaustion@ad5a14a src/drsample.rs (reimplemented here, not copied):
+//!   rule of poc-memory-exhaustion@ad5a14a src/drsample.rs, ported with `uniform` and `tagged`
+//!   (see PROVENANCE.md; the upstream has no licence file):
 //!   node 0 has no parent, node 1 has parent 0, node i >= 2 has parents i - 1 and i - r, with
 //!   v = i + 1, e uniform in [1, floor(log2 v) + 1], g = min(v - 1, 2^e), r uniform in
 //!   [max(ceil(g / 2), 2), g].
