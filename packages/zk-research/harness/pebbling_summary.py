@@ -54,6 +54,15 @@ def main() -> int:
                   f"  med {r['latency_median_us']:10.1f} us  p90 {r['latency_p90_us']:10.1f} us  mean x{r['mean_ratio_to_honest']:9.1f}"
                   f"  hashes mean {r['labels_recomputed_mean']:9.1f} max {r['labels_recomputed_max']:7d}  peakWS {r['peak_working_set_bytes']}")
     print(f"failed runs: {len(failed)}")
+    if "--markdown" in sys.argv:
+        print("\n| Graph | n | Prover | Kept | Kept bytes | Correct | Median us | p90 us | Mean / honest mean | Labels recomputed, mean (max) | Peak working set MB |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|")
+        for t in out["tables"]:
+            for r in t.get("rows", []):
+                who = "honest" if r["strategy"] == "honest" else f"{r['strategy']} 1/{r['param']}"
+                print(f"| {t['graph']} | 2^{t['log2n']} | {who} | {r['kept_fraction']:.4f} | {r['kept_bytes']} | {r['correct']}/{r['challenges']}"
+                      f" | {r['latency_median_us']:.1f} | {r['latency_p90_us']:.1f} | {r['mean_ratio_to_honest']:.3g}"
+                      f" | {r['labels_recomputed_mean']:.1f} ({r['labels_recomputed_max']}) | {r['peak_working_set_bytes'] / 1e6:.1f} |")
     return 0
 
 
