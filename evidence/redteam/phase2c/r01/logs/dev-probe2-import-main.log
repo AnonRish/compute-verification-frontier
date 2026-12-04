@@ -1,0 +1,11 @@
+# id dev-probe2-import-main
+# start_utc 2026-12-04T19:07:02.951676+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\probe2.lean"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty False
+CvfMain.increasing : List (Nat × Nat) → Bool
+'CvfMain.increasing' depends on axioms: [propext]
+decision : Framing → List Nat → List Nat → LookupProof → List (Fin GP) → Bool
+
+# exit 0 outcome ok wall_s 2.584

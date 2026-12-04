@@ -1,0 +1,34 @@
+# id final-lake-build-native
+# start_utc 2026-12-04T19:20:13.014797+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "build"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+✔ [2/39] Built ZkResearch.NatMod (3.6s)
+✔ [4/39] Built ZkResearch.Basic (3.7s)
+✔ [6/39] Built ZkResearch.NatMod:c.o (661ms)
+✔ [7/39] Built ZkResearch.Poly (5.6s)
+✔ [9/39] Built ZkResearch.Basic:c.o (5.6s)
+✔ [10/39] Built ZkResearch.Lucas (5.7s)
+✔ [12/39] Built ZkResearch.Lucas:c.o (430ms)
+✔ [13/39] Built ZkResearch.Lookup (5.2s)
+✔ [15/39] Built ZkResearch.Poly:c.o (5.1s)
+✔ [16/39] Built ZkResearch.CpTie (4.1s)
+✔ [18/39] Built ZkResearch.Lookup:c.o (4.1s)
+✔ [19/39] Built ZkResearch.Goldilocks (4.2s)
+✔ [21/39] Built ZkResearch.CpTie:c.o (1.2s)
+✔ [22/39] Built ZkResearch.HSwish (7.2s)
+✔ [24/39] Built ZkResearch.Goldilocks:c.o (7.1s)
+✔ [25/39] Built ZkResearch.Ext3 (7.3s)
+✔ [27/39] Built ZkResearch.HSwish:c.o (967ms)
+✔ [28/39] Built ZkResearch.Ext3:c.o (1.3s)
+✔ [29/39] Built ZkResearch.Verifier (3.6s)
+✔ [31/39] Built ZkResearch.Verifier:c.o (2.5s)
+✔ [32/39] Built ZkResearch (2.5s)
+✔ [35/39] Built Main (3.7s)
+✔ [37/39] Built ZkResearch:c.o (3.6s)
+✔ [38/39] Built Main:c.o (3.1s)
+✔ [39/39] Built «cvf-lookup»:exe (782ms)
+Build completed successfully (39 jobs).
+
+# exit 0 outcome ok wall_s 40.134

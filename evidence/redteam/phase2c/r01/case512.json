@@ -1,0 +1,21 @@
+{
+ "n": 512,
+ "seed": 6221082,
+ "distinct_rows": 511,
+ "mult_bytes": 4088,
+ "meta_bytes": 134,
+ "sha256": {
+  "request.txt": "d9770daa65cfbc13a30da1ec37665162d6b47b1df3c2f71186acc116997c43aa",
+  "claimed.txt": "9ff9e4528f3b885620cba3029d30ebfcd075640c6e255d248155ec4611a3f874",
+  "proof/meta.txt": "cc8d764a6d478ac1e9c1f1c444a40fe2ae34ed48c5b870a638cd26a5f05d261e",
+  "proof/mult.bin": "7d388394e02935918b664a8a5fa9846bf1298e0d4d08654ca2816b3a480f9de4"
+ },
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.0232
+ }
+}

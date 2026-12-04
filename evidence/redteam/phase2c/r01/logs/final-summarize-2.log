@@ -1,0 +1,25 @@
+# id final-summarize-2
+# start_utc 2026-12-04T19:38:22.382929+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\evidence\redteam\phase2c\r01
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\summarize.py"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+ "lake_build_native": "PASS",
+ "lake_build_wsl": "PASS",
+ "forbidden_tokens": "PASS",
+ "forbidden_tokens_positive_control": "PASS",
+ "axiom_audit": "PASS",
+ "R01_before_native": "FAIL",
+ "R01_after_native": "PASS",
+ "R01_after_wsl": "PASS",
+ "R01_before_wsl": "FAIL",
+ "controls_C1_C8_P1_P2": "PASS",
+ "tamper_512": "PASS",
+ "diff_cp": "PASS",
+ "t1a_families": "PASS",
+ "t1a_case_honest": "PASS",
+ "t1a_flips": "PASS"
+}
+
+# exit 0 outcome ok wall_s 0.454

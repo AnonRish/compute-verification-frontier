@@ -20,6 +20,14 @@ findings are fixed. `runs/run_all.out.txt` holds the saved output at the final c
 Both FAIL at this commit, as expected. R01 FAILs on two independent builds: the WSL Linux build
 (SHA-256 `fd48303a...`) and the native Windows build (`8961327c...`).
 
+**T1a-MALLEABILITY fix status (Phase 2C): FIXED at `dcc7aee`; R01 PASSes.** `decision` now rejects
+any proof entry of multiplicity 0 (`multsPos`, computed from the proof inside the pure function).
+R01 PASSes on the native Windows build (SHA-256 `9fc825d4...`) and the WSL Linux build
+(`d70fdb3a...`, reproduced bit-for-bit by a second build) of `dcc7aee`. It still FAILs on the
+pre-fix builds: the native build of `da22735` (`f237d7ea...`) and the Linux build `fd48303a...`
+above, which has the same Lean sources. Proofs, runs and logs: `../phase2c/r01/README.md`
+`[MEASURED_CPU:Intel64 Family 6 Model 186:dcc7aee]`. R02 was not re-run in Phase 2C.
+
 Findings that are not verifier bypasses have no failing regression, by design. The reason for each
 is stated in `../REDTEAM_REPORT.md`:
 

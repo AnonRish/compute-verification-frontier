@@ -1,0 +1,10 @@
+# id final-cp-ref-sha
+# start_utc 2026-12-04T19:41:27.129951+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-c", "sha256sum /var/tmp/cvf-bridge/tools/cp_ref; ls -l --time-style=full-iso /var/tmp/cvf-bridge/tools/cp_ref"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+cd8613616b24cefd65ca5acab6307a56c51382dcde64f78d6026e965e700e4e5  /var/tmp/cvf-bridge/tools/cp_ref
+-rwxr-xr-x 1 rishu rishu 49280 2026-12-03 21:06:25.790316094 -0500 /var/tmp/cvf-bridge/tools/cp_ref
+
+# exit 0 outcome ok wall_s 0.514

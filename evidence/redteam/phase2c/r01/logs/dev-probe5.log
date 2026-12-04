@@ -1,0 +1,22 @@
+# id dev-probe5
+# start_utc 2026-12-04T19:14:39.116176+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\probe5.lean"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty True
+@List.exists_mem_of_length_pos : ∀ {α : Type u_1} {l : List α}, 0 < l.length → ∃ a, a ∈ l
+@List.mem_flatMap : ∀ {α : Type u_1} {β : Type u_2} {f : α → List β} {b : β} {l : List α},
+  b ∈ List.flatMap f l ↔ ∃ a, a ∈ l ∧ b ∈ f a
+@List.filter_eq_nil_iff : ∀ {α : Type u_1} {p : α → Bool} {l : List α},
+  List.filter p l = [] ↔ ∀ (a : α), a ∈ l → ¬p a = true
+@Nat.not_le : ∀ {a b : Nat}, ¬a ≤ b ↔ b < a
+@List.cons_ne_nil : ∀ {α : Type u_1} (a : α) (l : List α), a :: l ≠ []
+@List.mem_filter : ∀ {α : Type u_1} {p : α → Bool} {as : List α} {x : α}, x ∈ List.filter p as ↔ x ∈ as ∧ p x = true
+elems_GF : FiniteDomain.elems = List.finRange GP
+@FiniteDomain.mem_elems : ∀ {R : Type} {inst : Lean.Grind.CommRing R} {inst_1 : DecidableEq R} [self : FiniteDomain R]
+  (x : R), x ∈ FiniteDomain.elems
+@List.Nodup.erase : ∀ {α : Type u_1} [inst : BEq α] {l : List α} [LawfulBEq α] (a : α), l.Nodup → (l.erase a).Nodup
+@List.mem_singleton : ∀ {α : Type u_1} {a b : α}, a ∈ [b] ↔ a = b
+@List.length_pos_iff : ∀ {α : Type u_1} {l : List α}, 0 < l.length ↔ l ≠ []
+
+# exit 0 outcome ok wall_s 2.351

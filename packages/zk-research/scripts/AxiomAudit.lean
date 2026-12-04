@@ -1,6 +1,8 @@
 import ZkResearch
+import Main
 
-/-! Axiom audit: `lake env lean scripts/AxiomAudit.lean` from packages/zk-research.
+/-! Axiom audit: `lake env lean scripts/AxiomAudit.lean` from packages/zk-research (after
+`lake build`, which also builds the executable's `Main` module imported here).
 Every theorem listed must depend on no axioms beyond propext, Classical.choice, Quot.sound. -/
 
 -- headline: the executable's decision, and the bound it rests on
@@ -42,3 +44,33 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.not_in_table
 #print axioms ZkResearch.keySide_honest
 #print axioms ZkResearch.pwFast_eq
+-- Phase 2C / R01: the definitions the executable runs (decision now checks multsPos itself)
+#print axioms ZkResearch.decision
+#print axioms ZkResearch.multsPos
+-- Phase 2C / R01 (b): canonical multiplicities of an accepted proof
+#print axioms ZkResearch.decision_mults_pos
+#print axioms ZkResearch.decision_rejects_zero_mult
+-- Phase 2C / R01 (c): uniqueness of the canonical proof (deterministic)
+#print axioms ZkResearch.rowMult_cons
+#print axioms ZkResearch.rowMult_eq_zero
+#print axioms ZkResearch.eq_of_rowMult_eq
+#print axioms ZkResearch.count_expand
+#print axioms ZkResearch.canonical_unique
+#print axioms ZkResearch.canonical_unique_perm
+#print axioms ZkResearch.hsTable_inj
+#print axioms ZkResearch.decision_indicesOK
+#print axioms ZkResearch.decision_canonical_unique
+#print axioms CvfMain.increasing_pairwise
+#print axioms CvfMain.accepted_unique
+-- Phase 2C / R01 (c, extension): soundness for the multiset, one accepted proof per claim w.h.p.
+#print axioms ZkResearch.length_of_mem_tuples
+#print axioms ZkResearch.prodR_perm
+#print axioms ZkResearch.zero_mem_of_prodR_eq_zero
+#print axioms ZkResearch.perm_of_prodR_eq
+#print axioms ZkResearch.verifyAt_count_le_of_not_perm
+#print axioms ZkResearch.verifyRep_count_le_of_not_perm
+#print axioms ZkResearch.hswish_lookup_sound_perm
+#print axioms ZkResearch.decision_sound_perm
+#print axioms ZkResearch.decision_accepts_some
+#print axioms ZkResearch.decision_unique_whp
+#print axioms CvfMain.accepted_unique_whp

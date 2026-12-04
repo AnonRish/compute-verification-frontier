@@ -1,0 +1,8 @@
+# id final-verify-oracle-2
+# start_utc 2026-12-04T19:43:13.173918+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["python", ".claude/hooks/verify_oracle.py"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+
+# exit 0 outcome ok wall_s 16.733

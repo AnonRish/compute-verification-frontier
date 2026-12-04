@@ -1,0 +1,58 @@
+# id final-t1a-families-wsl
+# start_utc 2026-12-04T19:26:36.990760+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["wsl.exe", "-d", "Ubuntu", "--", "env", "PYTHONDONTWRITEBYTECODE=1", "python3", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af945427b55b1c924/evidence/redteam/poc/t1_lean_mutate.py", "families", "--exe", "/var/tmp/cvf-p2c-r01/lean-dcc7aee/packages/zk-research/.lake/build/bin/cvf-lookup", "--case", "/var/tmp/cvf-p2c-r01/t1a/case512", "--out", "/var/tmp/cvf-p2c-r01/t1a/out", "--jobs", "8"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+{
+ "drop-entry": {
+  "reject": 511
+ },
+ "drop-part": {
+  "reject": 2
+ },
+ "duplicate-entry": {
+  "reject": 511
+ },
+ "empty-part": {
+  "reject": 2
+ },
+ "extend-mult": {
+  "reject": 192
+ },
+ "insert-many-zero-mult": {
+  "reject": 5
+ },
+ "insert-zero-mult": {
+  "reject": 200
+ },
+ "meta-variant": {
+  "reject": 17
+ },
+ "move-mass-to-neighbour": {
+  "reject": 510
+ },
+ "mult+2^31": {
+  "reject": 511
+ },
+ "row+2^16": {
+  "reject": 511
+ },
+ "row+2^31": {
+  "reject": 511
+ },
+ "split-mult-same-row": {
+  "reject": 1
+ },
+ "swap-adjacent": {
+  "reject": 510
+ },
+ "truncate-mult": {
+  "reject": 4088
+ },
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}
+
+# exit 0 outcome ok wall_s 60.674

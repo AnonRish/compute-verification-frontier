@@ -1,0 +1,25 @@
+# id scan-forbidden-positive-control-2
+# start_utc 2026-12-04T19:41:17.911047+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-af945427b55b1c924\\evidence\\redteam\\phase2c\\r01\\scan_forbidden.py", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\scanctl2", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\scanctl2\\scan-out.txt", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\scanctl2\\build.log"]
+# git_head dcc7aee0a4fc2306f6755af5f8f15470487a70a5
+# packages_dirty False
+# scan: every .lean file under packages/zk-research/lean and packages/zk-research/scripts
+# pattern: \bsorry\b | \badmit\b | --unsound-skip- | native_decide | axiom declarations | implemented_by | \bextern\b
+# commit: HEAD  (packages/zk-research uncommitted changes: yes)
+# files scanned: 1
+#   lean/Planted.lean
+# hits: 7
+lean/Planted.lean:1: sorry
+lean/Planted.lean:6: admit
+lean/Planted.lean:7: unsound-skip
+lean/Planted.lean:3: native_decide
+lean/Planted.lean:2: axiom declaration
+lean/Planted.lean:4: implemented_by
+lean/Planted.lean:5: extern
+# build logs searched for 'sorry' (case-insensitive): 1
+#   build.log
+# build-log hits: 1
+build.log:1: warning: Planted.lean:1:8: declaration uses 'sorry'
+
+# exit 1 outcome nonzero wall_s 0.664

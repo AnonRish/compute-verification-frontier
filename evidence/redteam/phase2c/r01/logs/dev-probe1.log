@@ -1,0 +1,58 @@
+# id dev-probe1
+# start_utc 2026-12-04T19:06:49.213693+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af945427b55b1c924\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\350626880485\\scratchpad\\probe1.lean"]
+# git_head da22735114f3a08af405e244f35bb232acca52d4
+# packages_dirty False
+@List.count_replicate : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a b : α} {n : Nat},
+  List.count a (List.replicate n b) = if (b == a) = true then n else 0
+@List.count_append : ∀ {α : Type u_1} [inst : BEq α] {a : α} {l₁ l₂ : List α},
+  List.count a (l₁ ++ l₂) = List.count a l₁ + List.count a l₂
+@List.count_nil : ∀ {α : Type u_1} [inst : BEq α] {a : α}, List.count a [] = 0
+@List.count_cons : ∀ {α : Type u_1} [inst : BEq α] {a b : α} {l : List α},
+  List.count a (b :: l) = List.count a l + if (b == a) = true then 1 else 0
+@List.Perm.count_eq : ∀ {α : Type u_1} [inst : BEq α] {l₁ l₂ : List α},
+  l₁.Perm l₂ → ∀ (a : α), List.count a l₁ = List.count a l₂
+@List.perm_iff_count : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {l₁ l₂ : List α},
+  l₁.Perm l₂ ↔ ∀ (a : α), List.count a l₁ = List.count a l₂
+@List.pairwise_cons : ∀ {α : Type u_1} {R : α → α → Prop} {a : α} {l : List α},
+  List.Pairwise R (a :: l) ↔ (∀ (a' : α), a' ∈ l → R a a') ∧ List.Pairwise R l
+@List.Pairwise : {α : Type u_1} → (α → α → Prop) → List α → Prop
+@List.all_eq_true : ∀ {α : Type u_1} {p : α → Bool} {l : List α}, l.all p = true ↔ ∀ (x : α), x ∈ l → p x = true
+@List.Nodup.erase : ∀ {α : Type u_1} [inst : BEq α] {l : List α} [LawfulBEq α] (a : α), l.Nodup → (l.erase a).Nodup
+@List.perm_cons_erase : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {l : List α},
+  a ∈ l → l.Perm (a :: l.erase a)
+@List.Perm.length_eq : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Perm l₂ → l₁.length = l₂.length
+@List.length_erase_of_mem : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {l : List α},
+  a ∈ l → (l.erase a).length = l.length - 1
+@List.Nodup.mem_erase_iff : ∀ {α : Type u_1} [inst : BEq α] {l : List α} {b : α} [LawfulBEq α] {a : α},
+  l.Nodup → (a ∈ l.erase b ↔ a ≠ b ∧ a ∈ l)
+@List.mem_erase_of_ne : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a b : α} {l : List α},
+  a ≠ b → (a ∈ l.erase b ↔ a ∈ l)
+@List.sum_cons : ∀ {α : Type u_1} [inst : Add α] [inst_1 : Zero α] {a : α} {l : List α}, (a :: l).sum = a + l.sum
+@List.flatMap_cons : ∀ {α : Type u_1} {β : Type u_2} {x : α} {xs : List α} {f : α → List β},
+  List.flatMap f (x :: xs) = f x ++ List.flatMap f xs
+@List.Perm.map : ∀ {α : Type u_1} {β : Type u_2} (f : α → β) {l₁ l₂ : List α},
+  l₁.Perm l₂ → (List.map f l₁).Perm (List.map f l₂)
+@List.Perm.cons : ∀ {α : Type u_1} (x : α) {l₁ l₂ : List α}, l₁.Perm l₂ → (x :: l₁).Perm (x :: l₂)
+@List.Perm.trans : ∀ {α : Type u_1} {l₁ l₂ l₃ : List α}, l₁.Perm l₂ → l₂.Perm l₃ → l₁.Perm l₃
+@List.Perm.symm : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Perm l₂ → l₂.Perm l₁
+@List.pairwise_singleton : ∀ {α : Type u_1} (R : α → α → Prop) (a : α), List.Pairwise R [a]
+@List.Perm.rec : ∀ {α : Type u_1} {motive : (a a_1 : List α) → a.Perm a_1 → Prop},
+  motive [] [] ⋯ →
+    (∀ (x : α) {l₁ l₂ : List α} (a : l₁.Perm l₂), motive l₁ l₂ a → motive (x :: l₁) (x :: l₂) ⋯) →
+      (∀ (x y : α) (l : List α), motive (y :: x :: l) (x :: y :: l) ⋯) →
+        (∀ {l₁ l₂ l₃ : List α} (a : l₁.Perm l₂) (a_1 : l₂.Perm l₃),
+            motive l₁ l₂ a → motive l₂ l₃ a_1 → motive l₁ l₃ ⋯) →
+          ∀ {a a_1 : List α} (t : a.Perm a_1), motive a a_1 t
+@expand : {R : Type} → (Nat → R) → LookupProof → List R
+multSum : LookupProof → Nat
+indicesOK : Nat → LookupProof → Bool
+@List.mem_cons_self : ∀ {α : Type u_1} {a : α} {l : List α}, a ∈ a :: l
+@List.eq_nil_of_length_eq_zero : ∀ {α : Type u_1} {l : List α}, l.length = 0 → l = []
+@List.Perm.mem_iff : ∀ {α : Type u_1} {a : α} {l₁ l₂ : List α}, l₁.Perm l₂ → (a ∈ l₁ ↔ a ∈ l₂)
+@List.length_finRange : ∀ {n : Nat}, (List.finRange n).length = n
+@List.perm_comm : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Perm l₂ ↔ l₂.Perm l₁
+@List.Perm.of_eq : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁ = l₂ → l₁.Perm l₂
+
+# exit 0 outcome ok wall_s 2.362
