@@ -1,0 +1,13 @@
+[package]
+name = "cvf-pebbling"
+version = "0.1.0"
+edition = "2021"
+description = "DRSample and DRSample+BRG labelling, honest and space-saving challenge answering, CPU timing"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+
+[[bin]]
+name = "pebble_bench"
+path = "src/bin/pebble_bench.rs"

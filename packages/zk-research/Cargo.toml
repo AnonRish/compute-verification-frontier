@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/pebbling"]
+resolver = "2"
+
+[profile.release]
+debug = false
+
+# cargo test runs on every oracle pass; optimise the test build so that it stays quick.
+[profile.test]
+opt-level = 2
