@@ -1,0 +1,8 @@
+﻿commit c36ebe1eae4dd60973cea081885937ebb559a3fa crate tree b67d8a6f6fcc85ce27a0ede1cf3cb2c76bfbedcf pebble_bench sha256 0732e37f11a57dce6e7c3edee8cfb9566089cc10de800626c3000e0ee5fc034c
+answers 135, failed 0, not-all-correct 0, sources ['os-csprng-after-commit'], distinct seeds 135/135
+| n | budget | DRS spaced | DRS greedy | BRG-overlay spaced | BRG-overlay greedy | BRG-replace spaced | BRG-replace greedy | overlay best/best mean [min-max] | replace best/best mean [min-max] | overlay greedy/greedy | replace greedy/greedy |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2^16 | 1/2 | 1.2 | 268.8 | 1.8 | 519.0 | 1.2 | 8154.4 | 1.49x [1.15-1.74] | 0.99x [0.80-1.14] | 4.36x | 56.44x |
+| 2^16 | 1/4 | 3550.8 | 2393.6 | 4390.4 | 13450.7 | 1744.0 | 15468.9 | 2.02x [1.06-2.94] | 0.77x [0.61-1.01] | 6.09x | 7.19x |
+| 2^16 | 1/8 | 19866.6 | 21096.6 | 20387.6 | 21191.8 | 11433.8 | 20651.8 | 0.99x [0.72-1.06] | 0.58x [0.51-0.64] | 1.01x | 0.98x |
+| 2^16 | 1/16 | 26650.8 | 26875.0 | 26496.2 | 27833.3 | 17140.7 | 26880.2 | 1.06x [0.95-1.15] | 0.69x [0.61-0.75] | 1.04x | 1.01x |

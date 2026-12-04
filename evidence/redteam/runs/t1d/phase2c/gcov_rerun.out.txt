@@ -1,0 +1,12 @@
+﻿gcov wrote: 159 files
+--- lin_frame.h.gcov lines 170-180 (count:line:source) ---
+      36*:  170:    if (!size(folded_shape, shared, split ? a : omega_draws, split ? a + b : a, I.answers + S.fold.columns + 1 + 2 * s.samples, x.folded, folded_serves)) return x;
+      36*:  171:    if (split && !size(omega_shape, shared, omega_draws, a + b, 1 + 2 * s.samples, x.omega, omega_serves)) return x;
+      36*:  172:    if (!size(own_shape, request, omega_draws, c, 2 + 3 * s.samples, x.own, own_serves)) return x;
+       36:  173:    if (x.folded.t == a && x.omega.t == b && x.own.t == c) break;
+      24*:  174:    if (turn == 32) return why = "positions and random coordinates do not settle", x;
+       24:  175:  }
+       48:  176:  for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      36*:  177:    if ((split || t != &x.omega) && !serves) return why = t->group.name + ": no distance under its rule holds the group's rounds at the target", x;
+      12*:  178:  if (!solve_test(s, shared, L.folded, x.folded, why)) return x;
+      12*:  179:  if (split && !solve_test(s, shared, L.omega, x.omega, why)) return x;

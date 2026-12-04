@@ -1,0 +1,24 @@
+﻿{
+ "variant": "pattern",
+ "n_inputs": 121,
+ "variant_verdict_counts": {
+  "reject": 120,
+  "accept": 1
+ },
+ "verdict_divergences_vs_stock": 0,
+ "stdout_byte_divergences_vs_stock": 1,
+ "sanitizer_reports": 0,
+ "peak_rss_kib": 1365016,
+ "build_wall_s": 115.7,
+ "build_exit": 0,
+ "dangling_reference_warnings": 3,
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "6e4ff26cf5c1022f",
+  "san": ""
+ },
+ "warned_line_coverage": null
+}
+driver_exit=0

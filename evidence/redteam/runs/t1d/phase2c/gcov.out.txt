@@ -1,0 +1,32 @@
+﻿{
+ "variant": "gcov",
+ "n_inputs": 9,
+ "variant_verdict_counts": {
+  "accept": 1,
+  "reject": 8
+ },
+ "verdict_divergences_vs_stock": 0,
+ "stdout_byte_divergences_vs_stock": 1,
+ "sanitizer_reports": 0,
+ "peak_rss_kib": 1386272,
+ "build_wall_s": 47.5,
+ "build_exit": 0,
+ "dangling_reference_warnings": 3,
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "c6725b34c2b50bcf",
+  "san": ""
+ },
+ "warned_line_coverage": {
+  "gcda": [
+   "/var/tmp/cvf-phase2c/gcov/cp_verify.gcov-cp_verify.gcda"
+  ],
+  "gcov_exit": 0,
+  "gcov_files": [
+   "lin_frame.h.gcov"
+  ]
+ }
+}
+driver_exit=0

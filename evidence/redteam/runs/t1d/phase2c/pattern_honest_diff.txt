@@ -1,0 +1,16 @@
+﻿stock exit=0
+variant exit=0
+--- diff stock vs variant (stdout) ---
+1c1
+< ---- stage key ---- 1 thread(s), 0.758 s
+---
+> ---- stage key ---- 1 thread(s), 0.711 s
+18c18
+< ---- stage leaf ---- 1 thread(s), 0.575 s
+---
+> ---- stage leaf ---- 1 thread(s), 0.641 s
+35c35
+< ---- stage request ---- 1 thread(s), 2.218 s
+---
+> ---- stage request ---- 1 thread(s), 2.103 s
+--- variant stderr tail ---

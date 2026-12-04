@@ -1,0 +1,302 @@
+{
+ "schema": "cvf.phase2c.pebbling_rebench.v1",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]",
+ "commit": "c36ebe1eae4dd60973cea081885937ebb559a3fa",
+ "crate_tree": "b67d8a6f6fcc85ce27a0ede1cf3cb2c76bfbedcf",
+ "pebble_bench_sha256": "0732e37f11a57dce6e7c3edee8cfb9566089cc10de800626c3000e0ee5fc034c",
+ "sizes": [
+  16
+ ],
+ "repeats": 5,
+ "challenges_per_answer": 100,
+ "answer_lines": 135,
+ "failed_lines": 0,
+ "answers_not_all_correct": 0,
+ "challenge_sources": [
+  "os-csprng-after-commit"
+ ],
+ "distinct_challenge_seeds": 135,
+ "metric": "labels recomputed per challenge (hashes.mean); clock-independent",
+ "table": [
+  {
+   "log2n": 16,
+   "budget": "1/2",
+   "drsample": {
+    "spaced_mean": 1.1880000000000002,
+    "greedy_mean": 268.846,
+    "best_per_rep": [
+     1.1,
+     1.0,
+     1.27,
+     1.28,
+     1.29
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 1.7579999999999998,
+    "greedy_mean": 518.958,
+    "best_per_rep": [
+     1.75,
+     1.72,
+     2.21,
+     1.63,
+     1.48
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 1.16,
+    "greedy_mean": 8154.44,
+    "best_per_rep": [
+     1.16,
+     1.14,
+     1.19,
+     1.03,
+     1.28
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 1.4943581785858957,
+    "best_vs_best_min": 1.1472868217054264,
+    "best_vs_best_max": 1.7401574803149606,
+    "greedy_vs_greedy_mean": 4.358404248704109
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.9856977781153413,
+    "best_vs_best_min": 0.8046875,
+    "best_vs_best_max": 1.14,
+    "greedy_vs_greedy_mean": 56.440328573295744
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/4",
+   "drsample": {
+    "spaced_mean": 3550.7519999999995,
+    "greedy_mean": 2393.642,
+    "best_per_rep": [
+     2837.77,
+     1712.47,
+     1643.95,
+     3408.42,
+     2365.6
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy",
+     "greedy",
+     "greedy",
+     "greedy"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 4390.4220000000005,
+    "greedy_mean": 13450.679999999998,
+    "best_per_rep": [
+     4922.84,
+     5029.77,
+     4359.34,
+     3614.59,
+     4025.57
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 1743.988,
+    "greedy_mean": 15468.851999999999,
+    "best_per_rep": [
+     1842.93,
+     1670.1,
+     1655.03,
+     2066.67,
+     1485.21
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 2.01716954671472,
+    "best_vs_best_min": 1.060488437457825,
+    "best_vs_best_max": 2.9371434244103547,
+    "greedy_vs_greedy_mean": 6.085299770190881
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.7731211591970947,
+    "best_vs_best_min": 0.6063425282095517,
+    "best_vs_best_max": 1.0067398643511056,
+    "greedy_vs_greedy_mean": 7.188810547002596
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/8",
+   "drsample": {
+    "spaced_mean": 19866.620000000003,
+    "greedy_mean": 21096.628,
+    "best_per_rep": [
+     21295.07,
+     18963.53,
+     19005.04,
+     19269.76,
+     20268.89
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "greedy",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 20387.647999999997,
+    "greedy_mean": 21191.816,
+    "best_per_rep": [
+     15399.66,
+     19757.98,
+     19968.8,
+     20365.78,
+     21573.17
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 11433.842,
+    "greedy_mean": 20651.824,
+    "best_per_rep": [
+     12962.95,
+     10427.76,
+     11066.2,
+     12392.09,
+     10320.21
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 0.9873974044257434,
+    "best_vs_best_min": 0.7231561107805703,
+    "best_vs_best_max": 1.0643488617284913,
+    "greedy_vs_greedy_mean": 1.0104439421293852
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.5786284049699727,
+    "best_vs_best_min": 0.5091650307441601,
+    "best_vs_best_max": 0.6430848126805939,
+    "greedy_vs_greedy_mean": 0.9791893841716577
+   }
+  },
+  {
+   "log2n": 16,
+   "budget": "1/16",
+   "drsample": {
+    "spaced_mean": 26650.791999999998,
+    "greedy_mean": 26874.958000000002,
+    "best_per_rep": [
+     25881.61,
+     27400.43,
+     24010.61,
+     23314.86,
+     24505.74
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "greedy",
+     "greedy",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg": {
+    "spaced_mean": 26496.23,
+    "greedy_mean": 27833.264000000003,
+    "best_per_rep": [
+     28002.46,
+     25954.6,
+     26161.42,
+     26760.94,
+     24889.24
+    ],
+    "best_strategy_per_rep": [
+     "greedy",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg-replace": {
+    "spaced_mean": 17140.748,
+    "greedy_mean": 26880.158000000003,
+    "best_per_rep": [
+     18750.02,
+     16826.61,
+     16343.96,
+     17388.57,
+     16394.58
+    ],
+    "best_strategy_per_rep": [
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced",
+     "spaced"
+    ]
+   },
+   "drsample+brg/drsample": {
+    "best_vs_best_mean": 1.0564421268715785,
+    "best_vs_best_min": 0.9472333098422178,
+    "best_vs_best_max": 1.1478061631079919,
+    "greedy_vs_greedy_mean": 1.0407425165497644
+   },
+   "drsample+brg-replace/drsample": {
+    "best_vs_best_mean": 0.6868151406204279,
+    "best_vs_best_min": 0.6141002166754318,
+    "best_vs_best_max": 0.7458149008829562,
+    "greedy_vs_greedy_mean": 1.00575648746321
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186:<see commit in README> / FlashProve 9e2bdd8]",
+ "variant": "pattern",
+ "build": {
+  "variant": "pattern",
+  "step": "build",
+  "cmd": "g++ -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=pattern -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST=\"93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595\" -o /var/tmp/cvf-phase2c/pattern/cp_verify.pattern cp_verify.cpp",
+  "exit": 0,
+  "terminated_by_signal": null,
+  "wall_s": 115.7,
+  "peak_rss_kib": 1365016,
+  "mem_available_kib_before": 15331596,
+  "mem_available_kib_after": 15427488,
+  "dmesg_oom_tail": [],
+  "built": true,
+  "exe": "/var/tmp/cvf-phase2c/pattern/cp_verify.pattern",
+  "sha256": "75b7fa923aed124b66ec47a449b50d3e0994176742b524dc0fa93163fc244453",
+  "warnings": [
+   {
+    "site": "../../blocks/frame/lin_frame.h:176:151",
+    "flag": "-Wdangling-reference"
+   }
+  ],
+  "dangling_reference_warnings": 3,
+  "stderr_tail": "e_pair(&x.own, own_serves)})\n      |                                                                                                                                    ^~~~~~\n\tCommand being timed: \"g++ -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=pattern -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST=\"93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595\" -o /var/tmp/cvf-phase2c/pattern/cp_verify.pattern cp_verify.cpp\"\n\tUser time (seconds): 101.87\n\tSystem time (seconds): 1.69\n\tPercent of CPU this job got: 89%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 1:55.74\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 1365016\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 20\n\tMinor (reclaiming a frame) page faults: 416430\n\tVoluntary context switches: 1455\n\tInvoluntary context switches: 346\n\tSwaps: 0\n\tFile system inputs: 113040\n\tFile system outputs: 5704\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+ },
+ "stock": "/var/tmp/cvf-bridge/bin-x/cp_verify",
+ "stock_sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b",
+ "stock_sha256_matches_phase2b": true,
+ "n_inputs": 121,
+ "jobs": 2,
+ "run_wall_s": 803.7,
+ "stock_honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "a2e810ec77ca2f77",
+  "san": ""
+ },
+ "variant_honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stdout_sha": "6e4ff26cf5c1022f",
+  "san": ""
+ },
+ "variant_verdict_counts": {
+  "reject": 120,
+  "accept": 1
+ },
+ "verdict_divergences_vs_stock": 0,
+ "divergence_detail": [],
+ "stdout_byte_divergences_vs_stock": 1,
+ "byte_divergence_detail": [
+  {
+   "tag": "honest",
+   "stock": "a2e810ec77ca2f77",
+   "pattern": "6e4ff26cf5c1022f"
+  }
+ ],
+ "sanitizer_reports": 0,
+ "sanitizer_detail": []
+}
