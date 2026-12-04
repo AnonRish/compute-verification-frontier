@@ -1,0 +1,76 @@
+﻿{
+ "summary": {
+  "run": 10,
+  "passed": 9,
+  "rejected": 8,
+  "accepted": 0,
+  "no_verdict": 0,
+  "invalid_call": 0,
+  "void": 0,
+  "not_applicable": 1,
+  "error": 0,
+  "prover_failed": 1
+ },
+ "controls": [
+  [
+   "C1",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C2",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C3",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C4",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C5",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C6",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C7",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C8",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "P1",
+   "prover_failed",
+   true,
+   "adapter: prove: the model file's SHA-256 is not the commitment | log: model sha256 019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3 != commitment 10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e"
+  ],
+  [
+   "P2",
+   "not_applicable",
+   null,
+   "one precision: the model is a single U16 table of Q8.8 codes"
+  ]
+ ]
+}

@@ -1,0 +1,43 @@
+﻿cargo :    Compiling cvf-pebbling v0.1.0 
+(C:\Users\rishu\dev\compute-verification-frontier\packages\zk-research\crates\pebbling)
+At line:1 char:1114
++ ... sion_sound|cpTie_sound_E3"; cargo test *> "$o\main-cargo.log"; "cargo ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling cv...rates\pebbling):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.01s
+     Running unittests src\lib.rs 
+(target\debug\build\cvf-pebbling/3dde8ba41de3ba77\out\cvf_pebbling-3dde8ba41de3ba77.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\pebble_bench.rs 
+(target\debug\build\cvf-pebbling/e34426c8dd774d1e\out\pebble_bench-e34426c8dd774d1e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\pebbling.rs (target\debug\build\cvf-pebbling/30e8d25af52fa5f4\out\pebbling-30e8d25af52fa5f4.exe)
+
+running 8 tests
+test memory_probe_reports ... ok
+test greedy_keeps_high_fanout ... ok
+test brg_overlay ... ok
+test labels_deterministic_and_seeded ... ok
+test sha256_vectors ... ok
+test honest_answers_verify ... ok
+test drsample_parent_rule ... ok
+test space_saving_answers_verify_but_recompute ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+
+   Doc-tests cvf_pebbling
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
