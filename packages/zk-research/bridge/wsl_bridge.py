@@ -89,6 +89,7 @@ def write(work: Path, name: str, obj) -> None:
 def step_build(tar: Path, work: Path) -> int:
     work.mkdir(parents=True, exist_ok=True)
     os.chmod(work, 0o755)
+    (work / "logs").mkdir(exist_ok=True)
     fp = work / "FlashProve"
     if fp.exists():
         shutil.rmtree(fp)
