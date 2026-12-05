@@ -1,0 +1,23 @@
+name = "zk_real"
+version = "0.1.0"
+# Real-analysis half of the Step 4.1 bf16 SiLU proofs. This package depends on Mathlib, pinned to
+# the release tag v4.36.0 (the tag for leanprover/lean4:v4.36.0; its prebuilt .olean files come
+# from `lake exe cache get`, Mathlib is not built from source here), and on the core package one
+# directory up (`zk_research`, path dependency). The core package keeps no dependency: the
+# executables `cvf-lookup` and `cvf-bf16` and every core theorem build without Mathlib and without
+# network. This package proves statements about the core package's definitions (the table that
+# `cvf-bf16` serves) in terms of Mathlib's `Real.exp`.
+defaultTargets = ["ZkReal"]
+
+[[require]]
+name = "zk_research"
+path = ".."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ZkReal"
+srcDir = "lean"

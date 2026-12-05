@@ -1,8 +1,12 @@
 name = "zk_research"
 version = "0.1.0"
-# No Mathlib or other dependency: every proof uses core Lean 4.36.0 only, so `lake build`
-# needs no network and the axiom audit sees only core declarations.
-defaultTargets = ["ZkResearch", "cvf-lookup"]
+# No Mathlib or other dependency: every proof in this package uses core Lean 4.36.0 only, so
+# `lake build` needs no network and the axiom audit sees only core declarations. The statement
+# that `cvf-bf16`'s table is within 2^-8 |silu(x)| + 2^-120 of the real function
+# silu(x) = x / (1 + exp(-x)) needs real analysis (Real.exp); it is proved in the separate package
+# `real/` (lakefile `real/lakefile.toml`), which pins Mathlib v4.36.0 and imports this package.
+# Nothing here imports `real/`, and the executables are built from this package alone.
+defaultTargets = ["ZkResearch", "cvf-lookup", "cvf-bf16"]
 
 [[lean_lib]]
 name = "ZkResearch"
@@ -11,4 +15,15 @@ srcDir = "lean"
 [[lean_exe]]
 name = "cvf-lookup"
 root = "Main"
+srcDir = "lean"
+
+# The IO glue of `cvf-bf16` (its verdict is `ZkResearch.decideBytes`); a library so that the
+# axiom audit can import it.
+[[lean_lib]]
+name = "CvfBf16"
+srcDir = "lean"
+
+[[lean_exe]]
+name = "cvf-bf16"
+root = "MainBf16"
 srcDir = "lean"
