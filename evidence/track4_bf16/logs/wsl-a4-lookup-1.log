@@ -1,0 +1,22 @@
+# id wsl-a4-lookup-1
+# start_utc 2026-12-05T07:43:42.020988+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/track4_bf16/wsl_a4_lookup.sh", "/var/tmp/cvf-bf16-work", "/mnt/c/Users/rishu/AppData/Local/Temp/claude/s/493071535344/scratchpad/hscase", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/track4_bf16/wsl/a4-cvf-lookup"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+cvf-lookup sha256: 773248224659aecae9d694dc10d87d01e0565e725215ad1b0f66046a0f1a35b4
+opentrace sha256: 6f6a20b17376b326e51ad7cbed72104e842518824b204ba623ff01545aad9670
+wsl_bridge.py sha256: f56c1bf1662a2529b9f8921e25d3a9d6f505ff87a9f5d0217799133779656219
+b097f5d562aa578cc5e68edee6a7ce8ba78d543edb2967d4ca42727399694905  case/request.txt
+808f1f8ae67d7ca9f220248b86788babb9219a19d4a928d9c9e088543d3bb13f  case/claimed.txt
+9da5ef5fcc4781d15ef29da2146feb12040f6b3c46e34de19dc149da8689c940  case/commit.txt
+675c5d0b2fc842411ea9bc261a79318424c71a608efabf7356c32e22c28b66ba  case/proof/meta.txt
+037f8800a08a5cb0e222f78a5da6548b28d69cd02047bd4a4f9252e771a257ac  case/proof/mult.bin
+weight-like files under WORK before the trace:
+0
+{"command": "opentrace trace.jsonl -- cvf-lookup verify <commit> request.txt claimed.txt proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf-lookup-a4/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.txt", "commit.txt", "proof", "proof/meta.txt", "proof/mult.bin", "request.txt"], "result": {"cmd": "/var/tmp/cvf-lookup-a4/tools/opentrace /var/tmp/cvf-lookup-a4/trace/opentrace.jsonl -- /var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup verify 10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e request.txt claimed.txt proof", "exit": 0, "wall_s": 0.0689, "cpu_user_s": 0.0417, "cpu_sys_s": 0.0197, "children_maxrss_kib_so_far": 20804, "last_lines": ["YES"], "stderr_last": [""]}, "events": 19, "footer": {"traced_command_exit": 0, "events": 19, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.txt", "<case>/proof/meta.txt", "<case>/proof/mult.bin", "<case>/request.txt"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.txt", "<case>/proof/meta.txt", "<case>/proof/mult.bin", "<case>/request.txt"], "weight_like_paths": [], "gpu_device_or_driver_paths": [], "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.14.4", "nproc": 16, "cpu_model": "Intel(R) Core(TM) 7 240H", "dev_nvidia": [], "dev_dxg_present": true, "dev_dri": [], "nvidia_smi_on_path": null, "CUDA_VISIBLE_DEVICES": null},
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/hswish_q88.safetensors"], "events": 14}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/hswish_q88.safetensors"], "events": 17}, "model_sha256": "10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e", "pass": true}
+trace exit: 0  tracectl exit: 0
+
+# exit 0 outcome ok wall_s 44.835 peak_tree_rss_bytes 44019712 min_system_available_bytes 6395744256

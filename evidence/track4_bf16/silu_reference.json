@@ -1,0 +1,100 @@
+{
+ "tag": "[SIMULATED_ONLY] CPU model (exact-integer port of the Lean definitions + mpmath 400-bit reference); not a proof and not a GPU measurement",
+ "dump_table": {
+  "path": "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\artifacts\\silu_bf16_table.safetensors",
+  "sha256": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+  "entries_differing_from_python_port": 0,
+  "first_diffs": []
+ },
+ "checker_rho_1_python": 0,
+ "checker_rho_0.996104_python_failures": 0,
+ "checker_rho_0.996104_python_first_failures": [],
+ "lower_bracket_0x3C00_rho_0.996103_python": true,
+ "finite_codes": 65280,
+ "correct_rounding_mismatches": 0,
+ "mismatch_examples": [],
+ "max_ratio": "0.99610390268883045044",
+ "max_ratio_at": {
+  "code": 15360,
+  "hex": "0x3c00",
+  "x": "0.0078125",
+  "silu": "0.00392150871145275914094169",
+  "table": 15232,
+  "table_hex": "0x3b80",
+  "table_value": "0.00390625"
+ },
+ "top10": [
+  {
+   "code": 15360,
+   "hex": "0x3c00",
+   "ratio": "0.996103902689"
+  },
+  {
+   "code": 15487,
+   "hex": "0x3c7f",
+   "ratio": "0.980594898991"
+  },
+  {
+   "code": 48129,
+   "hex": "0xbc01",
+   "ratio": "0.980549003991"
+  },
+  {
+   "code": 49499,
+   "hex": "0xc15b",
+   "ratio": "0.979261055873"
+  },
+  {
+   "code": 15361,
+   "hex": "0x3c01",
+   "ratio": "0.972858930694"
+  },
+  {
+   "code": 15864,
+   "hex": "0x3df8",
+   "ratio": "0.97076891648"
+  },
+  {
+   "code": 49617,
+   "hex": "0xc1d1",
+   "ratio": "0.962963150931"
+  },
+  {
+   "code": 48130,
+   "hex": "0xbc02",
+   "ratio": "0.957409393772"
+  },
+  {
+   "code": 15615,
+   "hex": "0x3cff",
+   "ratio": "0.957389037997"
+  },
+  {
+   "code": 15362,
+   "hex": "0x3c02",
+   "ratio": "0.949842820073"
+  }
+ ],
+ "ratio_histogram_bins_of_0.05": {
+  "[0.00,0.05)": 61384,
+  "[0.05,0.10)": 492,
+  "[0.10,0.15)": 394,
+  "[0.15,0.20)": 335,
+  "[0.20,0.25)": 324,
+  "[0.25,0.30)": 268,
+  "[0.30,0.35)": 259,
+  "[0.35,0.40)": 272,
+  "[0.40,0.45)": 278,
+  "[0.45,0.50)": 281,
+  "[0.50,0.55)": 238,
+  "[0.55,0.60)": 200,
+  "[0.60,0.65)": 152,
+  "[0.65,0.70)": 128,
+  "[0.70,0.75)": 86,
+  "[0.75,0.80)": 79,
+  "[0.80,0.85)": 47,
+  "[0.85,0.90)": 30,
+  "[0.90,0.95)": 24,
+  "[0.95,1.00)": 9
+ }
+}

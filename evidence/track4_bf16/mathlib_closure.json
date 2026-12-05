@@ -1,0 +1,22 @@
+{
+ "mathlib_sources": 8712,
+ "missing_oleans": [
+  "Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct",
+  "Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.IsUniquelyCodimOneFace",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Measurable",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder",
+  "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.GabrielPopescu",
+  "Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfFunctorialResolutions",
+  "Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfLocalizedEquivalences",
+  "Mathlib.CategoryTheory.Localization.DerivabilityStructure.PointwiseLeftDerived",
+  "Mathlib.CategoryTheory.Localization.DerivabilityStructure.PointwiseRightDerived"
+ ],
+ "missing_count": 11,
+ "closure_size": 2507,
+ "closure_mathlib_modules": 1989,
+ "closure_not_resolved_to_a_package_source (core Lean / ZkResearch / ZkReal)": 229,
+ "missing_in_closure": [],
+ "pass": true
+}

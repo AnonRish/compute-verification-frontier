@@ -1,0 +1,21 @@
+# id dev-build-theorem-1
+# start_utc 2026-12-05T07:14:33.373055+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.Theorem"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+⚠ [4613/4638] Replayed ZkReal.Silu
+warning: lean\ZkReal\Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4614/4638] Ran ZkReal.Silu:irArts
+warning: lean\ZkReal\Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4637/4638] Built ZkReal.Theorem (31s)
+warning: lean/ZkReal/Theorem.lean:122:42: Variable name `hrn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (4638 jobs).
+
+# exit 0 outcome ok wall_s 43.313 peak_tree_rss_bytes 2117193728 min_system_available_bytes 9196433408

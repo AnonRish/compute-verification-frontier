@@ -1,0 +1,37 @@
+# id dev-build-silu-3
+# start_utc 2026-12-05T07:10:22.387621+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.Silu"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✖ [4575/4576] Building ZkReal.Silu (32s)
+warning: lean\ZkReal\Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\Cli\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\batteries\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\Qq\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\aesop\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\proofwidgets\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\importGraph\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\LeanSearchClient\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\plausible\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\packages\mathlib\.lake\build\lib\lean;C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\build\lib\lean c:\Users\rishu\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\lean\ZkReal\Silu.lean -o C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\build\lib\lean\ZkReal\Silu.olean -i C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\build\lib\lean\ZkReal\Silu.ilean -c C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\build\ir\ZkReal\Silu.c --setup C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real\.lake\build\ir\ZkReal\Silu.setup.json --json
+error: lean/ZkReal/Silu.lean:279:38: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: lean/ZkReal/Silu.lean:269:0: linter Lean.Linter.constructorNameAsVariable failed: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: lean/ZkReal/Silu.lean:403:8: linarith failed to find a contradiction
+rn rd tm p q : ℕ
+hq : 0 < q
+hq' : 0 < ↑q
+hR : 0 ≤ ↑rn * (↑p * 2 ^ 125 + ↑q * 2 ^ 13)
+hrd : 0 ≤ ↑rd
+hle : ¬tm * q ≤ p * 2 ^ 133
+h : rd * (tm * q - p * 2 ^ 133) ≤ rn * (p * 2 ^ 125 + q * 2 ^ 13)
+hle2 : p * 2 ^ 133 ≤ tm * q
+hle' : ↑p * 2 ^ 133 ≤ ↑tm * ↑q
+h1 :
+  ↑rd * ↑(tm * q - p * 10889035741470030830827987437816582766592) ≤
+    ↑rn * (↑p * 42535295865117307932921825928971026432 + ↑q * 8192)
+a✝ : ↑rn * (↑p * 2 ^ 125 + ↑q * 2 ^ 13) < ↑rd * (↑tm * ↑q - ↑p * 2 ^ 133)
+⊢ False
+failed
+Some required targets logged failures:
+- ZkReal.Silu
+error: build failed
+
+# exit 1 outcome nonzero wall_s 41.613 peak_tree_rss_bytes 2174623744 min_system_available_bytes 9754599424

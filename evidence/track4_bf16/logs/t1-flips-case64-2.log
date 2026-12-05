@@ -1,0 +1,39 @@
+# id t1-flips-case64-2
+# start_utc 2026-12-05T07:38:46.697348+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\t1_bf16_mutate.py", "flips", "--exe", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe", "--case", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t1work\\case64", "--out", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t1out2", "--jobs", "8", "--tag", "case64-exhaustive"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+{
+ "tag": "case64-exhaustive",
+ "mode": "exhaustive",
+ "population": 8576,
+ "calls": 8576,
+ "wall_s": 477.5,
+ "jobs": 8,
+ "flips_jsonl_sha256": "11f2d576a2be22e5bf59f65f914336545911b7dd19d38c50201f56e8428db45b",
+ "by_verdict": {
+  "reject": 6528,
+  "invalid": 2048
+ },
+ "non_reject": [],
+ "by_region": {
+  "request.bin": {
+   "reject": 1024,
+   "invalid": 1024
+  },
+  "claimed.bin": {
+   "reject": 1024,
+   "invalid": 1024
+  },
+  "meta.bin": {
+   "reject": 384
+  },
+  "mult.bin": {
+   "reject": 4096
+  }
+ }
+}
+
+# exit 0 outcome ok wall_s 478.093 peak_tree_rss_bytes 146944000 min_system_available_bytes 6413123584

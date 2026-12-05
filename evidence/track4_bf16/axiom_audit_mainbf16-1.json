@@ -1,0 +1,21 @@
+{
+ "audit_file": "packages\\zk-research\\scripts\\AxiomAuditMainBf16.lean",
+ "log": "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\logs\\axiom-audit-mainbf16-1.log",
+ "print_axioms_lines": 1,
+ "reports": 1,
+ "missing_reports": [],
+ "declarations_with_other_axioms": {},
+ "axioms_union": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "no_axioms": 0,
+ "error_lines": [],
+ "allowed": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "pass": true
+}

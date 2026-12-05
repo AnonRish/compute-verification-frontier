@@ -1,0 +1,39 @@
+# id t1-flips-case512-sample-1
+# start_utc 2026-12-05T07:25:05.041056+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\t1_bf16_mutate.py", "flips", "--exe", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe", "--case", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t1work\\case512", "--out", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t1out", "--jobs", "8", "--sample", "4096", "--seed", "0xB16F", "--tag", "case512-sample4096"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+{
+ "tag": "case512-sample4096",
+ "mode": "seeded sample of 4096 (seed 45423)",
+ "population": 65856,
+ "calls": 4096,
+ "wall_s": 102.8,
+ "jobs": 8,
+ "flips_jsonl_sha256": "5f0adbfa066df7dff8d33464b81f3ae94618aab42403d857b94e63a314b9743f",
+ "by_verdict": {
+  "invalid": 1007,
+  "reject": 3089
+ },
+ "non_reject": [],
+ "by_region": {
+  "request.bin": {
+   "reject": 504,
+   "invalid": 503
+  },
+  "claimed.bin": {
+   "invalid": 504,
+   "reject": 494
+  },
+  "meta.bin": {
+   "reject": 24
+  },
+  "mult.bin": {
+   "reject": 2067
+  }
+ }
+}
+
+# exit 0 outcome ok wall_s 103.858 peak_tree_rss_bytes 376295424 min_system_available_bytes 9723441152

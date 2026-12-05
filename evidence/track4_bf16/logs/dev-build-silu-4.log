@@ -1,0 +1,14 @@
+# id dev-build-silu-4
+# start_utc 2026-12-05T07:12:06.299567+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.Silu"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+⚠ [4575/4576] Built ZkReal.Silu (32s)
+warning: lean\ZkReal\Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4576/4576] Ran ZkReal.Silu:irArts
+warning: lean\ZkReal\Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (4576 jobs).
+
+# exit 0 outcome ok wall_s 41.655 peak_tree_rss_bytes 2175381504 min_system_available_bytes 9922342912

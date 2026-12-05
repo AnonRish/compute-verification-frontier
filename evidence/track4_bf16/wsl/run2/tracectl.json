@@ -1,0 +1,19 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/silu_bf16_table.safetensors"
+  ],
+  "events": 14
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/silu_bf16_table.safetensors"
+  ],
+  "events": 17
+ },
+ "model_sha256": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+ "model_sha256_is_pinned": true,
+ "pass": true
+}

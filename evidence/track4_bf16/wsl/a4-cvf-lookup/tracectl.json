@@ -1,0 +1,18 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/hswish_q88.safetensors"
+  ],
+  "events": 14
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/hswish_q88.safetensors"
+  ],
+  "events": 17
+ },
+ "model_sha256": "10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e",
+ "pass": true
+}

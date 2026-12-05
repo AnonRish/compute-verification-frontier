@@ -1,0 +1,11 @@
+# id dev-build-bytes-2
+# start_utc 2026-12-05T06:34:32.185649+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build", "ZkResearch.Bytes"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✔ [2/3] Built ZkResearch.Bytes (2.9s)
+Build completed successfully (3 jobs).
+
+# exit 0 outcome ok wall_s 3.675 peak_tree_rss_bytes 384262144 min_system_available_bytes 11777036288

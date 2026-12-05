@@ -1,0 +1,22 @@
+# id dev-build-verifier-1
+# start_utc 2026-12-05T06:40:20.072125+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build", "ZkResearch.Bf16Verifier"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✔ [6/29] Built ZkResearch.NatMod (4.1s)
+✔ [8/29] Built ZkResearch.Basic (4.1s)
+✔ [10/29] Built ZkResearch.Lucas (5.4s)
+✔ [12/29] Built ZkResearch.Poly (5.4s)
+✔ [14/29] Built ZkResearch.Lookup (4.3s)
+✔ [16/29] Built ZkResearch.Goldilocks (4.8s)
+✔ [18/29] Built ZkResearch.CpTie (5.1s)
+✔ [20/29] Built ZkResearch.Ext3 (7.9s)
+✔ [22/29] Built ZkResearch.HSwish (7.9s)
+✔ [24/29] Built ZkResearch.Verifier (5.1s)
+✔ [26/29] Built ZkResearch.TableLookup (4.0s)
+✔ [28/29] Built ZkResearch.Bf16Verifier (4.0s)
+Build completed successfully (29 jobs).
+
+# exit 0 outcome ok wall_s 41.474 peak_tree_rss_bytes 669298688 min_system_available_bytes 10378563584

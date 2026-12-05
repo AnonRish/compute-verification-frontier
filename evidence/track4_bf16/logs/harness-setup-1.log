@@ -1,0 +1,22 @@
+# id harness-setup-1
+# start_utc 2026-12-05T07:19:13.318713+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\harness\\bf16_silu_lookup.py", "setup", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bf16work"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+{
+  "commitment": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+  "perturbed_commitment": "de5f6e326aabd255efae59febfd81c86eb35b6e3e5acbb719a705e8a18978139",
+  "perturbation": {
+    "file": "silu_bf16_table.safetensors",
+    "tensor": "table",
+    "dtype": "BF16",
+    "before": "0000",
+    "after": "0100"
+  },
+  "model_bytes": 131152,
+  "dump_table_wall_s": 2.846304799997597
+}
+
+# exit 0 outcome ok wall_s 3.477 peak_tree_rss_bytes 36003840 min_system_available_bytes 11444301824

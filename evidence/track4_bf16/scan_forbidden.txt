@@ -1,0 +1,59 @@
+# scan: .lean under lean/, scripts/, real/lean/, real/scripts/; .py under real/scripts/; both lakefiles
+# patterns: sorry | admit | unsound-skip | native_decide | ofReduceBool/Nat | axiom declaration | implemented_by | extern | opaque declaration | unsafe | debug option / skipKernelTC
+# commit: 1e45a3731f6d87c9eafa804e0d13b906fc4677d0  (packages/zk-research uncommitted changes: none)
+# files scanned: 44
+#   lakefile.toml
+#   lean/CvfBf16.lean
+#   lean/Main.lean
+#   lean/MainBf16.lean
+#   lean/ZkResearch/Basic.lean
+#   lean/ZkResearch/Bf16.lean
+#   lean/ZkResearch/Bf16Verifier.lean
+#   lean/ZkResearch/Bytes.lean
+#   lean/ZkResearch/CpTie.lean
+#   lean/ZkResearch/Ext3.lean
+#   lean/ZkResearch/Goldilocks.lean
+#   lean/ZkResearch/HSwish.lean
+#   lean/ZkResearch/Lookup.lean
+#   lean/ZkResearch/Lucas.lean
+#   lean/ZkResearch/NatMod.lean
+#   lean/ZkResearch/Poly.lean
+#   lean/ZkResearch/TableLookup.lean
+#   lean/ZkResearch/Verifier.lean
+#   lean/ZkResearch.lean
+#   real/lakefile.toml
+#   real/lean/ZkReal/AllCodes.lean
+#   real/lean/ZkReal/Chunks/C00.lean
+#   real/lean/ZkReal/Chunks/C01.lean
+#   real/lean/ZkReal/Chunks/C02.lean
+#   real/lean/ZkReal/Chunks/C03.lean
+#   real/lean/ZkReal/Chunks/C04.lean
+#   real/lean/ZkReal/Chunks/C05.lean
+#   real/lean/ZkReal/Chunks/C06.lean
+#   real/lean/ZkReal/Chunks/C07.lean
+#   real/lean/ZkReal/Chunks/C08.lean
+#   real/lean/ZkReal/Chunks/C09.lean
+#   real/lean/ZkReal/Chunks/C10.lean
+#   real/lean/ZkReal/Chunks/C11.lean
+#   real/lean/ZkReal/Chunks/C12.lean
+#   real/lean/ZkReal/Chunks/C13.lean
+#   real/lean/ZkReal/Chunks/C14.lean
+#   real/lean/ZkReal/Chunks/C15.lean
+#   real/lean/ZkReal/Silu.lean
+#   real/lean/ZkReal/Theorem.lean
+#   real/lean/ZkReal.lean
+#   real/scripts/AxiomAudit.lean
+#   real/scripts/gen_chunks.py
+#   scripts/AxiomAudit.lean
+#   scripts/AxiomAuditMainBf16.lean
+# hits: 0
+# build logs searched for 'sorry' (case-insensitive): 8
+#   clean-build-core-1.log
+#   clean-build-real-b1.log
+#   clean-build-real-b2.log
+#   clean-build-real-b3.log
+#   clean-build-real-b4.log
+#   clean-build-real-b5.log
+#   wsl-bf16-1.log
+#   wsl-bf16-2.log
+# build-log hits: 0

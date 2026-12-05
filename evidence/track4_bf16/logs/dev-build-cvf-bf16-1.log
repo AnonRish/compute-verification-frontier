@@ -1,0 +1,19 @@
+# id dev-build-cvf-bf16-1
+# start_utc 2026-12-05T06:52:41.394308+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build", "cvf-bf16"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✖ [2/5] Building MainBf16 (950ms)
+trace: .> LEAN_PATH=C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean c:\Users\rishu\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\lean\MainBf16.lean -o C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean\MainBf16.olean -i C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean\MainBf16.ilean -c C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\ir\MainBf16.c --setup C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\ir\MainBf16.setup.json --json
+error: lean/MainBf16.lean:4:0: unknown module prefix 'CvfBf16'
+
+No directory 'CvfBf16' or file 'CvfBf16.olean' in the search path entries:
+C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean
+c:\Users\rishu\.elan\toolchains\leanprover--lean4---v4.36.0\lib\lean
+Some required targets logged failures:
+- MainBf16
+error: build failed
+
+# exit 1 outcome nonzero wall_s 1.366 peak_tree_rss_bytes 127598592 min_system_available_bytes 11594002432

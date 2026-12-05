@@ -1,0 +1,20 @@
+# id a4-hswish-case-1
+# start_utc 2026-12-05T07:43:22.550846+00:00
+# cwd C:\Users\rishu\AppData\Local\Temp\claude\s\493071535344\scratchpad
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\harness\\hswish_lookup.py", "case", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\hswork", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\hscase"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+{
+ "n": 4096,
+ "files": [
+  "claimed.txt",
+  "commit.txt",
+  "proof\\meta.txt",
+  "proof\\mult.bin",
+  "request.txt"
+ ],
+ "proof_bytes": 31864
+}
+
+# exit 0 outcome ok wall_s 2.265 peak_tree_rss_bytes 25145344 min_system_available_bytes 9763209216

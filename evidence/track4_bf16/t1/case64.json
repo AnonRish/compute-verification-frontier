@@ -1,0 +1,30 @@
+{
+ "n": 64,
+ "seed": 6221082,
+ "distinct_rows": 64,
+ "special_codes_in_request": {
+  "nan": 1,
+  "inf": 0,
+  "zero": 0
+ },
+ "bytes": {
+  "request.bin": 256,
+  "claimed.bin": 256,
+  "meta.bin": 48,
+  "mult.bin": 512
+ },
+ "sha256": {
+  "request.bin": "211b8c448caba33f71468b72e33e4551e4776f98ed88cd23d0b64c24bc76c705",
+  "claimed.bin": "cfee56de766e018f519f47e921de5a0afc30ff5a6f0a562311eb0412d30e2f34",
+  "meta.bin": "c13ee3c86fdc979d81e6941ae4f7a262b273523861a798a0dec49dc629bcf63d",
+  "mult.bin": "b30ebd01e1f89ea75a413164a8627748ff2f554c1504896fb734cca73bd6188e"
+ },
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.1584
+ }
+}
