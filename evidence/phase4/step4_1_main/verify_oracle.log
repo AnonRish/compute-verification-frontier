@@ -1,0 +1,12 @@
+command: python .claude/hooks/verify_oracle.py  (stdin empty, cwd = repo root)
+git_head: c0b0c73086e372f0d913f8c314970b0af3f79ced
+porcelain_status_before: (clean)
+start_utc: 2026-12-05T08:11:12.611550+00:00
+wall_s: 15.2
+exit_code: 0
+checks_in_oracle_source: forbidden-token scan (zk-research src/lean); contracts pytest; pilot pytest only if packages/pilot or packages/contracts dirty; lake build (packages/zk-research); cargo test (packages/zk-research, if Cargo.toml); evidence tag lint
+--- stdout ---
+
+--- stderr ---
+
+post_run: main-checkout lake build output packages/zk-research/.lake/build/bin/cvf-bf16.exe SHA-256 701dccc9d682091b2e965086433271f11930ce6a60b9bfde384af8864c506570 (differs from worktree builds; PE link timestamps, see evidence/track4_bf16/logs/pe-diff-1.log)
