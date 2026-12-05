@@ -1,0 +1,11 @@
+command: python .claude/hooks/verify_oracle.py  (stdin empty, cwd = repo root)
+git_head: ceec06448497ecb4a07a949346a2d3e272bad985
+porcelain_status_before: M evidence/CANARY_MATRIX.md |  M evidence/ENVIRONMENT.json
+start_utc: 2026-12-05T06:06:03.874058+00:00
+wall_s: 8.6
+exit_code: 0
+checks_in_oracle_source: forbidden-token scan (zk-research src/lean); contracts pytest; pilot pytest only if packages/pilot or packages/contracts dirty; lake build (packages/zk-research); cargo test (packages/zk-research, if Cargo.toml); evidence tag lint
+--- stdout ---
+
+--- stderr ---
+

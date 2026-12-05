@@ -162,3 +162,31 @@ This mapping is the auditor's. The coverage file does not contain it, and it cha
 | silicon RTL | SystemVerilog FSM, replay and timing invariants | OPEN_NO_TOOLS (RESIDUALS.md:58) | VP-IO.8c, GI-OP.6 | No `[SBY_PROVED]` in this workspace; the upstream gate reports are not reproduced |
 | silicon eBPF | `netgw/pod_limiter.bpf.c` | OPEN_NO_TOOLS (RESIDUALS.md:59) | VP-IO.7 | - |
 | Red-team isolation (rule 6) | Phase 2B white-box; Phase 2C fixes not re-attacked | OPEN (AUDIT_REPORT A1) | VP-3.10, GI-WS-10 | - |
+
+## 4. Phase 4.0 addendum: Canary definitions supplied on 2026-12-05
+
+| Field | Value |
+|---|---|
+| Added at | `main` after `ceec064`, STEP 4.0 (not an audit; the Phase 3 tables above are unchanged, append-only) |
+| Source of the definitions | Given by the user in the Phase 4 instructions, described as verified Canary Institute definitions. **The catalogue itself is still not vendored in this repository**, so the titles below are quoted from that instruction and cannot be re-checked from the tree |
+| What changes | Titles, Canary-side status and Area codes for P018, P019, P022 and Area C11. Workspace status (what this repo has shown) is a separate column and is not upgraded by this addendum |
+
+Two status columns, not to be confused:
+- **Canary status** is the catalogue's own status for the open problem (`Analyzed` / `Started` / `Done`), as supplied.
+- **Workspace status** is what this repository has evidence for (`Started` / `Analyzed` / `Failed` / `Blocked`), using the vocabulary of section 1.
+
+| ID | Kind | Area | Title (as supplied) | Canary status | Workspace artifacts | Workspace status | Evidence |
+|---|---|---|---|---|---|---|---|
+| P018 | problem | C03 | Telemetry read-path integrity and accuracy: a tamper-resistant, authenticated power/clock read path against a root-privileged host | Analyzed | `packages/contracts` `vcad_hw_telemetry` signed receipts (schema and tests only); `packages/silicon` RTL and firmware (`OPEN_NO_TOOLS` at Phase 3); the T4 shakedowns read power through NVML, which a root host can spoof | Blocked (no authenticated read path has been run on hardware) | `runs_t4/README.md:9-17` `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]`; `redteam/RESIDUALS.md:58` |
+| P019 | problem | C03 | Bounding compute from power and analog measurement, from on-die sensors to the facility feed meter, under adversarial choice | Started | `packages/pilot` energy and busy-time accounting (`closure.residual`, `closure.dcbus`, `closure.link` H1.4); T4-POWERCAP and T4-OPERAND residuals | Blocked on hardware; simulation only | `redteam/RESIDUALS.md:54-55` (`OPEN_UNTESTED_ON_GPU`; `[SIMULATED_ONLY]`); T4 runs: no PASS |
+| P022 | problem | C03 | Training-run power signature: period, duty cycle and harmonics across chip, rack and facility | Started | `packages/pilot` power-trace handling; no training-run power trace has been captured | Blocked (no GPU; no training run measured) | `BLOCKER.md:56`; `ENVIRONMENT.json` (`phase4_refresh.gpu`) |
+| C11 | Area (5 problems: 1 Analyzed, 4 Started, 0 Done) | C11 | Verifiable computation, ZK proofs, network commitments, minimal disclosure | Area tally as supplied | `packages/zk-research` Lean `cvf-lookup` hard-SiLU lookup verifier (R01 CLOSED; 59/59 declarations `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`); cp_verify bridge (tested only; T1c 6,580/6,580 rejected `[MEASURED_CPU:Intel64 Family 6 Model 186:7f739e4/2660d3d]`); T2-SILU spec gap OPEN, 257x on bf16 `[SIMULATED_ONLY]` | Started (Area-level; the five problem IDs inside C11 were not supplied, so no artifact is mapped to a specific C11 problem) | `CLAIM_CARDS/README.md` cards (a), (b); `redteam/RESIDUALS.md:51, 56` |
+| C10 | Area | C10 | Replay / determinism (named only; no problem list supplied) | not supplied | `packages/pilot` cross-GPU bit-exactness and training replay (not run, no GPU) | Blocked | `BLOCKER.md:56` |
+| C08 | Area | C08 | Roots of trust / TEEs (named only; no problem list supplied) | not supplied | `packages/silicon` FlexHEG firmware (Rust `no_std`), RTL | `OPEN_NO_TOOLS` at Phase 3 (re-run in Phase 4.2) | `redteam/RESIDUALS.md:58, 60` |
+
+Correction to section 1 (row "P019 / C11 (zk-lean-prover)"):
+- With the supplied definitions, **P019 is a C03 power-measurement problem**, not a ZK problem. `.claude/agents/zk-lean-prover.md:9` cites "Canary C11 / P019"; read that as **Area C11 only**. The Lean verifier and the cp_verify bridge map to Area C11, not to P019.
+- P019 work in this repository is the pilot's power and time accounting (the `pilot-physicist` citation at `.claude/agents/pilot-physicist.md:9` is the consistent one).
+- `C11` is an Area code, like `C10` (replay/determinism) and `C08` (roots of trust/TEEs). It is not a problem ID, which resolves the Phase 3 note that "C11 has a different prefix and may belong to another catalogue".
+
+The other P0xx IDs are still unmapped; the blank template in section 1 still applies.

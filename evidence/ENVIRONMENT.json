@@ -272,5 +272,184 @@
       "observed": "Git Bash (bash.exe) and `git submodule` (MSYS sh) fail: 'dofork: child -1 - forked process died unexpectedly, exit code 0xC0000142, errno 11'",
       "impact": "Claude Code Bash tool unusable this session; native git.exe/python.exe/PowerShell/wsl.exe work"
     }
-  ]
+  ],
+  "phase4_refresh": {
+    "captured_utc": "2026-12-05T06:05:14.377739+00:00",
+    "probe_script": "scratchpad refresh_env.py + probe_wsl.sh (command -v / --version only; no inference, no GPU calls)",
+    "git_head": "ceec06448497ecb4a07a949346a2d3e272bad985",
+    "host": {
+      "os": "Windows",
+      "os_version": "10.0.26300",
+      "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "python": "3.12.10"
+    },
+    "windows_tools": {
+      "lean": {
+        "on_path": true,
+        "path": "C:\\Users\\rishu\\.elan\\bin\\lean.EXE",
+        "returncode": 0,
+        "version_line": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      },
+      "lake": {
+        "on_path": true,
+        "path": "C:\\Users\\rishu\\.elan\\bin\\lake.EXE",
+        "returncode": 0,
+        "version_line": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+      },
+      "cargo": {
+        "on_path": true,
+        "path": "C:\\Users\\rishu\\.cargo\\bin\\cargo.EXE",
+        "returncode": 0,
+        "version_line": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+      },
+      "rustc": {
+        "on_path": true,
+        "path": "C:\\Users\\rishu\\.cargo\\bin\\rustc.EXE",
+        "returncode": 0,
+        "version_line": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+      },
+      "python": {
+        "on_path": true,
+        "path": "C:\\Users\\rishu\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+        "returncode": 0,
+        "version_line": "Python 3.12.10"
+      },
+      "git": {
+        "on_path": true,
+        "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
+        "returncode": 0,
+        "version_line": "git version 2.55.0.windows.3"
+      },
+      "sby": {
+        "on_path": false,
+        "path": null
+      },
+      "yosys": {
+        "on_path": false,
+        "path": null
+      },
+      "z3": {
+        "on_path": false,
+        "path": null
+      },
+      "clang": {
+        "on_path": false,
+        "path": null
+      },
+      "iverilog": {
+        "on_path": false,
+        "path": null
+      },
+      "verilator": {
+        "on_path": false,
+        "path": null
+      },
+      "gcc": {
+        "on_path": false,
+        "path": null
+      },
+      "nvidia-smi": {
+        "on_path": false,
+        "path": null
+      },
+      "nvcc": {
+        "on_path": false,
+        "path": null
+      },
+      "modal": {
+        "on_path": false,
+        "path": null
+      },
+      "wsl": {
+        "on_path": true,
+        "path": "C:\\WINDOWS\\system32\\wsl.EXE",
+        "returncode": 0,
+        "version_line": "Default Distribution: Ubuntu"
+      }
+    },
+    "windows_torch_probe": "2.13.0+cpu False",
+    "wsl2_Ubuntu": {
+      "returncode": 0,
+      "found": {
+        "sby": {
+          "path": "/home/rishu/oss-cad-suite/bin/sby",
+          "version_line": "SBY v0.71-7-gb21f778"
+        },
+        "yosys": {
+          "path": "/home/rishu/oss-cad-suite/bin/yosys",
+          "version_line": "Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8)"
+        },
+        "z3": {
+          "path": "/home/rishu/oss-cad-suite/bin/z3",
+          "version_line": "Z3 version 4.15.5 - 64 bit"
+        },
+        "iverilog": {
+          "path": "/home/rishu/oss-cad-suite/bin/iverilog",
+          "version_line": "Icarus Verilog version 14.0 (devel) (s20260301-1375-gdf626f7be-dirty)"
+        },
+        "verilator": {
+          "path": "/home/rishu/oss-cad-suite/bin/verilator",
+          "version_line": "Verilator 5.055 devel rev v5.054-514-g10a6b0547 (mod)"
+        },
+        "clang": {
+          "path": "/usr/bin/clang",
+          "version_line": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+        },
+        "llc": {
+          "path": "/usr/bin/llc",
+          "version_line": "Ubuntu LLVM version 21.1.8"
+        },
+        "gcc": {
+          "path": "/usr/bin/gcc",
+          "version_line": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+        },
+        "g++": {
+          "path": "/usr/bin/g++",
+          "version_line": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+        },
+        "python3": {
+          "path": "/usr/bin/python3",
+          "version_line": "Python 3.14.4"
+        }
+      },
+      "missing": [
+        "bpftool",
+        "make",
+        "cargo",
+        "rustc",
+        "lean",
+        "lake",
+        "nvidia-smi",
+        "nvcc",
+        "modal"
+      ],
+      "info": {
+        "dir_oss_cad_suite": "/home/rishu/oss-cad-suite",
+        "dir_venv": "/home/rishu/cvf-wsl-venv",
+        "venv_pytest": "pytest 9.2.0",
+        "venv_python": "Python 3.14.4",
+        "venv_numpy": "2.5.5",
+        "venv_torch": "ModuleNotFoundError: No module named 'torch'",
+        "venv_jsonschema": "4.19.2",
+        "kernel": "6.18.33.2-microsoft-standard-WSL2",
+        "release": "Ubuntu 26.04 LTS",
+        "nproc": "16",
+        "mem": "15763 MiB total, 14991 MiB avail",
+        "dev_nvidia": "ls: cannot access '/dev/nvidia*': No such file or directory",
+        "dev_dxg": "/dev/dxg"
+      },
+      "path_prefix": "$HOME/oss-cad-suite/bin:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.elan/bin"
+    },
+    "gpu": {
+      "local_nvidia_gpu_visible": false,
+      "evidence": "nvidia-smi/nvcc absent on Windows and in WSL Ubuntu; no /dev/nvidia* in WSL; Windows torch is CPU-only",
+      "remote_gpu_route": "Modal excluded by the user (no payment method). No H100/H200 access. Side Channel Cloud prep only (OPEN_UNTESTED_ON_GPU)."
+    },
+    "changes_since_phase1": [
+      "WSL Ubuntu now has ~/oss-cad-suite (sby, yosys, z3, iverilog, verilator) and clang/llc 21.1.8 (eBPF compile possible; bpftool still absent, so no kernel load/verify).",
+      "WSL Ubuntu now has ~/cvf-wsl-venv with pytest and numpy (no torch).",
+      "cargo/rustc and lean/lake remain Windows-only (absent in WSL).",
+      "Git Bash still fails to fork (MSYS_FORK_FAIL persists); PowerShell, python.exe and wsl.exe work."
+    ]
+  }
 }
