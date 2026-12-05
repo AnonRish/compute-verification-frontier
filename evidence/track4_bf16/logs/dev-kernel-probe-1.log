@@ -1,0 +1,27 @@
+# id dev-kernel-probe-1
+# start_utc 2026-12-05T06:27:08.448254+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "env", "lean", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t2.lean"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+type checking took 1.65s
+type checking took 4.42s
+type checking took 7.32s
+type checking took 9.26s
+type checking took 12.3s
+cumulative profiling times:
+	attribute application 0.18ms
+	elaboration 19.7ms
+	fix level params 0.101ms
+	instantiate metavars 0.194ms
+	let-to-have transformation 0.174ms
+	linting 5.24ms
+	parsing 2.35ms
+	process pre-definitions 1.83ms
+	share common exprs 0.325ms
+	tactic execution 8.18ms
+	type checking 34.9s
+	typeclass inference 6.73ms
+
+# exit 0 outcome ok wall_s 14.737 peak_tree_rss_bytes 478674944 min_system_available_bytes 12069134336

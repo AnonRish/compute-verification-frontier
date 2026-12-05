@@ -1,0 +1,21 @@
+# id dev-real-probe-1
+# start_utc 2026-12-05T06:53:37.675000+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "env", "lean", "lean/ZkReal/Probe.lean"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+Real.exp_bound' {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ 1) {n : ℕ} (hn : 0 < n) :
+  Real.exp x ≤ ∑ m ∈ Finset.range n, x ^ m / ↑m.factorial + x ^ n * (↑n + 1) / (↑n.factorial * ↑n)
+Real.sum_le_exp_of_nonneg {x : ℝ} (hx : 0 ≤ x) (n : ℕ) : ∑ i ∈ Finset.range n, x ^ i / ↑i.factorial ≤ Real.exp x
+Real.exp_one_gt_d9 : 2.7182818283 < Real.exp 1
+Real.exp_nat_mul (x : ℝ) (n : ℕ) : Real.exp (↑n * x) = Real.exp x ^ n
+Real.add_one_le_exp (x : ℝ) : x + 1 ≤ Real.exp x
+Real.exp_le_exp {x y : ℝ} : Real.exp x ≤ Real.exp y ↔ x ≤ y
+Real.exp_pos (x : ℝ) : 0 < Real.exp x
+Real.exp_neg (x : ℝ) : Real.exp (-x) = (Real.exp x)⁻¹
+Real.tendsto_exp_atBot : Filter.Tendsto Real.exp Filter.atBot (nhds 0)
+Real.tendsto_exp_neg_atTop_nhds_zero : Filter.Tendsto (fun x => Real.exp (-x)) Filter.atTop (nhds 0)
+Real.exp_one_pow (n : ℕ) : Real.exp 1 ^ n = Real.exp ↑n
+
+# exit 0 outcome ok wall_s 95.005 peak_tree_rss_bytes 1991716864 min_system_available_bytes 10114715648

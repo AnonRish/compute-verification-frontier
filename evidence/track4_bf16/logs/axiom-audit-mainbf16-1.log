@@ -1,0 +1,10 @@
+# id axiom-audit-mainbf16-1
+# start_utc 2026-12-05T07:27:25.567229+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "env", "lean", "scripts/AxiomAuditMainBf16.lean"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+'main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# exit 0 outcome ok wall_s 3.243 peak_tree_rss_bytes 309706752 min_system_available_bytes 9162575872

@@ -1,0 +1,567 @@
+# id axiom-audit-real-1
+# start_utc 2026-12-05T07:27:38.589568+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "env", "lean", "scripts/AxiomAudit.lean"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+'ZkReal.silu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.bf16val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.bf16val_ieee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.bf16val_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.bf16val_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.abs_silu_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.abs_silu_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.taylor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.expBounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.expEncl_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.numK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.pos_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.neg_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.large_pos_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.large_neg_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.large_pos_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.large_neg_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.encl_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.okAt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.abs_diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.checkCode_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.code_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.code_cases_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.canonNaN_isNaN' does not depend on any axioms
+'ZkReal.posInf_not_fin' does not depend on any axioms
+'ZkReal.negZero_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.siluTable_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.siluTable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.siluTable_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.lowerOK' depends on axioms: [propext]
+'ZkReal.lowerOK_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.lower_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.lowerOK_3C00' depends on axioms: [propext]
+'ZkReal.encl_3C00_pos' does not depend on any axioms
+'ZkReal.siluTable_3C00' does not depend on any axioms
+'ZkReal.siluTable_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.silu_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.decideBytes_true_silu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.checkFrom_add' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_000' does not depend on any axioms
+'ZkReal.upto_001' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_002' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_003' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_004' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_005' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_006' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_007' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_008' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_009' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_010' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_011' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_012' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_013' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_014' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_015' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_016' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_017' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_018' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_019' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_020' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_021' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_022' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_023' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_024' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_025' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_026' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_027' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_028' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_029' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_030' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_031' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_032' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_033' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_034' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_035' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_036' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_037' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_038' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_039' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_040' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_041' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_042' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_043' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_044' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_045' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_046' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_047' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_048' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_049' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_050' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_051' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_052' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_053' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_054' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_055' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_056' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_057' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_058' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_059' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_060' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_061' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_062' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_063' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_064' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_065' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_066' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_067' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_068' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_069' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_070' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_071' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_072' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_073' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_074' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_075' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_076' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_077' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_078' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_079' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_080' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_081' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_082' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_083' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_084' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_085' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_086' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_087' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_088' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_089' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_090' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_091' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_092' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_093' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_094' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_095' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_096' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_097' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_098' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_099' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_100' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_101' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_102' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_103' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_104' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_105' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_106' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_107' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_108' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_109' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_110' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_111' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_112' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_113' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_114' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_115' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_116' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_117' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_118' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_119' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_120' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_121' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_122' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_123' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_124' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_125' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_126' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_127' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_128' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_129' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_130' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_131' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_132' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_133' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_134' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_135' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_136' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_137' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_138' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_139' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_140' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_141' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_142' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_143' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_144' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_145' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_146' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_147' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_148' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_149' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_150' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_151' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_152' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_153' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_154' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_155' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_156' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_157' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_158' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_159' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_160' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_161' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_162' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_163' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_164' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_165' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_166' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_167' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_168' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_169' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_170' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_171' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_172' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_173' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_174' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_175' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_176' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_177' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_178' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_179' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_180' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_181' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_182' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_183' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_184' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_185' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_186' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_187' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_188' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_189' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_190' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_191' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_192' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_193' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_194' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_195' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_196' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_197' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_198' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_199' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_200' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_201' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_202' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_203' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_204' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_205' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_206' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_207' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_208' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_209' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_210' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_211' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_212' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_213' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_214' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_215' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_216' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_217' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_218' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_219' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_220' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_221' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_222' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_223' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_224' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_225' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_226' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_227' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_228' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_229' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_230' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_231' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_232' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_233' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_234' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_235' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_236' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_237' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_238' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_239' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_240' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_241' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_242' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_243' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_244' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_245' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_246' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_247' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_248' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_249' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_250' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_251' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_252' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_253' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_254' depends on axioms: [propext, Quot.sound]
+'ZkReal.upto_255' depends on axioms: [propext, Quot.sound]
+'ZkReal.checkCode_all' depends on axioms: [propext, Quot.sound]
+'ZkReal.Chunks.chunk_000' does not depend on any axioms
+'ZkReal.Chunks.chunk_001' does not depend on any axioms
+'ZkReal.Chunks.chunk_002' does not depend on any axioms
+'ZkReal.Chunks.chunk_003' does not depend on any axioms
+'ZkReal.Chunks.chunk_004' does not depend on any axioms
+'ZkReal.Chunks.chunk_005' does not depend on any axioms
+'ZkReal.Chunks.chunk_006' does not depend on any axioms
+'ZkReal.Chunks.chunk_007' does not depend on any axioms
+'ZkReal.Chunks.chunk_008' does not depend on any axioms
+'ZkReal.Chunks.chunk_009' does not depend on any axioms
+'ZkReal.Chunks.chunk_010' does not depend on any axioms
+'ZkReal.Chunks.chunk_011' does not depend on any axioms
+'ZkReal.Chunks.chunk_012' does not depend on any axioms
+'ZkReal.Chunks.chunk_013' does not depend on any axioms
+'ZkReal.Chunks.chunk_014' does not depend on any axioms
+'ZkReal.Chunks.chunk_015' does not depend on any axioms
+'ZkReal.Chunks.chunk_016' does not depend on any axioms
+'ZkReal.Chunks.chunk_017' does not depend on any axioms
+'ZkReal.Chunks.chunk_018' does not depend on any axioms
+'ZkReal.Chunks.chunk_019' does not depend on any axioms
+'ZkReal.Chunks.chunk_020' does not depend on any axioms
+'ZkReal.Chunks.chunk_021' does not depend on any axioms
+'ZkReal.Chunks.chunk_022' does not depend on any axioms
+'ZkReal.Chunks.chunk_023' does not depend on any axioms
+'ZkReal.Chunks.chunk_024' does not depend on any axioms
+'ZkReal.Chunks.chunk_025' does not depend on any axioms
+'ZkReal.Chunks.chunk_026' does not depend on any axioms
+'ZkReal.Chunks.chunk_027' does not depend on any axioms
+'ZkReal.Chunks.chunk_028' does not depend on any axioms
+'ZkReal.Chunks.chunk_029' does not depend on any axioms
+'ZkReal.Chunks.chunk_030' does not depend on any axioms
+'ZkReal.Chunks.chunk_031' does not depend on any axioms
+'ZkReal.Chunks.chunk_032' does not depend on any axioms
+'ZkReal.Chunks.chunk_033' does not depend on any axioms
+'ZkReal.Chunks.chunk_034' does not depend on any axioms
+'ZkReal.Chunks.chunk_035' does not depend on any axioms
+'ZkReal.Chunks.chunk_036' does not depend on any axioms
+'ZkReal.Chunks.chunk_037' does not depend on any axioms
+'ZkReal.Chunks.chunk_038' does not depend on any axioms
+'ZkReal.Chunks.chunk_039' does not depend on any axioms
+'ZkReal.Chunks.chunk_040' does not depend on any axioms
+'ZkReal.Chunks.chunk_041' does not depend on any axioms
+'ZkReal.Chunks.chunk_042' does not depend on any axioms
+'ZkReal.Chunks.chunk_043' does not depend on any axioms
+'ZkReal.Chunks.chunk_044' does not depend on any axioms
+'ZkReal.Chunks.chunk_045' does not depend on any axioms
+'ZkReal.Chunks.chunk_046' does not depend on any axioms
+'ZkReal.Chunks.chunk_047' does not depend on any axioms
+'ZkReal.Chunks.chunk_048' does not depend on any axioms
+'ZkReal.Chunks.chunk_049' does not depend on any axioms
+'ZkReal.Chunks.chunk_050' does not depend on any axioms
+'ZkReal.Chunks.chunk_051' does not depend on any axioms
+'ZkReal.Chunks.chunk_052' does not depend on any axioms
+'ZkReal.Chunks.chunk_053' does not depend on any axioms
+'ZkReal.Chunks.chunk_054' does not depend on any axioms
+'ZkReal.Chunks.chunk_055' does not depend on any axioms
+'ZkReal.Chunks.chunk_056' does not depend on any axioms
+'ZkReal.Chunks.chunk_057' does not depend on any axioms
+'ZkReal.Chunks.chunk_058' does not depend on any axioms
+'ZkReal.Chunks.chunk_059' does not depend on any axioms
+'ZkReal.Chunks.chunk_060' does not depend on any axioms
+'ZkReal.Chunks.chunk_061' does not depend on any axioms
+'ZkReal.Chunks.chunk_062' does not depend on any axioms
+'ZkReal.Chunks.chunk_063' does not depend on any axioms
+'ZkReal.Chunks.chunk_064' does not depend on any axioms
+'ZkReal.Chunks.chunk_065' does not depend on any axioms
+'ZkReal.Chunks.chunk_066' does not depend on any axioms
+'ZkReal.Chunks.chunk_067' does not depend on any axioms
+'ZkReal.Chunks.chunk_068' does not depend on any axioms
+'ZkReal.Chunks.chunk_069' does not depend on any axioms
+'ZkReal.Chunks.chunk_070' does not depend on any axioms
+'ZkReal.Chunks.chunk_071' does not depend on any axioms
+'ZkReal.Chunks.chunk_072' does not depend on any axioms
+'ZkReal.Chunks.chunk_073' does not depend on any axioms
+'ZkReal.Chunks.chunk_074' does not depend on any axioms
+'ZkReal.Chunks.chunk_075' does not depend on any axioms
+'ZkReal.Chunks.chunk_076' does not depend on any axioms
+'ZkReal.Chunks.chunk_077' does not depend on any axioms
+'ZkReal.Chunks.chunk_078' does not depend on any axioms
+'ZkReal.Chunks.chunk_079' does not depend on any axioms
+'ZkReal.Chunks.chunk_080' does not depend on any axioms
+'ZkReal.Chunks.chunk_081' does not depend on any axioms
+'ZkReal.Chunks.chunk_082' does not depend on any axioms
+'ZkReal.Chunks.chunk_083' does not depend on any axioms
+'ZkReal.Chunks.chunk_084' does not depend on any axioms
+'ZkReal.Chunks.chunk_085' does not depend on any axioms
+'ZkReal.Chunks.chunk_086' does not depend on any axioms
+'ZkReal.Chunks.chunk_087' does not depend on any axioms
+'ZkReal.Chunks.chunk_088' does not depend on any axioms
+'ZkReal.Chunks.chunk_089' does not depend on any axioms
+'ZkReal.Chunks.chunk_090' does not depend on any axioms
+'ZkReal.Chunks.chunk_091' does not depend on any axioms
+'ZkReal.Chunks.chunk_092' does not depend on any axioms
+'ZkReal.Chunks.chunk_093' does not depend on any axioms
+'ZkReal.Chunks.chunk_094' does not depend on any axioms
+'ZkReal.Chunks.chunk_095' does not depend on any axioms
+'ZkReal.Chunks.chunk_096' does not depend on any axioms
+'ZkReal.Chunks.chunk_097' does not depend on any axioms
+'ZkReal.Chunks.chunk_098' does not depend on any axioms
+'ZkReal.Chunks.chunk_099' does not depend on any axioms
+'ZkReal.Chunks.chunk_100' does not depend on any axioms
+'ZkReal.Chunks.chunk_101' does not depend on any axioms
+'ZkReal.Chunks.chunk_102' does not depend on any axioms
+'ZkReal.Chunks.chunk_103' does not depend on any axioms
+'ZkReal.Chunks.chunk_104' does not depend on any axioms
+'ZkReal.Chunks.chunk_105' does not depend on any axioms
+'ZkReal.Chunks.chunk_106' does not depend on any axioms
+'ZkReal.Chunks.chunk_107' does not depend on any axioms
+'ZkReal.Chunks.chunk_108' does not depend on any axioms
+'ZkReal.Chunks.chunk_109' does not depend on any axioms
+'ZkReal.Chunks.chunk_110' does not depend on any axioms
+'ZkReal.Chunks.chunk_111' does not depend on any axioms
+'ZkReal.Chunks.chunk_112' does not depend on any axioms
+'ZkReal.Chunks.chunk_113' does not depend on any axioms
+'ZkReal.Chunks.chunk_114' does not depend on any axioms
+'ZkReal.Chunks.chunk_115' does not depend on any axioms
+'ZkReal.Chunks.chunk_116' does not depend on any axioms
+'ZkReal.Chunks.chunk_117' does not depend on any axioms
+'ZkReal.Chunks.chunk_118' does not depend on any axioms
+'ZkReal.Chunks.chunk_119' does not depend on any axioms
+'ZkReal.Chunks.chunk_120' does not depend on any axioms
+'ZkReal.Chunks.chunk_121' does not depend on any axioms
+'ZkReal.Chunks.chunk_122' does not depend on any axioms
+'ZkReal.Chunks.chunk_123' does not depend on any axioms
+'ZkReal.Chunks.chunk_124' does not depend on any axioms
+'ZkReal.Chunks.chunk_125' does not depend on any axioms
+'ZkReal.Chunks.chunk_126' does not depend on any axioms
+'ZkReal.Chunks.chunk_127' does not depend on any axioms
+'ZkReal.Chunks.chunk_128' does not depend on any axioms
+'ZkReal.Chunks.chunk_129' does not depend on any axioms
+'ZkReal.Chunks.chunk_130' does not depend on any axioms
+'ZkReal.Chunks.chunk_131' does not depend on any axioms
+'ZkReal.Chunks.chunk_132' does not depend on any axioms
+'ZkReal.Chunks.chunk_133' does not depend on any axioms
+'ZkReal.Chunks.chunk_134' does not depend on any axioms
+'ZkReal.Chunks.chunk_135' does not depend on any axioms
+'ZkReal.Chunks.chunk_136' does not depend on any axioms
+'ZkReal.Chunks.chunk_137' does not depend on any axioms
+'ZkReal.Chunks.chunk_138' does not depend on any axioms
+'ZkReal.Chunks.chunk_139' does not depend on any axioms
+'ZkReal.Chunks.chunk_140' does not depend on any axioms
+'ZkReal.Chunks.chunk_141' does not depend on any axioms
+'ZkReal.Chunks.chunk_142' does not depend on any axioms
+'ZkReal.Chunks.chunk_143' does not depend on any axioms
+'ZkReal.Chunks.chunk_144' does not depend on any axioms
+'ZkReal.Chunks.chunk_145' does not depend on any axioms
+'ZkReal.Chunks.chunk_146' does not depend on any axioms
+'ZkReal.Chunks.chunk_147' does not depend on any axioms
+'ZkReal.Chunks.chunk_148' does not depend on any axioms
+'ZkReal.Chunks.chunk_149' does not depend on any axioms
+'ZkReal.Chunks.chunk_150' does not depend on any axioms
+'ZkReal.Chunks.chunk_151' does not depend on any axioms
+'ZkReal.Chunks.chunk_152' does not depend on any axioms
+'ZkReal.Chunks.chunk_153' does not depend on any axioms
+'ZkReal.Chunks.chunk_154' does not depend on any axioms
+'ZkReal.Chunks.chunk_155' does not depend on any axioms
+'ZkReal.Chunks.chunk_156' does not depend on any axioms
+'ZkReal.Chunks.chunk_157' does not depend on any axioms
+'ZkReal.Chunks.chunk_158' does not depend on any axioms
+'ZkReal.Chunks.chunk_159' does not depend on any axioms
+'ZkReal.Chunks.chunk_160' does not depend on any axioms
+'ZkReal.Chunks.chunk_161' does not depend on any axioms
+'ZkReal.Chunks.chunk_162' does not depend on any axioms
+'ZkReal.Chunks.chunk_163' does not depend on any axioms
+'ZkReal.Chunks.chunk_164' does not depend on any axioms
+'ZkReal.Chunks.chunk_165' does not depend on any axioms
+'ZkReal.Chunks.chunk_166' does not depend on any axioms
+'ZkReal.Chunks.chunk_167' does not depend on any axioms
+'ZkReal.Chunks.chunk_168' does not depend on any axioms
+'ZkReal.Chunks.chunk_169' does not depend on any axioms
+'ZkReal.Chunks.chunk_170' does not depend on any axioms
+'ZkReal.Chunks.chunk_171' does not depend on any axioms
+'ZkReal.Chunks.chunk_172' does not depend on any axioms
+'ZkReal.Chunks.chunk_173' does not depend on any axioms
+'ZkReal.Chunks.chunk_174' does not depend on any axioms
+'ZkReal.Chunks.chunk_175' does not depend on any axioms
+'ZkReal.Chunks.chunk_176' does not depend on any axioms
+'ZkReal.Chunks.chunk_177' does not depend on any axioms
+'ZkReal.Chunks.chunk_178' does not depend on any axioms
+'ZkReal.Chunks.chunk_179' does not depend on any axioms
+'ZkReal.Chunks.chunk_180' does not depend on any axioms
+'ZkReal.Chunks.chunk_181' does not depend on any axioms
+'ZkReal.Chunks.chunk_182' does not depend on any axioms
+'ZkReal.Chunks.chunk_183' does not depend on any axioms
+'ZkReal.Chunks.chunk_184' does not depend on any axioms
+'ZkReal.Chunks.chunk_185' does not depend on any axioms
+'ZkReal.Chunks.chunk_186' does not depend on any axioms
+'ZkReal.Chunks.chunk_187' does not depend on any axioms
+'ZkReal.Chunks.chunk_188' does not depend on any axioms
+'ZkReal.Chunks.chunk_189' does not depend on any axioms
+'ZkReal.Chunks.chunk_190' does not depend on any axioms
+'ZkReal.Chunks.chunk_191' does not depend on any axioms
+'ZkReal.Chunks.chunk_192' does not depend on any axioms
+'ZkReal.Chunks.chunk_193' does not depend on any axioms
+'ZkReal.Chunks.chunk_194' does not depend on any axioms
+'ZkReal.Chunks.chunk_195' does not depend on any axioms
+'ZkReal.Chunks.chunk_196' does not depend on any axioms
+'ZkReal.Chunks.chunk_197' does not depend on any axioms
+'ZkReal.Chunks.chunk_198' does not depend on any axioms
+'ZkReal.Chunks.chunk_199' does not depend on any axioms
+'ZkReal.Chunks.chunk_200' does not depend on any axioms
+'ZkReal.Chunks.chunk_201' does not depend on any axioms
+'ZkReal.Chunks.chunk_202' does not depend on any axioms
+'ZkReal.Chunks.chunk_203' does not depend on any axioms
+'ZkReal.Chunks.chunk_204' does not depend on any axioms
+'ZkReal.Chunks.chunk_205' does not depend on any axioms
+'ZkReal.Chunks.chunk_206' does not depend on any axioms
+'ZkReal.Chunks.chunk_207' does not depend on any axioms
+'ZkReal.Chunks.chunk_208' does not depend on any axioms
+'ZkReal.Chunks.chunk_209' does not depend on any axioms
+'ZkReal.Chunks.chunk_210' does not depend on any axioms
+'ZkReal.Chunks.chunk_211' does not depend on any axioms
+'ZkReal.Chunks.chunk_212' does not depend on any axioms
+'ZkReal.Chunks.chunk_213' does not depend on any axioms
+'ZkReal.Chunks.chunk_214' does not depend on any axioms
+'ZkReal.Chunks.chunk_215' does not depend on any axioms
+'ZkReal.Chunks.chunk_216' does not depend on any axioms
+'ZkReal.Chunks.chunk_217' does not depend on any axioms
+'ZkReal.Chunks.chunk_218' does not depend on any axioms
+'ZkReal.Chunks.chunk_219' does not depend on any axioms
+'ZkReal.Chunks.chunk_220' does not depend on any axioms
+'ZkReal.Chunks.chunk_221' does not depend on any axioms
+'ZkReal.Chunks.chunk_222' does not depend on any axioms
+'ZkReal.Chunks.chunk_223' does not depend on any axioms
+'ZkReal.Chunks.chunk_224' does not depend on any axioms
+'ZkReal.Chunks.chunk_225' does not depend on any axioms
+'ZkReal.Chunks.chunk_226' does not depend on any axioms
+'ZkReal.Chunks.chunk_227' does not depend on any axioms
+'ZkReal.Chunks.chunk_228' does not depend on any axioms
+'ZkReal.Chunks.chunk_229' does not depend on any axioms
+'ZkReal.Chunks.chunk_230' does not depend on any axioms
+'ZkReal.Chunks.chunk_231' does not depend on any axioms
+'ZkReal.Chunks.chunk_232' does not depend on any axioms
+'ZkReal.Chunks.chunk_233' does not depend on any axioms
+'ZkReal.Chunks.chunk_234' does not depend on any axioms
+'ZkReal.Chunks.chunk_235' does not depend on any axioms
+'ZkReal.Chunks.chunk_236' does not depend on any axioms
+'ZkReal.Chunks.chunk_237' does not depend on any axioms
+'ZkReal.Chunks.chunk_238' does not depend on any axioms
+'ZkReal.Chunks.chunk_239' does not depend on any axioms
+'ZkReal.Chunks.chunk_240' does not depend on any axioms
+'ZkReal.Chunks.chunk_241' does not depend on any axioms
+'ZkReal.Chunks.chunk_242' does not depend on any axioms
+'ZkReal.Chunks.chunk_243' does not depend on any axioms
+'ZkReal.Chunks.chunk_244' does not depend on any axioms
+'ZkReal.Chunks.chunk_245' does not depend on any axioms
+'ZkReal.Chunks.chunk_246' does not depend on any axioms
+'ZkReal.Chunks.chunk_247' does not depend on any axioms
+'ZkReal.Chunks.chunk_248' does not depend on any axioms
+'ZkReal.Chunks.chunk_249' does not depend on any axioms
+'ZkReal.Chunks.chunk_250' does not depend on any axioms
+'ZkReal.Chunks.chunk_251' does not depend on any axioms
+'ZkReal.Chunks.chunk_252' does not depend on any axioms
+'ZkReal.Chunks.chunk_253' does not depend on any axioms
+'ZkReal.Chunks.chunk_254' does not depend on any axioms
+'ZkReal.Chunks.chunk_255' does not depend on any axioms
+
+# exit 0 outcome ok wall_s 47.249 peak_tree_rss_bytes 2004496384 min_system_available_bytes 7599505408

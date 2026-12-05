@@ -1,0 +1,78 @@
+# id dev-silu-reference-1
+# start_utc 2026-12-05T06:28:17.705109+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "silu_reference.py", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\ref1.json"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+{
+ "tag": "[SIMULATED_ONLY] CPU model (exact-integer port of the Lean definitions + mpmath 400-bit reference); not a proof and not a GPU measurement",
+ "checker_rho_1_python": 0,
+ "finite_codes": 65280,
+ "correct_rounding_mismatches": 0,
+ "mismatch_examples": [],
+ "max_ratio": "0.99610390268883045044",
+ "max_ratio_at": {
+  "code": 15360,
+  "hex": "0x3c00",
+  "x": "0.0078125",
+  "silu": "0.00392150871145275914094169",
+  "table": 15232,
+  "table_hex": "0x3b80",
+  "table_value": "0.00390625"
+ },
+ "top10": [
+  {
+   "code": 15360,
+   "hex": "0x3c00",
+   "ratio": "0.996103902689"
+  },
+  {
+   "code": 15487,
+   "hex": "0x3c7f",
+   "ratio": "0.980594898991"
+  },
+  {
+   "code": 48129,
+   "hex": "0xbc01",
+   "ratio": "0.980549003991"
+  },
+  {
+   "code": 49499,
+   "hex": "0xc15b",
+   "ratio": "0.979261055873"
+  },
+  {
+   "code": 15361,
+   "hex": "0x3c01",
+   "ratio": "0.972858930694"
+  },
+  {
+   "code": 15864,
+   "hex": "0x3df8",
+   "ratio": "0.97076891648"
+  },
+  {
+   "code": 49617,
+   "hex": "0xc1d1",
+   "ratio": "0.962963150931"
+  },
+  {
+   "code": 48130,
+   "hex": "0xbc02",
+   "ratio": "0.957409393772"
+  },
+  {
+   "code": 15615,
+   "hex": "0x3cff",
+   "ratio": "0.957389037997"
+  },
+  {
+   "code": 15362,
+   "hex": "0x3c02",
+   "ratio": "0.949842820073"
+  }
+ ]
+}
+
+# exit 0 outcome ok wall_s 22.581 peak_tree_rss_bytes 47886336 min_system_available_bytes 11890692096

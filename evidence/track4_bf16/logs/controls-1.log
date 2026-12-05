@@ -1,0 +1,90 @@
+# id controls-1
+# start_utc 2026-12-05T07:19:22.982752+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\harness\\bf16_silu_lookup.py", "controls", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bf16work", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\controls.json"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+{
+ "summary": {
+  "run": 10,
+  "passed": 10,
+  "rejected": 9,
+  "accepted": 0,
+  "no_verdict": 0,
+  "invalid_call": 0,
+  "void": 0,
+  "not_applicable": 0,
+  "error": 0,
+  "prover_failed": 1
+ },
+ "p2_other_precision": {
+  "table_entries_differing": 3773,
+  "request_positions_differing": 24,
+  "n": 512
+ },
+ "controls": [
+  [
+   "C1",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C2",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C3",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C4",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C5",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C6",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C7",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C8",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "P1",
+   "prover_failed",
+   true,
+   "adapter: prove: the model file's SHA-256 is not the commitment | log: model sha256 de5f6e326aabd255efae59febfd81c86eb35b6e3e5acbb719a705e8a18978139 != commitment 141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146"
+  ],
+  [
+   "P2",
+   "rejected",
+   true,
+   null
+  ]
+ ]
+}
+
+# exit 0 outcome ok wall_s 5.438 peak_tree_rss_bytes 38273024 min_system_available_bytes 11414077440

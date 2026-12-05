@@ -8,3 +8,7 @@ import ZkResearch.HSwish
 import ZkResearch.Ext3
 import ZkResearch.CpTie
 import ZkResearch.Verifier
+import ZkResearch.Bf16
+import ZkResearch.Bytes
+import ZkResearch.TableLookup
+import ZkResearch.Bf16Verifier

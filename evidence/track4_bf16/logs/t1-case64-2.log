@@ -1,0 +1,39 @@
+# id t1-case64-2
+# start_utc 2026-12-05T07:38:42.631947+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\t1_bf16_mutate.py", "case", "--exe", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe", "--work", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\t1work", "--n", "64"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+{
+ "n": 64,
+ "seed": 6221082,
+ "distinct_rows": 64,
+ "special_codes_in_request": {
+  "nan": 1,
+  "inf": 0,
+  "zero": 0
+ },
+ "bytes": {
+  "request.bin": 256,
+  "claimed.bin": 256,
+  "meta.bin": 48,
+  "mult.bin": 512
+ },
+ "sha256": {
+  "request.bin": "211b8c448caba33f71468b72e33e4551e4776f98ed88cd23d0b64c24bc76c705",
+  "claimed.bin": "cfee56de766e018f519f47e921de5a0afc30ff5a6f0a562311eb0412d30e2f34",
+  "meta.bin": "c13ee3c86fdc979d81e6941ae4f7a262b273523861a798a0dec49dc629bcf63d",
+  "mult.bin": "b30ebd01e1f89ea75a413164a8627748ff2f554c1504896fb734cca73bd6188e"
+ },
+ "honest": {
+  "exit": 0,
+  "verdict": "accept",
+  "last": "YES",
+  "stderr_bytes": 0,
+  "stderr_head": "",
+  "wall_s": 0.1632
+ }
+}
+
+# exit 0 outcome ok wall_s 0.828 peak_tree_rss_bytes 28618752 min_system_available_bytes 9465061376

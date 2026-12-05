@@ -1,0 +1,82 @@
+{
+ "command": "opentrace trace.jsonl -- cvf-lookup verify <commit> request.txt claimed.txt proof",
+ "env": {
+  "PATH": "/usr/bin:/bin",
+  "CUDA_VISIBLE_DEVICES": "",
+  "HOME": "/var/tmp/cvf-lookup-a4/trace",
+  "LC_ALL": "C"
+ },
+ "case_listing_before_run": [
+  "claimed.txt",
+  "commit.txt",
+  "proof",
+  "proof/meta.txt",
+  "proof/mult.bin",
+  "request.txt"
+ ],
+ "result": {
+  "cmd": "/var/tmp/cvf-lookup-a4/tools/opentrace /var/tmp/cvf-lookup-a4/trace/opentrace.jsonl -- /var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup verify 10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e request.txt claimed.txt proof",
+  "exit": 0,
+  "wall_s": 0.0689,
+  "cpu_user_s": 0.0417,
+  "cpu_sys_s": 0.0197,
+  "children_maxrss_kib_so_far": 20804,
+  "last_lines": [
+   "YES"
+  ],
+  "stderr_last": [
+   ""
+  ]
+ },
+ "events": 19,
+ "footer": {
+  "traced_command_exit": 0,
+  "events": 19,
+  "processes_and_threads": 3
+ },
+ "execs": [
+  "/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup"
+ ],
+ "paths_opened_ok": [
+  "/dev/urandom",
+  "/etc/ld.so.cache",
+  "/proc/sys/vm/overcommit_memory",
+  "/sys/devices/system/cpu/online",
+  "/sys/kernel/mm/transparent_hugepage/enabled",
+  "/usr/lib/x86_64-linux-gnu/libc.so.6",
+  "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+  "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+  "/usr/lib/x86_64-linux-gnu/librt.so.1",
+  "<case>/claimed.txt",
+  "<case>/proof/meta.txt",
+  "<case>/proof/mult.bin",
+  "<case>/request.txt"
+ ],
+ "paths_attempted_failed": [
+  "/proc/version_signature"
+ ],
+ "case_files_opened": [
+  "<case>/claimed.txt",
+  "<case>/proof/meta.txt",
+  "<case>/proof/mult.bin",
+  "<case>/request.txt"
+ ],
+ "weight_like_paths": [],
+ "gpu_device_or_driver_paths": [],
+ "env_record": {
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "os": "Ubuntu 26.04 LTS",
+  "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "python": "3.14.4",
+  "nproc": 16,
+  "cpu_model": "Intel(R) Core(TM) 7 240H",
+  "dev_nvidia": [],
+  "dev_dxg_present": true,
+  "dev_dri": [],
+  "nvidia_smi_on_path": null,
+  "CUDA_VISIBLE_DEVICES": null
+ },
+ "pass": true
+}

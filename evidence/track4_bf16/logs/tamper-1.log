@@ -1,0 +1,50 @@
+# id tamper-1
+# start_utc 2026-12-05T07:19:40.384715+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\harness\\bf16_silu_lookup.py", "tamper", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bf16work", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\tamper.json"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+{
+ "request_seed": "0xc314e16673b8dbb2",
+ "n": 512,
+ "honest_verdict": "accept",
+ "trials_rejected": 3,
+ "sweep_positions": 512,
+ "sweep_rejected": 512,
+ "sweep_other": {},
+ "trials": [
+  {
+   "trial": 0,
+   "seed": "0xb3a267dd8843416d",
+   "index": 215,
+   "from": 32768,
+   "to": 32769,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 1,
+   "seed": "0xc12ed75400b39cad",
+   "index": 8,
+   "from": 2136,
+   "to": 2137,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 2,
+   "seed": "0x6cb76ad15db2122f",
+   "index": 72,
+   "from": 6808,
+   "to": 6809,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  }
+ ]
+}
+
+# exit 0 outcome ok wall_s 68.286 peak_tree_rss_bytes 38576128 min_system_available_bytes 11315613696

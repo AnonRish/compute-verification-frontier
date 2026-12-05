@@ -1,0 +1,9 @@
+# id dump-table-win-1
+# start_utc 2026-12-05T06:53:11.037338+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe", "dump-table", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\artifacts\\silu_bf16_table.safetensors"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+
+# exit 0 outcome ok wall_s 4.208 peak_tree_rss_bytes 14237696 min_system_available_bytes 11833749504

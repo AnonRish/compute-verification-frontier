@@ -1,0 +1,44 @@
+{
+ "tag": "[SIMULATED_ONLY] CPU float64 / mpmath model; no GPU. The proved bound is ZkReal.siluTable_tight [LEAN_PROVED:propext,Classical.choice,Quot.sound]",
+ "table_sha256_note": "dump-table == Python port of ZkResearch.Bf16.siluTable on all 65536 codes",
+ "contract": {
+  "u": 0.00390625,
+  "eta": 7.52316384526264e-37,
+  "ratio": "|table(x) - silu(x)| / (u |silu(x)| + eta), finite x"
+ },
+ "finite_codes": 65280,
+ "float64": {
+  "max_ratio": 0.996103902688842,
+  "max_at": {
+   "code": 15360,
+   "hex": "0x3c00",
+   "x": 0.0078125,
+   "table_value": 0.00390625,
+   "silu": 0.003921508711452759
+  },
+  "codes_over_bound": 0,
+  "frac_codes_over_bound": 0.0
+ },
+ "mpmath_400bit": {
+  "max_ratio": "0.99610390268883045044",
+  "max_at": {
+   "code": 15360,
+   "hex": "0x3c00"
+  },
+  "codes_over_bound": 0
+ },
+ "special_codes": {
+  "nan_codes_to_0x7FC0": 254,
+  "nan_codes": 254,
+  "+inf_to": "0x7f80",
+  "-inf_to": "0x8000",
+  "+0_to": "0x0",
+  "-0_to": "0x8000"
+ },
+ "phase2a_hard_silu_t2": {
+  "source": "evidence/redteam/runs/t2-silu-gap.json",
+  "max_excess_ratio_bf16": 257.00195567061695,
+  "frac_codes_over_bound": 0.363739013671875,
+  "note": "Q8.8 hard-SiLU table of cvf-lookup, other code space (Q8.8, not bf16)"
+ }
+}

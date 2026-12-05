@@ -1,0 +1,11 @@
+# id sha-preclean-1
+# start_utc 2026-12-05T07:35:05.147910+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["python", "-c", "import hashlib,sys; [print(hashlib.sha256(open(p,'rb').read()).hexdigest(), p) for p in sys.argv[1:]]", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-lookup.exe"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+0e2bfb8a589668c45b71c2b1a7b5aa6c5f804bdfb5fba10d325c6f1e205cf40b C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\bin\cvf-bf16.exe
+ca399719a6fee363c3457ed497ca600f3748e649a0dded7f7f12a6e0c01db6db C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\bin\cvf-lookup.exe
+
+# exit 0 outcome ok wall_s 0.673 peak_tree_rss_bytes 15519744 min_system_available_bytes 6953537536

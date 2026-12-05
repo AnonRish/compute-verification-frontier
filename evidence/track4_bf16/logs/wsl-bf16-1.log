@@ -1,0 +1,122 @@
+# id wsl-bf16-1
+# start_utc 2026-12-05T07:32:29.950889+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/track4_bf16/wsl_bf16.sh", "/mnt/c/Users/rishu/AppData/Local/Temp/claude/s/493071535344/scratchpad/zk-1e45a37.tar", "/var/tmp/cvf-bf16-work", "/mnt/c/Users/rishu/AppData/Local/Temp/claude/s/493071535344/scratchpad/nwcase", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/track4_bf16", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/track4_bf16/wsl"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+/var/tmp/cvf-bf16-work/tools/opentrace.c: In function ‘resolve.constprop’:
+/var/tmp/cvf-bf16-work/tools/opentrace.c:99:28: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf-bf16-work/tools/opentrace.c:15:
+In function ‘snprintf’,
+    inlined from ‘resolve.constprop’ at /var/tmp/cvf-bf16-work/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+n/Python312/Scripts/:/mnt/c/Users/rishu/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/rishu/AppData/Local/Programs/Python/Python311/Scripts/:/mnt/c/Users/rishu/AppData/Local/Programs/Python/Python311/:/mnt/c/Users/rishu/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/rishu/AppData/Local/Programs/Ollama:/mnt/c/Users/rishu/AppData/Local/Python/bin:/mnt/c/Users/rishu/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Program Files/Git/cmd:/mnt/c/Users/rishu/AppData/Local/Python/pythoncore-3.14-64/:/mnt/c/Users/rishu/AppData/Local/Python/pythoncore-3.14-64/Scripts/:/mnt/c/Users/rishu/AppData/Roaming/npm:/mnt/c/Users/rishu/AppData/Local/Microsoft/WinGet/Packages/Rclone.Rclone_Microsoft.Winget.Source_8wekyb3d8bbwe/rclone-v1.75.1-windows-amd64:/mnt/c/Users/rishu/AppData/Local/Programs/ExifTool:/mnt/c/Users/rishu/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/mnt/c/Program Files/OpenSCAD:/mnt/c/Users/rishu/AppData/Local/Programs/KiCad/10.0/bin)
+CUDA_VISIBLE_DEVICES=<unset>
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+tar sha256: 8cede5cd8ea22c9b67fa115710716524477e52e051771eda3a66271be73f8441
+== private elan (as provisioned by bridge/wsl_lean_build.sh in Phase 2)
+total 127368
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 elan
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 lake
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 lean
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 lean-beam
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 lean-beam-mcp
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 leanc
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 leanchecker
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 leanmake
+-rwxr-xr-x 9 rishu rishu 14488656 Dec  3 21:09 leanpkg
+leanprover--lean4---v4.36.0
+== lean build (bridge/wsl_lean_build.sh from the tarball)
+toolchain file: leanprover/lean4:v4.36.0
+elan 4.5.0 (36ddaff58 2026-11-30)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+✔ [2/58] Built ZkResearch.NatMod (5.8s)
+✔ [4/58] Built ZkResearch.Basic (6.1s)
+✔ [6/58] Built ZkResearch.Bf16 (6.3s)
+✔ [8/58] Built ZkResearch.Basic:c.o (172ms)
+✔ [9/58] Built ZkResearch.NatMod:c.o (412ms)
+✔ [10/58] Built ZkResearch.Bytes (6.8s)
+✔ [12/58] Built ZkResearch.Bf16:c.o (713ms)
+✔ [13/58] Built ZkResearch.Poly (923ms)
+✔ [15/58] Built ZkResearch.Lucas (1.0s)
+✔ [17/58] Built ZkResearch.Poly:c.o (162ms)
+✔ [18/58] Built ZkResearch.Lucas:c.o (88ms)
+✔ [19/58] Built ZkResearch.Bytes:c.o (466ms)
+✔ [20/58] Built ZkResearch.Lookup (1.0s)
+✔ [22/58] Built ZkResearch.Lookup:c.o (270ms)
+✔ [23/58] Built ZkResearch.Goldilocks (724ms)
+✔ [25/58] Built ZkResearch.CpTie (740ms)
+✔ [27/58] Built ZkResearch.Goldilocks:c.o (82ms)
+✔ [28/58] Built ZkResearch.CpTie:c.o (265ms)
+✔ [29/58] Built ZkResearch.HSwish (575ms)
+✔ [31/58] Built ZkResearch.HSwish:c.o (314ms)
+✔ [32/58] Built ZkResearch.Ext3 (2.3s)
+✔ [34/58] Built ZkResearch.Ext3:c.o (467ms)
+✔ [35/58] Built ZkResearch.Verifier (607ms)
+✔ [37/58] Built ZkResearch.Verifier:c.o (150ms)
+✔ [38/58] Built ZkResearch.TableLookup (819ms)
+✔ [40/58] Built ZkResearch.TableLookup:c.o (212ms)
+✔ [41/58] Built ZkResearch.Bf16Verifier (512ms)
+✔ [43/58] Built ZkResearch.Bf16Verifier:c.o (164ms)
+✔ [44/58] Built ZkResearch (222ms)
+✔ [47/58] Built ZkResearch:c.o (98ms)
+✔ [48/58] Built CvfBf16 (404ms)
+✔ [50/58] Built MainBf16 (250ms)
+✔ [52/58] Built MainBf16:c.o (82ms)
+✔ [53/58] Built CvfBf16:c.o (415ms)
+✔ [54/58] Built Main (830ms)
+✔ [56/58] Built «cvf-bf16»:exe (943ms)
+✔ [57/58] Built Main:c.o (1.6s)
+✔ [58/58] Built «cvf-lookup»:exe (351ms)
+Build completed successfully (58 jobs).
+lake build exit: 0  wall_s: 16
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+773248224659aecae9d694dc10d87d01e0565e725215ad1b0f66046a0f1a35b4
+.lake/build/bin/cvf-lookup: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+	linux-vdso.so.1 (0x00007e947ff19000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007e947f600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e947ff1b000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e947ff06000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007e947ff01000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007e947fefc000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007e947fdd6000)
+cvf-bf16 sha256: cc4c171e68e49ad065e9d2e8eb93809264bc74c8f6d9d0ad1a0f4aff4d8fae64
+cvf-lookup sha256: 773248224659aecae9d694dc10d87d01e0565e725215ad1b0f66046a0f1a35b4
+/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-bf16: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+	linux-vdso.so.1 (0x000076e7adadc000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000076e7ad200000)
+	/lib64/ld-linux-x86-64.so.2 (0x000076e7adade000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x000076e7adac9000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x000076e7adac4000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x000076e7adabf000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000076e7ad4da000)
+== opentrace (bridge/opentrace.c)
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+opentrace sha256: 6f6a20b17376b326e51ad7cbed72104e842518824b204ba623ff01545aad9670
+wsl_trace_bf16.py sha256: d3f81a9bd18aa3c689813384b6a8e3e188265033858bff6d9fc33d11bffda469
+== the case (copied from Windows; no model in it)
+078e89fc7c5d998b9445948fd4b7f5b8d0169a58a4bcd9be75d43d6709c522ea  case/commit.txt
+880b89767f30ae1e1a8cca3e1ada4fa0b29e1b0dbd182a1e5a1b3b671d1d600c  case/proof/meta.bin
+037f8800a08a5cb0e222f78a5da6548b28d69cd02047bd4a4f9252e771a257ac  case/proof/mult.bin
+64702a5e60b65e333790320da20e08d5236b10a1d479c55b100c8f49488ec70a  case/request.bin
+12617608c4fe3b6027ae760b080c9ced76d372dd9e500f33a88574c4aea23b3d  case/claimed.bin
+weight-like files anywhere under WORK before the trace:
+0
+== trace
+{"command": "opentrace trace.jsonl -- cvf-bf16 verify <commit> request.bin claimed.bin proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf-bf16-work/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.bin", "commit.txt", "proof", "proof/meta.bin", "proof/mult.bin", "request.bin"], "result": {"cmd": "/var/tmp/cvf-bf16-work/tools/opentrace /var/tmp/cvf-bf16-work/trace/opentrace.jsonl -- /var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-bf16 verify 141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146 request.bin claimed.bin proof", "exit": 0, "wall_s": 0.2573, "cpu_user_s": 0.1822, "cpu_sys_s": 0.056, "children_maxrss_kib_so_far": 21052, "last_lines": ["YES"], "stderr_last": [""]}, "events": 19, "footer": {"traced_command_exit": 0, "events": 19, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-bf16"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "case_files_opened_are_exactly_the_four_inputs": true, "weight_like_paths": [], "gpu_device_or_driver_paths": [], "exe_sha256": "cc4c171e68e49ad065e9d2e8eb93809264bc74c8f6d9d0ad1a0f4aff4d8fae64", "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.14.4", "nproc": 16, "cpu_model": "Intel(R) Core
+== tracectl (positive control, after the trace: it writes the model under WORK/tracectl)
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/silu_bf16_table.safetensors"], "events": 14}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/silu_bf16_table.safetensors"], "events": 17}, "model_sha256": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146", "model_sha256_is_pinned": true, "pass": true}
+trace exit: 0  tracectl exit: 0
+
+# exit 0 outcome ok wall_s 32.438 peak_tree_rss_bytes 44105728 min_system_available_bytes 6371168256

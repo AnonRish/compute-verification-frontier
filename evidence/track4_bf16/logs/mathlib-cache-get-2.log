@@ -1,0 +1,25 @@
+# id mathlib-cache-get-2
+# start_utc 2026-12-05T06:43:17.368839+00:00
+# cwd Q:\real
+# cmd ["lake", "exe", "cache", "get"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+C:\Users\rishu\.cache\mathlib\0ee591789a30f967.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\4ca6a91c47f75ef1.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\a60d47ab4f561ed4.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\1b6489c423856f3a.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\745b60d874e7d695.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\507feb915774a031.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\ffaf993a1238d4a4.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\b4f166105b0f812f.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\12b5c2f2014f44ad.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\220cd1d12f31bb1f.ltar: The system cannot find the path specified. (os error 3)
+C:\Users\rishu\.cache\mathlib\88f0cb258206a6a6.ltar: The system cannot find the path specified. (os error 3)
+Decompression of already-cached files failed (exit code 1)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 11 already-cached file(s) (9106 already decompressed)
+No files to download
+
+# exit 1 outcome nonzero wall_s 63.445 peak_tree_rss_bytes 540135424 min_system_available_bytes 10446274560

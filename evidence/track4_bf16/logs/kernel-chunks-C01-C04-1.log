@@ -1,0 +1,14 @@
+# id kernel-chunks-C01-C04-1
+# start_utc 2026-12-05T06:59:15.641940+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.Chunks.C01", "ZkReal.Chunks.C02", "ZkReal.Chunks.C03", "ZkReal.Chunks.C04"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✔ [5/12] Built ZkReal.Chunks.C04 (36s)
+✔ [7/12] Built ZkReal.Chunks.C01 (38s)
+✔ [9/12] Built ZkReal.Chunks.C02 (38s)
+✔ [11/12] Built ZkReal.Chunks.C03 (42s)
+Build completed successfully (12 jobs).
+
+# exit 0 outcome ok wall_s 48.786 peak_tree_rss_bytes 2045980672 min_system_available_bytes 10258976768

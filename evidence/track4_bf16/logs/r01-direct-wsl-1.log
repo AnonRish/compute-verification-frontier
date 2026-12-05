@@ -1,0 +1,11 @@
+# id r01-direct-wsl-1
+# start_utc 2026-12-05T08:00:02.653266+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\redteam\regressions
+# cmd ["wsl", "-d", "Ubuntu", "-e", "env", "CVF_LOOKUP_EXE=/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup", "python3", "-I", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a861df115ae1ae06c/evidence/redteam/regressions/R01_lean_zero_mult_malleability.py"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+# cvf-lookup under test: CVF_LOOKUP_EXE=/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-lookup sha256=773248224659aecae9d694dc10d87d01e0565e725215ad1b0f66046a0f1a35b4
+R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')
+
+# exit 0 outcome ok wall_s 8.927 peak_tree_rss_bytes 43929600 min_system_available_bytes 6730305536

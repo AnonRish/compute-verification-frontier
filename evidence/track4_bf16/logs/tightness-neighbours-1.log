@@ -1,0 +1,13 @@
+# id tightness-neighbours-1
+# start_utc 2026-12-05T08:02:46.215448+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "-c", "import mpmath as m; m.mp.prec=400; x=m.mpf(2)**-7; s=x/(1+m.exp(-x)); b=m.mpf(2)**-8*abs(s)+m.mpf(2)**-120; lo=m.mpf(2)**-8; hi=lo+m.mpf(2)**-15; print('silu(2^-7) =', m.nstr(s,25)); print('ratio at 0x3B80 (table entry, round down):', m.nstr(abs(lo-s)/b,20)); print('ratio at 0x3B81 (other neighbour):', m.nstr(abs(hi-s)/b,20)); print('1/(1+2^-8) = 256/257 =', m.nstr(m.mpf(256)/257,20))"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+silu(2^-7) = 0.00392150871145275914094169
+ratio at 0x3B80 (table entry, round down): 0.99610390268883045044
+ratio at 0x3B81 (other neighbour): 0.99611403557141306167
+1/(1+2^-8) = 256/257 = 0.99610894941634241245
+
+# exit 0 outcome ok wall_s 0.424 peak_tree_rss_bytes 10674176 min_system_available_bytes 9545605120

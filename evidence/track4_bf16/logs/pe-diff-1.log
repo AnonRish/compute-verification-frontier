@@ -1,0 +1,37 @@
+# id pe-diff-1
+# start_utc 2026-12-05T08:03:45.128239+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\pe_diff.py", "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\winbin\\cvf-bf16-clean1.exe", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+{
+ "a": {
+  "path": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\winbin\\cvf-bf16-clean1.exe",
+  "bytes": 5135360,
+  "sha256": "85fc5540d8995b42ad36d575656d0119877e5b77d1a5d0dcd88dd8baa5d32121"
+ },
+ "b": {
+  "path": "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research\\.lake\\build\\bin\\cvf-bf16.exe",
+  "bytes": 5135360,
+  "sha256": "3394785c87bc53ad8b613c5a5d92913b961589e3253c203939bf3541ef2f2425"
+ },
+ "differing_bytes": 2,
+ "differences": [
+  {
+   "offset": 128,
+   "a": 213,
+   "b": 241,
+   "field": "COFF header TimeDateStamp"
+  },
+  {
+   "offset": 3374084,
+   "a": 213,
+   "b": 241,
+   "field": "debug directory entry 0 (type 2, section .buildid) TimeDateStamp"
+  }
+ ],
+ "only_timestamps_differ": true
+}
+
+# exit 0 outcome ok wall_s 1.312 peak_tree_rss_bytes 26112000 min_system_available_bytes 10210770944

@@ -1,0 +1,48 @@
+# id clean-build-core-1
+# start_utc 2026-12-05T07:35:14.287273+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+✔ [2/58] Built ZkResearch.NatMod (4.0s)
+✔ [4/58] Built ZkResearch.NatMod:c.o (700ms)
+✔ [5/58] Built ZkResearch.Basic (5.3s)
+✔ [7/58] Built ZkResearch.Bf16 (5.3s)
+✔ [9/58] Built ZkResearch.Bytes (5.4s)
+✔ [11/58] Built ZkResearch.Basic:c.o (1.8s)
+✔ [12/58] Built ZkResearch.Bytes:c.o (1.6s)
+✔ [13/58] Built ZkResearch.Bf16:c.o (4.0s)
+✔ [14/58] Built ZkResearch.Poly (4.2s)
+✔ [16/58] Built ZkResearch.Lucas (4.3s)
+✔ [18/58] Built ZkResearch.Lucas:c.o (345ms)
+✔ [19/58] Built ZkResearch.Poly:c.o (3.6s)
+✔ [20/58] Built ZkResearch.Lookup (3.7s)
+✔ [22/58] Built ZkResearch.CpTie (3.2s)
+✔ [24/58] Built ZkResearch.Goldilocks (3.3s)
+✔ [26/58] Built ZkResearch.Lookup:c.o (3.2s)
+✔ [27/58] Built ZkResearch.CpTie:c.o (724ms)
+✔ [28/58] Built ZkResearch.HSwish (2.0s)
+✔ [30/58] Built ZkResearch.HSwish:c.o (715ms)
+✔ [31/58] Built ZkResearch.Goldilocks:c.o (5.1s)
+✔ [32/58] Built ZkResearch.Ext3 (5.2s)
+✔ [34/58] Built ZkResearch.Verifier (2.9s)
+✔ [36/58] Built ZkResearch.Ext3:c.o (2.8s)
+✔ [37/58] Built ZkResearch.Verifier:c.o (2.9s)
+✔ [38/58] Built ZkResearch.TableLookup (2.9s)
+✔ [40/58] Built ZkResearch.TableLookup:c.o (2.7s)
+✔ [41/58] Built ZkResearch.Bf16Verifier (2.8s)
+✔ [43/58] Built ZkResearch (2.2s)
+✔ [46/58] Built ZkResearch.Bf16Verifier:c.o (2.5s)
+✔ [47/58] Built CvfBf16 (2.5s)
+✔ [49/58] Built MainBf16 (1.0s)
+✔ [51/58] Built CvfBf16:c.o (1.0s)
+✔ [52/58] Built MainBf16:c.o (272ms)
+✔ [53/58] Built Main (3.1s)
+✔ [55/58] Built ZkResearch:c.o (3.0s)
+✔ [56/58] Built «cvf-bf16»:exe (758ms)
+✔ [57/58] Built Main:c.o (3.3s)
+✔ [58/58] Built «cvf-lookup»:exe (1.0s)
+Build completed successfully (58 jobs).
+
+# exit 0 outcome ok wall_s 40.146 peak_tree_rss_bytes 1215836160 min_system_available_bytes 7622696960

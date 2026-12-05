@@ -1,0 +1,29 @@
+# id dev-build-cvf-bf16-2
+# start_utc 2026-12-05T06:52:56.047546+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build", "cvf-bf16"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✔ [30/50] Built CvfBf16 (2.6s)
+✔ [32/50] Built ZkResearch.NatMod:c.o (3.0s)
+✔ [33/50] Built ZkResearch.Basic:c.o (3.0s)
+✔ [34/50] Built ZkResearch.Lucas:c.o (3.0s)
+✔ [35/50] Built ZkResearch.Poly:c.o (3.0s)
+✔ [36/50] Built ZkResearch.Lookup:c.o (3.0s)
+✔ [37/50] Built ZkResearch.Goldilocks:c.o (3.0s)
+✔ [38/50] Built ZkResearch.HSwish:c.o (3.0s)
+✔ [39/50] Built ZkResearch.CpTie:c.o (3.0s)
+✔ [40/50] Built ZkResearch.Ext3:c.o (3.0s)
+✔ [41/50] Built ZkResearch.Verifier:c.o (3.0s)
+✔ [42/50] Built ZkResearch.TableLookup:c.o (3.0s)
+✔ [43/50] Built ZkResearch.Bf16:c.o (3.0s)
+✔ [44/50] Built ZkResearch.Bytes:c.o (3.0s)
+✔ [45/50] Built ZkResearch.Bf16Verifier:c.o (3.9s)
+✔ [46/50] Built CvfBf16:c.o (2.4s)
+✔ [47/50] Built MainBf16 (2.6s)
+✔ [49/50] Built MainBf16:c.o (355ms)
+✔ [50/50] Built «cvf-bf16»:exe (2.2s)
+Build completed successfully (50 jobs).
+
+# exit 0 outcome ok wall_s 8.120 peak_tree_rss_bytes 696041472 min_system_available_bytes 11464716288

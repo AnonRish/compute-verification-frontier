@@ -1,0 +1,25 @@
+# id scan-forbidden-posctl-1
+# start_utc 2026-12-05T07:31:04.592013+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\track4_bf16
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\scan_forbidden_bf16.py", "--positive-control", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\packages\\zk-research", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\track4_bf16\\scan_forbidden_posctl.txt"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+# positive control: copy of the scanned files + real/lean/ZkReal/Planted.lean with one hit per pattern
+# hits in the clean copy: 0
+# hits after planting: 12
+#   sorry: 1
+#   admit: 1
+#   unsound-skip: 1
+#   native_decide: 1
+#   ofReduceBool/Nat: 1
+#   axiom declaration: 1
+#   implemented_by: 1
+#   extern: 1
+#   opaque declaration: 2
+#   unsafe: 1
+#   debug option / skipKernelTC: 1
+# patterns missed: []
+# result: PASS
+
+# exit 0 outcome ok wall_s 1.372 peak_tree_rss_bytes 15831040 min_system_available_bytes 10266488832

@@ -1,0 +1,17 @@
+# id regressions-1
+# start_utc 2026-12-05T07:59:33.721550+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\evidence\redteam\regressions
+# cmd ["python", "C:\\Users\\rishu\\dev\\compute-verification-frontier\\.claude\\worktrees\\agent-a861df115ae1ae06c\\evidence\\redteam\\regressions\\run_all.py"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      PASS    R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)')
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (7992, 185, 622, 705) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+================================================================================
+2 regressions: 0 FAIL, 2 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
+
+# exit 0 outcome ok wall_s 14.574 peak_tree_rss_bytes 225378304 min_system_available_bytes 9532071936

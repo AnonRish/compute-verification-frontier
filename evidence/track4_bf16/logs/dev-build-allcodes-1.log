@@ -1,0 +1,11 @@
+# id dev-build-allcodes-1
+# start_utc 2026-12-05T07:03:35.761732+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.AllCodes"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✔ [37/38] Built ZkReal.AllCodes (3.0s)
+Build completed successfully (38 jobs).
+
+# exit 0 outcome ok wall_s 10.797 peak_tree_rss_bytes 768229376 min_system_available_bytes 11083513856

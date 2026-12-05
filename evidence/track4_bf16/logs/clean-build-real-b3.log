@@ -1,0 +1,14 @@
+# id clean-build-real-b3
+# start_utc 2026-12-05T07:43:05.308272+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\real
+# cmd ["lake", "build", "ZkReal.Chunks.C08", "ZkReal.Chunks.C09", "ZkReal.Chunks.C10", "ZkReal.Chunks.C11"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+✔ [5/12] Built ZkReal.Chunks.C10 (191s)
+✔ [7/12] Built ZkReal.Chunks.C08 (206s)
+✔ [9/12] Built ZkReal.Chunks.C09 (206s)
+✔ [11/12] Built ZkReal.Chunks.C11 (206s)
+Build completed successfully (12 jobs).
+
+# exit 0 outcome ok wall_s 236.612 peak_tree_rss_bytes 2048368640 min_system_available_bytes 6397878272

@@ -1,0 +1,54 @@
+# id dev-build-bytes-1
+# start_utc 2026-12-05T06:33:25.184896+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["lake", "build", "ZkResearch.Bytes"]
+# env_overrides []
+# git_head 9685dd0fb298b520026ba1bd4f1b2378dd429b2a
+# packages_dirty True
+✖ [2/3] Building ZkResearch.Bytes (4.3s)
+trace: .> LEAN_PATH=C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean c:\Users\rishu\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\lean\ZkResearch\Bytes.lean -o C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean\ZkResearch\Bytes.olean -i C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\lib\lean\ZkResearch\Bytes.ilean -c C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\ir\ZkResearch\Bytes.c --setup C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research\.lake\build\ir\ZkResearch\Bytes.setup.json --json
+warning: lean/ZkResearch/Bytes.lean:198:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/ZkResearch/Bytes.lean:201:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: lean/ZkResearch/Bytes.lean:209:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/ZkResearch/Bytes.lean:391:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/ZkResearch/Bytes.lean:395:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: lean/ZkResearch/Bytes.lean:428:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: lean/ZkResearch/Bytes.lean:428:14: Application type mismatch: The argument
+  rfl
+has type
+  ?m.186 = ?m.186
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+error: lean/ZkResearch/Bytes.lean:428:19: Application type mismatch: The argument
+  rfl
+has type
+  ?m.190 = ?m.190
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+Some required targets logged failures:
+- ZkResearch.Bytes
+error: build failed
+
+# exit 1 outcome nonzero wall_s 6.650 peak_tree_rss_bytes 380182528 min_system_available_bytes 11745832960

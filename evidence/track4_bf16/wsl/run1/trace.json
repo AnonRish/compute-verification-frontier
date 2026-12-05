@@ -1,0 +1,84 @@
+{
+ "command": "opentrace trace.jsonl -- cvf-bf16 verify <commit> request.bin claimed.bin proof",
+ "env": {
+  "PATH": "/usr/bin:/bin",
+  "CUDA_VISIBLE_DEVICES": "",
+  "HOME": "/var/tmp/cvf-bf16-work/trace",
+  "LC_ALL": "C"
+ },
+ "case_listing_before_run": [
+  "claimed.bin",
+  "commit.txt",
+  "proof",
+  "proof/meta.bin",
+  "proof/mult.bin",
+  "request.bin"
+ ],
+ "result": {
+  "cmd": "/var/tmp/cvf-bf16-work/tools/opentrace /var/tmp/cvf-bf16-work/trace/opentrace.jsonl -- /var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-bf16 verify 141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146 request.bin claimed.bin proof",
+  "exit": 0,
+  "wall_s": 0.2573,
+  "cpu_user_s": 0.1822,
+  "cpu_sys_s": 0.056,
+  "children_maxrss_kib_so_far": 21052,
+  "last_lines": [
+   "YES"
+  ],
+  "stderr_last": [
+   ""
+  ]
+ },
+ "events": 19,
+ "footer": {
+  "traced_command_exit": 0,
+  "events": 19,
+  "processes_and_threads": 3
+ },
+ "execs": [
+  "/var/tmp/cvf-bf16-work/src/packages/zk-research/.lake/build/bin/cvf-bf16"
+ ],
+ "paths_opened_ok": [
+  "/dev/urandom",
+  "/etc/ld.so.cache",
+  "/proc/sys/vm/overcommit_memory",
+  "/sys/devices/system/cpu/online",
+  "/sys/kernel/mm/transparent_hugepage/enabled",
+  "/usr/lib/x86_64-linux-gnu/libc.so.6",
+  "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+  "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+  "/usr/lib/x86_64-linux-gnu/librt.so.1",
+  "<case>/claimed.bin",
+  "<case>/proof/meta.bin",
+  "<case>/proof/mult.bin",
+  "<case>/request.bin"
+ ],
+ "paths_attempted_failed": [
+  "/proc/version_signature"
+ ],
+ "case_files_opened": [
+  "<case>/claimed.bin",
+  "<case>/proof/meta.bin",
+  "<case>/proof/mult.bin",
+  "<case>/request.bin"
+ ],
+ "case_files_opened_are_exactly_the_four_inputs": true,
+ "weight_like_paths": [],
+ "gpu_device_or_driver_paths": [],
+ "exe_sha256": "cc4c171e68e49ad065e9d2e8eb93809264bc74c8f6d9d0ad1a0f4aff4d8fae64",
+ "env_record": {
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "os": "Ubuntu 26.04 LTS",
+  "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "python": "3.14.4",
+  "nproc": 16,
+  "cpu_model": "Intel(R) Core(TM) 7 240H",
+  "dev_nvidia": [],
+  "dev_dxg_present": true,
+  "dev_dri": [],
+  "nvidia_smi_on_path": null,
+  "CUDA_VISIBLE_DEVICES": null
+ },
+ "pass": true
+}

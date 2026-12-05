@@ -1,0 +1,18 @@
+# id env-windows-1
+# start_utc 2026-12-05T07:56:42.040366+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a861df115ae1ae06c\packages\zk-research
+# cmd ["python", "-c", "import platform,subprocess,shutil,os; print('platform', platform.platform()); print('processor', platform.processor()); print('python', platform.python_version()); print('cpu_count', os.cpu_count()); [print(c, '->', shutil.which(c), '|', subprocess.run([c,'--version'],capture_output=True,text=True).stdout.strip().splitlines()[:1]) for c in ('lean','lake','elan','git')]; print('nvidia-smi on PATH:', shutil.which('nvidia-smi'))"]
+# env_overrides []
+# git_head 1e45a3731f6d87c9eafa804e0d13b906fc4677d0
+# packages_dirty False
+platform Windows-11-10.0.26300-SP0
+processor Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+python 3.12.10
+cpu_count 16
+lean -> C:\Users\rishu\.elan\bin\lean.EXE | ['Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)']
+lake -> C:\Users\rishu\.elan\bin\lake.EXE | ['Lake version 5.0.0-src+611c117 (Lean version 4.36.0)']
+elan -> C:\Users\rishu\.elan\bin\elan.EXE | ['elan 4.2.4 (227caca13 2026-08-25)']
+git -> C:\Program Files\Git\cmd\git.EXE | ['git version 2.55.0.windows.3']
+nvidia-smi on PATH: None
+
+# exit 0 outcome ok wall_s 6.224 peak_tree_rss_bytes 77946880 min_system_available_bytes 5131685888
