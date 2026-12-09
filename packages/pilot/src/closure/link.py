@@ -54,7 +54,8 @@ SMOOTH = 1e-3            # pull of neighbouring slopes towards each other, relat
 # verified work can take" and the floor bound explains it away. A busy-time counter counts the time in which a kernel
 # runs, so with no verified work the least it can read is zero: the busy floor uses min(c0, 0) = 0. Energy has no such
 # a-priori value (idle power is a property of the GPU and must be measured by someone the operator does not control),
-# so the energy floor is left as fitted (reported only; evidence/redteam/RESIDUALS.md).
+# so the energy floor is left as fitted (reported only; evidence/redteam/RESIDUALS.md). A trial records the value it
+# used in its pre-registration (trial.TrialConfig.busy_idle_floor); trials registered before it reproduce as signed.
 IDLE_FLOOR = {"busy": 0.0}
 
 
@@ -298,9 +299,11 @@ def _lower(null, alpha: float, n_rule: float) -> float:
     return float(null.mean() - t_upper(alpha, n_rule - 1.0) * null.std(ddof=1) * math.sqrt(1.0 + 1.0 / n_rule))
 
 
-def audit(cal: LinkCalibration, X, ys: dict, alpha: float) -> dict:
+def audit(cal: LinkCalibration, X, ys: dict, alpha: float, c0_max: dict | None = None) -> dict:
     """Score audit windows. Returns, per block: each channel's flag at alpha, the combined flag at alpha, each
-    channel's residual and upper bound on what is unexplained, and the predicted energy."""
+    channel's residual and upper bound on what is unexplained, and the predicted energy. `c0_max`: per channel, the
+    a-priori cap on the floor's zero-work level (default IDLE_FLOOR; {} for the fitted level, as before Step 4.4)."""
+    c0_max = IDLE_FLOOR if c0_max is None else c0_max
     out = {"flag": {}, "resid": {}, "ub": {}, "ub_floor": {}, "z": {}, "method": {}, "threshold": {}}
     comb = None
     for c in cal.channels:
@@ -313,7 +316,7 @@ def audit(cal: LinkCalibration, X, ys: dict, alpha: float) -> dict:
         # anywhere on the curve.
         margin = -_lower(c.z, alpha, cal.n_eff) * math.sqrt(cal.L * float(c.curve.seg_var.max()))
         out["ub"][c.name] = np.maximum(0.0, S + margin)
-        out["ub_floor"][c.name] = np.maximum(0.0, S + pred - c.curve.floor_blocks(X, cal.L, IDLE_FLOOR.get(c.name))
+        out["ub_floor"][c.name] = np.maximum(0.0, S + pred - c.curve.floor_blocks(X, cal.L, c0_max.get(c.name))
                                              + margin)
         out["method"][c.name], out["threshold"][c.name] = how, thr
         comb = z / c.scale if comb is None else np.maximum(comb, z / c.scale)

@@ -1176,6 +1176,7 @@ def _load_cfg(run: Path) -> TrialConfig:
     cfgd = json.loads((run / "prereg.json").read_text())["cfg"]
     for k in ("intensities", "classes"):
         cfgd[k] = tuple(cfgd[k])
+    cfgd.setdefault("busy_idle_floor", None)     # registered before Step 4.4: the floor it signed used the fitted level
     return TrialConfig(**{f.name: cfgd[f.name] for f in fields(TrialConfig) if f.name in cfgd})
 
 
