@@ -1,0 +1,22 @@
+start_utc: 2026-12-09T19:08:33Z
+elan_found: /var/tmp/cvf-elan/bin/elan
+elan 4.5.0 (36ddaff58 2026-11-30)
+info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+info: installing /var/tmp/cvf-elan/toolchains/leanprover--lean4---v4.33.1
+
+leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+toolchain install exit=0
+leanprover/lean4:v4.33.1
+leanprover/lean4:v4.36.0
+elan
+lake
+lean
+lean-beam
+lean-beam-mcp
+leanc
+leanchecker
+leanmake
+leanpkg
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+end_utc: 2026-12-09T19:09:39Z

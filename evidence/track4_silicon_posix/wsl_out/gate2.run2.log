@@ -1,0 +1,60 @@
+command: /home/rishu/cvf-wsl-venv/bin/python tools/verify.py --gate 2
+cwd: /var/tmp/cvf-p4/src/packages/silicon
+snapshot_commit: 68e1c8d (git archive, LF line endings, unpacked under /var/tmp/cvf-p4/src)
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+tools: Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8) | SBY v0.71-7-gb21f778 | Z3 version 4.15.5 - 64 bit | Ubuntu clang version 21.1.8 (6ubuntu1) | cargo 1.100.0 (3acc79c0c 2026-11-05) | Python 3.14.4
+env: HWGOV_YOSYS=/home/rishu/oss-cad-suite/bin/yosys HWGOV_SBY=/home/rishu/oss-cad-suite/bin/sby
+start_utc: 2026-12-09T19:09:53Z
+--- output ---
+[gate 2] gate_level                   PASS  cycle_auth_gate 11097/11097, vcad_hw_telemetry 11449/11449, verif_native_tile 2294/2294 pairs proven; leaves: cycle_auth_gate/sha256_core 2639/2639, vcad_hw_telemetry/sha256_core 2639/2639, verif_native_tile/fp32_add 408/408, verif_native_tile/fp32_from_int 34/34; 4/4 planted edits rejected
+[gate 2] pytest                       FAIL  657 passed, 6 failed, 0 errors, 0 skipped
+[gate 2] cargo_test                   PASS  34 passed, 0 failed
+[gate 2] gatesim_test                 PASS  5 passed, 0 failed
+[gate 2] zk_vcad_test                 PASS  21 passed, 0 failed
+[gate 2] zk_vcad_bench                PASS  quota: 24864 B, prove 58 ms, verify 37 ms; lag: 126720 B, prove 241 ms, verify 137 ms
+[gate 2] native_tb_core               PASS  29 passed, 0 failed
+[gate 2] power_calibration            PASS  100 windows; selected iteration 4; held-out median 0.37 % (max 1.76 %); nameplate 28.2 %; hidden-training residual disguised +108.0 %, fake-idle +479.8 % (tolerance 5 %)
+[gate 2] lean_contracts               PASS  20 root theorems, standard axioms only
+[gate 2] smt_contracts                PASS  21/21 checks as expected
+[gate 2] sby_awic_weight_auth_prove   PASS  PASS (1 s)
+[gate 2] sby_awic_weight_auth_cover   PASS  PASS (1 s)
+[gate 2] sby_awic_batch_gate_prove    PASS  PASS (1 s)
+[gate 2] sby_awic_batch_gate_cover    PASS  PASS (5 s)
+[gate 2] sby_awic_core_prove          PASS  PASS (3 s)
+[gate 2] sby_awic_core_cover          PASS  PASS (66 s)
+[gate 2] sby_awic_top_prove           PASS  PASS (7 s)
+[gate 2] sby_flexheg_zeroize_fsm_prove PASS  PASS (1 s)
+[gate 2] sby_flexheg_zeroize_fsm_cover PASS  PASS (1 s)
+[gate 2] sby_monotonic_counter_prove  PASS  PASS (2 s)
+[gate 2] sby_monotonic_counter_cover  PASS  PASS (1 s)
+[gate 2] sby_pod_rate_limiter_prove   PASS  PASS (127 s)
+[gate 2] sby_pod_rate_limiter_cover   PASS  PASS (1 s)
+[gate 2] sby_cycle_lease_core_prove   PASS  PASS (47 s)
+[gate 2] sby_cycle_lease_core_cover   PASS  PASS (5 s)
+[gate 2] sby_cycle_auth_gate_prove    PASS  PASS (2 s)
+[gate 2] sby_cycle_auth_gate_cover    PASS  PASS (2 s)
+[gate 2] sby_acg1_receiver_prove      PASS  PASS (2 s)
+[gate 2] sby_acg1_receiver_cover      PASS  PASS (3 s)
+[gate 2] sby_vcad_meter_prove         PASS  PASS (225 s)
+[gate 2] sby_vcad_meter_cover         PASS  PASS (3 s)
+[gate 2] sby_link_latency_floor_prove PASS  PASS (4 s)
+[gate 2] sby_link_latency_floor_cover PASS  PASS (1 s)
+[gate 2] sby_op_limits_gate_prove     PASS  PASS (1 s)
+[gate 2] sby_op_limits_gate_prove_rate PASS  PASS (356 s)
+[gate 2] sby_op_limits_gate_cover     PASS  PASS (1 s)
+[gate 2] sby_guaranteeable_mem_ctrl_prove PASS  PASS (1 s)
+[gate 2] sby_guaranteeable_mem_ctrl_cover PASS  PASS (6 s)
+[gate 2] sby_conf_net_logger_prove    PASS  PASS (2 s)
+[gate 2] sby_conf_net_logger_cover    PASS  PASS (1 s)
+[gate 2] sby_act_tile_prove           PASS  PASS (127 s)
+[gate 2] sby_act_tile_cover           PASS  PASS (1 s)
+[gate 2] sby_verif_native_tile_prove  PASS  PASS (3 s)
+[gate 2] sby_verif_native_tile_cover  PASS  PASS (56 s)
+[gate 2] sby_gov_compose_prove        PASS  PASS (16 s)
+[gate 2] sby_gov_compose_cover        PASS  PASS (36 s)
+[gate 2] adversarial_1_34             PASS  34/34 items covered by passing tests/proofs
+gate 2: 46/47 checks PASS; failing: ['pytest']
+--- end ---
+end_utc: 2026-12-09T19:39:37Z
+wall_s: 1785.115818316
+exit_code: 1

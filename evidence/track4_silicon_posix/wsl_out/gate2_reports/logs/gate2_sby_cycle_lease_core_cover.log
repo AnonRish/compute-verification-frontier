@@ -1,0 +1,15 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/engine_0/trace0.vcd
+summary:   reached cover statement cycle_lease_core._witness_.cover_cycle_lease_core_sv_557_cover_565 at cycle_lease_core.sv:557.7-557.50 step 1
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/engine_0/trace1.vcd
+summary:   reached cover statement cycle_lease_core._witness_.cover_cycle_lease_core_sv_556_cover_562 at cycle_lease_core.sv:556.7-556.52 step 1
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/engine_0/trace10.vcd
+summary:   reached cover statement cycle_lease_core._witness_.cover_cycle_lease_core_sv_564_cover_580 at cycle_lease_core.sv:564.7-564.88 step 7
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/engine_0/trace2.vcd
+summary:   reached cover statement cycle_lease_core._witness_.cover_cycle_lease_core_sv_559_cover_571 at cycle_lease_core.sv:559.7-559.54 step 3
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/engine_0/trace3.vcd
+summary:   reached cover statement cycle_lease_core._witness_.cover_cycle_lease_core_sv_558_cover_568 at cycle_lease_core.sv:558.7-558.53 step 3
+summary: and 6 further traces
+summary: see /var/tmp/cvf-p4/src/packages/silicon/build/formal/cycle_lease_core_cover/PASS for a complete summary

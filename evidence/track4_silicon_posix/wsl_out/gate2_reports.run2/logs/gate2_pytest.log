@@ -1,0 +1,160 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+........................................................................ [ 76%]
+.........FFF.FFF........................................................ [ 86%]
+........................................................................ [ 97%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+________ test_openscad_drafts_render_as_valid_solids[flexheg_enclosure] ________
+
+model = 'flexheg_enclosure'
+
+    @pytest.mark.slow
+    @pytest.mark.parametrize("model", SCAD_MODELS)
+    def test_openscad_drafts_render_as_valid_solids(model: str) -> None:
+>       result = render(model)
+                 ^^^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/openscad.py:47: in render
+    [_openscad(), "--hardwarnings", "-o", str(stl), str(source)],
+     ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _openscad() -> str:
+        exe = shutil.which("openscad")
+        if exe is None:
+>           raise ToolchainError("openscad not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: openscad not found on PATH
+
+src/hwgov/cad/openscad.py:32: ToolchainError
+________ test_openscad_drafts_render_as_valid_solids[pod_faraday_rack] _________
+
+model = 'pod_faraday_rack'
+
+    @pytest.mark.slow
+    @pytest.mark.parametrize("model", SCAD_MODELS)
+    def test_openscad_drafts_render_as_valid_solids(model: str) -> None:
+>       result = render(model)
+                 ^^^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/openscad.py:47: in render
+    [_openscad(), "--hardwarnings", "-o", str(stl), str(source)],
+     ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _openscad() -> str:
+        exe = shutil.which("openscad")
+        if exe is None:
+>           raise ToolchainError("openscad not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: openscad not found on PATH
+
+src/hwgov/cad/openscad.py:32: ToolchainError
+________ test_openscad_drafts_render_as_valid_solids[bandwidth_switch] _________
+
+model = 'bandwidth_switch'
+
+    @pytest.mark.slow
+    @pytest.mark.parametrize("model", SCAD_MODELS)
+    def test_openscad_drafts_render_as_valid_solids(model: str) -> None:
+>       result = render(model)
+                 ^^^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/openscad.py:47: in render
+    [_openscad(), "--hardwarnings", "-o", str(stl), str(source)],
+     ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _openscad() -> str:
+        exe = shutil.which("openscad")
+        if exe is None:
+>           raise ToolchainError("openscad not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: openscad not found on PATH
+
+src/hwgov/cad/openscad.py:32: ToolchainError
+_____ test_kicad_erc_clean_and_netlist_matches_design[compliance_bus_opto] _____
+
+design = Schematic(name='compliance_bus_opto', title='FlexHEG opto-isolated compliance bus', description='Two optocoupler chann...alue='ACCEL_COMPLIANCE_PORT', x=162.56, y=81.28, nets={'1': 'VCC_ISO', '2': 'GND_ISO', '3': 'RX_ISO', '4': 'TX_ISO'})))
+
+    @pytest.mark.parametrize("design", DESIGNS, ids=[d.name for d in DESIGNS])
+    def test_kicad_erc_clean_and_netlist_matches_design(design: Schematic) -> None:
+>       result = erc(design)
+                 ^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/kicad.py:100: in erc
+    [_kicad_cli(), "sch", "erc", "--format", "json", "--severity-all", "--exit-code-violations",
+     ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _kicad_cli() -> str:
+        exe = shutil.which("kicad-cli")
+        if exe is None:
+>           raise ToolchainError("kicad-cli not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: kicad-cli not found on PATH
+
+src/hwgov/cad/kicad.py:75: ToolchainError
+____ test_kicad_erc_clean_and_netlist_matches_design[power_isolation_guard] ____
+
+design = Schematic(name='power_isolation_guard', title='FlexHEG galvanic power-isolation guard', description='Fused/TVS input, ...ue='TO_ZEROIZE_FSM', x=162.56, y=142.24, nets={'1': 'V5_SEC', '2': 'GND_SEC', '3': 'MAIN_PWR_OK', '4': 'BATTERY_OK'})))
+
+    @pytest.mark.parametrize("design", DESIGNS, ids=[d.name for d in DESIGNS])
+    def test_kicad_erc_clean_and_netlist_matches_design(design: Schematic) -> None:
+>       result = erc(design)
+                 ^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/kicad.py:100: in erc
+    [_kicad_cli(), "sch", "erc", "--format", "json", "--severity-all", "--exit-code-violations",
+     ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _kicad_cli() -> str:
+        exe = shutil.which("kicad-cli")
+        if exe is None:
+>           raise ToolchainError("kicad-cli not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: kicad-cli not found on PATH
+
+src/hwgov/cad/kicad.py:75: ToolchainError
+_____ test_kicad_erc_clean_and_netlist_matches_design[tamper_mesh_monitor] _____
+
+design = Schematic(name='tamper_mesh_monitor', title='FlexHEG continuous tamper-mesh loop monitor', description='Window compara...', value='TO_ZEROIZE_FSM', x=228.6, y=142.24, nets={'1': 'VCC', '2': 'GND', '3': 'TAMPER_LATCHED', '4': 'ARM_RESET'})))
+
+    @pytest.mark.parametrize("design", DESIGNS, ids=[d.name for d in DESIGNS])
+    def test_kicad_erc_clean_and_netlist_matches_design(design: Schematic) -> None:
+>       result = erc(design)
+                 ^^^^^^^^^^^
+
+tests/m2_flexheg/test_cad.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hwgov/cad/kicad.py:100: in erc
+    [_kicad_cli(), "sch", "erc", "--format", "json", "--severity-all", "--exit-code-violations",
+     ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _kicad_cli() -> str:
+        exe = shutil.which("kicad-cli")
+        if exe is None:
+>           raise ToolchainError("kicad-cli not found on PATH")
+E           hwgov.sim.toolchain.ToolchainError: kicad-cli not found on PATH
+
+src/hwgov/cad/kicad.py:75: ToolchainError
+=========================== short test summary info ============================
+FAILED tests/m2_flexheg/test_cad.py::test_openscad_drafts_render_as_valid_solids[flexheg_enclosure]
+FAILED tests/m2_flexheg/test_cad.py::test_openscad_drafts_render_as_valid_solids[pod_faraday_rack]
+FAILED tests/m2_flexheg/test_cad.py::test_openscad_drafts_render_as_valid_solids[bandwidth_switch]
+FAILED tests/m2_flexheg/test_cad.py::test_kicad_erc_clean_and_netlist_matches_design[compliance_bus_opto]
+FAILED tests/m2_flexheg/test_cad.py::test_kicad_erc_clean_and_netlist_matches_design[power_isolation_guard]
+FAILED tests/m2_flexheg/test_cad.py::test_kicad_erc_clean_and_netlist_matches_design[tamper_mesh_monitor]
+6 failed, 657 passed in 119.40s (0:01:59)

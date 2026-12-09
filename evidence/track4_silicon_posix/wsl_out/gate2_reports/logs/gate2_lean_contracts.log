@@ -1,0 +1,1 @@
+ToolchainError('lake (Lean 4) not found: install elan, or set HWGOV_LAKE')
