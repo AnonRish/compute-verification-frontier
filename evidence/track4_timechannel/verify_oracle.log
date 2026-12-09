@@ -1,0 +1,9 @@
+# id S43-verify-oracle
+# start_utc 2026-12-09T20:32:32.908330+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af42d4dfee6eb13b0
+# cmd ["cmd", "/c", "python .claude\\hooks\\verify_oracle.py < NUL"]
+# env_overrides []
+# git_head 02868eb8cd9ec2800abba2daaa0a208f10c2b603
+# packages_dirty False
+
+# exit 0 outcome ok wall_s 92.629 peak_tree_rss_bytes 1243344896 min_system_available_bytes 4748681216
