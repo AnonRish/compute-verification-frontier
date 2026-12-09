@@ -221,7 +221,7 @@ class HwAttackSource(HwSource):
         return {k: np.concatenate([p[k] for p in parts]) for k in keys}
 
 
-def attack_config(seed: int, per_cell: int = 12, n_null: int = 60, profile: str = "medium"):
+def attack_config(seed: int, per_cell: int = 16, n_null: int = 60, profile: str = "medium"):
     """The hardware attack trial (evidence/track4_hw/PREREGISTRATION.md, H4.x): the registered analysis of `profile`
     with the three attacks as hidden classes, rungs 1 to 4, per_cell blocks per attack x rung and n_null null blocks."""
     from ..cli import PROFILES
@@ -275,7 +275,7 @@ def main(argv=None) -> int:
                     "is what the adaptive attack treats as public)")
     ap.add_argument("--gpus", default="0")
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--per-cell", type=int, default=12)
+    ap.add_argument("--per-cell", type=int, default=16)
     ap.add_argument("--n-null", type=int, default=60)
     ap.add_argument("--profile", default="medium")
     ap.add_argument("--dim", type=int, default=None)

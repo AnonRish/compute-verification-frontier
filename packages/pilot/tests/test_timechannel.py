@@ -266,7 +266,7 @@ def test_attack_rungs_and_config_match_the_preregistered_design():
     cfg = AL.attack_config(1)
     assert cfg.classes == TC.ATTACKS and cfg.intensities == AL.RUNG_VALUES
     assert cfg.analysis == "link" and cfg.alpha == 0.01 and cfg.L == 30 and cfg.n_ref_blocks == 150
-    assert cfg.n_audit_blocks == 60 + 12 * 3 * 4
+    assert cfg.n_audit_blocks == 60 + 16 * 3 * 4
     assert [AL.knob("adaptive_fill", r) for r in AL.RUNG_VALUES] == list(AL.RUNGS["adaptive_fill"])
     with pytest.raises(ValueError):
         AL.knob("burst_jitter", 5)
