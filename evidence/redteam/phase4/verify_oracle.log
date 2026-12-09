@@ -1,0 +1,11 @@
+=== python .claude/hooks/verify_oracle.py (empty stdin) ===
+run_utc: 2026-12-09T23:25:04Z
+worktree_head_at_run: 7dcf6cd
+cwd: C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a635069d47c825536
+stdin: empty (no objects piped)
+stdout: <empty>
+stderr: <empty>
+exit_code: 0
+
+Note: new failing regressions (R03) live in evidence/redteam/regressions/, which verify_oracle.py does
+not execute; the oracle validates hook/epistemic invariants and passed (exit 0).

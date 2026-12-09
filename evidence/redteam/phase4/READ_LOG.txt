@@ -1,0 +1,65 @@
+﻿# READ_LOG for STEP 4.4 black-box red-team (phase4)
+# Every path read via Read/Get-Content/Select-String/Glob/Grep, one per line, with UTC timestamp.
+# Running a binary is NOT a read. Disassembly (llvm-objdump) of eBPF object is allowed.
+# Blackbox copy lives at: C:\Users\rishu\AppData\Local\Temp\claude\s\493071535344\scratchpad\blackbox
+# Logical paths under .redteam_blackbox are recorded relative to that export.
+# ---
+2026-12-09T20:39:24Z  .redteam_blackbox/MANIFEST.json
+2026-12-09T20:39:43Z  .redteam_blackbox/usage/cvf-bf16.exe.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/usage/cvf-lookup.exe.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/usage/pebble_bench.exe.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/bin/linux/cp_verify.usage.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/bin/linux/flexheg-sim.usage.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/bin/linux/gatesim.usage.txt
+2026-12-09T20:39:43Z  .redteam_blackbox/bin/linux/zk-vcad.usage.txt
+2026-12-09T20:43:10Z  .redteam_blackbox/samples/cvf-bf16/case64/commit.txt
+2026-12-09T20:43:10Z  .redteam_blackbox/samples/cvf-bf16/case512/commit.txt
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case64/proof/meta.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case64/proof/mult.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case64/request.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case64/claimed.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case512/proof/meta.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case512/proof/mult.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case512/request.bin (via inspect_bf16.py)
+2026-12-09T20:44:52Z  .redteam_blackbox/samples/cvf-bf16/case512/claimed.bin (via inspect_bf16.py)
+2026-12-09T21:11:58Z  .redteam_blackbox/pilot_interface/closure/link.py
+2026-12-09T21:11:58Z  .redteam_blackbox/pilot_interface/closure/criteria.py
+2026-12-09T21:11:58Z  .redteam_blackbox/pilot_interface/closure/timechannel.py
+2026-12-09T21:11:58Z  .redteam_blackbox/pilot_interface/TIMECHANNEL_README.md
+2026-12-09T21:20:17Z  evidence/redteam/regressions/R01_lean_zero_mult_malleability.py
+2026-12-09T21:20:17Z  evidence/redteam/regressions/R02_pebbling_predictable_challenges.py
+2026-12-09T21:20:17Z  evidence/redteam/regressions/run_all.py
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/accepted-proof/README.md
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/accepted-proof/ID.txt
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/accepted-proof/SHA256SUMS
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/accepted-proof/config/policy.txt
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/accepted-proof/config/layout.txt
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/rejected-proofs/README.md
+2026-12-09T21:23:41Z  .redteam_blackbox/samples/cp_verify/rejected-proofs/try_altered_copies.py
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/README.md
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/acg1_receiver.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/act_tile.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/awic_batch_gate.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/awic_core.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/awic_top.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/awic_weight_auth.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/conf_net_logger.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/cycle_auth_gate.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/cycle_lease_core.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/flexheg_zeroize_fsm.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/gov_compose.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/guaranteeable_mem_ctrl.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/link_latency_floor.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/monotonic_counter.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/op_limits_gate.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/pod_rate_limiter.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/vcad_meter.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/formal_properties/verif_native_tile.sby
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/reports/gate2.md
+2026-12-09T21:29:40Z  .redteam_blackbox/silicon/reports/gate_level.md
+2026-12-09T21:31:22Z  .redteam_blackbox/silicon/netgw/pod_limiter.bpf.o (DISASSEMBLY via llvm-objdump, allowed)
+2026-12-09T21:40:04Z  evidence/redteam/regressions/run_all.py
+2026-12-09T21:40:04Z  evidence/redteam/regressions/R01_lean_zero_mult_malleability.py
+2026-12-09T21:40:04Z  evidence/redteam/regressions/R02_pebbling_predictable_challenges.py
+2026-12-09T21:40:04Z  evidence/redteam/phase4/exploits/attack_timechannel_poison.py
+2026-12-09T21:49:56Z  .redteam_blackbox/MANIFEST.json (SHA lookup for logging)
