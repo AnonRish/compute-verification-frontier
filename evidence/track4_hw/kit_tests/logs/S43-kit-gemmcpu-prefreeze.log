@@ -1,0 +1,55 @@
+# id S43-kit-gemmcpu-prefreeze
+# start_utc 2026-12-09T20:19:28.390332+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af42d4dfee6eb13b0\evidence\track4_hw
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/kit_tests/wsl_kit.sh", "gemmcpu"]
+# env_overrides []
+# git_head ec2cddbb19c0c0b2fd0c72968d96168e7a553d08
+# packages_dirty True
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:5{"file": "/tmp/tmp.rXWuiWtNN9/determinism-procA.json", "cases": 12, "identical_run_to_run_on_every_device": 12, "identical_across_devices_run0": 12, "devices": 1, "cases_with_errors": 0}
+{"file": "/tmp/tmp.rXWuiWtNN9/determinism-procB.json", "cases": 12, "identical_run_to_run_on_every_device": 12, "identical_across_devices_run0": 12, "devices": 1, "cases_with_errors": 0}
+{"cases": 12, "comparable": 12, "identical_everywhere": 12}
+exits: procA 0 procB 0 compare 0 cuda-without-gpu 3 (3 expected: refuses)
+# utc_end 2026-12-09T20:19:46Z wall_s 10.673 exit 0
+
+# exit 0 outcome ok wall_s 18.036 peak_tree_rss_bytes 43941888 min_system_available_bytes 1587154944
+.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:40 458:458 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-09 15:19:43 483:483 SyncActivityProfilerHandler.cpp:59] profiler_stop
+refusing: --device cuda but torch sees no CUDA device (no NVIDIA GPU)

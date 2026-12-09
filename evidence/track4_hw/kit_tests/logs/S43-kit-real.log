@@ -1,0 +1,19 @@
+# id S43-kit-real
+# start_utc 2026-12-09T20:25:02.381114+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af42d4dfee6eb13b0\evidence\track4_hw
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/kit_tests/wsl_kit.sh", "real"]
+# env_overrides []
+# git_head fe49be3bf3c36ecfb9f7a15ec0f62fb1b65dfe02
+# packages_dirty False
+refusing: no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+refusing: python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+refusing: git state unknown (fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0); a run must pin its commit (override: --allow-dirty, recorded)
+-af42d4dfee6eb13b0
+run 20261209T202503Z-DESKTOP-7KRFGJH -> /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/runs/20261209T202503Z-DESKTOP-7KRFGJH
+  preflight: exit 3 (log logs/01-preflight.log)
+step summary (exit codes; no step is a verdict):
+  preflight              RAN              exit 3
+manifest: 6 files, /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/runs/20261209T202503Z-DESKTOP-7KRFGJH/MANIFEST.sha256
+# utc_end 2026-12-09T20:25:11Z wall_s 8.092 exit 3
+
+# exit 3 outcome nonzero wall_s 8.767 peak_tree_rss_bytes 43970560 min_system_available_bytes 2972020736

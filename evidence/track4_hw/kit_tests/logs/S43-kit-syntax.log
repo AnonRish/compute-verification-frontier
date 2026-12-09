@@ -1,0 +1,17 @@
+# id S43-kit-syntax
+# start_utc 2026-12-09T20:24:47.713638+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af42d4dfee6eb13b0\evidence\track4_hw
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/kit_tests/wsl_kit.sh", "syntax"]
+# env_overrides []
+# git_head fe49be3bf3c36ecfb9f7a15ec0f62fb1b65dfe02
+# packages_dirty False
+# mode syntax
+# utc_start 2026-12-09T20:24:51Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4 bash 5.3.9(1)-release
+# nvidia-smi absent; /dev/nvidia* 0
+# git (Windows worktree; Linux git cannot follow its gitdir): fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0
+bash -n: no syntax error
+# utc_end 2026-12-09T20:24:51Z wall_s 0.045 exit 0
+
+# exit 0 outcome ok wall_s 3.919 peak_tree_rss_bytes 43954176 min_system_available_bytes 2652217344
