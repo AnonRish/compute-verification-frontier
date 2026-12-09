@@ -1,0 +1,32 @@
+command: /home/rishu/cvf-wsl-venv/bin/python tools/verify.py --gate 1
+cwd: /var/tmp/cvf-p4/src/packages/silicon
+snapshot_commit: 68e1c8d (git archive, LF line endings, unpacked under /var/tmp/cvf-p4/src)
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+tools: Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8) | SBY v0.71-7-gb21f778 | Z3 version 4.15.5 - 64 bit | Ubuntu clang version 21.1.8 (6ubuntu1) | cargo 1.100.0 (3acc79c0c 2026-11-05) | Python 3.14.4
+env: HWGOV_YOSYS=/home/rishu/oss-cad-suite/bin/yosys HWGOV_SBY=/home/rishu/oss-cad-suite/bin/sby
+start_utc: 2026-12-05T08:27:35Z
+--- output ---
+[gate 1] slang                        PASS  39 tops, 0 errors, 0 warnings
+[gate 1] yosys_generic                PASS  34 tops, 0 failing, 0 warnings
+[gate 1] yosys_xilinx                 PASS  7 tops, 0 failing, 0 warnings
+[gate 1] ruff_check                   PASS  rc=0; All checks passed!
+[gate 1] ruff_format                  PASS  rc=0; 183 files already formatted
+[gate 1] mypy                         PASS  rc=0; 188 files clean
+[gate 1] cargo_build                  PASS  rc=0; 0 warnings
+[gate 1] cargo_build_no_std           PASS  rc=0; 0 warnings
+[gate 1] cargo_clippy                 PASS  rc=0; 0 warnings
+[gate 1] cargo_fmt                    PASS  rc=0; 0 warnings
+[gate 1] gatesim_build                PASS  rc=0; 0 warnings
+[gate 1] gatesim_clippy               PASS  rc=0; 0 warnings
+[gate 1] gatesim_fmt                  PASS  rc=0; 0 warnings
+[gate 1] zk_vcad_build                PASS  rc=0; 0 warnings
+[gate 1] zk_vcad_clippy               PASS  rc=0; 0 warnings
+[gate 1] zk_vcad_fmt                  PASS  rc=0; 0 warnings
+[gate 1] msvc_c                       PASS  2 translation units, 0 warnings
+[gate 1] openscad                     ERROR ToolchainError: openscad not found on PATH
+[gate 1] kicad_erc                    ERROR ToolchainError: kicad-cli not found on PATH
+gate 1: 17/19 checks PASS; failing: ['openscad', 'kicad_erc']
+--- end ---
+end_utc: 2026-12-05T08:37:07Z
+wall_s: 572.338700563
+exit_code: 1

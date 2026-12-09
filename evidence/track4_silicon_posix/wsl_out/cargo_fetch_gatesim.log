@@ -1,0 +1,12 @@
+command: cargo fetch
+cwd: /var/tmp/cvf-p4/src/packages/silicon/tools/gatesim
+snapshot_commit: 68e1c8d (git archive, LF line endings, unpacked under /var/tmp/cvf-p4/src)
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+tools: Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8) | SBY v0.71-7-gb21f778 | Z3 version 4.15.5 - 64 bit | Ubuntu clang version 21.1.8 (6ubuntu1) | cargo 1.100.0 (3acc79c0c 2026-11-05) | Python 3.14.4
+env: HWGOV_YOSYS=/home/rishu/oss-cad-suite/bin/yosys HWGOV_SBY=/home/rishu/oss-cad-suite/bin/sby
+start_utc: 2026-12-05T08:16:47Z
+--- output ---
+--- end ---
+end_utc: 2026-12-05T08:16:47Z
+wall_s: .733329692
+exit_code: 0

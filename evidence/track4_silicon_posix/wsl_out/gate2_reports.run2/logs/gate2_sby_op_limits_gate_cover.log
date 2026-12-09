@@ -1,0 +1,15 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/engine_0/trace0.vcd
+summary:   reached cover statement op_limits_gate._witness_.cover_op_limits_gate_sv_261_cover_271 at op_limits_gate.sv:261.7-261.65 step 2
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/engine_0/trace1.vcd
+summary:   reached cover statement op_limits_gate._witness_.cover_op_limits_gate_sv_260_cover_270 at op_limits_gate.sv:260.7-260.23 step 2
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/engine_0/trace2.vcd
+summary:   reached cover statement op_limits_gate._witness_.cover_op_limits_gate_sv_259_cover_269 at op_limits_gate.sv:259.7-259.23 step 2
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/engine_0/trace3.vcd
+summary:   reached cover statement op_limits_gate._witness_.cover_op_limits_gate_sv_262_cover_277 at op_limits_gate.sv:262.7-262.44 step 2
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/engine_0/trace4.vcd
+summary:   reached cover statement op_limits_gate._witness_.cover_op_limits_gate_sv_264_cover_282 at op_limits_gate.sv:264.7-264.53 step 4
+summary: and 2 further traces
+summary: see /var/tmp/cvf-p4/src/packages/silicon/build/formal/op_limits_gate_cover/PASS for a complete summary

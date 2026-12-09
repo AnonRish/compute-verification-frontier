@@ -1,0 +1,11 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/conf_net_logger_cover/engine_0/trace0.vcd
+summary:   reached cover statement conf_net_logger._witness_.cover_conf_net_logger_sv_276_cover_383 at conf_net_logger.sv:276.7-276.58 step 5
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/conf_net_logger_cover/engine_0/trace1.vcd
+summary:   reached cover statement conf_net_logger._witness_.cover_conf_net_logger_sv_279_cover_394 at conf_net_logger.sv:279.7-279.75 step 7
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/conf_net_logger_cover/engine_0/trace2.vcd
+summary:   reached cover statement conf_net_logger._witness_.cover_conf_net_logger_sv_277_cover_387 at conf_net_logger.sv:277.7-277.54 step 7
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/conf_net_logger_cover/engine_0/trace3.vcd
+summary:   reached cover statement conf_net_logger._witness_.cover_conf_net_logger_sv_278_cover_391 at conf_net_logger.sv:278.7-278.45 step 8

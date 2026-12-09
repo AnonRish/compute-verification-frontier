@@ -1,0 +1,40 @@
+command: cargo fetch
+cwd: /var/tmp/cvf-p4/src/packages/silicon/firmware/flexheg
+snapshot_commit: 68e1c8d (git archive, LF line endings, unpacked under /var/tmp/cvf-p4/src)
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+tools: Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8) | SBY v0.71-7-gb21f778 | Z3 version 4.15.5 - 64 bit | Ubuntu clang version 21.1.8 (6ubuntu1) | cargo 1.100.0 (3acc79c0c 2026-11-05) | Python 3.14.4
+env: HWGOV_YOSYS=/home/rishu/oss-cad-suite/bin/yosys HWGOV_SBY=/home/rishu/oss-cad-suite/bin/sby
+start_utc: 2026-12-05T08:16:44Z
+--- output ---
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded semver v1.0.28
+  Downloaded block-buffer v0.10.4
+  Downloaded cpufeatures v0.2.17
+  Downloaded rustc_version v0.4.1
+  Downloaded signature v2.2.0
+  Downloaded version_check v0.9.5
+  Downloaded generic-array v0.14.7
+  Downloaded subtle v2.6.1
+  Downloaded crypto-common v0.1.7
+  Downloaded zeroize v1.9.1
+  Downloaded digest v0.10.7
+  Downloaded quote v1.0.47
+  Downloaded ed25519 v2.2.3
+  Downloaded unicode-ident v1.0.27
+  Downloaded ed25519-dalek v2.2.0
+  Downloaded sha2 v0.10.9
+  Downloaded hmac v0.12.1
+  Downloaded proc-macro2 v1.0.107
+  Downloaded typenum v1.20.1
+  Downloaded hkdf v0.12.4
+  Downloaded curve25519-dalek v4.1.3
+  Downloaded syn v2.0.119
+  Downloaded fiat-crypto v0.2.9
+  Downloaded libc v0.2.191
+--- end ---
+end_utc: 2026-12-05T08:16:46Z
+wall_s: 3.138293679
+exit_code: 0

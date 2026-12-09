@@ -1,0 +1,9 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/acg1_receiver_cover/engine_0/trace0.vcd
+summary:   reached cover statement acg1_receiver._witness_.cover_acg1_receiver_sv_386_cover_162 at acg1_receiver.sv:386.7-386.36 step 6
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/acg1_receiver_cover/engine_0/trace1.vcd
+summary:   reached cover statement acg1_receiver._witness_.cover_acg1_receiver_sv_388_cover_168 at acg1_receiver.sv:388.7-388.52 step 6
+summary: cover trace: /var/tmp/cvf-p4/src/packages/silicon/build/formal/acg1_receiver_cover/engine_0/trace2.vcd
+summary:   reached cover statement acg1_receiver._witness_.cover_acg1_receiver_sv_387_cover_164 at acg1_receiver.sv:387.7-387.52 step 10
