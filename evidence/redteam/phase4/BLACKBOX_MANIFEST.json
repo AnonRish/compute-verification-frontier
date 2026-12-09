@@ -1,0 +1,916 @@
+{
+  "files": {
+    "bin/win/cvf-bf16.exe": {
+      "sha256": "701dccc9d682091b2e965086433271f11930ce6a60b9bfde384af8864c506570",
+      "kind": "binary",
+      "from": "packages/zk-research/.lake/build/bin/cvf-bf16.exe"
+    },
+    "bin/win/cvf-lookup.exe": {
+      "sha256": "18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c",
+      "kind": "binary",
+      "from": "packages/zk-research/.lake/build/bin/cvf-lookup.exe"
+    },
+    "bin/win/pebble_bench.exe": {
+      "sha256": "3a321fbce71dcb1a170f06b6bcf3195aabf114e0c6b213ca8097c7c5993935f7",
+      "kind": "binary",
+      "from": "packages/zk-research/target/release/pebble_bench.exe"
+    },
+    "bin/linux/cp_verify": {
+      "sha256": "55eed8029abb2931e0ef0e1095382891d1c44a707ad899655a5f8b33d874ad3b",
+      "kind": "binary",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify"
+    },
+    "bin/linux/cp_verify.usage.txt": {
+      "sha256": "15173938298b4d4a61a8e0ca420763ade7bc0357b7a6dfd9d1889e425b1090ba",
+      "kind": "usage",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify.usage.txt"
+    },
+    "bin/linux/flexheg-sim": {
+      "sha256": "c2463561ffef61a7dffbc16ffc83224a50f766a3de5503ee6b9e706e978bb757",
+      "kind": "binary",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\flexheg-sim"
+    },
+    "bin/linux/flexheg-sim.usage.txt": {
+      "sha256": "ced1fdef6bc5568ed4a649396ae77303217d927afcd5ebee0eedbca0c875ed49",
+      "kind": "usage",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\flexheg-sim.usage.txt"
+    },
+    "bin/linux/gatesim": {
+      "sha256": "0596d0ae73263be81f81f63dd9e77fd238ccdc3a86e26a601419b349c2b89701",
+      "kind": "binary",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\gatesim"
+    },
+    "bin/linux/gatesim.usage.txt": {
+      "sha256": "8dbb5e5fd2b1895480b37d0c2dfc414888d37009df30137048dece2f559688f1",
+      "kind": "usage",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\gatesim.usage.txt"
+    },
+    "bin/linux/zk-vcad": {
+      "sha256": "a043141810eb56813c52895df65f44dfb30bd88e9422c1a141e391c32cd37f37",
+      "kind": "binary",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\zk-vcad"
+    },
+    "bin/linux/zk-vcad.usage.txt": {
+      "sha256": "7efe69ffcb75a357b5490c5601d7b2aad061b734953228e69bf48f72fdfdcd3c",
+      "kind": "usage",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\zk-vcad.usage.txt"
+    },
+    "samples/cp_verify/accepted-proof/config/KL.bin": {
+      "sha256": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\config\\KL.bin"
+    },
+    "samples/cp_verify/accepted-proof/config/layout.txt": {
+      "sha256": "a0cce649d992c6f17d1e27c68ac4b900b828ff6ef0bfe8da7c2491fed9f02225",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\config\\layout.txt"
+    },
+    "samples/cp_verify/accepted-proof/config/policy.txt": {
+      "sha256": "8d9ae1dda2e503550cafade93c54c1b8ecc8eb4b6dab3b843c72a478bb892d2f",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\config\\policy.txt"
+    },
+    "samples/cp_verify/accepted-proof/example.proof": {
+      "sha256": "5ed47fd101093e826a5bc833e57633e5a9237b49213c8f37cf518a3c1c8d9d99",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\example.proof"
+    },
+    "samples/cp_verify/accepted-proof/example.req": {
+      "sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\example.req"
+    },
+    "samples/cp_verify/accepted-proof/example.y": {
+      "sha256": "add7f2a4843f8c512c0e2875546581db11b9ba227ee008b5f719dfacb125de76",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\example.y"
+    },
+    "samples/cp_verify/accepted-proof/ID.txt": {
+      "sha256": "ad3a4c1abecbae4d9f4f8640851f64796b9b1c595b40ea566d797f25ef2e7ff1",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\ID.txt"
+    },
+    "samples/cp_verify/accepted-proof/ivk/key.bin": {
+      "sha256": "123dc39e8947fd3ba838d7a1a35d587c2f0e1707d1bca9b6ed551b52bf0c2e09",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\ivk\\key.bin"
+    },
+    "samples/cp_verify/accepted-proof/ivk/leaf/0.bin": {
+      "sha256": "c9484f50fedfaf4e28ec9d1b5d19c3cd5e97bf4582511da49f9eb5693f10e1e0",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\ivk\\leaf\\0.bin"
+    },
+    "samples/cp_verify/accepted-proof/README.md": {
+      "sha256": "1d61a46f28e8b22ab2730eb255440b42925e60e20b810d23dbdd833aee5b0de7",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\README.md"
+    },
+    "samples/cp_verify/accepted-proof/SHA256SUMS": {
+      "sha256": "da8f5562eaa27e177b3b8aa39366d913befdfdc3114786907750ed5c0c18ecea",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\accepted-proof\\SHA256SUMS"
+    },
+    "samples/cp_verify/rejected-proofs/altered_copies.tsv": {
+      "sha256": "1e42f941527bce1e0da727963a8e3efcb87493404190ba2b37bc04ee86c91a59",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\rejected-proofs\\altered_copies.tsv"
+    },
+    "samples/cp_verify/rejected-proofs/altered_copies_clipped_gap.tsv": {
+      "sha256": "f408e83ac086ed9b72f7f54fa6720f8a1c30d6c7dc67241f4c5316530d6dbdf9",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\rejected-proofs\\altered_copies_clipped_gap.tsv"
+    },
+    "samples/cp_verify/rejected-proofs/every_kind_of_item.tsv": {
+      "sha256": "48c035d3b90ff3ea882069b4b4833b61bcdece7c8b7889b96b1e79e5325dd605",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\rejected-proofs\\every_kind_of_item.tsv"
+    },
+    "samples/cp_verify/rejected-proofs/README.md": {
+      "sha256": "b6beb34eb2aae2267f77ff61e43643ad24b527a31d4f41982c466e3af4624e0b",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\rejected-proofs\\README.md"
+    },
+    "samples/cp_verify/rejected-proofs/try_altered_copies.py": {
+      "sha256": "491ecfd101c3a511bb8c935a23565eac4eee8aca8bced37426803c6a17fed2ab",
+      "kind": "sample",
+      "from": "C:\\Users\\rishu\\AppData\\Local\\Temp\\claude\\s\\493071535344\\scratchpad\\bb_stage\\cp_verify_examples\\rejected-proofs\\try_altered_copies.py"
+    },
+    "usage/cvf-bf16.exe.txt": {
+      "sha256": "030c84c02c24041b4ad521fb33993639cc0fb3a0cea7b54f5642c984d65695c6",
+      "kind": "usage"
+    },
+    "usage/cvf-lookup.exe.txt": {
+      "sha256": "ff80f699e3b2184fedcc84810f19f47e7bdc6b96b139ccc0fad99b6147a72ae5",
+      "kind": "usage"
+    },
+    "usage/pebble_bench.exe.txt": {
+      "sha256": "e2f89499852140dec6fddcda34c1a495cb54063498d6dd14375158e108d14668",
+      "kind": "usage"
+    },
+    "samples/cvf-bf16/case64/claimed.bin": {
+      "sha256": "cfee56de766e018f519f47e921de5a0afc30ff5a6f0a562311eb0412d30e2f34",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case64/claimed.bin"
+    },
+    "samples/cvf-bf16/case64/commit.txt": {
+      "sha256": "078e89fc7c5d998b9445948fd4b7f5b8d0169a58a4bcd9be75d43d6709c522ea",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case64/commit.txt"
+    },
+    "samples/cvf-bf16/case64/proof/meta.bin": {
+      "sha256": "c13ee3c86fdc979d81e6941ae4f7a262b273523861a798a0dec49dc629bcf63d",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case64/proof/meta.bin"
+    },
+    "samples/cvf-bf16/case64/proof/mult.bin": {
+      "sha256": "b30ebd01e1f89ea75a413164a8627748ff2f554c1504896fb734cca73bd6188e",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case64/proof/mult.bin"
+    },
+    "samples/cvf-bf16/case64/request.bin": {
+      "sha256": "211b8c448caba33f71468b72e33e4551e4776f98ed88cd23d0b64c24bc76c705",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case64/request.bin"
+    },
+    "samples/cvf-bf16/case512/claimed.bin": {
+      "sha256": "7cec51723921f1c5693ebd1be0b3a8c75700bbbb98068e6a29890bbb426951ef",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case512/claimed.bin"
+    },
+    "samples/cvf-bf16/case512/commit.txt": {
+      "sha256": "078e89fc7c5d998b9445948fd4b7f5b8d0169a58a4bcd9be75d43d6709c522ea",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case512/commit.txt"
+    },
+    "samples/cvf-bf16/case512/proof/meta.bin": {
+      "sha256": "b00bac869a237fbb1f76b16e328e7f1deb22224dd1281b5b385460a093517ce5",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case512/proof/meta.bin"
+    },
+    "samples/cvf-bf16/case512/proof/mult.bin": {
+      "sha256": "7d388394e02935918b664a8a5fa9846bf1298e0d4d08654ca2816b3a480f9de4",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case512/proof/mult.bin"
+    },
+    "samples/cvf-bf16/case512/request.bin": {
+      "sha256": "731de22a10509e529a6bd31841034cc13a5e23ed2dec26d217e67ea3077a70fa",
+      "kind": "sample",
+      "from": "evidence/track4_bf16/t1/case512/request.bin"
+    },
+    "contracts/schemas/iproofs/claim/1.schema.json": {
+      "sha256": "c6d239e7641375484a34b2432db1bca98fcab2ed3bb600f90e1d07c040471fbb",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/1.schema.json"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml": {
+      "sha256": "244a20da93b97fc949180a4091ef4ab727032fb7a1df5e955dfa62358a607f82",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml.reason": {
+      "sha256": "5f2f919fde94e37e43bd71a56be33ab9fad5c86671a5ad3d202b246b7286c01b",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/bad-claim-class.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml": {
+      "sha256": "aaa303854c70dc27697b1c12291ece0fd1e7e5e27567e223b51b4279815c72fc",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml.reason": {
+      "sha256": "c7c967db8e541a480e1454763f9632a17294b3c15409ac43962d49bc905bd603",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/date-unquoted.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml": {
+      "sha256": "5071ab5310961be44d93da1c2576497001dae43976e460997a500137c685ebdd",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml.reason": {
+      "sha256": "624307f3e7867743882d90a4da9483afb7e58015bd60981311bb7b0fc83a66f7",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/empty-assumptions-without-flag.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml": {
+      "sha256": "1f39381422ee3756a78e3ab32c1599b5afa9d4056a4b32c44313de6db7e6d235",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml.reason": {
+      "sha256": "51c0b11c681f2ef4bb53150a0f6bbd6d6929eb1ca68a5530732dcd35b08f693a",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/missing-relation.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml": {
+      "sha256": "c100c84e811700f608463d1873bf300e58b9830eec4b9f5c6852bc9f45d461c2",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml.reason": {
+      "sha256": "1afb894364f77ef06ac032760dda6992d4392f5b7971a6492567c91babd8214f",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/rounded-level-number.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml": {
+      "sha256": "7046488133bc905b3457a3492d2b0557ce291608ad8668bfd71d124c3320437b",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml.reason": {
+      "sha256": "9f952f465dd6442e060b7eb199ac6b25c8017e6de688b7c2e77d42a20188ac8d",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/short-commit.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml": {
+      "sha256": "db8f6436b92c862beeac65858837f1206ddd713fdba3e3004cb648c2b0e937b1",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml.reason": {
+      "sha256": "2df4a831dd3523a1db943e3f1b7571703e099b6fc1ad02b69b66512090eedaf3",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/invalid/zk-status-unknown.yaml.reason"
+    },
+    "contracts/schemas/iproofs/claim/examples/valid/binding-edges.yaml": {
+      "sha256": "b8eedf447f2e24cf338c8e11197a0aade7d663aac0121a04d25823c49080b418",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/valid/binding-edges.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/valid/flashprove-shape.yaml": {
+      "sha256": "ced09e312bc03e21d80363ce3df0156dcc34af0d2b5baa5e90ccdee1dbbaf6fc",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/valid/flashprove-shape.yaml"
+    },
+    "contracts/schemas/iproofs/claim/examples/valid/minimal-all-not-stated.yaml": {
+      "sha256": "8372546409845210e525812a61f8335a0cf1f22a4c39fb187bb31593538be53b",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/claim/examples/valid/minimal-all-not-stated.yaml"
+    },
+    "contracts/schemas/iproofs/controls/1.schema.json": {
+      "sha256": "fb5b299d69c1a34abab5781cd84f898863c5f75def60089e654fc4a16e2d4cbd",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/1.schema.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json": {
+      "sha256": "392dd2b577a3441fcfb62bb3c7fc13fc63f6d1fa9149f7125e5413034c26cbdd",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json.reason": {
+      "sha256": "16041bcbb50208a69861f892a1ce1905784f4b260d21f679d75296dc88abae9c",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/part-not-read-without-reason.json.reason"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json": {
+      "sha256": "808830a4080f3428f02c02aca13e126400b80729e4b44fbe2ea3c77f8737654e",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json.reason": {
+      "sha256": "5e5408fdb0a553e953ac416576b9be3c92eb310e6ae9fc0592acd9f0eff67f6e",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/passed-on-not-applicable.json.reason"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json": {
+      "sha256": "001ac15dcd7d259cccec384d432b8e3b3ab5893ad42a2f1007098d17d83ca654",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json.reason": {
+      "sha256": "3cd313a1b17f945514911a045d9d50f4e75dc51d0ac743923b41950ae6043637",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/position-unknown.json.reason"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json": {
+      "sha256": "c96176594114066aee877ae1086ed3bace268d1f12d12fdc462e2bfe233b70fe",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json.reason": {
+      "sha256": "1caee28b7fcb0bdf17db9c54822efd07a1943b9909c175d1e90cd23c8f427acc",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/seed-as-integer.json.reason"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json": {
+      "sha256": "a6cbe69ba802cb02c7fb1da2583b816312f5ca1efe77c6deb9ccd747dd49ccb0",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json.reason": {
+      "sha256": "4692c6e219bb56ce5e7076df7d772373ee947a73097a6a2fa264492dd4842401",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/invalid/unknown-outcome.json.reason"
+    },
+    "contracts/schemas/iproofs/controls/examples/valid/fake-part-not-read.json": {
+      "sha256": "eb18d28f47756e00d0eca198eeb8ea7469726fea9d095dcbc8adaf10bf5eb0a2",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/valid/fake-part-not-read.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/valid/fake.json": {
+      "sha256": "89b751b5efa80662d0cfe9f87c3c61a31131239c2fdf76bb4667d203e883d282",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/valid/fake.json"
+    },
+    "contracts/schemas/iproofs/controls/examples/valid/level-c1-positions.json": {
+      "sha256": "ef3807cea8e244e226cd771231f221c24351689c2a6d49020a62c4a9788da3f3",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls/examples/valid/level-c1-positions.json"
+    },
+    "contracts/schemas/iproofs/controls-part/1.schema.json": {
+      "sha256": "7a516bc7ed8a06cfca30bb4e9d52965ebc6ad54ddc61c1962c8ddea443d84be4",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/1.schema.json"
+    },
+    "contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json": {
+      "sha256": "7b4413734625d98107924f97976aeb25f7d7f03a9dbcc0ee818c7f5b8f243829",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json"
+    },
+    "contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json.reason": {
+      "sha256": "36719b2461da1ff853455347f7c9f9589de1a07387c266af86a678489af7e9db",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json.reason"
+    },
+    "contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json": {
+      "sha256": "a3a203523c30b73c145fdd000fdc812e1eb685774de547d51322fc9d2f1f4a7e",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json"
+    },
+    "contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json.reason": {
+      "sha256": "02ee4714e52b1bfe9296737d171335253c4c802f99a21855f7e29ef6b9815942",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/examples/invalid/no-manifest-digest.json.reason"
+    },
+    "contracts/schemas/iproofs/controls-part/examples/valid/fake-part.json": {
+      "sha256": "6f1d0ad4653ca5a21aa18ab88b5d549c8ccb958681988b7686229bc1e8e2e927",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-part/examples/valid/fake-part.json"
+    },
+    "contracts/schemas/iproofs/controls-seed/1.schema.json": {
+      "sha256": "e6b935fbfd8b6d2a0fad550c1283d4253efbfcf0b41db8963d069f9c30e89961",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/1.schema.json"
+    },
+    "contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json": {
+      "sha256": "b920f50c25ca308af12d5f5922b9acf3e4651ba4362e4ec7aa17100fa3947292",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json"
+    },
+    "contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json.reason": {
+      "sha256": "5ec56bdb26727ad1f8db852bc88a4360ed84e7acbc9cd1e0861c55991a64fbc1",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/no-drawn-at.json.reason"
+    },
+    "contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json": {
+      "sha256": "ea8f9306503ef30583fb98f5f27647a48ccbbc682943a6c621f87132d45105ee",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json"
+    },
+    "contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json.reason": {
+      "sha256": "6388763b27efd26a5b1ed0737f15ea55d67bca0cdfc6743f7460a0320122ef64",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/examples/invalid/short-seed.json.reason"
+    },
+    "contracts/schemas/iproofs/controls-seed/examples/valid/fake-seed.json": {
+      "sha256": "1771b249b4b93f59747f2e73ebbe7a4925648e67507fd4328e746a9f291b9910",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/controls-seed/examples/valid/fake-seed.json"
+    },
+    "contracts/schemas/iproofs/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/LICENSE"
+    },
+    "contracts/schemas/iproofs/manifest/1.schema.json": {
+      "sha256": "d31f7b5148f31ae78c037f7ea222f416fe577feaa57c61de10d3d80a21b4754d",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/1.schema.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json": {
+      "sha256": "7832b64d136788deda3e67e5c28886f9dcd29b4a9be5a5e37245cb900ce9a67f",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json.reason": {
+      "sha256": "c9419526f178d2e4a5be997c686602154b918befc2519c4dc870a6d8af39720e",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/image-by-tag.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json": {
+      "sha256": "eaaff21c84d679f4f4f10a3364dfb4a673fee089ed58a0bc7733d179737f6801",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json.reason": {
+      "sha256": "9eb9399876a51842e6f2464e2a97236fea43478f2ed6dbe2007118c852a80771",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/level-without-session.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json": {
+      "sha256": "96800201d66c4de2687f96a73fece8aa18186fe83404991f357f6787db9d2122",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json.reason": {
+      "sha256": "3ddcb8b2719a672856de8f6f258713d069851c0c885627b5a64397e0b4623cf4",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/missing-self-test.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json": {
+      "sha256": "53e52e5bbbc0facebc4d2008ccf537caaab37e07cb2ca5c744bf750a9eeb5eb0",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json.reason": {
+      "sha256": "32e3cbdb213a502f3ca39f51ee78e3f5d90d2cc7d15c0427ec9b61e11fd18874",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/seed-as-integer.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json": {
+      "sha256": "7a49f424a8941bcff7bc2d3f1727d33c4f34f45093f7d12defa91cffe89e8089",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json.reason": {
+      "sha256": "2bf191d8bf07d166619887483959857fd38c56419c1f288f8aea1f96d7b3c442",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/short-commit-hash.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json": {
+      "sha256": "c902a8202f0e189bab5ed94cc181bbcf48429b36527ac47cb88a83da2700121a",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json.reason": {
+      "sha256": "b48ebc51b3a533cff95d4e8b29483fc3dd0a2228fa0d0b6c194cd52352b5fbe6",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/invalid/sizing-capture-false.json.reason"
+    },
+    "contracts/schemas/iproofs/manifest/examples/valid/fake-success.json": {
+      "sha256": "e31b2678325c150bf2072035437741301da543aeaac0fff9836d4fa4c75fdc44",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/valid/fake-success.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/valid/level-session.json": {
+      "sha256": "de95c603e2588a1fee87a02ceaa52d4be3cc14f2425ec7224e0e142a77109d0d",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/valid/level-session.json"
+    },
+    "contracts/schemas/iproofs/manifest/examples/valid/reference-null-commitment.json": {
+      "sha256": "cc360acbc1a083d2f4644907b47d023e9bd45f90996b6bf2d5d27de42714a5d9",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/manifest/examples/valid/reference-null-commitment.json"
+    },
+    "contracts/schemas/iproofs/quantity/1.schema.json": {
+      "sha256": "a154392d698d14fd35036fa961b16e18b4ccd8ccd06ed2df7424136908130e70",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/1.schema.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json": {
+      "sha256": "a4d1b6bbffefe8bddc273fb1e9e89f0b193f2c6f0d0b808bb797e14f791f55b3",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json.reason": {
+      "sha256": "2eb9b57edb63f579d8db8b349b12a6b83f329eb27dca697c003f18bcea393539",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.derived-no-inputs.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json": {
+      "sha256": "f3e1c454a4feae8edffcc05d2669b18093aae41c8fdeeff10042261c4858f906",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json.reason": {
+      "sha256": "15f8e6728d32f487eb6ed0fa8e3cc9ee15e7cdbd62b48f6097d6310a2d75d7e9",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-from-harness.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json": {
+      "sha256": "d928a1a088767a260c63dd00bdc7ba3b5dfcc33742faf20767eeccd7960e09b9",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json.reason": {
+      "sha256": "7e417f2e0ac3de6074044d5cf000bc9835e628e92de5154fb8bc7b2354a02c26",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.external-no-upstream-scope.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json": {
+      "sha256": "da2333032388fa2ce073171d7b381e82ea85896c91e7c4e69c7176b796c63d68",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json.reason": {
+      "sha256": "42123854eeab1a33d092fc606150fa0959e5608628d0daecce1e9995f6997bb1",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.inputs-on-harness.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json": {
+      "sha256": "f3e959e8a6f0750b3f1ea8a43bf0d53d9e0fb31ac09e04dadd289d3de7cc3b9a",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json.reason": {
+      "sha256": "e3ffc97a36dfa9435d1c5b021d81ca0d47eb9ecd5b94599a153d4adaae55adee",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.measured-from-upstream.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json": {
+      "sha256": "b6df96c121f4bbc61dbf36027cfc9ca33526a4b6b25966f772bee2f80bbf2641",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json.reason": {
+      "sha256": "e821ab4eb6b866eac6c30afefa80f2b8a836312070b73bc50f87a2b16fedc854",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.missing-null-reason.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json": {
+      "sha256": "438ed6933174eeeebfb714aed16cdcf37068effccd271f5c03999b87e8ff2b37",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json.reason": {
+      "sha256": "45327641cc2be5e1bd6c6999bf96f11ca82d22504ab23bcb724de5b7f5e724c2",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.null-without-reason.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json": {
+      "sha256": "3facbd75407333ddb6a4e9e97a48d295a7bd5628ef3f34c88c39c6c6f8f2c8fc",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json.reason": {
+      "sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.per-weight-bit-null-scope.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json": {
+      "sha256": "62d6dbed4f22358a5b018d13d1f8574ba81e21831d8235e36a1bfe16774f886b",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json.reason": {
+      "sha256": "8c8c768f4aeeade52571abb282715e927d8f8777ffbcda5a06c4a878789f319e",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.quality-on-asserted.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json": {
+      "sha256": "12cca8c83a5ca227266dcc64b080fea36035278d9698ff542fd175b5deebc218",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json.reason": {
+      "sha256": "e99d5872f627fc21def2476718fbd71e06e7f1b5ac94450757fffa965a6fbbeb",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.time-null-scope.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json": {
+      "sha256": "4e7b5b6b775e023b648de2483c10915a216c81221b91c00bd069c598b6efd471",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json.reason": {
+      "sha256": "d649ad72ba60afe4d9077572bfb33d2643e7e46b621bb336e87d0ca60b026d64",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.unknown-unit.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json": {
+      "sha256": "1ebaccdac6ae6d1bba3574ffa764d8adb2b7e022202e57d8252d95bf3ac9ead8",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json.reason": {
+      "sha256": "9d549795610984d8df7251ed451cfb4f5587a3ad6a322ba15bf6b1b1eb0f5988",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.value-with-reason.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json": {
+      "sha256": "5fc4603f9324892b568bcc0386b476b41a4ee05e7fd535abfe2fffd322f18451",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json.reason": {
+      "sha256": "2233859e61b556b5d594658c1eb42f3f32c96b2081c8a6f415f98231e6139452",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/quantity.with-stats.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json": {
+      "sha256": "916bbd2870d8da515b384a5dbbb043007656fa0b63d3caeab1f65c60e31514c0",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json.reason": {
+      "sha256": "044baffff82f118d065d6c2c37661fb8ebfe5e309abae3acbd95d6e563c9c854",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n0-value.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json": {
+      "sha256": "c7c5e98d70683cd4d667c0d995f2355f0b9ef919020db9d3bb5097fd72363909",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json.reason": {
+      "sha256": "76f3053747a40c87edcf43cf883fd0ed5833b7dfea8e10dee43258c0f7ad3ad3",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.n1-stdev.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json": {
+      "sha256": "ac916b13dca406b17f9851ca551fdf35fa5e97539efcbd2d1f59828c3668cd38",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json.reason": {
+      "sha256": "b6dd9d03a2a2b4b5d16d64744849c3d651231ffda6c0e90cafddd77d671559f2",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/invalid/statistic.unknown-key.json.reason"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-price.json": {
+      "sha256": "83ab93cbeefe50d8c1ddc24aa6fb1570cc114bf2c62dfef07596ef4877a5cf74",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-price.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-weight-bits.json": {
+      "sha256": "0a95836fb7464ebb4e84fee49341947dbee324b7de96dd1a4b032e0cda852582",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.asserted-weight-bits.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-bytes-per-weight-bit.json": {
+      "sha256": "d4279a892faa990683279790e1113ad0e9f6d6360429c35069da36c241358834",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-bytes-per-weight-bit.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-per-weight-bit.json": {
+      "sha256": "1fe9c7ba14273221ee1fd92bd4a0598026e5871ac56830b7ac5b2dc5f0ceb80f",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-per-weight-bit.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-with-quality.json": {
+      "sha256": "2fb6cea23d73a7d820cc2bcc81c662f2660b4040ce042800382c2f3b19211418",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.derived-with-quality.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.external.json": {
+      "sha256": "2ca87980a8c709bea4144cd31d7e21290ea0468313cba54a3e8cb54a32d532c5",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.external.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.measured-time.json": {
+      "sha256": "5298080d048f1e9d745884017b402012c80835793f237f40d62f1151eda873ad",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.measured-time.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.null-with-reason.json": {
+      "sha256": "9f52cb5dc53bcb624c65c204d3bbc4858589c2d03d5957fba0b2a5c97e7a345d",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.null-with-reason.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/quantity.size-without-scope.json": {
+      "sha256": "f821507ad649516f31abe26ba0201296e2045b836dcc2bf492acd313d7eb8c9c",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/quantity.size-without-scope.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/statistic.all-failed.json": {
+      "sha256": "d1c2c29bd519db41f7e93affd726bfbccb2c46cdb89967aaf00cacc4bf5410a9",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/statistic.all-failed.json"
+    },
+    "contracts/schemas/iproofs/quantity/examples/valid/statistic.three-repetitions.json": {
+      "sha256": "64c04923986cc1111f1b0ee14dad37d33df94a5c38bb6a4b1c055c93ee574ccf",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/iproofs/quantity/examples/valid/statistic.three-repetitions.json"
+    },
+    "contracts/schemas/vcad_hw_telemetry/rcp1_layout.json": {
+      "sha256": "fc0aabb3bd8040f6db3748cb264e85fe6ebd8e328d8833b29af620fca3d3ef8c",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/vcad_hw_telemetry/rcp1_layout.json"
+    },
+    "contracts/schemas/vcad_hw_telemetry/rcp1_receipt.schema.json": {
+      "sha256": "c889f08225590c2ed87eed819030bad39049e30fe5960263a1ee5e219bd41ad2",
+      "kind": "schema",
+      "from": "packages/contracts/schemas/vcad_hw_telemetry/rcp1_receipt.schema.json"
+    },
+    "contracts/spec/inference-proofs/LICENSE-CC-BY-4.0.txt": {
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "kind": "spec",
+      "from": "packages/contracts/spec/inference-proofs/LICENSE-CC-BY-4.0.txt"
+    },
+    "contracts/spec/inference-proofs/rfcs/0002-claim-card.md": {
+      "sha256": "59fa0a5b6d85cbede72ddc2b4b3b24f409effdbdf7920538b4478222c46ce9eb",
+      "kind": "spec",
+      "from": "packages/contracts/spec/inference-proofs/rfcs/0002-claim-card.md"
+    },
+    "contracts/spec/inference-proofs/rfcs/0004-metrics-timing-grades.md": {
+      "sha256": "ab2cfa7eb1506ee68459c4b23b04d097183148e64d32a87a77960b76101a9fa2",
+      "kind": "spec",
+      "from": "packages/contracts/spec/inference-proofs/rfcs/0004-metrics-timing-grades.md"
+    },
+    "contracts/spec/inference-proofs/rfcs/0007-evidence-tiers-and-reproduction.md": {
+      "sha256": "2a3806d5fd5db61de5ef8aff894ae74e9e7dbfeaa94ebb148bcc3f847501d57b",
+      "kind": "spec",
+      "from": "packages/contracts/spec/inference-proofs/rfcs/0007-evidence-tiers-and-reproduction.md"
+    },
+    "contracts/spec/inference-proofs/rfcs/0012-schemas-and-serialization.md": {
+      "sha256": "8620f9672c46e223b7f3022d651355f3494f600d7bafa4070ade1876110ed5c9",
+      "kind": "spec",
+      "from": "packages/contracts/spec/inference-proofs/rfcs/0012-schemas-and-serialization.md"
+    },
+    "silicon/README.md": {
+      "sha256": "272d3ef9d7dffaa7ddd823be895d62a2fb00c1b9df6ad1a2012dc6dacfd39219",
+      "kind": "doc",
+      "from": "packages/silicon/README.md"
+    },
+    "silicon/formal_properties/acg1_receiver.sby": {
+      "sha256": "dbadecd1a3e8553b6a52adfe7898abc889e16423e1c05affd21d8cb0946b2836",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/acg1_receiver.sby"
+    },
+    "silicon/formal_properties/act_tile.sby": {
+      "sha256": "71ed11bd0796c0577e8a011a22c5978d44da81c42dc84c43194359035e8eaa8e",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/act_tile.sby"
+    },
+    "silicon/formal_properties/awic_batch_gate.sby": {
+      "sha256": "02fcae8aa9993ca47d9a1bc28447dcf19c89cbe8ecb5434c9fe987b9c7bc9740",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/awic_batch_gate.sby"
+    },
+    "silicon/formal_properties/awic_core.sby": {
+      "sha256": "ef2e95ce18447d68bf8f4f9f32f2e62ed4e6f49f1ce10f73ebb050120c658921",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/awic_core.sby"
+    },
+    "silicon/formal_properties/awic_top.sby": {
+      "sha256": "22ba3054c42df38f103f9c9f330487f635b6626261cbaf569dd4afd84bc52993",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/awic_top.sby"
+    },
+    "silicon/formal_properties/awic_weight_auth.sby": {
+      "sha256": "5ec264260334d7a788a3fbbd4ef4c13254d04ed195705b9286edb3f8082c5eb9",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/awic_weight_auth.sby"
+    },
+    "silicon/formal_properties/conf_net_logger.sby": {
+      "sha256": "be73363f010794c072f71bfb0d7fa78ee1d9f0c50f30fb946f10d9a149f104e6",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/conf_net_logger.sby"
+    },
+    "silicon/formal_properties/cycle_auth_gate.sby": {
+      "sha256": "45f02b0b85a6fdae301f04a04109827479bbd51c0ead048f5cc51c1670b26fdc",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/cycle_auth_gate.sby"
+    },
+    "silicon/formal_properties/cycle_lease_core.sby": {
+      "sha256": "40d97f7ba2538b5103c71a859a09a4643e1a20aa46649b9b32917a5004b5ab07",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/cycle_lease_core.sby"
+    },
+    "silicon/formal_properties/flexheg_zeroize_fsm.sby": {
+      "sha256": "cec7b44afb29b075faa72b235eedbeddc80d2e92607eb920a80da08d6db21757",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/flexheg_zeroize_fsm.sby"
+    },
+    "silicon/formal_properties/gov_compose.sby": {
+      "sha256": "f1741a7ef84da0e9dd008c1e096eb9c0bf84413ed99be16883da15183b94719b",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/gov_compose.sby"
+    },
+    "silicon/formal_properties/guaranteeable_mem_ctrl.sby": {
+      "sha256": "1eda8d749e285f7690196ad4eaf6aff32d8dfbba10cd884e0c036da0d66376b3",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/guaranteeable_mem_ctrl.sby"
+    },
+    "silicon/formal_properties/link_latency_floor.sby": {
+      "sha256": "3b3b22e6f2372ae28b4093867bf4cdf190f85c6b3754d09ef1a3a8c94a839d45",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/link_latency_floor.sby"
+    },
+    "silicon/formal_properties/monotonic_counter.sby": {
+      "sha256": "0747bed68e238635d306a857a027318e4661d1caa6031a2bca9aeba4154713f4",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/monotonic_counter.sby"
+    },
+    "silicon/formal_properties/op_limits_gate.sby": {
+      "sha256": "3fc1bac2c379d1f411a123edc4129de8a009fa38f4d75f91d281b1ba08ab989e",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/op_limits_gate.sby"
+    },
+    "silicon/formal_properties/pod_rate_limiter.sby": {
+      "sha256": "a27ea6bbfc6ba01c97c061be1d9ebf02560ab0b74576bef6be8a8125e595e36a",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/pod_rate_limiter.sby"
+    },
+    "silicon/formal_properties/vcad_meter.sby": {
+      "sha256": "00a97cca64c05efb5ec530bf211ffad562420e475bfcc41f7753bde946ccc88c",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/vcad_meter.sby"
+    },
+    "silicon/formal_properties/verif_native_tile.sby": {
+      "sha256": "30ea30643e07de1374d2142f832396c6e89ad62e74b320a6feb0ab64a47d7bcc",
+      "kind": "formal-spec",
+      "from": "packages/silicon/formal/verif_native_tile.sby"
+    },
+    "silicon/reports/gate_level.md": {
+      "sha256": "ca4245a84683e92ec9362fa2147baf6cf85a55219a7ee74f72a0b35ef18ee05c",
+      "kind": "report",
+      "from": "evidence/track4_silicon_posix/wsl_out/gate2_reports.run2/gate_level.md"
+    },
+    "silicon/reports/gate2.md": {
+      "sha256": "3172e906b01fa773ed64baa782e0966ea5c67501569c58f9458e9b22c1334a64",
+      "kind": "report",
+      "from": "evidence/track4_silicon_posix/wsl_out/gate2_reports.run2/gate2.md"
+    },
+    "silicon/netgw/pod_limiter.bpf.o": {
+      "sha256": "80c37b5f1accfff18d835f4a79bb79277e85d8368e294cff4e9d0b317e20beec",
+      "kind": "binary",
+      "from": "evidence/track4_silicon_posix/wsl_out/pod_limiter.bpf.o"
+    },
+    "pilot_interface/closure/link.py": {
+      "sha256": "b10b87683c5c9996a47e7a5806d752d300b49fdfebe7cbbb66cf9984b9199e8f",
+      "kind": "public-interface",
+      "from": "packages/pilot/src/closure/link.py"
+    },
+    "pilot_interface/closure/criteria.py": {
+      "sha256": "d2755a137865c250c3efeea7f76807362b635b768c5b14002859534d3ed0bb21",
+      "kind": "public-interface",
+      "from": "packages/pilot/src/closure/criteria.py"
+    },
+    "pilot_interface/closure/timechannel.py": {
+      "sha256": "c52704446f2e95f51757aded32deda42cf848516ae950c727bb1646a06a61230",
+      "kind": "public-interface",
+      "from": "packages/pilot/src/closure/timechannel.py"
+    },
+    "pilot_interface/TIMECHANNEL_README.md": {
+      "sha256": "72dbf80288fd0a88c8f39d15323a18e5379c5008ce23627a7cf6a3ee5008768d",
+      "kind": "doc",
+      "from": "evidence/track4_timechannel/README.md"
+    }
+  },
+  "excluded_policy": {
+    "suffixes": [
+      ".c",
+      ".cc",
+      ".cpp",
+      ".cu",
+      ".h",
+      ".hpp",
+      ".ilean",
+      ".lean",
+      ".olean",
+      ".rs"
+    ],
+    "dirs": [
+      "packages/zk-research/src",
+      "packages/zk-research/lean",
+      "packages/zk-research/real",
+      "packages/zk-research/crates",
+      "packages/zk-research/bridge",
+      "packages/silicon/rtl",
+      "packages/silicon/firmware/flexheg/src"
+    ]
+  },
+  "source_commit": "7dcf6cd0cf7f8eba7b39ebb9977623ee10587bbc",
+  "note": "Black-box export for STEP 4.4. Isolation is by instruction: the red-team agent runs in a full git worktree and is told to read only this directory plus the listed public interfaces; it must log every path it reads (READ_LOG.txt). No Lean source, no zk-research src/lean/real/crates/bridge source, no RTL or firmware source is exported."
+}
