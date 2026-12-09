@@ -1,0 +1,1 @@
+﻿R03 timechannel-calibration-poison: FAIL (bypass present) poison[ws=0.354 flag=0.000 cov=0.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)

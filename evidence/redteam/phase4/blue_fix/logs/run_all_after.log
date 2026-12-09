@@ -1,0 +1,18 @@
+# id run_all_after
+# start_utc 2026-12-09T23:47:27.976346+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a63bc1bd2150f0a46
+# cmd ["python", "evidence/redteam/regressions/run_all.py"]
+# env_overrides []
+# git_head 3d2551fee71f63e5c041c0121d022937519f510a
+# packages_dirty False
+================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      FAIL    R01 lean-zero-mult-malleability: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED (exit 0, 'YES'); a non-canonical proof of the same statement is accepted
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (9319, 261, 640, 715) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+R03_timechannel_calibration_poison.py   PASS    R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+================================================================================
+3 regressions: 1 FAIL, 2 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
+
+# exit 1 outcome nonzero wall_s 87.030 peak_tree_rss_bytes 221818880 min_system_available_bytes 1758339072

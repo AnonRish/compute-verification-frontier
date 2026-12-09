@@ -1,0 +1,7 @@
+# id sweep_after
+# start_utc 2026-12-09T23:46:56.285492+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a63bc1bd2150f0a46
+# cmd ["python", "evidence/track4_timechannel/run_sweep.py", "--out", "evidence/redteam/phase4/blue_fix/sweep_after.json"]
+# env_overrides []
+# git_head 3d2551fee71f63e5c041c0121d022937519f510a
+# packages_dirty False

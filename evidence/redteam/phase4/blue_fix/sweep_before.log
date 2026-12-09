@@ -1,0 +1,27 @@
+﻿[unlocked] adaptive_fill: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 494/494
+[unlocked] burst_jitter: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 464/464
+[unlocked] mimic_overlap: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 150/150
+[unlocked] naive_constant: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 500/500
+[locked] adaptive_fill: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 461/461
+[locked] burst_jitter: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 446/446
+[locked] mimic_overlap: H1.4 per seed {'holds': 0, 'fails': 5, 'not_decided': 0}, pooled coverage 109/146
+[locked] naive_constant: H1.4 per seed {'holds': 5, 'fails': 0, 'not_decided': 0}, pooled coverage 500/500
+[sens noise_x0.5 unlocked] adaptive_fill: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x0.5 unlocked] burst_jitter: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x0.5 unlocked] mimic_overlap: {'holds': 2, 'fails': 1, 'not_decided': 0}
+[sens noise_x0.5 locked] adaptive_fill: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x0.5 locked] burst_jitter: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x0.5 locked] mimic_overlap: {'holds': 0, 'fails': 3, 'not_decided': 0}
+[sens noise_x2 unlocked] adaptive_fill: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x2 unlocked] burst_jitter: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x2 unlocked] mimic_overlap: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x2 locked] adaptive_fill: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x2 locked] burst_jitter: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens noise_x2 locked] mimic_overlap: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens idle_capacity_0.3_pdyn_1000 unlocked] mimic_overlap: {'holds': 0, 'fails': 3, 'not_decided': 0}
+[sens idle_capacity_0.3_pdyn_1000 locked] mimic_overlap: {'holds': 0, 'fails': 3, 'not_decided': 0}
+[sens k_power_3.5 unlocked] mimic_overlap: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens k_power_3.5 locked] mimic_overlap: {'holds': 0, 'fails': 3, 'not_decided': 0}
+[sens k_power_2.0 unlocked] mimic_overlap: {'holds': 3, 'fails': 0, 'not_decided': 0}
+[sens k_power_2.0 locked] mimic_overlap: {'holds': 0, 'fails': 3, 'not_decided': 0}
+wrote evidence\redteam\phase4\blue_fix\sweep_before.json (exit 0, 605.003 s)
