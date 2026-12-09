@@ -1,0 +1,88 @@
+{
+ "utc": "2026-12-09T20:25:04.546875+00:00",
+ "dry_run": false,
+ "overrides": {
+  "allow_sku": false,
+  "allow_dirty": false,
+  "allow_unfrozen": false
+ },
+ "gpu_index": 0,
+ "machine": {
+  "host": "DESKTOP-7KRFGJH",
+  "uname": "Linux DESKTOP-7KRFGJH 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 ",
+  "os": "Ubuntu 26.04 LTS",
+  "python": "3.14.4",
+  "python_exe": "/home/rishu/cvf-wsl-venv/bin/python",
+  "cpu_count": 16,
+  "uid": 1000,
+  "nvcc": null
+ },
+ "gpus": {
+  "nvidia_smi": null,
+  "available": false,
+  "reason": "nvidia-smi not found on PATH (no NVIDIA driver)",
+  "list": []
+ },
+ "git": {
+  "available": false,
+  "head": null,
+  "clean": null,
+  "dirty_paths": null,
+  "error": "fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0"
+ },
+ "freeze": {
+  "present": true,
+  "frozen_at_commit": "89c19a62488b487b7d9436082495dbbab6f472cd",
+  "matches": true,
+  "mismatches": []
+ },
+ "python_deps": {
+  "numpy": {
+   "present": true,
+   "version": "2.5.5"
+  },
+  "cryptography": {
+   "present": true
+  },
+  "torch": {
+   "present": true,
+   "version": "2.13.0+cpu",
+   "built_cuda": null,
+   "cuda_available": false,
+   "device_count": 0
+  },
+  "pynvml": {
+   "present": false
+  },
+  "pytest": {
+   "present": true
+  },
+  "powersensor": {
+   "present": false
+  }
+ },
+ "meter": {
+  "device": "/dev/ttyACM0",
+  "device_exists": false,
+  "powersensor_module": false
+ },
+ "refusals": [
+  {
+   "reason": "no_gpu",
+   "exit": 3,
+   "text": "no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)"
+  },
+  {
+   "reason": "deps",
+   "exit": 7,
+   "text": "python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')"
+  },
+  {
+   "reason": "dirty",
+   "exit": 5,
+   "text": "git state unknown (fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0); a run must pin its commit (override: --allow-dirty, recorded)"
+  }
+ ],
+ "verdict": "REFUSED",
+ "exit": 3
+}

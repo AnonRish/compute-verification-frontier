@@ -1,0 +1,29 @@
+{
+ "utc": "2026-12-09T20:25:11.020905+00:00",
+ "files": {
+  "00-preflight/preflight.json": {
+   "sha256": "5a3d2c88ddc8abd319a19e9a7547933004dd1a96490d714e5f7bac0bec7a9e30",
+   "bytes": 2240
+  },
+  "keys_moved.json": {
+   "sha256": "917486d9b87c66cd3293ea1d38fa9ce973e27bff8c9952f35f653d0a09ad55ed",
+   "bytes": 135
+  },
+  "logs/01-preflight.log": {
+   "sha256": "dad408c2985d6233327183dd72bea62d02f4e8f1aa714e5a2ffd08cf9a56de34",
+   "bytes": 1813
+  },
+  "plan.txt": {
+   "sha256": "0a749d4437b258288bb5f6d7d9af7d90eae1ba6ff9415f74e14236c5cf8271ec",
+   "bytes": 6344
+  },
+  "steps.jsonl": {
+   "sha256": "7b0670720e9ad105e8e601d104dae11a1953048ca3b982ae9112fb3b502555fb",
+   "bytes": 707
+  },
+  "summary.json": {
+   "sha256": "a03c8204c10c7f0fabd28a4c9d2b22d0f9fc5301ec0a83cb560da5422cd96b76",
+   "bytes": 386
+  }
+ }
+}

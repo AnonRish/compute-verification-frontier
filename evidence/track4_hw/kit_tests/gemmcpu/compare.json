@@ -1,0 +1,165 @@
+{
+ "files": [
+  "/tmp/tmp.rXWuiWtNN9/determinism-procA.json",
+  "/tmp/tmp.rXWuiWtNN9/determinism-procB.json"
+ ],
+ "devices": [
+  [
+   "cpu"
+  ],
+  [
+   "cpu"
+  ]
+ ],
+ "cases": [
+  {
+   "case": [
+    64,
+    64,
+    64,
+    "bf16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    64,
+    64,
+    64,
+    "fp16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    64,
+    64,
+    64,
+    "fp32",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    64,
+    64,
+    64,
+    "fp32",
+    true
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    33,
+    17,
+    65,
+    "bf16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    33,
+    17,
+    65,
+    "fp16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    33,
+    17,
+    65,
+    "fp32",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    33,
+    17,
+    65,
+    "fp32",
+    true
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    1,
+    128,
+    128,
+    "bf16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    1,
+    128,
+    128,
+    "fp16",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    1,
+    128,
+    128,
+    "fp32",
+    false
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  },
+  {
+   "case": [
+    1,
+    128,
+    128,
+    "fp32",
+    true
+   ],
+   "comparable": true,
+   "outputs": 2,
+   "distinct": 1
+  }
+ ],
+ "counts": {
+  "cases": 12,
+  "comparable": 12,
+  "identical_everywhere": 12
+ }
+}

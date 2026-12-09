@@ -1,0 +1,14 @@
+{
+ "utc": "2026-12-09T20:25:10.805056+00:00",
+ "steps": [
+  {
+   "step": "preflight",
+   "status": "RAN",
+   "exit": 3,
+   "wall_s": 4.818,
+   "log": "logs/01-preflight.log",
+   "note": ""
+  }
+ ],
+ "note": "RAN means the step ran; its exit code says whether its own check passed. Nothing here is a reading of a hypothesis: evidence/track4_hw/PREREGISTRATION.md says how each is read."
+}

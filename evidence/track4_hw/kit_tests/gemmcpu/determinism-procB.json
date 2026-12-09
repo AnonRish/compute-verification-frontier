@@ -1,0 +1,335 @@
+{
+ "status": "CPU plumbing run: says nothing about cuBLAS",
+ "utc_start": "2026-12-09T20:19:42.322132+00:00",
+ "host": "DESKTOP-7KRFGJH",
+ "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+ "python": "3.14.4",
+ "torch": "2.13.0+cpu",
+ "torch_cuda": null,
+ "cudnn": null,
+ "env": {
+  "CUBLAS_WORKSPACE_CONFIG": null,
+  "CUDA_VISIBLE_DEVICES": null,
+  "NVIDIA_TF32_OVERRIDE": null,
+  "CUBLASLT_LOG_LEVEL": null
+ },
+ "seed": 20261209,
+ "runs": 3,
+ "tag": "procB",
+ "devices": [
+  {
+   "device": "cpu"
+  }
+ ],
+ "cases": [
+  {
+   "M": 64,
+   "N": 64,
+   "K": 64,
+   "dtype": "bf16",
+   "allow_tf32": false,
+   "input_sha256": "78901c35cb9a1e55bc020b7aafe379fbe659eefbcf5bffe4491c7a80faafb2dd",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "1c468d766dd01fe1a28265f488587cda15a2b9290621cfae3e9e46d2d53870ca",
+      "1c468d766dd01fe1a28265f488587cda15a2b9290621cfae3e9e46d2d53870ca",
+      "1c468d766dd01fe1a28265f488587cda15a2b9290621cfae3e9e46d2d53870ca"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 64,
+   "N": 64,
+   "K": 64,
+   "dtype": "fp16",
+   "allow_tf32": false,
+   "input_sha256": "b2808b329f51d886ae4f8d479b271171c4cd504b8a1217889d9675b80d799cd7",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "c1c4e4c5d337d404981ffadb8cd99b1d5504b71d0eeb25d943526597887bafed",
+      "c1c4e4c5d337d404981ffadb8cd99b1d5504b71d0eeb25d943526597887bafed",
+      "c1c4e4c5d337d404981ffadb8cd99b1d5504b71d0eeb25d943526597887bafed"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 64,
+   "N": 64,
+   "K": 64,
+   "dtype": "fp32",
+   "allow_tf32": false,
+   "input_sha256": "226e9c4e3856b00d71f536c1323249846b60ff1a437295af2bbf9500533e0334",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866",
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866",
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 64,
+   "N": 64,
+   "K": 64,
+   "dtype": "fp32",
+   "allow_tf32": true,
+   "input_sha256": "226e9c4e3856b00d71f536c1323249846b60ff1a437295af2bbf9500533e0334",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866",
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866",
+      "cb6fef8fcc97f096978327c32f7c456c216610d26d1008103d8b52cd8a22a866"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 33,
+   "N": 17,
+   "K": 65,
+   "dtype": "bf16",
+   "allow_tf32": false,
+   "input_sha256": "ad0f7b804460dacb76cbab919efdee36e4c8adb46f755f4916621b9b10380a58",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "0bd1cbcf52d117bce7c72e385522cde48cca2dfc6f4e7c30dbf3d732596c3f9a",
+      "0bd1cbcf52d117bce7c72e385522cde48cca2dfc6f4e7c30dbf3d732596c3f9a",
+      "0bd1cbcf52d117bce7c72e385522cde48cca2dfc6f4e7c30dbf3d732596c3f9a"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 33,
+   "N": 17,
+   "K": 65,
+   "dtype": "fp16",
+   "allow_tf32": false,
+   "input_sha256": "e03956097bfa5a38368c28fd2d9939f06aed091cd6697ec9fcfe5f1b5e1a925c",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "04ee3dd691c1814a7a5f7bea52ae12dea26c85e4aa236c3206d066b9978340c6",
+      "04ee3dd691c1814a7a5f7bea52ae12dea26c85e4aa236c3206d066b9978340c6",
+      "04ee3dd691c1814a7a5f7bea52ae12dea26c85e4aa236c3206d066b9978340c6"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 33,
+   "N": 17,
+   "K": 65,
+   "dtype": "fp32",
+   "allow_tf32": false,
+   "input_sha256": "44422dd272c069c43326ed513ff60292b51f90ce17d42bd69c7dfa27c426bc3c",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a",
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a",
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 33,
+   "N": 17,
+   "K": 65,
+   "dtype": "fp32",
+   "allow_tf32": true,
+   "input_sha256": "44422dd272c069c43326ed513ff60292b51f90ce17d42bd69c7dfa27c426bc3c",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a",
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a",
+      "30962e2ddd525dd8f5c7393903fa2a2930d2c20e49bc2990ac367e91c3fb6d4a"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 1,
+   "N": 128,
+   "K": 128,
+   "dtype": "bf16",
+   "allow_tf32": false,
+   "input_sha256": "8d580a1e42c560ef5bcdfc8193fe483ead167115b75d8f7dd38b5e5d236994ea",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "214ad33dab392b70b85e9f8b1b09dcac820805a5efc5d6a229bbe6abc0c05fb7",
+      "214ad33dab392b70b85e9f8b1b09dcac820805a5efc5d6a229bbe6abc0c05fb7",
+      "214ad33dab392b70b85e9f8b1b09dcac820805a5efc5d6a229bbe6abc0c05fb7"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 1,
+   "N": 128,
+   "K": 128,
+   "dtype": "fp16",
+   "allow_tf32": false,
+   "input_sha256": "1a18df53321415890a94e1335332c2854b12352dbb0a190abde51ebc9a6a11e3",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "69dc804d08627a04a97f7f4336156344a8c94706c580d79337191160175a61ce",
+      "69dc804d08627a04a97f7f4336156344a8c94706c580d79337191160175a61ce",
+      "69dc804d08627a04a97f7f4336156344a8c94706c580d79337191160175a61ce"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 1,
+   "N": 128,
+   "K": 128,
+   "dtype": "fp32",
+   "allow_tf32": false,
+   "input_sha256": "365980a844fc35aa3d653d844d27dd7d15834a679c9af0d6551234e9c31d23d3",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb",
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb",
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  },
+  {
+   "M": 1,
+   "N": 128,
+   "K": 128,
+   "dtype": "fp32",
+   "allow_tf32": true,
+   "input_sha256": "365980a844fc35aa3d653d844d27dd7d15834a679c9af0d6551234e9c31d23d3",
+   "per_device": [
+    {
+     "device": "cpu",
+     "output_sha256": [
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb",
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb",
+      "826145cdcb18cd54fc2d7437d73aabe8f6b43a022638eddb465f06a8432a50eb"
+     ],
+     "distinct": 1,
+     "kernels": [
+      "aten::matmul",
+      "aten::mm"
+     ],
+     "error": null
+    }
+   ],
+   "distinct_across_devices_run0": 1
+  }
+ ],
+ "wall_s": 0.961,
+ "utc_end": "2026-12-09T20:19:43.286059+00:00",
+ "counts": {
+  "cases": 12,
+  "identical_run_to_run_on_every_device": 12,
+  "identical_across_devices_run0": 12,
+  "devices": 1,
+  "cases_with_errors": 0
+ }
+}

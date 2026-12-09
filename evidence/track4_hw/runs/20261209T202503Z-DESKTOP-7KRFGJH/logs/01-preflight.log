@@ -1,0 +1,20 @@
+# step preflight
+# command /home/rishu/cvf-wsl-venv/bin/python /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/scripts/sidechannel/kit.py preflight --root /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0 --gpu 0 --meter-device /dev/ttyACM0 --json-out /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/runs/20261209T202503Z-DESKTOP-7KRFGJH/00-preflight/preflight.json 
+# git_head unavailable
+# git_dirty unknown
+# utc_start 2026-12-09T20:25:03Z
+# host DESKTOP-7KRFGJH
+preflight (real run), 2026-12-09T20:25:04.546875+00:00
+  host DESKTOP-7KRFGJH; Ubuntu 26.04 LTS; kernel 6.18.33.2-microsoft-standard-WSL2; python 3.14.4
+  git: unavailable; fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0
+  freeze: matches FREEZE.json
+  GPUs: none (nvidia-smi not found on PATH (no NVIDIA driver))
+  python modules: numpy yes, cryptography yes, torch yes, pynvml no, pytest yes, powersensor no
+  DC-bus meter: device /dev/ttyACM0 absent; powersensor module absent
+  REFUSE (exit 3): no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+  REFUSE (exit 7): python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+  REFUSE (exit 5): git state unknown (fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0); a run must pin its commit (override: --allow-dirty, recorded)
+
+# utc_end 2026-12-09T20:25:08Z
+# wall_s 4.818
+# exit 3

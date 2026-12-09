@@ -1,0 +1,18 @@
+# id S43-wsl-pytest-timechannel
+# start_utc 2026-12-09T20:23:55.217304+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-af42d4dfee6eb13b0\evidence\track4_timechannel
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/evidence/track4_hw/kit_tests/wsl_kit.sh", "pytest"]
+# env_overrides []
+# git_head ec2cddbb19c0c0b2fd0c72968d96168e7a553d08
+# packages_dirty True
+# mode pytest
+# utc_start 2026-12-09T20:24:01Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4 bash 5.3.9(1)-release
+# nvidia-smi absent; /dev/nvidia* 0
+# git (Windows worktree; Linux git cannot follow its gitdir): fatal: not a git repository: /mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-af42d4dfee6eb13b0/C:/Users/rishu/dev/compute-verification-frontier/.git/worktrees/agent-af42d4dfee6eb13b0
+......................                                                   [100%]
+22 passed in 11.88s
+# utc_end 2026-12-09T20:24:15Z wall_s 13.351 exit 0
+
+# exit 0 outcome ok wall_s 20.259 peak_tree_rss_bytes 44093440 min_system_available_bytes 2329649152
