@@ -1,0 +1,15 @@
+{
+ "status": "OPEN_UNTESTED_ON_GPU",
+ "what": "the Side Channel Cloud kit's pre-registration and the code it runs, frozen before any GPU data exist",
+ "frozen_at_commit": "89c19a62488b487b7d9436082495dbbab6f472cd",
+ "frozen_utc": "2026-12-09T20:24:37.788074+00:00",
+ "note": "each file's SHA-256 is of its bytes at frozen_at_commit (git blob content, no line-ending conversion: the repository has core.autocrlf=false). scripts/run_sidechannel_cloud.sh refuses a real run when any differs (override --allow-unfrozen, recorded). Changing any of them needs a new pre-registration version and a new FREEZE.json.",
+ "files": {
+  "evidence/track4_hw/PREREGISTRATION.md": "d8dfd815ed97baea166cd0e735599e6f821f2468f99582827e099d4da1b8167a",
+  "scripts/run_sidechannel_cloud.sh": "11c57e0baa6159e534ab108cc9af085716357de19816c5c411f4b6cae34a8733",
+  "scripts/sidechannel/kit.py": "9d9769c8c35091802610cd5e1073f64cd1273c8db49da6039794622e7dc6d886",
+  "scripts/sidechannel/gemm_determinism.py": "e2abc8116da8d772768851eed4f01d5020d38339d20e03f211e51d88c28f1140",
+  "packages/pilot/src/closure/timechannel.py": "c52704446f2e95f51757aded32deda42cf848516ae950c727bb1646a06a61230",
+  "packages/pilot/src/closure/hw/attackload.py": "cb99f9584807191cd69ff933b574df9e3386e87630e5f8a333032b769ebce26e"
+ }
+}
