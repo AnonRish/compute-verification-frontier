@@ -1,0 +1,10 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:40:24.454Z wall_ms=887.7 exit=0
+# cmd: closure unpack --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7 --sha256 9a136d861ea55ee710a7a93b0249762f70fe1661feeebe9c1ced04e4f96cef05 C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a971d07cbe3e06c23\evidence\runs_t4\shakedown-2026-11-11-kaggle-t4-runs6-7\gpu1-tier0_bundle.tar.gz
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+unpacked to C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1
+trial folder: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1\T1-long   (closure verify C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1\T1-long; closure criteria --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1\T1-long; closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1\T1-long)
+
+# ---- stderr ----
+

@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:50:23.882Z wall_ms=802.0 exit=2
+# cmd: closure pool --runs C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_str_0p0 C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_str_0p0 --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_str_0p0_pool.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+refusing: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_str_0p0 fails `closure verify` (busy_idle_floor_ok)
+
+# ---- stderr ----
+

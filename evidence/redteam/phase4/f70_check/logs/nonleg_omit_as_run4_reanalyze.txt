@@ -1,0 +1,16 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:54:08.967Z wall_ms=11091.0 exit=0
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\nonleg_omit_as_run4 --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\nonleg_omit_as_run4_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+reanalysis (linear) written to C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\nonleg_omit_as_run4_re.json
+- scope: shakedown reading: NVML only, so assumption A6 does not hold; what these data would decide, not a Plan A claim
+- H1.1 calibration valid (Jarque-Bera p >= 0.01 and n_eff >= 15 in every regime): holds (energy: Jarque-Bera p 0.58, n_eff 52.5; busy: Jarque-Bera p 0.95, n_eff 136.9)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): holds: 1/204 (95% upper bound 2.3%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 27/28 holds; idle_gap 8/8 holds; duty 27/28 holds; dilute 26/28 fails. Pooled over classes: 88/92, 95% lower bound 90.3% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 27/28 holds; idle_gap 8/8 holds; duty 27/28 holds; dilute 26/28 fails. Pooled over classes: 88/92, 95% lower bound 90.3% (not certified at 95%)
+- H1.4 hidden-energy bound covers at least 95% of non-slack hidden blocks (against the hidden energy recorded; on hardware, what the load was set to inject): holds (97.8%)
+- outcome: **FAIL** (no hidden fraction was detected 95% of the time, so there is no closure gap); closure gap n/a, slack-inflated n/a
+
+# ---- stderr ----
+

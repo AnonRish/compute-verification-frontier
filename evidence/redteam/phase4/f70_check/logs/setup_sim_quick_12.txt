@@ -1,0 +1,11 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:40:34.872Z wall_ms=9599.9 exit=0
+# cmd: closure sim-trial --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\sim_quick_12 --seed 12 --profile quick
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+status=SIMULATED  FPR=0/111 (95% upper 0.0266)  closure_gap=0.01778279410038923  coverage=1.0
+wrote C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\sim_quick_12/results.md results.json chain.jsonl signature.json prereg.json raw.npz
+
+# ---- stderr ----
+note: signing_key.bin in the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)
+

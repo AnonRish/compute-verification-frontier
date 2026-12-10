@@ -1,0 +1,32 @@
+usage: closure hw-trial [-h] [--out OUT] [--seed SEED]
+                        [--profile {quick,smoke,rehearsal,medium,hw-short,hw-full,long}]
+                        [--gpus GPUS] [--mock] [--confirm-hardware]
+                        [--windows WINDOWS] [--pause-after-prereg] [--dim DIM]
+                        [--mem-elems MEM_ELEMS]
+                        [--lock-clock-mhz LOCK_CLOCK_MHZ] [--probe PROBE]
+                        [--stamp-prereg] [--campaign NAME:i/N]
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT
+  --seed SEED
+  --profile {quick,smoke,rehearsal,medium,hw-short,hw-full,long}
+  --gpus GPUS
+  --mock
+  --confirm-hardware
+  --windows WINDOWS
+  --pause-after-prereg
+  --dim DIM             GEMM size of one unit of work; default: halve from
+                        8192 until a unit fits the 100 ms slot
+  --mem-elems MEM_ELEMS
+                        elements in the memory-bound pass of one unit
+  --lock-clock-mhz LOCK_CLOCK_MHZ
+                        lock SM clocks at this MHz for the run and unlock
+                        after (tier0 picks it from probe.json)
+  --probe PROBE         sealed probe.json from `closure hw-probe` (energy
+                        floor + slack)
+  --stamp-prereg        non-interactive: `ots stamp` prereg.json if available
+                        and log its hash, then continue
+  --campaign NAME:i/N   this trial is number i of the N trials declared
+                        together as campaign NAME (`closure pool` reads them
+                        as one)

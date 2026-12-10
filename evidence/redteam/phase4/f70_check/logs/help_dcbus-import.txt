@@ -1,0 +1,13 @@
+usage: closure dcbus-import [-h] [--format {powersensor3}] [--t0 T0]
+                            [--window-ms WINDOW_MS]
+                            src dst
+
+positional arguments:
+  src
+  dst
+
+options:
+  -h, --help            show this help message and exit
+  --format {powersensor3}
+  --t0 T0               Unix time at which a dump with relative times started
+  --window-ms WINDOW_MS

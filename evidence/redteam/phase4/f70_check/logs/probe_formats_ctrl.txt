@@ -1,0 +1,29 @@
+prereg_sha256 in chain: a2ce14feaa2c8b23fbcafa7355e41e7789619616474e3032d8424917d6f1e395
+  file_bytes                               c66cb50d4d86538502313a2e852560d4d5f8619dfdeca056db4b4c5ab8a20032 
+  compact_sorted                           a2ce14feaa2c8b23fbcafa7355e41e7789619616474e3032d8424917d6f1e395 MATCH
+  compact_sorted_ensure_ascii_false        a2ce14feaa2c8b23fbcafa7355e41e7789619616474e3032d8424917d6f1e395 MATCH
+  default_sorted                           66cd917d088d22e524ed460dd282576ce14f2ce34ab3038d91c8dd064ed5c5d5 
+  default_sorted_ensure_ascii_false        66cd917d088d22e524ed460dd282576ce14f2ce34ab3038d91c8dd064ed5c5d5 
+  indent2_sorted                           e3e07d1598320123c3d89e82db2e65c61ececd5404fc69963b7e85cd57053af5 
+  indent2_sorted_ensure_ascii_false        e3e07d1598320123c3d89e82db2e65c61ececd5404fc69963b7e85cd57053af5 
+  indent2_unsorted                         e3e07d1598320123c3d89e82db2e65c61ececd5404fc69963b7e85cd57053af5 
+  indent2_unsorted_ensure_ascii_false      e3e07d1598320123c3d89e82db2e65c61ececd5404fc69963b7e85cd57053af5 
+  compact_unsorted                         a2ce14feaa2c8b23fbcafa7355e41e7789619616474e3032d8424917d6f1e395 MATCH
+  compact_unsorted_ensure_ascii_false      a2ce14feaa2c8b23fbcafa7355e41e7789619616474e3032d8424917d6f1e395 MATCH
+chain hash convention:
+  i= 0 calibration [('obj', ('i', 'prev', 'record', 'ts'), 'compact_sorted')]
+  i= 1 prereg [('obj', ('i', 'prev', 'record', 'ts'), 'compact_sorted')]
+  i= 2 audit_data [('obj', ('i', 'prev', 'record', 'ts'), 'compact_sorted')]
+  i= 3 results [('obj', ('i', 'prev', 'record', 'ts'), 'compact_sorted')]
+signature.json chain_head == last chain hash: True
+  signature verifies over hex-ascii
+  signature does NOT verify over raw
+raw.npz arrays: {'ref_X': ('float64', (180000, 4)), 'ref_E': ('float64', (180000,)), 'ref_B': ('float64', (180000,)), 'ref_t0': ('float64', (180000,)), 'ref_hid': ('float64', (180000,)), 'ref_lev': ('float64', (180000,)), 'ref_hs': ('float64', (180000,)), 'aud_X': ('float64', (360000, 4)), 'aud_E': ('float64', (360000,)), 'aud_B': ('float64', (360000,)), 'aud_t0': ('float64', (360000,)), 'aud_hid': ('float64', (360000,)), 'aud_lev': ('float64', (360000,)), 'aud_hs': ('float64', (360000,))}
+  ref_digest B []
+  ref_digest E []
+  ref_digest X []
+  ref_digest t0 []
+  audit_digest B []
+  audit_digest E []
+  audit_digest X []
+  audit_digest t0 []

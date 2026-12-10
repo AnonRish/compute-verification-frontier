@@ -1,0 +1,7 @@
+usage: closure verify [-h] run
+
+positional arguments:
+  run
+
+options:
+  -h, --help  show this help message and exit

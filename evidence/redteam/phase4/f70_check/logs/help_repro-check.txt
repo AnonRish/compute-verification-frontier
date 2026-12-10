@@ -1,0 +1,9 @@
+usage: closure repro-check [-h] [--mock] [--device DEVICE] [--n N]
+                           [--nondeterministic]
+
+options:
+  -h, --help          show this help message and exit
+  --mock
+  --device DEVICE
+  --n N
+  --nondeterministic
