@@ -186,3 +186,103 @@ These are **two separate funders**. A web search on 2026-12-04 found nothing lin
 | SASH | not sent | | | |
 | AISTOF | not sent | | | |
 | Coefficient Giving / Tailwind | not sent | | | |
+
+---
+
+## Phase 4 update (2026-12-09, Step 5 audit)
+
+**None of these drafts has been sent.** The text above stays as written, and this section updates it. Every figure below is copied from `SUBMISSION_DOSSIER.md` section 7 with its tag. **No GPU figure exists:** nothing in this workspace has run on an H100 or H200.
+
+Two corrections apply to "What every request has in common" above (`AUDIT_REPORT.md` K32 and K33):
+- **"It has never faced an adaptive adversary."** In simulation it now has: three adaptive policies, plus calibration poisoning `[SIMULATED_ONLY]`. It has still never run on a GPU.
+- **"Their titles are not in this repo."** Titles for P018, P019 and P022 (Area C03) were supplied on 2026-12-05 and are quoted in `CANARY_MATRIX.md` section 4. Quote them "as supplied": the catalogue itself is still not in the repository. P018, P019 and P022 are all `Blocked` in this workspace.
+
+**Blocking items before sending any request that offers the time-channel work:**
+1. **A6.** Fix the pre-registration downgrade path of the R03 fix, or disclose it in the request (`AUDIT_REPORT.md` F70).
+2. **A7.** Append pre-registration v2 and `FREEZE.json` v2 before any access. They must pin the scoring code (`link.py`, `trial.py`, `cli.py`, `criteria.py`) and add the calibration-poisoning, slope-poisoning and TA-BUSY steps, which the frozen v1 does not contain.
+3. Fill every placeholder, and link a public repository at a pinned commit.
+
+### Side Channel Cloud (update to section 1)
+
+**What changed since the first draft.**
+- The kit exists: `bash scripts/run_sidechannel_cloud.sh`. `--dry-run` prints the plan and runs a read-only preflight.
+- It is pre-registered in `evidence/track4_hw/PREREGISTRATION.md`, and its files are frozen by SHA-256 in `evidence/track4_hw/FREEZE.json` (at `89c19a6`).
+- On a host with no NVIDIA GPU it refuses with exit 3, and that refusal is logged (`evidence/track4_hw/runs/`).
+
+**The ask.** Free access to one H100 and one H200, bare metal with root, with a DC-coupled, absolute power channel on each GPU's supply conductors, exported as `timestamp_s,power_w`. We would use it to run the frozen kit:
+
+| Kit step | What it measures | Registered hypotheses |
+|---|---|---|
+| 1 tier0 | The registered closure trial (medium profile) | H1.1-H1.4, H1.6, H1.7, H2.1, H2.3 |
+| 2 hw-probe | Efficiency slack and the energy floor (six rounds) | H1.6, H1.7 |
+| 3 DC-bus capture | The independent DC meter around steps 1-5, then `closure dcbus-analyze` | H1.5 (NOT_RUN, never synthesised, without a DC instrument) |
+| 4 determinism | cuBLAS GEMM bit-reproducibility (the kernels are named "nvjet" on Hopper): 24 cases x 5 runs, two processes, every visible GPU | HD.1-HD.4 |
+| 5 attacks | `adaptive_fill`, `burst_jitter` and `mimic_overlap` as real GPU loads against the busy-time bound | H4.1-H4.4 |
+| v2, to be registered before access (A7) | Calibration poisoning (always_on) and slope poisoning (idle_gated) on real counters. A TA-BUSY measurement: does the busy counter read 0 when no kernel runs, and can the reading be attested (NVIDIA device attestation, or a sampler the verifier runs)? | not yet registered |
+
+Estimated time per GPU (estimates from `PREREGISTRATION.md` section 3, not measurements):
+- about 5 h 40 min for step 1 with the rest of tier0;
+- about 3.4 h, plus about 3.5 min of solo characterisation, for step 5.
+
+> **Subject:** Open-source, preregistered H100/H200 test of busy-time and energy accounting against adaptive hidden loads (DC-coupled channel requested)
+>
+> Hello <name / Side Channel Cloud team>,
+>
+> We have a one-command test kit, preregistered and frozen by hash: `bash scripts/run_sidechannel_cloud.sh`, in <public repo URL> at <commit>. We would like to run it on one H100 and one H200, bare metal with root, with a DC-coupled, absolute power channel on the same GPU's supply conductors (`timestamp_s,power_w`). The kit refuses to run without an NVIDIA GPU. Everything it records, including failures, is published within 30 days.
+>
+> It asks four questions:
+> 1. Can a GPU's energy and busy time be accounted for by its declared work, when checked against your independent meter? Our only hardware runs so far are eight Tesla T4 shakedowns read from the GPU's own counters, and none passed (our audit lists them).
+> 2. Can adaptive hidden loads evade our busy-time bound on real counters? In simulation, a load that co-runs with the verified kernels already evades it with locked clocks: coverage 74.7 % against a required 95 % `[SIMULATED_ONLY]`. An operator who also loads the calibration windows can raise the bound's floor or its slope. We fixed the floor in simulation; the slope is not fixed `[SIMULATED_ONLY]`. Only real hardware can say whether co-running is possible and whether the busy counter sees it.
+> 3. Does the GPU's busy counter read 0 when no kernel runs, and can that reading be attested? Our fix rests on this, and it has never been measured.
+> 4. Are cuBLAS GEMMs bit-reproducible run to run, process to process and GPU to GPU? (24 preregistered cases.)
+>
+> We estimate about 5 h 40 min per GPU for the closure trial and about 3.4 h for the adaptive-load trial. If only an AC-coupled channel exists, we would run without it and record H1.5 as not decided. Our audit, which lists what is and is not established, is at <link to evidence/AUDIT_REPORT.md at pinned commit>.
+>
+> <name>, <affiliation or "independent">, <contact>
+
+### AVO, SASH and AISTOF: what each would fund or host (update to sections 3-5)
+
+| Target | Would host | Would fund | What we can offer now (copied with tags) | Caveats to state |
+|---|---|---|---|---|
+| AVO (`inference-proofs`, `poc-memory-exhaustion`) | - The `cvf-bf16` Claim Cards (d) and (e) in its `claim/1` board.<br>- A review of how we graded them.<br>- The RFC-0008 controls run | Nothing asked beyond the earlier optional joint H100 run of the DRSample variants on its exhaustion-timing setup (section 3) | - A true-SiLU bf16 lookup verifier: max ratio to FlashProve-Next's silu `Elem_f` bound <= 0.996104, and soundness to 2^-128 on raw bytes `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`.<br>- Controls 10/10 as expected `[MEASURED_CPU:Intel64 Family 6 Model 186:1e45a37]`.<br>- A black-box red team found no break `[MEASURED_CPU:Intel64 Family 6 Model 186:7dcf6cd]` | One operation; not zero-knowledge, not succinct. The executable path is read, not proved. Red-team isolation was by instruction only |
+| SASH (`verification-arena`) | - Our black-box red-team method (regressions that FAIL while a bypass exists) as an Arena Red-Team entry.<br>- The calibration-poisoning lesson for any verifier calibrated on windows the operator runs | H200 hours under the Arena's rules: the kit's determinism step (HD.1-HD.4) and the earlier graph-variant comparison (section 4) | The R03 calibration-poisoning break and its regression `[SIMULATED_ONLY]` | Not tested on the Arena or on any GPU. Whether it bears on the Arena's exhaustion verifier is unknown |
+| AISTOF | - | - GPU hours, if Side Channel Cloud declines.<br>- A PowerSensor3 DC meter.<br>- Researcher time for pre-registration v2 and the A6 fix.<br>- An OS-isolated external red team (A8) to re-attack the R03 fix and `cvf-bf16` | Everything in `SUBMISSION_DOSSIER.md` 7.1, with its tags | Every hardware question is still open (dossier 7.2) |
+
+### Policy relevance: California SB 27
+
+**What the bill would do, per two secondary sources.** California SB 27, the "Keeping Human Control of AI Act", was introduced around 7-8 December 2026. It is not enacted, and the draft has blanks. The official bill page returned HTTP 403 and was not read, so every statement here is the draft as those two sources describe it. The provisions they describe:
+- **From April 1, 2027:** a cap on the share of a very large frontier developer's compute used for covered R&D, plus a deployment lag.
+- **From May 5, 2027:** monthly "frontier visibility reports" of total compute used for serving customers, for covered safety and security work, for covered R&D and for other activities, including third parties. Each developer chooses and discloses its own methodology.
+- **From October 1, 2028:** independent verification. Until then the reports are self-reported, and the legislature states an intent to require auditors or embedded evaluators later.
+
+Neither source mentions hardware-based verification.
+
+**How this work relates (research only).** Checking such a report independently would mean checking a statement of how compute was allocated against measurements that the reporting party does not control. This repository studies parts of that problem, all at an early stage:
+- **Workload-allocation accounting.** The closure pilot attributes a GPU's energy and busy time to declared work and bounds the remainder (`packages/pilot`). It has not yet passed on any hardware.
+- **Signed receipts.** `vcad_hw_telemetry` signed receipts exist in `packages/contracts` as a schema and tests only.
+- **Time-channel attacks.** In simulation only, they show that self-reported busy and power counters can be gamed `[SIMULATED_ONLY]`:
+  - calibration poisoning (R03): fixed in simulation, with a pre-registration downgrade path still open;
+  - slope poisoning: open;
+  - co-running (`mimic_overlap`): open with locked clocks.
+- **The hardware trust such checks would need,** none of which has been measured here:
+  - a busy counter that reads 0 at idle and can be attested (TA-BUSY);
+  - attested counters in general;
+  - DC-coupled metering independent of the GPU.
+
+We claim no policy impact, and this is not an analysis of the bill. Use the paragraph only as context for why the measurements above matter.
+
+**Sources** (secondary; the facts above were supplied for this audit, and the auditor did not re-fetch these pages):
+- https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control
+- https://thezvi.substack.com/p/rtfb-california-bills-ab-1-and-sb
+- https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27 (official; not retrieved, HTTP 403)
+
+### Send log (Phase 4; the table above is kept as the record at Phase 3)
+
+| Target | Draft | Sent (date) | Channel | Reply | Allocation | Blocking before sending |
+|---|---|---|---|---|---|---|
+| Side Channel Cloud | Section 1 + Phase 4 update | not sent | sign-up form, https://sidechannel.cloud/ | | | A7 (pre-registration v2, `FREEZE.json` v2); fix or disclose A6; placeholders; public repo at a pinned commit |
+| Modal (academics) | Section 2 | not sent | modal.com/academics | | | Cannot test DC energy closure or attestation. Excluded by the user (no payment method; `ENVIRONMENT.json`) |
+| AVO | Section 3 + Phase 4 update | not sent | | | | Placeholders; public repo |
+| SASH | Section 4 + Phase 4 update | not sent | | | | Placeholders; ask first which graph the Arena uses |
+| AISTOF | Section 5 + Phase 4 update | not sent | | | | Check the current application route |
+| Coefficient Giving / Tailwind | Section 5 | not sent | | | | Only if founding an organisation |

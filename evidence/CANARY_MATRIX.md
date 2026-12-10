@@ -190,3 +190,45 @@ Correction to section 1 (row "P019 / C11 (zk-lean-prover)"):
 - `C11` is an Area code, like `C10` (replay/determinism) and `C08` (roots of trust/TEEs). It is not a problem ID, which resolves the Phase 3 note that "C11 has a different prefix and may belong to another catalogue".
 
 The other P0xx IDs are still unmapped; the blank template in section 1 still applies.
+
+## 5. Phase 4 / Step 5 status update (2026-12-09)
+
+| Field | Value |
+|---|---|
+| Audited commit | `3ab2ea5c739c5ab4ad988b435f5ca0fe82ae8158` |
+| Auditor | `epistemic-auditor` agent, Step 5 (not a human review) |
+| What changes | **Workspace status and artifacts only.** Sections 1-4 stay as written. The Canary statuses are the ones supplied on 2026-12-05 (section 4). This audit did not change or re-check them; the catalogue is still not vendored |
+| Companion | `AUDIT_REPORT.md`, "Phase 4 / Step 5 audit" (F43-F75); `CLAIM_CARDS/README.md` cards (d)-(h) |
+
+The two columns stay separate, as in section 4:
+- **Canary status** is the catalogue's own status.
+- **Workspace status** is what this repository has evidence for.
+
+Simulation results never move a hardware-gated problem out of `Blocked`.
+
+### 5.1 Canary items
+
+| ID | Area | Canary status (as supplied; unchanged) | Workspace status after Phase 4 | Phase 4 artifacts | Evidence and tags | What would move the workspace status |
+|---|---|---|---|---|---|---|
+| P018 | C03 | Analyzed | **Blocked** (unchanged). No authenticated read path has been run on hardware | - `packages/silicon` RTL proofs (36/36 `[SBY_PROVED]` at `68e1c8d`) include `vcad_meter.sby` and the composition `gov_compose.sby`. The composition runs with `WITH_TELEMETRY 0`, so the telemetry observer is not in the composed proof (W5).<br>- The time-channel work shows, in simulation, that the bound depends on a busy counter the operator cannot falsify (TA-BUSY). That is a P018-type requirement, stated but not tested.<br>- The kit's pre-registration says it "cannot show ... anything about P018" (`track4_hw/PREREGISTRATION.md:142-143`) | `track4_silicon_posix/README.md:15`; `redteam/RESIDUALS.md:80`; `[SIMULATED_ONLY]` for the time-channel dependence | An attested read of the busy and power counters on a real H100/H200 (TA-BUSY), or an RTL telemetry path proved with the observer instantiated |
+| P019 | C03 | Started | **Blocked** on hardware (unchanged). Simulation only | Three pieces, all `[SIMULATED_ONLY]` and none evidence for P019 (`track4_timechannel/README.md:5, 128`):<br>- **Step 4.3:** an adversarial time-channel sweep. `mimic_overlap` breaks H1.4 with locked clocks (109/146 = 74.7 %, failing in 5/5 seeds); `adaptive_fill`, `burst_jitter` and `naive_constant` hold.<br>- **Step 4.4:** a calibration-poisoning break (R03), fixed in simulation. A pre-registration downgrade path is open (A6), as are slope poisoning and energy-floor poisoning.<br>- **H100/H200 kit:** pre-registered and frozen, refused without a GPU (exit 3) | AUDIT_REPORT F62, F64, F67-F73 | Running the frozen kit (with the A7 amendment) on a real H100/H200 with a DC-coupled meter |
+| P022 | C03 | Started | **Blocked** (unchanged). No GPU, and no training-run power trace has been captured | None. Training-step replay is `NOT_IMPLEMENTED` in the kit (`track4_hw/PREREGISTRATION.md:24`) | `ENVIRONMENT.json` (`phase4_refresh.gpu`) | A captured training-run power trace at chip level, at minimum |
+| Area C03 | C03 | as P018, P019, P022 | **Blocked** on hardware for all three problems | Simulation evidence and a frozen GPU kit; no hardware run | as above | as above |
+| Area C11 | C11 | 5 problems: 1 Analyzed, 4 Started, 0 Done (as supplied) | **Started**, Area level only (unchanged). No artifact is mapped to a specific C11 problem, because the problem IDs were not supplied | - `cvf-bf16`: a Lean-verified true-SiLU bf16 lookup verifier, with byte-level decoders and uniqueness `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `1e45a37`. T2-SILU is closed for `cvf-bf16` only.<br>- The black-box red team found no break `[MEASURED_CPU:Intel64 Family 6 Model 186:7dcf6cd]`.<br>- The `zk-vcad` prototype benchmark is `[MEASURED_CPU:Intel64 Family 6 Model 186:68e1c8d]`, labelled `[PROTOTYPE_CRYPTO_REQUIRES_AUDIT]`.<br>- Still not zero-knowledge, not succinct, and only one operation | `CLAIM_CARDS/README.md` cards (d), (e); AUDIT_REPORT F45-F50, F60, F66 | A model-level relation (more than one operation), a zero-knowledge or succinct proof, or a mapping to a supplied C11 problem ID |
+| Area C10 | C10 | not supplied | **Blocked** (unchanged) | - The kit's step 4 (cuBLAS/nvjet GEMM determinism, HD.1-HD.4) is pre-registered and frozen but not run, because there is no GPU.<br>- The CPU self-test, 12/12 identical `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:ec2cddb]`, checks the harness only.<br>- Training-step replay is `NOT_IMPLEMENTED` | AUDIT_REPORT F64 | The kit's step 4 on two or more H100/H200 GPUs |
+| Area C08 | C08 | not supplied | **Started** at RTL level. Before: `OPEN_NO_TOOLS` at Phase 3 | - Gate 2: 36/36 `[SBY_PROVED]`, Lean contracts 20 theorems `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` (Lean 4.33.1) and firmware `cargo test` 34 passed `[MEASURED_CPU:Intel64 Family 6 Model 186:68e1c8d]`, all at `68e1c8d`.<br>- W1-W5 limit the scope.<br>- Nothing ran on an FPGA or silicon. Physical claims are `[REQUIRES_FOUNDRY_AND_PHYSICAL_LAB]`.<br>- Device attestation of GPU counters (TA-BUSY) was not tested | `CLAIM_CARDS/README.md` card (f); AUDIT_REPORT F55-F61, F75 | An FPGA or silicon run of the RTL, or an attested GPU measurement |
+
+None is `Done`. No problem moved to `Failed`: the time-channel breaks are breaks of this repository's own bound, in simulation, not a hardware test of a Canary problem.
+
+### 5.2 Phase 4 artifacts mapped to `PLAN_A_COVERAGE.md`
+
+`packages/pilot/docs/PLAN_A_COVERAGE.md` did not change in Phase 4 (no diff since `9685dd0`). It has 79 requirements: implemented 27, hardware-gated 22, partial 11, physical 12, policy 7. No row's status is changed by Phase 4: the hardware-gated rows stay hardware-gated. The mapping below is the auditor's own.
+
+| Phase 4 artifact | Plan A rows | Row status (unchanged) | Note |
+|---|---|---|---|
+| `cvf-bf16` verifier and byte decoders (Step 4.1) | VP-IO.8b, GI-OP.3, VP-3.10 | partial, partial, partial | A machine-checked lookup verifier for one operation. It is not a zero-knowledge proof of a forward pass |
+| Silicon gates 1/2 in WSL (Step 4.2) | VP-IO.8c, GI-OP.6, VP-IO.7 (eBPF), VP-3.10 | physical, hardware-gated, hardware-gated, partial | Formal results at RTL level. eBPF compiled only |
+| Adversarial time-channel sweep (Step 4.3) | VP-IO.6c, GI-WS-17, VP-IO.6b | hardware-gated, hardware-gated, hardware-gated | `[SIMULATED_ONLY]`. The registered predictions for the GPU run come from here |
+| H100/H200 kit and its pre-registration (Step 4.3) | VP-IO.6c, GI-WS-06 (determinism), GI-WS-17 | hardware-gated, hardware-gated, hardware-gated | Frozen. Refused without a GPU. A7 is open |
+| Black-box red team and the R03 fix (Step 4.4) | VP-3.10, GI-WS-10, VP-IO.6c | partial, implemented, hardware-gated | Isolation by instruction (A8). The fix has a pre-registration downgrade path (A6) |
+| `zk-vcad` prototype and `vcad_hw_telemetry` receipts | GI-OP.5 | implemented | Auditor's mapping. The package labels its crypto `[PROTOTYPE_CRYPTO_REQUIRES_AUDIT]` |

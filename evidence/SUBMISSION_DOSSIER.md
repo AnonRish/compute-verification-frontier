@@ -120,3 +120,163 @@ All commands run from the workspace root on Windows (PowerShell or `cmd`) unless
 | 12 | Contracts | `python -m pytest -q packages/contracts/tests` | Logged | `track2_zk/final/pytest-contracts.log` |
 
 The binaries are not bit-reproducible on Windows: `pebble_bench` `0dad91a4` and `cvf-lookup.exe` `e60a8c5c` were not kept. To reproduce, rebuild from the pinned commit; do not compare hashes.
+
+---
+
+## Phase 4 addendum (Step 5 audit, 2026-12-09)
+
+| Field | Value |
+|---|---|
+| Audited tree | `main` at `3ab2ea5c739c5ab4ad988b435f5ca0fe82ae8158`: Steps 4.0-4.4 merged; working tree clean at audit start |
+| Read together with | `AUDIT_REPORT.md`, "Phase 4 / Step 5 audit" (F43-F75, K22-K33, A6-A9); `CLAIM_CARDS/README.md` cards (d)-(h); `CANARY_MATRIX.md` section 5; `redteam/RESIDUALS.md` |
+| Hardware used | The same CPU (Intel Core 7 240H, Intel64 Family 6 Model 186), plus WSL2 Ubuntu 26.04. **No GPU in any Phase 4 run** (F43). The kit's one real-mode run refused with exit 3. No new `[MEASURED_HW]` reading exists |
+
+Sections 1-6 above are the Phase 3 dossier and stay as written. Where they conflict with this addendum, read the addendum. The relevant corrections are K24-K28, K32 and K33 in `AUDIT_REPORT.md`. Each item below names its audit finding. Unless marked otherwise, the verdict is VERIFIED.
+
+### 7.1 Verified locally
+
+**Formal** (machine-checked; covers HEAD by package-tree identity):
+- **`cvf-bf16` table theorem.** For every finite bf16 code, abs(T(x) - silu(x)) <= 2^-8 abs(silu(x)) + 2^-120, with silu over the reals. NaN, +Inf and -Inf go to fixed outputs. The max ratio to the bound is in [0.996103, 0.996104]. This is FlashProve-Next's silu `Elem_f` bound. `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `1e45a37` (F48).
+- **Soundness on raw bytes.** `decideBytes_sound` and `decideBytes_true_silu`: a claim whose bytes are not the canonical encoding of the table's output is accepted on at most a 2^-128 fraction of the challenge triples. `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` (F47). Scope: the pure function only. The `verifyCmd` wiring, file IO, the RNG and the compiler are read, not proved.
+- **The binary wire format.** u32 LE decoders that round-trip, strict row order, positive multiplicities, and byte-level uniqueness of accepted proofs with high probability (`decideBytes_unique_whp`). `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` (F47; card (e)).
+- **Axiom audit and token scan.** The axiom audit covers 184 core, 1 `main` and 558 real declarations, with union {propext, Classical.choice, Quot.sound}. The re-scan found 0 forbidden tokens in 41 `.lean` files (F45, F46).
+- **Silicon formal.** 36/36 SymbiYosys tasks `[SBY_PROVED]` at `68e1c8d` (18 prove, 17 cover, 1 prove_rate). Scope: the properties as written, at their parameters and depths, with the crypto stubbed (W1-W5) (F55, F61). In addition:
+  - 20 Lean contract theorems `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` (Lean 4.33.1) (F56);
+  - SMT contracts 21/21 and RTL-vs-netlist equivalence, both tool-verified (F56, F75).
+
+**Tested on CPU:**
+- **`cvf-bf16` battery,** with 0 accepted that should not be `[MEASURED_CPU:Intel64 Family 6 Model 186:1e45a37]` (F50):
+  - controls C1-C8, P1 and P2: 10/10 as expected;
+  - tamper: 512/512 rejected;
+  - bit flips: 8,576 exhaustive (n=64) and 4,096 sampled (n=512);
+  - mutation families: 8,207 calls.
+- **Verifier CPU time,** median of 7 on Windows: 0.219 / 0.781 / 8.73 s at n = 512 / 4,096 / 65,536 `[MEASURED_CPU:Intel64 Family 6 Model 186:1e45a37]` (F53).
+- **Linux builds reproduce bit for bit:** `cvf-bf16` `cc4c171e`, `cvf-lookup` `77324822` `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:1e45a37]` (F51). Windows builds do not (A3).
+- **Verify without weights** on the R01-fixed `cvf-lookup` and on `cvf-bf16`: 0 weight-like and 0 GPU paths opened `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:1e45a37]`. **PARTIAL** (F52): the trace records no executable hash, and there is one run per binary.
+- **Black-box red team** at `7dcf6cd` `[MEASURED_CPU:Intel64 Family 6 Model 186:7dcf6cd]`. **PARTIAL** (F66): isolation was by instruction only, and "no break found" is not a proof of security. Findings:
+  - no break on `cvf-bf16` (a 65,536-code mpmath table audit plus 62 decoder cases), `cvf-lookup`, `cp_verify`, `pebble_bench`, eBPF or `zk-vcad`;
+  - one break, in the time channel (R03).
+- **Silicon at `68e1c8d`** `[MEASURED_CPU:Intel64 Family 6 Model 186:68e1c8d]` (F57-F59):
+  - pytest: 657 passed, 6 FAILED (CAD tools absent; the FAILs are kept);
+  - gate 1: 17 PASS, 2 ERROR;
+  - cargo test: firmware 34, gatesim 5, zk_vcad 21;
+  - `tb_core`: 29/29;
+  - adversarial matrix: 34/34;
+  - eBPF: compiles under clang `-Werror` (object `80c37b5f`).
+- **Pilot tests:**
+  - POSIX-only tests 23/23 on Linux `[MEASURED_CPU:Intel64 Family 6 Model 186:68e1c8d]` (F58);
+  - the full suite at `3d2551f`, a tree identical at HEAD: 490 passed on WSL, and 466 passed + 24 skipped on Windows `[MEASURED_CPU:Intel64 Family 6 Model 186:3d2551f]` (F71).
+- **Regressions on `main` at `95565d1`:** R01, R02 and R03 PASS, `run_all` exit 0. R01 and R02 are `[MEASURED_CPU:Intel64 Family 6 Model 186:95565d1]`; R03 is `[SIMULATED_ONLY]` (F68). R01's binary is not logged (A9).
+
+**Simulation only** (synthetic H100-class trace model; no GPU):
+- **Step 4.3 adversarial sweep** `[SIMULATED_ONLY]` (F62):
+  - `adaptive_fill`, `burst_jitter` and `naive_constant` hold 5/5 in both clock regimes;
+  - **`mimic_overlap` breaks H1.4 with locked clocks:** coverage 109/146 = 74.7 % (CP95 68.0-80.5 %), failing in 5/5 seeds.
+- **Step 4.4 calibration poisoning (R03)** `[SIMULATED_ONLY]` (F67-F69):
+  - before the fix: poisoned coverage 0.000 with flag 0.000;
+  - after the fix: coverage 1.000, with the flag still 0.000;
+  - always_on: H1.4 0/5 -> 5/5 in both regimes.
+- **Slope poisoning** (idle_gated) still makes H1.4 fail in 5/5 seeds in both regimes, before and after the fix `[SIMULATED_ONLY]` (F69, F73).
+- **The fix as a whole is PARTIAL** (F72). The audit also found a **FAIL** (F70): the anchor can be dropped through the operator-signed pre-registration (A6).
+
+### 7.2 OPEN_UNTESTED_ON_GPU (nothing below has run on any GPU)
+
+- **The time channel against adaptive loads on an H100/H200:** H4.1-H4.4 of `track4_hw/PREREGISTRATION.md`. This includes `mimic_overlap` and whether co-running is possible and invisible to the busy counter (H4.4).
+- **Calibration poisoning (R03, always_on) and slope poisoning (idle_gated) on real counters.** These are not in the frozen pre-registration v1. A v2 is needed before any data (A7).
+- **TA-BUSY.** Does the busy counter read 0 at idle, and can its reading be attested (NVIDIA device attestation, or a sampler the verifier runs)?
+- **Energy closure against an independent, DC-coupled meter** (H1.5). Separately, the energy floor's idle power (TC-POISON-ENERGY).
+- **The tier0 T1 outcome on an H100/H200:** H1.1-H1.4, H1.6, H1.7, H2.1 and H2.3.
+- **cuBLAS/nvjet GEMM determinism** run to run, process to process and GPU to GPU (HD.1-HD.4). The batch-invariance check.
+- **T4-POWERCAP** on a GPU at its power cap.
+- **GPU/HBM pebbling.** T3 parallel-recompute latency (NOT_RUN).
+- **Canary items:** P018 (an authenticated read path), P022 (a training-run power signature) and training-step replay (NOT_IMPLEMENTED in the kit).
+
+### 7.3 Every residual after the Step 5 audit
+
+| ID | Status | Where |
+|---|---|---|
+| A6: the R03 anchor can be dropped by pre-registration | **OPEN; FAIL by code reading** (not executed) | AUDIT_REPORT F70 |
+| R03 / TC-POISON-C0 | CLOSED in simulation only, under TA-BUSY, for pre-registrations that carry `busy_idle_floor` 0.0. Not re-attacked by an isolated red team | F72; `redteam/RESIDUALS.md:79` (as corrected by K23) |
+| TA-BUSY | OPEN trust dependency; unmeasured | `redteam/RESIDUALS.md:80` |
+| TC-POISON-SLOPE | OPEN | `redteam/RESIDUALS.md:81`; F69 |
+| TC-POISON-ENERGY | OPEN | `redteam/RESIDUALS.md:82` |
+| H1.4 `mimic_overlap` with locked clocks | OPEN `[SIMULATED_ONLY]` | F62; card (h) |
+| The conformal flag is blind to a load in its own baseline | OPEN | F72 |
+| T4-POWERCAP | OPEN_UNTESTED_ON_GPU | 7.2 |
+| T4-OPERAND | OPEN | `redteam/RESIDUALS.md:55` |
+| T2-SILU | CLOSED for `cvf-bf16`; OPEN for `cvf-lookup` | F48; K27 |
+| R01 | CLOSED. Byte-level uniqueness is proved for `cvf-bf16` only | K28; A9 |
+| R02 | CLOSED for challenge predictability (single process) | F68 |
+| BRG fidelity | OPEN (narrowed) | unchanged |
+| W1-W5: silicon formal scope | OPEN | F61 |
+| eBPF load and in-kernel verifier | NOT_RUN (no `bpftool`, no root) | F59 |
+| CAD (openscad, KiCad) | FAIL: tools absent | F57 |
+| MSVC build | NOT_RUN | `track4_silicon_posix/README.md:34-35` |
+| `zk-vcad` forge -> verify, `flexheg-sim`, `gatesim` | Not reconstructed / not fully run / not run by the red team | F66 |
+| T5-FW quorum | OPEN (static); golden-vector `cargo test` now logged | K24 |
+| GPU/HBM pebbling; T3 parallel recompute | OPEN_UNTESTED_ON_GPU; NOT_RUN | unchanged |
+| A2: oracle coverage | OPEN | F44 |
+| A3: Windows build reproducibility | OPEN | F51 |
+| A7: the kit's freeze omits the scoring code | OPEN | F65 |
+| A8: red-team isolation by instruction only | OPEN | F66 |
+| A9: regression binary provenance | OPEN | F74 |
+| `real/` built on Windows only, from cached Mathlib | PARTIAL | F54 |
+
+### 7.4 Claim Cards in brief (Phase 4)
+
+| Card | Integrity | Confidentiality | Fidelity | Formally verified | Trust assumptions |
+|---|---|---|---|---|---|
+| (d) `cvf-bf16` true-SiLU verifier | Mostly met | Not met | Mostly met | Mostly met | Partly met |
+| (e) `cvf-bf16` u32 decoders and canonical order | Mostly met | Not met | Mostly met | Mostly met | Mostly met |
+| (f) silicon gates 1/2 on WSL | Partly met | Unverified | Partly met | Mostly met | Partly met |
+| (g) time-channel R03 fix | Partly met | Not met | Unverified | Not met | Partly met |
+| (h) H1.4 `mimic_overlap` residual | Not met | Not met | Unverified | Not met | Partly met |
+
+No petal is Met. Cards (d)-(f) are capped by C-RT2 (red-team isolation by instruction only), and card (g) by C-FAIL (F70) and C-RT1.
+
+### 7.5 Pinned SHAs verified by the Step 5 audit
+
+| What | Value | How verified |
+|---|---|---|
+| Audited tree | `3ab2ea5c739c5ab4ad988b435f5ca0fe82ae8158` | resolved; clean at audit start |
+| Step 4.1 code / merge | `1e45a3731f6d87c9eafa804e0d13b906fc4677d0` / `c0b0c73086e372f0d913f8c314970b0af3f79ced` | resolved |
+| Step 4.2 code under test / merge | `68e1c8dba36cfb7f54699e3897df0719f370b4eb` / `ee9218c3226b4435f4d748933e5a0a6210f144c0` | resolved |
+| Step 4.3 sweep / kit freeze / kit real-mode run / merge | `ec2cddbb19c0c0b2fd0c72968d96168e7a553d08` / `89c19a62488b487b7d9436082495dbbab6f472cd` / `fe49be3bf3c36ecfb9f7a15ec0f62fb1b65dfe02` / `0b33ef3e8ad961ccc962e44340b9a0f8ba6aa27b` | resolved |
+| Step 4.4 red-team base / merge / blue fix / merge | `7dcf6cd0cf7f8eba7b39ebb9977623ee10587bbc` / `31913efc4a3ee71ad106ca00de190a83af70d66e` / `3d2551fee71f63e5c041c0121d022937519f510a` / `95565d1d790d1c5a98cbaeee73a4e94419b32522` | resolved |
+| `packages/zk-research` tree | `b4ca2cc613eed743fca27a42031038846141861c` | identical at `1e45a37`, `c0b0c73`, `7dcf6cd`, `3ab2ea5` |
+| `packages/silicon` tree | `674f0cd2fa7d6ff3a0fddf38954c6718062b9f6a` | identical at `68e1c8d`, `7dcf6cd`, `3ab2ea5` |
+| `packages/pilot` tree | `e11965eaec58ea66c6054e46d8114ccdf82e52df` | identical at `3d2551f`, `3ab2ea5` |
+| `packages/contracts` tree | `fd1cf252ec5465408c22b0e0b9ff99ffbe10a176` | identical at `1e45a37`, `7dcf6cd`, `3ab2ea5` |
+| `git archive` of `68e1c8d` (silicon run) | `41f4c2c839901496be970a8bce8f8163d53d547f0a41d266f7a648bc58454a78` | re-derived; equals `track4_silicon_posix/wsl_out/snapshot.sha256` |
+| `git archive` of `3d2551f` (WSL pilot pytest) | `a74ce6350a0a5353906e7f4f9a78e6d9bd8bb3c6abf39b9d37fcdb285360bd64` | re-derived; equals the `snapshot_sha256` in `blue_fix/logs/pytest_pilot_wsl.log` |
+| bf16 SiLU table (`silu_bf16_table.safetensors`) | `141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146` | logged on Windows and Linux (`track4_bf16/logs/dump-table-win-2.log`); the red team's independent table audit agrees on the content |
+| `cvf-bf16`, Linux, `1e45a37` | `cc4c171e68e49ad065e9d2e8eb93809264bc74c8f6d9d0ad1a0f4aff4d8fae64` | logged twice (`wsl-bf16-1.log`, `-2.log`); not re-hashed (in WSL `/var/tmp`) |
+| `cvf-lookup`, Linux, `1e45a37` | `773248224659aecae9d694dc10d87d01e0565e725215ad1b0f66046a0f1a35b4` | as above |
+| `cvf-bf16.exe`, `main` build of `c0b0c73` (red-team target) | `701dccc9d682091b2e965086433271f11930ce6a60b9bfde384af8864c506570` | `phase4/step4_1_main/verify_oracle.log` (post_run) and `redteam/phase4/BLACKBOX_MANIFEST.json` agree |
+| `cvf-lookup.exe` (red-team target) | `18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c` | `BLACKBOX_MANIFEST.json` and the red team's run records agree |
+| `pod_limiter.bpf.o` | `80c37b5f1accfff18d835f4a79bb79277e85d8368e294cff4e9d0b317e20beec` | re-hashed; equals the red team's export copy |
+| `track4_timechannel/sweep.json` | `19e53a10f501a893fa303418576ed67032d85643a46cb52ba53f0042b3dac5f3` | re-hashed |
+| `blue_fix/sweep_before.json` / `sweep_after.json` | `542c94414a51be4e44898ec27544044d5e09562e24f2cd9e03e1ffe86dd683ad` / `869947bdfbbf1503cfbf15a4b95577a5b88b9221a3fda07be579734d0c1b0a23` | re-hashed |
+| `blue_fix/variants_before.json` / `variants_after_final.json` | `e553aca6c0c3326cadde12c4aca1e2a8c74b24f86eb946258000c5f1e1c52a7a` / `355e404a6b5edd695e9147896ba04ccfd8b67af53a5db1bd5741d2194fe3e18d` | re-hashed |
+| `blue_fix/compare.json` | `f0225637807fcd569ddea08441f7182e00d73990be26cc5a323ce2217e9a9441` | re-hashed |
+| `track4_hw/FREEZE.json`: 6 frozen files at `89c19a6` | `PREREGISTRATION.md` `d8dfd815...167a`; `run_sidechannel_cloud.sh` `11c57e0b...8733`; `kit.py` `9d9769c8...d886`; `gemm_determinism.py` `e2abc811...1140`; `timechannel.py` `c5270444...1230`; `hw/attackload.py` `cb99f958...e26e` | re-hashed at HEAD; all 6 match |
+| `gate2.md` / `gate_level.md` (run 2) | `3172e906b01fa773ed64baa782e0966ea5c67501569c58f9458e9b22c1334a64` / `ca4245a84683e92ec9362fa2147baf6cf85a55219a7ee74f72a0b35ef18ee05c` | re-hashed; equal to the red team's export copies; differ from the upstream copies (fresh) |
+| Toolchains | Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) for `packages/zk-research`; Lean 4.33.1 for the silicon contracts; Mathlib `fc4f59e5` for `real/`; SBY v0.71-7; Yosys 0.71+205; Z3 4.15.5; clang 21.1.8; Python 3.12.10 (Windows) and 3.14.4 (WSL); torch 2.13.0+cpu | as logged in the bundles |
+
+### 7.6 What is NOT claimed (Phase 4 additions)
+
+- **No new hardware result.** There is no H100/H200 result, and no `[MEASURED_HW]` reading beyond the historical T4 shakedowns cited in sections 2-5.
+- **The R03 fix has limits.** It is not claimed to hold:
+  - for an operator who writes the pre-registration (A6);
+  - on hardware;
+  - without TA-BUSY.
+- **The time channel is not claimed to resist** slope poisoning, energy-floor poisoning or co-running (`mimic_overlap` with locked clocks).
+- **`cvf-bf16` is not claimed to be** zero-knowledge or succinct, to cover more than one operation, or to cover RMSNorm. The executable path is not claimed to be proved.
+- **The RTL proofs are not claimed to cover:**
+  - MAC or hash security;
+  - production widths where the files reduce them;
+  - the telemetry observer in the composition;
+  - any physical behaviour.
+- **The eBPF program is not claimed to** load or pass the kernel verifier, and **the CAD drafts are not claimed to** render or pass ERC.
+- **The Phase 4 red team is not claimed to have been** isolated at OS level.
+- **No Canary status changed.** None is Done; P018, P019 and P022 are still Blocked (`CANARY_MATRIX.md` section 5).
