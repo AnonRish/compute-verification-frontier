@@ -332,3 +332,57 @@ Only the status of this repository's work changes. Read the calibration-poisonin
 | AVO, SASH | not sent | As in the Phase 4 send log |
 | AISTOF | not sent | As in the Phase 4 send log. The F70/F76 fix and an OS-isolated red team (A8) are work items it could fund |
 | Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |
+
+---
+
+## Step 5 final sign-off (2026-12-10)
+
+**None of these drafts has been sent.** This addendum updates the re-audit sign-off above with the final audit of `main` at `245ffbc727ad1e95f18dc3c49969472fb0d21581` (`AUDIT_REPORT.md`, "Step 5 final sign-off (2026-12-10)"). It signs off what the evidence shows. It does not say that everything passes. **No GPU figure exists.**
+
+**Status of the blocking items:**
+1. **A6 / F70 is CLOSED in software.**
+   - The regression R04 PASSes (exit 0) `[MEASURED_CPU:Intel64 Family 6 Model 186:245ffbc]`.
+   - The six legacy T4 runs are exempt only as their exact signed bundles: pre-registration, `raw.npz` file, results and pinned key.
+2. **F76 is CLOSED in software.** Every scoring command refuses a signed trial folder edited after signing; `physics`, a diagnostic, warns.
+3. **F89 (new) is FAIL: disclose it, or fix it first.**
+   - A new trial's chain whose `raw_npz_sha256` is null passes `closure verify` once re-signed.
+   - It gives an attacker nothing that re-signing with a fresh key does not already give, because new-trial keys are not pinned. But the pre-registration's "required" is not true as written.
+   - A fix changes frozen code, so a v4 pre-registration and a `FREEZE_v4.json` must be appended before any GPU access.
+4. **A7 is CLOSED for v3.**
+   - PREREGISTRATION_v3 and `FREEZE_v3.json` (frozen at `0d610fee4af5e4f815494840cb11a3ec4cb0c273`, file committed in `c1208c9ebfea3a1d4ac2b34a1c7c8a3fd6d93268`) pin 11 files, including the integrity check (`evidence.py`). All 11 match at `245ffbc`.
+   - In the Side Channel Cloud update, read the freeze as `FREEZE_v3.json` at `0d610fe`. v1 and v2 are superseded and unchanged.
+   - Without a GPU, the kit lists the refusal of a tampered frozen file but exits 3 ("no NVIDIA GPU"). Exit 6 has not been observed (K38).
+5. **The red-team check of the fix** was black-box (`ec463ee`), and its findings were confirmed where re-run. Its isolation was by instruction only (A8 OPEN).
+6. **Unchanged:** fill every placeholder, and link a public repository at a pinned commit. No git remote is configured.
+
+**Correction to the draft message (question 2).** Replace the re-audit's wording with: "We fixed the floor in simulation for newly registered trials, and our verifier now checks every trial folder against its signed chain before scoring it; six legacy runs are accepted only as their exact signed bundles. One gap in that check is open (a null file hash is accepted after re-signing), and new-trial signing keys are not pinned; our audit lists both."
+
+**Policy relevance (California SB 27).** The paragraph in the Phase 4 update is unchanged. It still rests on the same two secondary sources: the official text was not retrieved (HTTP 403), and the bill is not enacted. Its dates stay as stated there:
+- April 1, 2027: the cap on covered R&D compute, plus a deployment lag;
+- May 5, 2027: the monthly "frontier visibility reports";
+- October 1, 2028: independent verification.
+
+Only the status of this repository's work changes. Read the calibration-poisoning bullet as "fixed in simulation for newly registered trials; the bypass through the six legacy runs (R04) and the raw-data binding gap in the verifier (F76) are closed in software; a gap for a null file hash (F89) is open".
+
+**Pinned SHAs for any request:**
+- audited tree `245ffbc727ad1e95f18dc3c49969472fb0d21581`;
+- F76/F70 fix `25aa8d1bb7d48f7476d76838921dc0c70af00b18` (merge `d6b58f8e931251ab422c4bfa6230fc039a424dde`); B1 fix `092398d19fcc757f88ec380cc9b10ad088804f04`;
+- FREEZE_v3 at `0d610fee4af5e4f815494840cb11a3ec4cb0c273` (file committed in `c1208c9ebfea3a1d4ac2b34a1c7c8a3fd6d93268`, SHA-256 `daeb818e85dac86d5ba5b6feb86a2307f16675b2b4b118344554f38bfabf4cc4`);
+- red-team check `ec463ee7b79d2f19627ccf66df074d6cda5752ad` (merge `efb08cd36aec68be52eed2342fc0a0c65c9708f1`).
+
+**What is NOT claimed:**
+- any GPU result, or that TA-BUSY holds on any GPU;
+- that a new trial's signer is authenticated (keys are not pinned), or that `raw_npz_sha256` is required (F89);
+- that the red team was isolated at OS level (A8), or that the kit was seen to exit 6 (K38);
+- any Canary status change: P018, P019 and P022 stay Blocked;
+- any policy impact.
+
+### Send log (final sign-off; the tables above are kept as the records at Phase 3, Phase 4 and the re-audit)
+
+| Target | Sent | Blocking before sending (final sign-off) |
+|---|---|---|
+| Side Channel Cloud | not sent | Disclose or fix F89; a fix needs v4 and `FREEZE_v4.json` before GPU access. Fill the placeholders, and link a public repo at a pinned commit |
+| Modal (academics) | not sent | As in the Phase 4 send log (excluded by the user) |
+| AVO, SASH | not sent | As in the Phase 4 send log |
+| AISTOF | not sent | As in the Phase 4 send log. An OS-isolated red team (A8) and an attested TA-BUSY measurement are work items it could fund |
+| Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |

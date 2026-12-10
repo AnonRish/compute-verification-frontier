@@ -335,3 +335,62 @@ How to read sections 7.3-7.6 now:
 - Any GPU result. Nothing here ran on an H100, an H200 or any other GPU.
 - That the red team was isolated at OS level.
 - Any Canary status change. P018, P019 and P022 stay Blocked, and none is Done.
+
+---
+
+## Step 5 final sign-off (2026-12-10)
+
+| Field | Value |
+|---|---|
+| Audited tree | `main` at `245ffbc727ad1e95f18dc3c49969472fb0d21581`, working tree clean (this addendum and its two companion sections are not committed) |
+| Read together with | `AUDIT_REPORT.md`, "Step 5 final sign-off (2026-12-10)": P5.19-P5.28 (F70 and F76 final, F83-F90, K40-K46, A2 and A6-A12) |
+| Hardware used | The same CPU, and no GPU. Nothing in this sign-off is `[MEASURED_HW]` |
+
+This signs off what the evidence shows at `245ffbc`. It does not say that everything passes: one new finding is FAIL (F89), and two checks are PARTIAL. Sections 1-8 stay as written. Where they conflict with this sign-off, read the sign-off.
+
+### 9.1 Status by item
+
+| Item | Status at `245ffbc` | Where |
+|---|---|---|
+| F70 / A6: the R03 anchor dropped through the pre-registration | **CLOSED** in software.<br>- R04 PASSes (exit 0) `[MEASURED_CPU:Intel64 Family 6 Model 186:245ffbc]`.<br>- The six legacy T4 runs are exempt only as their exact signed bundles (prereg, `raw.npz` file, results, pinned key, verifying signature); all 24 values re-derived from `runs_t4`.<br>- The anchor still rests on TA-BUSY, which is unmeasured | AUDIT_REPORT F70 (final) |
+| F76: raw data not checked on re-read | **CLOSED** in software. `verify`, `reanalyze`, `dcbus-analyze`, `criteria`, `drift`, `pool` and `kit.py busy-idle` refuse a signed trial folder edited after signing; `physics` warns `[MEASURED_CPU:Intel64 Family 6 Model 186:245ffbc]` (`[SIMULATED_ONLY]` data) | F76 (final) |
+| B1 / R05: a chain without the whole-file hash was accepted | **PARTIAL.** R05 PASSes and the exact bypass is closed. The orchestrator's change to two existing tests is not a weakening (stronger attacker, same assertions) | F83 |
+| F89 (new): a null `raw_npz_sha256` is accepted | **FAIL.** After re-signing, a non-legacy chain with a null file hash passes `verify`, and re-derived H1.4 can move from 100.0% to 14.7% of 34 blocks `[MEASURED_CPU:Intel64 Family 6 Model 186:245ffbc]` (`[SIMULATED_ONLY]` data). It needs a re-signed chain, which new-trial keys already allow | F89 |
+| Black-box red-team check of the fix (`ec463ee`) | **PARTIAL.** Every row re-run agrees; the read log was kept as it went. Isolation is by instruction only (A8), and B1's impact was under-measured (K43) | F84 |
+| A7: the kit's freeze and the scoring code | **CLOSED for v3.** `FREEZE_v3.json` (frozen at `0d610fe`) pins 11 files, `evidence.py` included; all 11 match at `0d610fe`, at `245ffbc` and in the working tree; `kit.py` checks it. A fix to F89 needs a v4 | F85-F87 |
+| A10: a regression for F76 outside the allow-list | **CLOSED by tests** (`tests/test_bundle_integrity.py`), not by a `run_all` regression | AUDIT_REPORT P5.24 |
+| A2, A8, A11 (new), A12 (new) | OPEN | P5.24 |
+| Regressions | - R04 and R05: PASS at `245ffbc` (run by this audit).<br>- R01-R05: 5/5 PASS at `f1b3101` (log) `[MEASURED_CPU:Intel64 Family 6 Model 186:f1b3101]`; R03 `[SIMULATED_ONLY]`; R01's "fresh build" label as in K37 | F88 |
+| Pilot tests | - At `092398d` (logs): Windows 503 passed + 24 skipped `[MEASURED_CPU:Intel64 Family 6 Model 186:092398d]`; WSL 527 passed `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:092398d]`.<br>- At `245ffbc`, by this audit: `test_bundle_integrity.py`, `test_busy_floor_prereg.py` and `test_runs_on_record.py`, 58 passed `[MEASURED_CPU:Intel64 Family 6 Model 186:245ffbc]` | F88 |
+
+How to read 8.1-8.3 now:
+- **8.1, rows F70 / A6 and F76:** superseded by 9.1. Row A7: v3 (`FREEZE_v3.json` at `0d610fe`) replaces v2. Row A10: closed by tests. Row "Regressions": R04 now PASSes.
+- **8.3, "That F70 is closed, or that `closure verify` checks raw data":** both now hold in software, with the limits in 9.3.
+- **7.4, Claim Cards:** no petal changed. Card (g)'s C-FAIL cap is lifted, and C-RT2 applies (AUDIT_REPORT P5.26).
+
+### 9.2 Pinned SHAs verified by this sign-off
+
+| What | Value | How verified |
+|---|---|---|
+| Audited tree | `245ffbc727ad1e95f18dc3c49969472fb0d21581` | resolved; clean at start and at end |
+| F76/F70 fix: code / pre-registration v3 and kit / evidence / merge / full runs | `25aa8d1bb7d48f7476d76838921dc0c70af00b18` / `6d5f45af5ea2743c12b497fc29f11cda0e4b671b` / `db42cb20cf27fd510db846ba4e9357116191892e` / `d6b58f8e931251ab422c4bfa6230fc039a424dde` / `e72b2c78bc07da27585ec5dfe091eeeba42a74da` | resolved |
+| Red-team check / merge | `ec463ee7b79d2f19627ccf66df074d6cda5752ad` / `efb08cd36aec68be52eed2342fc0a0c65c9708f1` | resolved |
+| B1 fix / its pre-registration paragraph / logs | `092398d19fcc757f88ec380cc9b10ad088804f04` / `aaedf1a7d855750f36477c03f0e190ea4b994a79` / `f1b31019e3044991eb6589da3f70e4c4d850de6f`, `0d610fee4af5e4f815494840cb11a3ec4cb0c273` | resolved |
+| FREEZE_v3: frozen at / file committed in / kit checks | `0d610fee4af5e4f815494840cb11a3ec4cb0c273` / `c1208c9ebfea3a1d4ac2b34a1c7c8a3fd6d93268` / `2b70201b57238a445c4aa06ff20dba24aa76bc9a` | resolved. The file is `daeb818e85dac86d5ba5b6feb86a2307f16675b2b4b118344554f38bfabf4cc4`; its 11 hashes were re-hashed at `0d610fe`, at HEAD and in the working tree |
+| Builder notes | `245ffbc727ad1e95f18dc3c49969472fb0d21581` | resolved; no earlier text changed |
+| `packages/pilot` tree | `4923b6303d41ccc9031275c4aa9c6461d8a765ed` (`092398d` to `245ffbc`); `8da3a7f31dbff3a4bdfed989978bcd13342a8059` (`25aa8d1` to `efb08cd`) | `git rev-parse` |
+| `git archive` of `092398d` / of `db42cb2` (the WSL pytest snapshots) | `f8f509cfc32dc25c02f0340562cb436ae9677e1911d705e1eff88886687713b4` / `b79b605afe35bc73e97f672ba7f3b448a3be53cedfbe58a98c26c644ecfddb64` | re-derived; equal to the logs |
+| `cli.LEGACY_FITTED_FLOOR` | 24 values for T4 runs 3-8 | re-derived from the committed `runs_t4` tarballs |
+| `redteam/regressions/R04_*.py` / `R05_*.py` | `e1195d057dc6c89ce67269c1fdce2af890bbe5335b98b94a149e2f59aa9bee03` / `8719678a7b3be6414129bc8e85621166168161c3b4a9fc8877924b4bdc914043` | re-hashed; both run here, exit 0 |
+| `cvf-lookup.exe` used by R01 | `18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c` | re-hashed; last written 2026-12-05T08:11:23Z (UTC) (K37) |
+
+### 9.3 What this sign-off does not claim
+
+- Any GPU result. Nothing here ran on an H100, an H200 or any other GPU, and TA-BUSY has never been measured.
+- That `raw_npz_sha256` is required: a null value passes after re-signing (F89).
+- That `closure verify` authenticates a new trial's signer. Its key is not pinned; `verify` shows consistency with the key in the folder, and the binding to a hardware session is out of band.
+- That unsigned non-legacy folders are refused (they are read with a warning), that `physics` refuses, or that files are not re-read after the check (A12).
+- That the red team was isolated at OS level (A8).
+- That the kit was seen to exit 6 on a tampered file (K38).
+- That this audit re-ran the full pilot suite or `run_all.py`: their counts are read from logs whose pins were re-derived.
+- Any Canary status change. P018, P019 and P022 stay Blocked, and none is Done.
