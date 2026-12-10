@@ -1,0 +1,11 @@
+command: python -I evidence/redteam/phase4/f70_fix/f70_downgrade_probe.py <closure src>
+utc: 2026-12-10T01:13:33.1622143Z
+cpu: Intel64 Family 6 Model 186 Stepping 2
+== before: main @ f63ad95abaca480454b3457829e634af589f5d88 (unfixed cli.py) ==
+missing LOADED busy_idle_floor = None
+null LOADED busy_idle_floor = None
+raised LOADED busy_idle_floor = 0.2
+== after: f70 fix (working tree on f63ad95abaca480454b3457829e634af589f5d88) ==
+missing REFUSED: refusing C:\Users\rishu\AppData\Local\Temp\tmpw1z5bmfi: the pre-registration has no busy_idle_floor (only the signed runs registered before Step 4.4 may omit it)
+null REFUSED: refusing C:\Users\rishu\AppData\Local\Temp\tmpfffc76au: busy_idle_floor is None, not the a-priori 0.0
+raised REFUSED: refusing C:\Users\rishu\AppData\Local\Temp\tmp6dhl78m1: busy_idle_floor is 0.2, not the a-priori 0.0
