@@ -50,7 +50,10 @@ the clean-tree check (exit 5), not by hash, as in v2.
     read without pickles, each fails it (new: `raw_digest_ok`, and `raw_digest` says why);
   - for trials written from this version on, the SHA-256 of the `raw.npz` file, which `trial.py` now signs in the
     results record (`raw_npz_sha256`). It binds the arrays the per-array digests leave out: warm-up windows, `hid`,
-    `hs` (the counted hidden seconds that H1.4 and H4.1 are scored against) and `lev` when no analysis reads it;
+    `hs` (the counted hidden seconds that H1.4 and H4.1 are scored against) and `lev` when no analysis reads it.
+    It is **required**: a chain whose results record lacks it fails `raw_digest_ok`, except the exact legacy bundles
+    of T4 runs 3 to 8, whose file hash `LEGACY_FITTED_FLOOR` pins instead (added at `092398d` after the red-team
+    check `evidence/redteam/phase4/f76_check/` found a chain without it accepted: B1, regression R05);
   - the busy-floor anchor (below) and the probe's seal and hash, as before.
 - **Who applies it.**
   - `verify` reports every check and fails (exit 1) on any of them.
