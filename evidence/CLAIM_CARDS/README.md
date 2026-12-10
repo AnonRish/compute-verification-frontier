@@ -609,6 +609,8 @@ Each decodes only from its canonical encoding: decode followed by encode returns
 - C-RT1: applies. The red team's R03 was re-run by the blue side, and no isolated red team re-attacked the fix.
 - C-FAIL: applies. AUDIT_REPORT F70: a pre-registration without the field restores the poisonable floor.
 
+> **Builder update (2026-12-10), not an audit verdict.** The C-FAIL line above, and the Integrity basis below ("not enforced"), describe the state before the fix. F70 (R04) and F76 are fixed in software: every read path checks the bundle against the signed chain, and the legacy floor exemption needs the exact bundle of T4 runs 3-8 (prereg, raw.npz file, results, pinned key). Commits `25aa8d1` (merged `d6b58f8`) and `092398d` (red-team finding B1). R04 and R05 PASS; run_all R01-R05 5/5 PASS at `f1b3101`; pilot pytest Windows 503 passed + 24 skipped, WSL 527 passed, at `092398d` `[MEASURED_CPU:Intel64 Family 6 Model 186:092398d]`. Isolated red-team check of the fix: `redteam/phase4/f76_check/` (8 attack families held; B1 found, then fixed). A7: code re-frozen in `track4_hw/FREEZE_v3.json` (11 files at `0d610fe`). Still open: new-trial signing keys are not pinned; an unsigned non-legacy folder is read with a warning; `physics` only warns; TA-BUSY is unmeasured; nothing ran on a GPU; red-team isolation is by instruction (A8). Final grading: AUDIT_REPORT, the section after P5.18. Petal ratings are left as they are here; regrading is the auditor's.
+
 | Petal | Rating | Basis |
 |---|---|---|
 | Integrity | **Partly met** | **Shown,** `[SIMULATED_ONLY]` (F67-F69):<br>- R03: FAIL -> PASS; poisoned coverage 0.000 -> 1.000;<br>- always_on: H1.4 0/5 -> 5/5 in both clock regimes;<br>- R03 PASS on `main` at `95565d1`.<br>**Capped by C-FAIL and C-RT1:**<br>- the anchor is opt-in through the operator-signed `prereg.json` and is not enforced (F70, A6);<br>- the conformal flag stays at 0.000 under the attack, so the pass rests on the absolute floor alone;<br>- slope poisoning (idle_gated) still defeats H1.4 in 5/5 seeds in both regimes, before and after the fix |
@@ -678,6 +680,8 @@ Each decodes only from its canonical encoding: decode followed by encode returns
   ]
 }
 ```
+
+> **Builder update (2026-12-10), not an audit verdict.** In the JSON above, the second `assumptions` entry ("nothing enforces this"), the `binding` statement ("no command reports or refuses this") and the first `residual` ("silently scored") describe the state before the fix. The anchor is now enforced on every read path. F70 (R04) and F76 are fixed in software: every read path checks the bundle against the signed chain, and the legacy floor exemption needs the exact bundle of T4 runs 3-8 (prereg, raw.npz file, results, pinned key). Commits `25aa8d1` (merged `d6b58f8`) and `092398d` (red-team finding B1). R04 and R05 PASS; run_all R01-R05 5/5 PASS at `f1b3101`; pilot pytest Windows 503 passed + 24 skipped, WSL 527 passed, at `092398d` `[MEASURED_CPU:Intel64 Family 6 Model 186:092398d]`. Isolated red-team check of the fix: `redteam/phase4/f76_check/` (8 attack families held; B1 found, then fixed). A7: code re-frozen in `track4_hw/FREEZE_v3.json` (11 files at `0d610fe`). Still open: new-trial signing keys are not pinned; an unsigned non-legacy folder is read with a warning; `physics` only warns; TA-BUSY is unmeasured; nothing ran on a GPU; red-team isolation is by instruction (A8). Final grading: AUDIT_REPORT, the section after P5.18.
 
 ---
 
