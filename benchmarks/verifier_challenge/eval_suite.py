@@ -255,7 +255,7 @@ def part_a(tmp: Path, n_honest: int, log) -> dict:
     hon = [r for r in rows if r["label"] == "honest"]
     atk = [r for r in rows if r["label"] == "attack"]
     resid = [r for r in rows if r["label"] == "attack (known residual)"]
-    return {"golden": {k: golden[k] for k in ("window_sd", "device_sd", "n_devices", "source")},
+    return {"golden": {k: golden[k] for k in ("window_sd", "device_sd", "device_mean_var", "n_devices", "source")},
             "i6_on_planted_single_blocks": {k: f"{a}/{b}" for k, (a, b) in sorted(by.items())},
             "rows": rows,
             "false_positives": f"{sum(r['verdict'] == 'FAIL' for r in hon)}/{len(hon)}",
@@ -302,7 +302,7 @@ def part_b(n_test: int, n_attack: int, windows: int, log) -> dict:
         def flagged(parts):
             return I.rate_finding({"dev": parts[0]}, g, []).status == I.FAIL
         fp = sum(flagged(device(rng, float(rng.normal(0, sd)))[0]) for _ in range(n_test))
-        row = {"golden_window_sd": g["window_sd"], "golden_device_sd": g["device_sd"],
+        row = {"golden_window_sd": g["window_sd"], "golden_device_sd": g["device_sd"], "golden_device_mean_var": g["device_mean_var"],
                "honest_false_positive": f"{fp}/{n_test}", "attacks": {}}
         for kind, xs in grid.items():
             for x in xs:

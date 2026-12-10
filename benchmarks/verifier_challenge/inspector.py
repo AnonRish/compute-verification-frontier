@@ -130,12 +130,47 @@ def rate_stat(levels, units, busy, golden: dict) -> dict:
     return {"n": len(r), "D": sum(r) / len(r)}
 
 
+def t_quantile(p: float, df: int) -> float:
+    """Upper quantile of Student's t with integer df, by bisection on the exact finite-sum CDF (Abramowitz & Stegun
+    26.7.3 / 26.7.4). Standard library only."""
+    def two_sided(t):                                   # P(|T| < t)
+        th = math.atan(t / math.sqrt(df))
+        c2, s = math.cos(th) ** 2, math.sin(th)
+        if df % 2:
+            acc, term = 0.0, math.cos(th)
+            for k in range(1, (df - 1) // 2 + 1):
+                if k > 1:
+                    term *= c2 * (2 * k - 2) / (2 * k - 1)
+                acc += term
+            return 2 / math.pi * (th + (s * acc if df > 1 else 0.0))
+        acc, term = 1.0, 1.0
+        for k in range(1, df // 2):
+            term *= c2 * (2 * k - 1) / (2 * k)
+            acc += term
+        return s * acc
+    lo, hi = 0.0, 1e6
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if (1 + two_sided(mid)) / 2 < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def threshold(golden: dict, n: int, alpha: float) -> float:
-    """One-sided threshold on D for n windows: z(1 - alpha) x sqrt(device_sd^2 + window_sd^2 / n). D is centred on
-    the golden devices' mean, so an honest device of the same SKU has D ~ N(0, device_sd^2 + window_sd^2 / n)."""
+    """One-sided threshold on D for n windows. D is the new device's mean residual against the golden mean, so for an
+    honest device of the same SKU it is a draw from a prediction distribution: with k golden devices whose per-device
+    means have sample variance s2 (k - 1 df; it estimates device spread plus their own window noise),
+        threshold = t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n).
+    The t quantile and the (1 + 1/k) factor carry the uncertainty of a golden reference built from few devices.
+    Without a device spread (fewer than 3 devices) only window noise is used, and rate_finding says so (WARN)."""
     from statistics import NormalDist
-    dev = golden.get("device_sd") or 0.0
-    return NormalDist().inv_cdf(1.0 - alpha) * math.sqrt(dev ** 2 + golden["window_sd"] ** 2 / max(n, 1))
+    k, s2 = golden.get("n_devices_used"), golden.get("device_mean_var")
+    w = golden["window_sd"] ** 2 / max(n, 1)
+    if k and k >= 3 and s2 is not None:
+        return t_quantile(1.0 - alpha, k - 1) * math.sqrt(s2 * (1 + 1 / k) + w)
+    return NormalDist().inv_cdf(1.0 - alpha) * math.sqrt(w)
 
 
 def build_golden(devices, alpha: float = 0.01, source: str = "") -> dict:
@@ -150,7 +185,7 @@ def build_golden(devices, alpha: float = 0.01, source: str = "") -> dict:
                 if lev > 0 and u > 0 and b > 0:
                     acc.setdefault(_lkey(lev), []).append(math.log(b / u))
     lv = {k: {"mu": sum(xs) / len(xs), "n": len(xs)} for k, xs in sorted(acc.items())}
-    g = {"schema": "cvf-golden-rate/2", "levels": lv, "alpha": alpha, "min_windows": 10, "n_devices": len(devices),
+    g = {"schema": "cvf-golden-rate/3", "levels": lv, "alpha": alpha, "min_windows": 10, "n_devices": len(devices),
          "assumption": ("TA-GOLDEN: the golden devices are honest, of the same SKU, driver and clock policy as the "
                         "inspected one, run under the verifier's control, and their busy and unit counters are read "
                         "the same way"), "source": source}
@@ -165,11 +200,14 @@ def build_golden(devices, alpha: float = 0.01, source: str = "") -> dict:
         ss += sum((x - m) ** 2 for x in r)
         nn += len(r) - 1
     g["window_sd"] = math.sqrt(ss / nn) if nn else None
+    g["n_devices_used"] = len(means)
     if len(means) >= 3 and g["window_sd"]:
         mm = sum(means) / len(means)
         var = sum((m - mm) ** 2 for m in means) / (len(means) - 1)
-        g["device_sd"] = math.sqrt(max(var - sum(g["window_sd"] ** 2 / n for n in ns) / len(ns), 0.0))
+        g["device_mean_var"] = var                       # unclipped: the threshold uses this (see threshold())
+        g["device_sd"] = math.sqrt(max(var - sum(g["window_sd"] ** 2 / n for n in ns) / len(ns), 0.0))   # report
     else:
+        g["device_mean_var"] = None
         g["device_sd"] = None
     return g
 
@@ -180,6 +218,9 @@ def rate_finding(parts: dict, golden: dict | None, refs) -> Finding:
                        "no --golden reference: mimic_overlap and slope poisoning (idle_gated, work_prop) raise busy "
                        "seconds per verified unit, which cannot be judged without a trusted per-unit cost "
                        "(TA-GOLDEN)", refs)
+    if golden.get("schema") != "cvf-golden-rate/3":
+        return Finding("I6 rate", UNDECIDABLE, f"golden schema {golden.get('schema')!r} is not cvf-golden-rate/3 "
+                       "(rebuild it: /2 had a miscalibrated threshold)", refs)
     if not golden.get("window_sd"):
         return Finding("I6 rate", UNDECIDABLE, "golden reference has no window spread", refs)
     alpha = float(golden.get("alpha", 0.01)) / max(len(parts), 1)          # Bonferroni over the parts tested

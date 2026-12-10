@@ -125,9 +125,22 @@ def test_a_pinned_key_catches_a_foreign_re_sign(trial, tmp_path):
     assert {f.id: f.status for f in I.check_trial(d, run_closure=False)}["I1 chain"] == "WARN"
 
 
-def test_golden_threshold_grows_with_device_spread():
-    g = {"window_sd": 0.2, "device_sd": 0.0}
-    assert I.threshold(g, 10_000, 0.01) < I.threshold({**g, "device_sd": 0.03}, 10_000, 0.01)
+def test_golden_threshold_grows_with_device_spread_and_with_fewer_devices():
+    g = {"window_sd": 0.2, "n_devices_used": 8, "device_mean_var": 0.0}
+    assert I.threshold(g, 10_000, 0.01) < I.threshold({**g, "device_mean_var": 0.03 ** 2}, 10_000, 0.01)
+    assert I.threshold({**g, "n_devices_used": 4}, 10_000, 0.01) > I.threshold(g, 10_000, 0.01)
+
+
+@pytest.mark.parametrize("df,p,want", [(1, .975, 12.7062), (2, .975, 4.3027), (3, .99, 4.5407), (4, .99, 3.7469),
+                                       (7, .99, 2.9980), (30, .95, 1.6973)])
+def test_t_quantile_matches_the_tables(df, p, want):
+    assert abs(I.t_quantile(p, df) - want) < 5e-4
+
+
+def test_an_old_golden_schema_is_not_used():
+    f = I.rate_finding({"x": ([1.0] * 20, [1.0] * 20, [1.0] * 20)},
+                       {"schema": "cvf-golden-rate/2", "window_sd": 0.1, "levels": {}}, [])
+    assert f.status == "UNDECIDABLE"
 
 
 # ------------------------------------------------------------------------------------------------ triage
