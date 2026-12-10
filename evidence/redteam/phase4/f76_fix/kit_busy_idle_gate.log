@@ -1,0 +1,13 @@
+﻿# kit.py busy-idle (step 1b) refuses a trial that fails closure verify. commit 6d5f45af5ea2743c12b497fc29f11cda0e4b671b; native Windows Python 3.12.10; 2026-12-10T10:48:35.1104273-05:00. [SIMULATED_ONLY] trial data; CLI behaviour [MEASURED_CPU:Intel64 Family 6 Model 186:6d5f45a]
+$ python -B -m closure.cli sim-trial --profile smoke --seed 21 --out <tmp>/kit_t2
+note: signing_key.bin in the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)
+status=SIMULATED  FPR=0/40 (95% upper 0.0722)  closure_gap=0.05623413251903491  coverage=1.0
+wrote .scratch_f76\kit_t2/results.md results.json chain.jsonl signature.json prereg.json raw.npz
+exit=0
+$ python -B scripts/sidechannel/kit.py busy-idle <tmp>/kit_t2   (honest)
+{"ref": {"available": true, "windows": 437, "window_s_total": 437.0, "busy_s_total": 3.5874633340959146, "busy_s_max": 0.050778447659855834, "busy_fraction_max": 0.050778447659855834, "busy_fraction_p99": 0.04540182006834383, "windows_exactly_zero": 208}, "aud": {"available": true, "windows": 205, "window_s_total": 205.0, "busy_s_total": 1.3134854054547744, "busy_s_max": 0.05186496753724965, "busy_fraction_max": 0.05186496753724965, "busy_fraction_p99": 0.04203603471462563, "windows_exactly_zero": 111}}
+exit=0
+$ (edit) aud_B := 0 in raw.npz
+$ python -B scripts/sidechannel/kit.py busy-idle <tmp>/kit_t2   (edited)
+refusing: .scratch_f76\kit_t2 fails `closure verify` (exit 1): ent_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": false, "raw_digest": "raw.npz is not the signed file (sha256 c74dbf238c18c369..., signed 8c605a438060aca5...); raw.npz: aud_B does not match its signed digest", "busy_idle_floor_ok": true, "busy_idle_floor": 0.0, "busy_idle_floor_basis": "the a-priori anchor link.IDLE_FLOOR['busy'] = 0.0"}
+exit=2

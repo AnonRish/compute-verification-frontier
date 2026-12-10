@@ -1,0 +1,13 @@
+﻿# Targeted Windows runs made BEFORE commit 25aa8d1, on the uncommitted working tree whose packages/pilot files were then committed unchanged as 25aa8d1 (6d5f45a does not touch packages/pilot; git diff 25aa8d1 6d5f45a -- packages/pilot is empty: ''). Native Windows, Python 3.12.10, numpy 2.5.2.
+
+## run A: cd packages/pilot; python -B -m pytest -q -p no:cacheprovider tests/test_busy_floor_prereg.py tests/test_runs_on_record.py tests/test_link.py tests/test_trial.py tests/test_trial_design.py tests/test_cli.py tests/test_physics.py tests/test_meter_pcap.py tests/test_powersensor3.py tests/test_probe.py tests/test_drift.py -x  (output piped through Select-Object -Last 30)
+........................................................................ [ 69%]
+...........................s...                                          [100%]
+102 passed, 1 skipped in 653.80s (0:10:53)
+
+[exited with code 0]
+
+## run B: cd packages/pilot; python -B -m pytest -q -p no:cacheprovider tests/test_bundle_integrity.py
+............................                                             [100%]
+28 passed in 17.85s
+exit=0
