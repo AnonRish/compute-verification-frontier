@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""cvf-gpt2: Inference Proofs adapter (contract adapter/1) for the Level 1 GPT-2 rung. DRAFT, NOT SUBMITTABLE.
+
+Usage: entrypoint <info|setup|commit|prove|verify> /io/job.json /io/out.json
+
+What is real:
+  info     the adapter's identity, workloads and build record (RFC-0014 B5/B6), as the contract asks.
+  setup    nothing to set up; it reports ready=false and says why (no prover).
+  commit   a hiding, binding commitment to the weights: every tensor of every *.safetensors file under the model
+           directory gets a fresh 32-byte salt, leaf = SHA-256("cvf-gpt2 leaf v1" || salt || name || dtype || shape
+           || bytes); the commitment is the root of a domain-separated SHA-256 Merkle tree over the leaves in name
+           order. The verifier file holds the root and the public tensor layout (names, dtypes, shapes: GPT-2's
+           published architecture); the prover file holds the salts and leaves. Binding rests on SHA-256 collision
+           resistance; hiding on SHA-256 as a random oracle with the salts kept secret.
+What is NOT implemented:
+  prove    there is no GPT-2 circuit in this repository (no matmul, attention, LayerNorm, softmax or GELU argument
+           over the committed weights). `prove` refuses: it exits 3 and releases no proof. The harness records an
+           adapter failure, which is the true state.
+  verify   with no prover there is no verifier: it returns verdict "no_verdict" and says why. It never returns
+           "accept".
+IPROOFS_IO and IPROOFS_MODELS map /io and /models to host folders when the harness runs this file in process.
+Standard library only.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import struct
+import sys
+import time
+from pathlib import Path
+
+SYSTEM = "cvf-gpt2"
+WORKLOADS = ["l1-gpt2-p512-o512"]
+PROFILE = "ci-cpu"
+# The commit of compute-verification-frontier this draft was written against (packages/ unchanged since). The image
+# build overrides it with the commit it builds from (Dockerfile ARG IPROOFS_CVF_UPSTREAM).
+UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "7797ad3d98fac7c34cf6c27cf0de6771d1636ce3")
+INPUTS = Path("/opt/iproofs/inputs.json")
+NOT_IMPLEMENTED = ("cvf-gpt2: prove is not implemented: no GPT-2 circuit exists in compute-verification-frontier "
+                   "(see benchmarks/inference_proofs/README.md)")
+
+
+def host(container_path: str) -> Path:
+    for prefix, env in (("/io", "IPROOFS_IO"), ("/models", "IPROOFS_MODELS")):
+        if container_path == prefix or container_path.startswith(prefix + "/"):
+            return Path(os.environ.get(env, prefix) + container_path[len(prefix):])
+    raise SystemExit(f"{SYSTEM}: path {container_path!r} outside /io and /models")
+
+
+def base(sub: str) -> dict:
+    return {"schema": "adapter-out/1", "contract": "adapter/1", "subcommand": sub, "phases": [], "warnings": []}
+
+
+# ------------------------------------------------------------------------------------------------ commitment
+def H(*parts: bytes) -> bytes:
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p)
+    return h.digest()
+
+
+def safetensors_layout(path: Path) -> tuple:
+    """(header dict without __metadata__, data start offset). Rejects a header that overruns the file."""
+    with path.open("rb") as f:
+        (n,) = struct.unpack("<Q", f.read(8))
+        size = path.stat().st_size
+        if n > size - 8 or n > 100 << 20:
+            raise SystemExit(f"{SYSTEM}: {path.name}: header length {n} is not valid")
+        hdr = json.loads(f.read(n))
+    hdr.pop("__metadata__", None)
+    for name, t in hdr.items():
+        b, e = t["data_offsets"]
+        if not 0 <= b <= e <= size - 8 - n:
+            raise SystemExit(f"{SYSTEM}: {path.name}: tensor {name} offsets {b}..{e} overrun the file")
+    return hdr, 8 + n
+
+
+def leaf(salt: bytes, name: str, t: dict, data: bytes) -> bytes:
+    meta = json.dumps({"name": name, "dtype": t["dtype"], "shape": t["shape"]}, sort_keys=True).encode()
+    return H(b"cvf-gpt2 leaf v1", salt, len(meta).to_bytes(4, "big"), meta, data)
+
+
+def merkle_root(leaves: list) -> bytes:
+    level = [H(b"cvf-gpt2 node v1", b"\x00", x) for x in leaves] or [H(b"cvf-gpt2 empty v1")]
+    while len(level) > 1:
+        if len(level) % 2:
+            level.append(level[-1])
+        level = [H(b"cvf-gpt2 node v1", b"\x01", level[i], level[i + 1]) for i in range(0, len(level), 2)]
+    return level[0]
+
+
+def commit_weights(model_dir: Path, salts: dict | None = None) -> dict:
+    files = sorted(model_dir.glob("*.safetensors"))
+    if not files:
+        raise SystemExit(f"{SYSTEM}: no *.safetensors under {model_dir}")
+    layout, leaves, out_salts, nbytes = [], [], {}, 0
+    for fp in files:
+        hdr, start = safetensors_layout(fp)
+        with fp.open("rb") as f:
+            for name in sorted(hdr):
+                t = hdr[name]
+                b, e = t["data_offsets"]
+                f.seek(start + b)
+                data = f.read(e - b)
+                key = f"{fp.name}:{name}"
+                salt = bytes.fromhex(salts[key]) if salts else os.urandom(32)
+                out_salts[key] = salt.hex()
+                leaves.append(leaf(salt, key, t, data))
+                layout.append({"tensor": key, "dtype": t["dtype"], "shape": t["shape"]})
+                nbytes += e - b
+    return {"root": merkle_root(leaves).hex(), "layout": layout, "salts": out_salts,
+            "leaves": [x.hex() for x in leaves], "weight_bytes": nbytes}
+
+
+# ------------------------------------------------------------------------------------------------ subcommands
+def info(job: dict) -> dict:
+    inputs = json.loads(INPUTS.read_text())["inputs"] if INPUTS.is_file() else []
+    out = {**base("info"), "system": SYSTEM, "upstream_commit": UPSTREAM_COMMIT, "image_inputs": inputs,
+           "workloads": WORKLOADS, "profile": PROFILE, "contract_versions": ["adapter/1"],
+           "warnings": [NOT_IMPLEMENTED]}
+    if "IPROOFS_ADAPTER_COMMIT" in os.environ:
+        out["adapter_commit"] = os.environ["IPROOFS_ADAPTER_COMMIT"]
+        out["adapter_dirty"] = os.environ.get("IPROOFS_ADAPTER_DIRTY", "true") != "false"
+    return out
+
+
+def setup(job: dict) -> dict:
+    return {**base("setup"), "ready": False, "log_files": [], "warnings": [NOT_IMPLEMENTED]}
+
+
+def commit(job: dict) -> dict:
+    t0 = time.perf_counter()
+    c = commit_weights(host(job.get("model_dir", "/models")))
+    secs = time.perf_counter() - t0
+    state = host("/io/state")
+    state.mkdir(parents=True, exist_ok=True)
+    vk = {"scheme": "cvf-gpt2 salted SHA-256 Merkle v1", "root": c["root"], "layout": c["layout"]}
+    pk = {"root": c["root"], "salts": c["salts"], "leaves": c["leaves"]}
+    (state / "vk.json").write_text(json.dumps(vk, sort_keys=True) + "\n")
+    (state / "pk.json").write_text(json.dumps(pk, sort_keys=True) + "\n")
+    return {**base("commit"), "phases": [{"name": "commit", "seconds": round(secs, 3)}],
+            "commitment_id": f"cvf-gpt2-{c['root'][:32]}",
+            "verifier_files": ["/io/state/vk.json"], "prover_files": ["/io/state/pk.json"],
+            "sizes": {"verifier_bytes": (state / "vk.json").stat().st_size,
+                      "prover_bytes": (state / "pk.json").stat().st_size},
+            "warnings": [NOT_IMPLEMENTED]}
+
+
+def prove(job: dict) -> dict:
+    sys.stderr.write(NOT_IMPLEMENTED + "\n")
+    raise SystemExit(3)
+
+
+def verify(job: dict) -> dict:
+    return {**base("verify"), "verdict": "no_verdict", "raw_exit_code": 2,
+            "raw_last_line": "cvf-gpt2 has no GPT-2 verifier; no verdict", "seconds": 0.0,
+            "warnings": [NOT_IMPLEMENTED]}
+
+
+def main(argv: list) -> int:
+    if len(argv) != 4 or argv[1] not in ("info", "setup", "commit", "prove", "verify"):
+        sys.stderr.write(__doc__.split("\n\n")[1] + "\n")
+        return 2
+    sub, job_path, out_path = argv[1], argv[2], argv[3]
+    job = json.loads(host(job_path).read_text())
+    out = {"info": info, "setup": setup, "commit": commit, "prove": prove, "verify": verify}[sub](job)
+    host(out_path).write_text(json.dumps(out, sort_keys=True) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

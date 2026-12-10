@@ -1,0 +1,266 @@
+"""CPU reference of a commit-then-reveal memory challenge over a DRSample+BRG labelling.
+
+A candidate for VerificationArena's "challenge function" mini-arena (its README, Future Work). Not a GPU scheme: it
+fixes the message order and the checks, and measures a cheater's cost in hash evaluations, not seconds.
+
+Order (the lesson of this repository's R02 / T3-CLAIRVOYANT, fixed at c36ebe1):
+  1. Verifier: a fresh 32-byte graph seed, public, and SHA-256 of a fresh secret nonce (the nonce commitment).
+  2. Prover: labels every node, then commits to (Merkle root, SHA-256 of its declared state, busy_idle_floor) and
+     signs the commitment. The state digest must be 64 lowercase hex (F89 / R06); busy_idle_floor must be the
+     a-priori 0.0, a JSON number, not a bool (R03 / F70 / R04).
+  3. Verifier: reveals the nonce. Challenges = SHA-256 counter stream over (nonce, root): unknowable before step 2,
+     and bound to the committed root.
+  4. Prover: each challenged label, its parents' labels, and Merkle paths for all of them. The verifier recomputes
+     the label from its parents and checks every path. A deadline in hash evaluations bounds recomputation.
+
+Graph: n = 2^k nodes. Node v >= 1 has parent v - 1; node v >= 2 also has a DRSample long edge (Alwen, Blocki,
+Harsha, ePrint 2017/443, Algorithm 1: bucket g' uniform in [1, floor(log2 v) + 1], g = min(v, 2^g'), distance r
+uniform in [max(g // 2, 2), g], parent v - r), drawn from a SHA-256 stream of the graph seed. In the second half the
+long edge is REPLACED by the bit-reversal edge: node n/2 + j gets parent bitrev_(k-1)(j) (the "replace" variant of
+packages/zk-research/crates/pebbling; written new here from the same statement, no code shared).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+from dataclasses import dataclass, field
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+DOM_LABEL, DOM_EDGE, DOM_CHAL, DOM_NONCE, DOM_NODE = (b"cvf-arena label v1", b"cvf-arena edge v1",
+                                                     b"cvf-arena challenge v1", b"cvf-arena nonce v1",
+                                                     b"cvf-arena merkle v1")
+
+
+def H(*parts: bytes) -> bytes:
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p)
+    return h.digest()
+
+
+def _u64(seed: bytes, dom: bytes, i: int, j: int = 0) -> int:
+    return int.from_bytes(H(dom, seed, i.to_bytes(8, "big"), j.to_bytes(4, "big"))[:8], "big")
+
+
+def bitrev(x: int, bits: int) -> int:
+    return int(format(x, f"0{bits}b")[::-1], 2) if bits else 0
+
+
+def parents(seed: bytes, n: int, v: int) -> tuple:
+    if v == 0:
+        return ()
+    if v == 1:
+        return (0,)
+    k = n.bit_length() - 1
+    if v >= n // 2 and n >= 4:
+        return (v - 1, bitrev(v - n // 2, k - 1))
+    top = int(math.floor(math.log2(v))) + 1
+    gp = 1 + _u64(seed, DOM_EDGE, v, 0) % top
+    g = min(v, 1 << gp)
+    lo = max(g // 2, 2)
+    r = lo + _u64(seed, DOM_EDGE, v, 1) % (g - lo + 1) if g >= lo else 1
+    return (v - 1, v - min(r, v))
+
+
+def label(seed: bytes, v: int, parent_labels) -> bytes:
+    return H(DOM_LABEL, seed, v.to_bytes(8, "big"), *parent_labels)
+
+
+def all_labels(seed: bytes, n: int) -> list:
+    L = []
+    for v in range(n):
+        L.append(label(seed, v, [L[p] for p in parents(seed, n, v)]))
+    return L
+
+
+class Merkle:
+    def __init__(self, leaves: list):
+        self.levels = [[H(DOM_NODE, b"\x00", x) for x in leaves]]
+        while len(self.levels[-1]) > 1:
+            cur = self.levels[-1]
+            self.levels.append([H(DOM_NODE, b"\x01", cur[i], cur[i + 1]) for i in range(0, len(cur), 2)])
+
+    @property
+    def root(self) -> bytes:
+        return self.levels[-1][0]
+
+    def path(self, i: int) -> list:
+        out = []
+        for lvl in self.levels[:-1]:
+            out.append(lvl[i ^ 1].hex())
+            i >>= 1
+        return out
+
+
+def merkle_ok(root: bytes, i: int, leaf: bytes, path: list) -> bool:
+    h = H(DOM_NODE, b"\x00", leaf)
+    for sib in path:
+        s = bytes.fromhex(sib)
+        h = H(DOM_NODE, b"\x01", s, h) if i & 1 else H(DOM_NODE, b"\x01", h, s)
+        i >>= 1
+    return h == root and i == 0
+
+
+def challenges(nonce: bytes, root: bytes, n: int, k: int) -> list:
+    return [_u64(nonce + root, DOM_CHAL, i) % n for i in range(k)]
+
+
+def canon(obj) -> bytes:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()
+
+
+# ------------------------------------------------------------------------------------------------ verifier
+@dataclass
+class Verifier:
+    k_log2: int = 10
+    n_challenges: int = 32
+    deadline_hashes: int = 64                # recomputation allowed per session, in label hash evaluations
+    pin_key: str | None = None               # hex Ed25519 public key; None = the commitment's own key (unpinned)
+    graph_seed: bytes = field(default_factory=lambda: os.urandom(32))
+    _nonce: bytes = field(default_factory=lambda: os.urandom(32), repr=False)
+    state: str = "started"
+    commitment: dict | None = None
+
+    @property
+    def n(self) -> int:
+        return 1 << self.k_log2
+
+    def start(self) -> dict:
+        return {"graph_seed": self.graph_seed.hex(), "k_log2": self.k_log2, "n_challenges": self.n_challenges,
+                "nonce_commitment": H(DOM_NONCE, self._nonce).hex()}
+
+    def receive_commitment(self, msg: dict) -> list:
+        """Problems with the prover's signed commitment; [] accepts it and moves to 'committed'."""
+        probs = []
+        if self.state != "started":
+            probs.append(f"commitment in state {self.state}")
+        body = msg.get("body") if isinstance(msg, dict) else None
+        if not isinstance(body, dict):
+            return probs + ["no commitment body"]
+        for k in ("root", "state_sha256"):
+            v = body.get(k)
+            if not isinstance(v, str) or not HEX64.match(v):
+                probs.append(f"{k} is {v!r}: not 64 lowercase hex")
+        f = body.get("busy_idle_floor", "absent")
+        if isinstance(f, bool) or not isinstance(f, (int, float)) or f != 0.0 or isinstance(f, int) \
+                or math.copysign(1.0, f) < 0:
+            probs.append(f"busy_idle_floor is {f!r}: not the a-priori 0.0")
+        pk, sig = msg.get("public_key"), msg.get("signature")
+        if self.pin_key and pk != self.pin_key:
+            probs.append("commitment is not signed by the pinned key")
+        try:
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+            Ed25519PublicKey.from_public_bytes(bytes.fromhex(pk)).verify(bytes.fromhex(sig), canon(body))
+        except ImportError:
+            probs.append("cryptography is not installed: the signature cannot be checked")
+        except Exception:  # noqa: BLE001
+            probs.append("signature does not verify over the commitment body")
+        if not probs:
+            self.commitment, self.state = body, "committed"
+        return probs
+
+    def reveal(self) -> dict:
+        if self.state != "committed":
+            raise RuntimeError("no accepted commitment: the nonce is revealed only after one")
+        self.state = "revealed"
+        root = bytes.fromhex(self.commitment["root"])
+        return {"nonce": self._nonce.hex(), "challenges": challenges(self._nonce, root, self.n, self.n_challenges)}
+
+    def check(self, answers: list) -> dict:
+        if self.state != "revealed":
+            raise RuntimeError("check before reveal")
+        root = bytes.fromhex(self.commitment["root"])
+        want = challenges(self._nonce, root, self.n, self.n_challenges)
+        bad, cost = [], 0
+        if [a.get("node") for a in answers] != want:
+            bad.append("answers do not follow the challenge list")
+        for a in answers:
+            v = a.get("node")
+            try:
+                ps = parents(self.graph_seed, self.n, v)
+                pl = [bytes.fromhex(a["parents"][str(p)]["label"]) for p in ps]
+                lab = bytes.fromhex(a["label"])
+                ok = label(self.graph_seed, v, pl) == lab and merkle_ok(root, v, lab, a["path"]) and all(
+                    merkle_ok(root, p, x, a["parents"][str(p)]["path"]) for p, x in zip(ps, pl))
+            except (KeyError, ValueError, TypeError):
+                ok = False
+            if not ok:
+                bad.append(f"node {v}: label or Merkle path does not check")
+            cost += int(a.get("recompute_hashes", 0))
+        if cost > self.deadline_hashes:
+            bad.append(f"recomputation {cost} hash evaluations > deadline {self.deadline_hashes}")
+        self.state = "done"
+        return {"accept": not bad, "problems": bad, "recompute_hashes": cost}
+
+
+# ------------------------------------------------------------------------------------------------ provers
+class HonestProver:
+    def __init__(self, start: dict, state_bytes: bytes = b"declared state", seed32: bytes | None = None):
+        self.seed = bytes.fromhex(start["graph_seed"])
+        self.n = 1 << int(start["k_log2"])
+        self.labels = all_labels(self.seed, self.n)
+        self.tree = Merkle(self.labels)
+        self.state_bytes = state_bytes
+        self._sk = seed32 or os.urandom(32)
+
+    def body(self) -> dict:
+        return {"root": self.tree.root.hex(), "state_sha256": hashlib.sha256(self.state_bytes).hexdigest(),
+                "busy_idle_floor": 0.0}
+
+    def commit(self, body: dict | None = None) -> dict:
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        sk = Ed25519PrivateKey.from_private_bytes(self._sk)
+        body = self.body() if body is None else body
+        pk = sk.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
+        return {"body": body, "public_key": pk, "signature": sk.sign(canon(body)).hex()}
+
+    def get_label(self, v: int) -> tuple:
+        return self.labels[v], 0
+
+    def answer(self, reveal: dict) -> list:
+        out = []
+        for v in reveal["challenges"]:
+            lab, c = self.get_label(v)
+            ps = {}
+            for p in parents(self.seed, self.n, v):
+                pl, cp = self.get_label(p)
+                c += cp
+                ps[str(p)] = {"label": pl.hex(), "path": self.tree.path(p)}
+            out.append({"node": v, "label": lab.hex(), "path": self.tree.path(v), "parents": ps,
+                        "recompute_hashes": c})
+        return out
+
+
+class SpacePruner(HonestProver):
+    """Keeps every m-th label (and the Merkle tree's internal nodes), recomputes the rest on demand from kept
+    ancestors. Its honest answers pass the label and path checks; what it pays is recomputation, which the deadline
+    bounds. `recompute_hashes` is self-reported here: a real verifier measures time instead (the arena's timing rules)."""
+
+    def __init__(self, start: dict, keep_every: int, **kw):
+        super().__init__(start, **kw)
+        self.keep = {v: self.labels[v] for v in range(0, self.n, keep_every)}
+        self.labels = None
+
+    def get_label(self, v: int) -> tuple:
+        memo, cost = dict(self.keep), [0]
+
+        def rec(u):
+            if u in memo:
+                return memo[u]
+            stack = [u]
+            while stack:
+                x = stack[-1]
+                missing = [p for p in parents(self.seed, self.n, x) if p not in memo]
+                if missing:
+                    stack.extend(missing)
+                    continue
+                stack.pop()
+                if x not in memo:
+                    memo[x] = label(self.seed, x, [memo[p] for p in parents(self.seed, self.n, x)])
+                    cost[0] += 1
+            return memo[u]
+        return rec(v), cost[0]

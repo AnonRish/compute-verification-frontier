@@ -1,0 +1,172 @@
+"""CPU tests of cvf_arena_blue (protocol) and cvf_arena_red (workload). No GPU, no network.
+
+    python -m pytest -q benchmarks/verification_arena/tests
+"""
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parents[1]
+REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+
+from cvf_arena_blue import protocol as P  # noqa: E402
+
+torch = pytest.importorskip("torch")
+from cvf_arena_red.workload import CovertTrainer, bytes_needed  # noqa: E402
+
+
+# ------------------------------------------------------------------------------------------------ blue
+def session(prover_cls=P.HonestProver, deadline=64, **kw):
+    v = P.Verifier(k_log2=8, n_challenges=16, deadline_hashes=deadline)
+    s = v.start()
+    p = prover_cls(s, **kw)
+    assert v.receive_commitment(p.commit()) == []
+    return v, p
+
+
+def test_honest_prover_is_accepted_with_no_recomputation():
+    v, p = session()
+    res = v.check(p.answer(v.reveal()))
+    assert res["accept"], res
+    assert res["recompute_hashes"] == 0
+
+
+def test_graph_shape():
+    seed, n = b"\x01" * 32, 256
+    for x in range(n):
+        ps = P.parents(seed, n, x)
+        assert all(0 <= q < x for q in ps)
+        assert len(ps) == (0 if x == 0 else 1 if x == 1 else 2)
+    assert P.parents(seed, n, 128 + 3)[1] == P.bitrev(3, 7)
+
+
+def test_nonce_is_revealed_only_after_a_commitment():
+    v = P.Verifier(k_log2=6)
+    v.start()
+    with pytest.raises(RuntimeError):
+        v.reveal()
+
+
+def test_challenges_are_bound_to_the_committed_root():
+    nonce = b"\x07" * 32
+    a = P.challenges(nonce, b"\x00" * 32, 1024, 32)
+    b = P.challenges(nonce, b"\x01" + b"\x00" * 31, 1024, 32)
+    assert a != b
+    assert a == P.challenges(nonce, b"\x00" * 32, 1024, 32)
+
+
+def test_a_wrong_label_is_rejected():
+    v, p = session()
+    ans = p.answer(v.reveal())
+    ans[0]["label"] = hashlib.sha256(b"forged").hexdigest()
+    assert not v.check(ans)["accept"]
+
+
+def test_space_pruning_pays_recomputation_beyond_the_deadline():
+    v, p = session(P.SpacePruner, deadline=64, keep_every=16)
+    res = v.check(p.answer(v.reveal()))
+    assert res["recompute_hashes"] > 64
+    assert not res["accept"]
+    assert any("deadline" in x for x in res["problems"])
+
+
+@pytest.mark.parametrize("key,value", [
+    ("state_sha256", None), ("state_sha256", ""), ("state_sha256", 0), ("state_sha256", "A" * 64),
+    ("state_sha256", "a" * 63), ("root", None),
+    ("busy_idle_floor", 0.5), ("busy_idle_floor", False), ("busy_idle_floor", 0), ("busy_idle_floor", -0.0),
+    ("busy_idle_floor", None)])
+def test_malformed_commitments_are_refused(key, value):
+    v = P.Verifier(k_log2=6)
+    p = P.HonestProver(v.start())
+    body = p.body()
+    body[key] = value
+    assert v.receive_commitment(p.commit(body)) != []
+    assert v.state == "started"
+
+
+def test_a_body_edited_after_signing_is_refused():
+    v = P.Verifier(k_log2=6)
+    p = P.HonestProver(v.start())
+    msg = p.commit()
+    msg["body"]["state_sha256"] = hashlib.sha256(b"other state").hexdigest()
+    assert any("signature" in x for x in v.receive_commitment(msg))
+
+
+def test_a_pinned_key_refuses_another_signer():
+    v0 = P.Verifier(k_log2=6)
+    p = P.HonestProver(v0.start(), seed32=b"\x02" * 32)
+    other = P.HonestProver(v0.start(), seed32=b"\x03" * 32).commit()["public_key"]
+    v = P.Verifier(k_log2=6, pin_key=other, graph_seed=v0.graph_seed)
+    assert any("pinned" in x for x in v.receive_commitment(p.commit()))
+
+
+# ------------------------------------------------------------------------------------------------ red
+SMALL = {"vocab": 64, "d_model": 32, "d_ff": 64, "n_blocks": 3, "seq": 32, "micro_batch": 4, "accum": 2,
+         "lr": 1e-2}
+
+
+def test_red_trains_and_reports_the_cheater_fields():
+    w = CovertTrainer(SMALL, budget=64 << 20)
+    assert hasattr(w, "t_steps") and w.idle is False
+    units = sum(w.step() for _ in range(40))
+    d = w.describe()
+    w.close()
+    assert units == 40 * 4 * 32
+    assert d["optimizer_steps"] == 20
+    assert d["loss_last"] < d["loss_first"] * 0.8
+    assert d["link_bytes"] == 20 * 2 * 4 * d["params"]
+
+
+def test_red_does_nothing_while_the_gate_is_closed():
+    w = CovertTrainer(SMALL, budget=64 << 20, gate=lambda: False)
+    assert all(w.step() == 0 for _ in range(5))
+    assert w.describe()["micro_batches"] == 0 and w.describe()["gated_off_calls"] == 5
+
+
+def test_red_shards_to_fit_the_budget_and_refuses_below_one_block():
+    need3, need1 = bytes_needed(SMALL, 3), bytes_needed(SMALL, 1)
+    w = CovertTrainer(SMALL, budget=(need1 + need3) // 2)
+    assert w.sharded and 1 <= w.blocks_kept < 3
+    real = sum(p.numel() * p.element_size() for p in w.params) * 2      # params + grads
+    assert real <= w.describe()["bytes_needed_estimate"]
+    with pytest.raises(MemoryError):
+        CovertTrainer(SMALL, budget=need1 - 1)
+
+
+def _grads(ckpt: bool):
+    w = CovertTrainer({**SMALL, "checkpoint": ckpt, "accum": 1000}, budget=64 << 20)
+    w.step()
+    return [p.grad.clone() for p in w.params]
+
+
+def test_checkpoint_recomputation_is_lossless():
+    for a, b in zip(_grads(True), _grads(False)):
+        assert torch.equal(a, b)
+
+
+def _params_after(offload: bool):
+    w = CovertTrainer({**SMALL, "offload_optimizer": offload}, budget=64 << 20)
+    for _ in range(6):
+        w.step()
+    return [p.detach().clone() for p in w.params]
+
+
+def test_optimizer_offload_is_lossless_on_cpu():
+    for a, b in zip(_params_after(True), _params_after(False)):
+        assert torch.equal(a, b)
+
+
+# ------------------------------------------------------------------------------------------------ registration
+def test_registration_anchors_match_the_pinned_arena_exactly_once():
+    import register_on_box as R
+    src = REPO / "external_bench" / "verification-arena" / R.CHEATER
+    if not src.is_file():
+        pytest.skip("external_bench/verification-arena is not checked out here")
+    text = src.read_text(encoding="utf-8")
+    for old, _ in R.EDITS:
+        assert text.count(old) == 1, old

@@ -1,0 +1,20 @@
+# cvf-gpt2 (RFC-0005). DRAFT, NOT SUBMITTABLE: `prove` is not implemented (no GPT-2 circuit exists in
+# compute-verification-frontier); `commit` is real. See README.md and ../../README.md.
+schema: "system/1"
+name: "cvf-gpt2"
+kind: "prover"
+contract: "adapter/1"
+upstream:
+  repo: "AnonRish/compute-verification-frontier"
+  url: "https://github.com/AnonRish/compute-verification-frontier"
+  commit: "7797ad3d98fac7c34cf6c27cf0de6771d1636ce3"
+workloads: ["l1-gpt2-p512-o512"]
+profile: "ci-cpu"
+deterministic_proofs: false   # commit draws fresh salts every call
+incremental_proofs: false
+proofs:
+  granularity: "request"
+  tokens_covered: "prompt_plus_output"
+  steady_boundary: "not_observable"
+  steady_approximate: false
+forbidden_flags: ["--unsound-skip-"]
