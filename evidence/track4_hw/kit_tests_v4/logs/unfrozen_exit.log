@@ -1,0 +1,12 @@
+# mode unfrozen_exit
+# utc_start 2026-12-10T21:38:37Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4
+# nvidia-smi absent; /dev/nvidia* 0
+# git bcbf8edce573b352daff5bc0e5ca620dcaf77fbc
+  freeze: [{'file': 'packages/pilot/src/closure/link.py', 'frozen': '66c54849a4a67c7960808081b7db8122ddb9d93ab9d2d8c757cdf420d94d9c4d', 'now': 'e39939bca245266e9d9d55ec6e34ba053633dc3b84c90ecad3eb5bc416954076'}]
+  REFUSE (exit 3): no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+  REFUSE (exit 7): python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+  REFUSE (exit 6): the files frozen in evidence/track4_hw/FREEZE_v4.json differ from this checkout: [{'file': 'packages/pilot/src/closure/link.py', 'frozen': '66c54849a4a67c7960808081b7db8122ddb9d93ab9d2d8c757cdf420d94d9c4d', 'now': 'e39939bca245266e9d9d55ec6e34ba053633dc3b84c90ecad3eb5bc416954076'}] (override: --allow-unfrozen, recorded)
+# preflight process exit 3
+# utc_end 2026-12-10T21:38:40Z exit 3

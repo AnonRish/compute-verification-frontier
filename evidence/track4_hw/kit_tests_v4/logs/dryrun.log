@@ -1,0 +1,47 @@
+# mode dryrun
+# utc_start 2026-12-10T21:37:24Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4
+# nvidia-smi absent; /dev/nvidia* 0
+# git bcbf8edce573b352daff5bc0e5ca620dcaf77fbc
+DRY RUN: nothing below runs on a GPU and nothing is written.
+Side Channel Cloud kit, run 20261210T213725Z-DESKTOP-7KRFGJH
+  repository   /mnt/c/Users/rishu/dev/compute-verification-frontier
+  python       /home/rishu/cvf-wsl-venv/bin/python
+  run folder   /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH
+  key folder   /home/rishu/.cvf-sidechannel-keys/20261210T213725Z-DESKTOP-7KRFGJH (private signing keys are moved here after the run)
+Plan (each step logged under /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/logs with a header; exit codes in steps.jsonl):
+  0 preflight    /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/kit.py preflight --root /mnt/c/Users/rishu/dev/compute-verification-frontier --gpu 0 --meter-device /dev/ttyACM0 --json-out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/00-preflight/preflight.json
+                 nvidia-smi -q > /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/00-preflight/nvidia-smi-q.txt
+
+  3 dcbus start  if the powersensor module and /dev/ttyACM0 exist: /home/rishu/cvf-wsl-venv/bin/python -m closure.cli meter-log --device /dev/ttyACM0 --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/03-dcbus/meter.dump (background); else NOT_RUN
+  1 tier0        /home/rishu/cvf-wsl-venv/bin/python -m closure.cli tier0 --confirm-hardware --gpu 0 --trial-profile medium --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0
+                 /home/rishu/cvf-wsl-venv/bin/python -m closure.cli criteria --run /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium --json
+  1b busy-idle   /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/kit.py busy-idle /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium --smi /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/00-preflight/nvidia-smi-q.txt --json-out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/06-ta-busy/busy_idle.json
+  2 hw-probe     /home/rishu/cvf-wsl-venv/bin/python -m closure.cli hw-probe --confirm-hardware --gpu 0 --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/02-hw-probe/probe.json [--dim D --mem-elems M from /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium/prereg.json]
+  4 determinism  /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/gemm_determinism.py --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/04-determinism --gpus all --runs 5 --tag proc1
+                 /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/gemm_determinism.py --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/04-determinism --gpus all --runs 5 --tag proc2
+                 /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/kit.py compare-determinism /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/04-determinism/compare-proc1-proc2.json ...proc1.json ...proc2.json
+                 /home/rishu/cvf-wsl-venv/bin/python -m closure.cli repro-check --device cuda:0
+  5 attacks      /home/rishu/cvf-wsl-venv/bin/python -m closure.hw.attackload --confirm-hardware --gpus 0 --public-run /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium --out /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/05-attacks/trial [--dim D --mem-elems M --lock-clock-mhz F from /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium/prereg.json]
+                 /home/rishu/cvf-wsl-venv/bin/python -m closure.cli criteria --run /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/05-attacks/trial --json
+                 /home/rishu/cvf-wsl-venv/bin/python -m closure.cli verify /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/05-attacks/trial
+  3 dcbus end    stop meter-log; /home/rishu/cvf-wsl-venv/bin/python -m closure.cli dcbus-analyze --run /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/01-tier0/T1-medium --csv /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/03-dcbus/meter.csv (and --run /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH/05-attacks/trial)
+  - keys         /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/kit.py keys /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH /home/rishu/.cvf-sidechannel-keys/20261210T213725Z-DESKTOP-7KRFGJH
+  - finish       /home/rishu/cvf-wsl-venv/bin/python scripts/sidechannel/kit.py finish /mnt/c/Users/rishu/dev/compute-verification-frontier/evidence/track4_hw/runs/20261210T213725Z-DESKTOP-7KRFGJH   (summary.json, MANIFEST.sha256, manifest.json)
+Not implemented in the repository, so not run: a deterministic training-step replay on GPU (no such command exists);
+calibration poisoning and slope poisoning as GPU loads (closure.hw.attackload has no reference-block attack mode).
+
+preflight (dry run: read-only, CUDA not initialised), 2026-12-10T21:37:26.098159+00:00
+  host DESKTOP-7KRFGJH; Ubuntu 26.04 LTS; kernel 6.18.33.2-microsoft-standard-WSL2; python 3.14.4
+  git: bcbf8edce573b352daff5bc0e5ca620dcaf77fbc; NOT clean
+  freeze: matches FREEZE_v4.json
+  GPUs: none (nvidia-smi not found on PATH (no NVIDIA driver))
+  python modules: numpy yes, cryptography yes, torch yes, pynvml no, pytest yes, powersensor no
+  DC-bus meter: device /dev/ttyACM0 absent; powersensor module absent
+  REFUSE (exit 3): no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+  REFUSE (exit 7): python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+  REFUSE (exit 5): the checkout differs from bcbf8edce573b352daff5bc0e5ca620dcaf77fbc: ['?? evidence/track4_hw/kit_tests_v4/'] (override: --allow-dirty, recorded)
+  dry run: a real run would refuse (first reason above)
+dry run finished (exit 0): no GPU work was done and no file was written
+# utc_end 2026-12-10T21:38:10Z exit 0

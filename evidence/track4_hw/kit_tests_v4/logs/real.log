@@ -1,0 +1,17 @@
+# mode real
+# utc_start 2026-12-10T21:38:10Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4
+# nvidia-smi absent; /dev/nvidia* 0
+# git bcbf8edce573b352daff5bc0e5ca620dcaf77fbc
+run 20261210T213811Z-DESKTOP-7KRFGJH -> /tmp/tmp.mVrNO04Yve/run
+  preflight: exit 3 (log logs/01-preflight.log)
+refusing: no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+refusing: python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+refusing: the checkout differs from bcbf8edce573b352daff5bc0e5ca620dcaf77fbc: ['?? evidence/track4_hw/kit_tests_v4/'] (override: --allow-dirty, recorded)
+step summary (exit codes; no step is a verdict):
+  preflight              RAN              exit 3
+manifest: 6 files, /tmp/tmp.mVrNO04Yve/run/MANIFEST.sha256
+--- preflight.json freeze section:
+{"present": true, "frozen_at_commit": "e14247c67f75153e3d10e8a17163064afc14dc70", "matches": true, "mismatches": []}
+# utc_end 2026-12-10T21:38:28Z exit 3
