@@ -1,0 +1,11 @@
+command: python .claude/hooks/verify_oracle.py  (stdin empty, cwd = repo root)
+git_head: 95565d1d790d1c5a98cbaeee73a4e94419b32522
+porcelain_status_before: ?? evidence/phase4/step4_4_main/
+start_utc: 2026-12-10T00:21:32.068502+00:00
+wall_s: 15.7
+exit_code: 0
+checks_in_oracle_source: forbidden-token scan (zk-research src/lean); contracts pytest; pilot pytest only if packages/pilot or packages/contracts dirty; lake build (packages/zk-research); cargo test (packages/zk-research, if Cargo.toml); evidence tag lint
+--- stdout ---
+
+--- stderr ---
+
