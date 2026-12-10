@@ -132,7 +132,8 @@ def verify_checks(out: Path) -> dict:
               **({"order_commitment_ok": bool("order" in rev and "order_nonce" in rev and verify_commit(
                   rev["order"], pre["order_commitment"], rev["order_nonce"]))} if "order_commitment" in pre else {}),
               "prereg_hash_ok": sha256_hex(canonical(pre)) == by.get("prereg", {}).get("prereg_sha256"),
-              "results_hash_ok": sha256_hex(canonical(res)) == by.get("results", {}).get("results_sha256")}
+              "results_hash_ok": sha256_hex(canonical(res)) == by.get("results", {}).get("results_sha256"),
+              "busy_idle_floor_ok": busy_floor_problem(pre) is None}
     if pre["cfg"].get("probe_sha256"):
         from .hw.probe import verify_seal
         pf = out / "probe.json"
@@ -705,11 +706,11 @@ def cmd_pool(a) -> int:
         loaded.append((r, _load_cfg(r), res))
     cfgs = [c for _, c, _ in loaded]
     design = {(c.L, c.dt, c.n_ref_blocks, c.n_audit_blocks, c.alpha, tuple(c.classes), tuple(c.intensities),
-               c.schedule, c.n_per_cell, c.calibration, c.n_gpu, r.get("analysis", "linear"))
+               c.schedule, c.n_per_cell, c.calibration, c.n_gpu, r.get("analysis", "linear"), c.busy_idle_floor)
               for (_, c, r) in loaded}
     if len(design) != 1:
         print("refusing: these trials do not share one design (block length, block counts, alpha, classes, intensities, "
-              "schedule, calibration, analysis)")
+              "schedule, calibration, analysis, busy floor)")
         return 2
     camp = [c.campaign for c in cfgs]
     declared = (all(camp) and len({(x["id"], x["size"]) for x in camp}) == 1
@@ -1172,11 +1173,43 @@ def cmd_meter_log(a) -> int:
     return 0
 
 
+# Pre-registrations (sha256 of canonical prereg.json) of the signed T4 runs 3-8 (evidence/runs_t4), registered before
+# Step 4.4: they have no busy_idle_floor and the floor they signed used the fitted zero-work level. Only these may be
+# read that way. Any other trial must carry the a-priori level (link.IDLE_FLOOR): otherwise the operator, who writes and
+# signs prereg.json, could drop the R03 fix by leaving the field out, setting it to null or raising it (AUDIT_REPORT F70).
+LEGACY_FITTED_FLOOR = frozenset({
+    "f133a5de282fb059e5433376031d2475bf00ba0b924b3a6cc111c53e01570ea4",   # run 3
+    "29c02c34484d7cac5adb7cfc5e19da4f760b741f47ec53074452c52d5353b713",   # run 4
+    "92c97cd36d546db29f98458f5486715da073c95b66b77193396deb865ab541d1",   # run 5
+    "7772909d5e4afd7dcb4674bd894e2c1700c783ad0dc9fe5775cbae565e610752",   # run 6
+    "d1530857559cf7a7ea2e1b34c9d4a73afaa0031646d10029d84369de3ad42a2b",   # run 7
+    "2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd",   # run 8
+})
+
+
+def busy_floor_problem(pre: dict) -> str | None:
+    """Why a pre-registration's busy-floor anchor cannot be accepted, or None if it can."""
+    from . import link
+    from .evidence import sha256_hex
+    cfg = pre["cfg"]
+    if "busy_idle_floor" not in cfg:
+        if sha256_hex(canonical(pre)) in LEGACY_FITTED_FLOOR:
+            return None
+        return "the pre-registration has no busy_idle_floor (only the signed runs registered before Step 4.4 may omit it)"
+    if cfg["busy_idle_floor"] != link.IDLE_FLOOR["busy"]:
+        return f"busy_idle_floor is {cfg['busy_idle_floor']!r}, not the a-priori {link.IDLE_FLOOR['busy']!r}"
+    return None
+
+
 def _load_cfg(run: Path) -> TrialConfig:
-    cfgd = json.loads((run / "prereg.json").read_text())["cfg"]
+    pre = json.loads((run / "prereg.json").read_text())
+    why = busy_floor_problem(pre)
+    if why:
+        raise SystemExit(f"refusing {run}: {why}")
+    cfgd = pre["cfg"]
     for k in ("intensities", "classes"):
         cfgd[k] = tuple(cfgd[k])
-    cfgd.setdefault("busy_idle_floor", None)     # registered before Step 4.4: the floor it signed used the fitted level
+    cfgd.setdefault("busy_idle_floor", None)     # an allow-listed run registered before Step 4.4: the fitted level
     return TrialConfig(**{f.name: cfgd[f.name] for f in fields(TrialConfig) if f.name in cfgd})
 
 
