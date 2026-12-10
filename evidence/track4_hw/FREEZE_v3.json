@@ -1,0 +1,23 @@
+{
+ "status": "OPEN_UNTESTED_ON_GPU",
+ "version": 3,
+ "what": "PREREGISTRATION_v3.md, the Side Channel Cloud kit, and the scoring code it runs, including the bundle-integrity check, frozen before any GPU data exist (AUDIT_REPORT A7 follow-up after the F70/F76 fix)",
+ "supersedes": "evidence/track4_hw/FREEZE_v2.json (v2) and FREEZE.json (v1), both kept unchanged",
+ "frozen_at_commit": "0d610fee4af5e4f815494840cb11a3ec4cb0c273",
+ "frozen_utc": "2026-12-10T19:00:43.120772+00:00",
+ "freeze_basis": "frozen after the isolated red-team check of the fix (evidence/redteam/phase4/f76_check/), its finding B1 fixed at 092398d, pilot pytest Windows 503+24s and WSL 527 at 092398d, run_all R01-R05 5/5 PASS at f1b3101",
+ "note": "each file's SHA-256 is of its git blob at frozen_at_commit (core.autocrlf=false; checked equal to the checkout bytes). scripts/sidechannel/kit.py (FREEZE_FILE) checks this file; a real run refuses (exit 6) when any differs (override --allow-unfrozen, recorded: exploratory). Changing any of them needs a new pre-registration version and a new FREEZE file.",
+ "files": {
+  "evidence/track4_hw/PREREGISTRATION_v3.md": "964f46ce54a7a4ef514e2b530e4ba04c10ce141358f81987438c688c686d13ff",
+  "scripts/run_sidechannel_cloud.sh": "4187dd123f8aee65298ac62fef2bf3e8ff216c3d97beec433600e1bdd3baa2ec",
+  "scripts/sidechannel/kit.py": "e83debdb36a4ccb91477aab8e12ae12b0bf8c3b8bcbdcfdb067126e18b654853",
+  "scripts/sidechannel/gemm_determinism.py": "e2abc8116da8d772768851eed4f01d5020d38339d20e03f211e51d88c28f1140",
+  "packages/pilot/src/closure/hw/attackload.py": "cb99f9584807191cd69ff933b574df9e3386e87630e5f8a333032b769ebce26e",
+  "packages/pilot/src/closure/timechannel.py": "c52704446f2e95f51757aded32deda42cf848516ae950c727bb1646a06a61230",
+  "packages/pilot/src/closure/link.py": "66c54849a4a67c7960808081b7db8122ddb9d93ab9d2d8c757cdf420d94d9c4d",
+  "packages/pilot/src/closure/trial.py": "f6e445bc417cae3d833919b203bb4aee10979d3fc2a186e158e7b3cf37b73b36",
+  "packages/pilot/src/closure/cli.py": "6b0a91b2dfd621883ea8909ef6381d303f71526203455d13a3781e40e295745b",
+  "packages/pilot/src/closure/criteria.py": "d2755a137865c250c3efeea7f76807362b635b768c5b14002859534d3ed0bb21",
+  "packages/pilot/src/closure/evidence.py": "bf540f0aee1e1565523dfc01713f14cb58594ce4b38c67fe03d31877e62407b3"
+ }
+}
