@@ -16,6 +16,7 @@ Every run is kept. Native Windows, Python 3.12.10, no GPU.
 | 1 | `8238cc1` | `eval_results.run1_8238cc1.json`, `eval_run.run1_8238cc1.log`, `logs/pytest.run1_8238cc1.log` (22 passed) | Part A: FP 0/16, TP 15/15. Part C: 8/8. **Part B: I6 miscalibrated** (below) |
 | 2 | `55b6f95` (code = `c813c7c`: envelope hash-on-read, duplicate-job checks) | `eval_results.run2_55b6f95.json`, `eval_run.run2_55b6f95.log` | Part A unchanged. Part C 10/10, with 2 new cases. Part B miscalibration reproduced |
 | 3 | `2a5f8c6` (I6 threshold as a Student-t prediction interval) | `eval_results.json`, `eval_run.log`, `logs/pytest.run3_2a5f8c6.log` (33 passed) | **current**: the numbers below |
+| — | `49d3f93` (Phase 6: every 64-hex check uses `fullmatch`, so a trailing newline no longer passes) | `logs/pytest.run4_49d3f93.log` (34 passed) | eval **not re-run**: no value in its corpus has a trailing newline, so this change cannot move a number below |
 
 **The defect found in runs 1 and 2.** With device spread (sd 0.02 and 0.05), the rate check (I6) flagged 9/200 and
 6/200 honest devices at a nominal alpha of 0.01. It used three things it should not have:
