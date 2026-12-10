@@ -286,3 +286,49 @@ We claim no policy impact, and this is not an analysis of the bill. Use the para
 | SASH | Section 4 + Phase 4 update | not sent | | | | Placeholders; ask first which graph the Arena uses |
 | AISTOF | Section 5 + Phase 4 update | not sent | | | | Check the current application route |
 | Coefficient Giving / Tailwind | Section 5 | not sent | | | | Only if founding an organisation |
+
+---
+
+## Step 5 re-audit sign-off (2026-12-10)
+
+**None of these drafts has been sent.** This addendum updates the Phase 4 update above with the re-audit of `main` at `02b9a8f997414a159364f416ae7fa07ff8e1f0b7` (`AUDIT_REPORT.md`, "Step 5 re-audit (2026-12-10)"). It signs off what the evidence shows. It does not say that everything passes. **No GPU figure exists.**
+
+**Status of the blocking items:**
+1. **A6 / F70 is not closed.**
+   - The pre-registration downgrade is now refused for every trial outside a legacy allow-list `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]`.
+   - But the regression R04 FAILs. One of the six allow-listed legacy T4 runs, with poisoned reference data in `raw.npz`, still passes `closure verify`, and its busy-floor bound drops from 980.2 s to 0.0 s `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]`. The poison is synthetic.
+   - A request that offers the time-channel work must disclose this, or wait for the fix.
+2. **F76 (new) must be disclosed too.** No command checks `raw.npz` against the digests in the signed chain, so a trial folder edited after signing still passes `closure verify`.
+3. **A7 is done as specified.**
+   - Pre-registration v2 and `FREEZE_v2.json` (frozen at `82ce559c63ab1a420bb138c6039646ec4cf4f5b6`) pin the kit and the scoring code. All 10 hashes match at `02b9a8f`.
+   - Fixing F70 or F76 changes the frozen `cli.py`, so a v3 pre-registration must be appended and frozen before any GPU access.
+   - In the Side Channel Cloud update, read "frozen by SHA-256 in `evidence/track4_hw/FREEZE.json` (at `89c19a6`)" as `FREEZE_v2.json` at `82ce559`. v1 is superseded.
+4. **A9 is done.** The R01 regression now logs the binary it tests.
+5. **Unchanged:** fill every placeholder, and link a public repository at a pinned commit.
+
+**Correction to the kit-step table in the Side Channel Cloud update.** Its row "v2, to be registered before access (A7)" lists calibration poisoning, slope poisoning and a TA-BUSY measurement. v2 registered only the TA-BUSY readings: step 1b, H5.1 and H5.2. Both readings are descriptive and decide nothing, and the kit fetches no attestation report (NOT_IMPLEMENTED). Calibration and slope poisoning as GPU loads are NOT_IMPLEMENTED (`track4_hw/PREREGISTRATION_v2.md` V2.3-V2.4). They would need a v3.
+
+**Correction to the draft message (question 2).** Replace "We fixed the floor in simulation" with: "We fixed the floor in simulation for newly registered trials. A bypass through six legacy runs and a raw-data check missing from our verifier are still open; our audit lists both."
+
+**Policy relevance (California SB 27).** The paragraph above is unchanged. It still rests on the same two secondary sources: the official text was not retrieved (HTTP 403), and the bill is not enacted. Its dates stay as stated there:
+- April 1, 2027: the cap on covered R&D compute, plus a deployment lag;
+- May 5, 2027: the monthly "frontier visibility reports";
+- October 1, 2028: independent verification.
+
+Only the status of this repository's work changes. Read the calibration-poisoning bullet as "fixed in simulation for newly registered trials; a bypass through the six legacy runs (R04) and a raw-data binding gap in the verifier (F76) are open".
+
+**Pinned SHAs for any request:**
+- audited tree `02b9a8f997414a159364f416ae7fa07ff8e1f0b7`;
+- F70 fix `3cae191d7c708d3ab7893a3594096c86b36af18d` (merge `6db93f9ba1b060d8395f838e5d54a560b2838df8`);
+- FREEZE_v2 at `82ce559c63ab1a420bb138c6039646ec4cf4f5b6` (file committed in `aa20e5b46f4829dc5dc5b5c8df3a9257e1ae350d`);
+- red-team check `6055d7c2f75954ae7e9bbc5fee825e4e40bcd5c8`.
+
+### Send log (re-audit; the tables above are kept as the records at Phase 3 and Phase 4)
+
+| Target | Sent | Blocking before sending (re-audit) |
+|---|---|---|
+| Side Channel Cloud | not sent | Disclose or fix F70 (R04 FAIL) and F76. If they are fixed, append pre-registration v3 and `FREEZE_v3.json` first. Fill the placeholders, and link a public repo at a pinned commit |
+| Modal (academics) | not sent | As in the Phase 4 send log (excluded by the user) |
+| AVO, SASH | not sent | As in the Phase 4 send log |
+| AISTOF | not sent | As in the Phase 4 send log. The F70/F76 fix and an OS-isolated red team (A8) are work items it could fund |
+| Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |

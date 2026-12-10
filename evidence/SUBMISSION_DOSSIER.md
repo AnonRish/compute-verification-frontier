@@ -280,3 +280,58 @@ No petal is Met. Cards (d)-(f) are capped by C-RT2 (red-team isolation by instru
 - **The eBPF program is not claimed to** load or pass the kernel verifier, and **the CAD drafts are not claimed to** render or pass ERC.
 - **The Phase 4 red team is not claimed to have been** isolated at OS level.
 - **No Canary status changed.** None is Done; P018, P019 and P022 are still Blocked (`CANARY_MATRIX.md` section 5).
+
+---
+
+## Step 5 re-audit sign-off (2026-12-10)
+
+| Field | Value |
+|---|---|
+| Audited tree | `main` at `02b9a8f997414a159364f416ae7fa07ff8e1f0b7`, working tree clean |
+| Read together with | `AUDIT_REPORT.md`, "Step 5 re-audit (2026-12-10)": the F70 re-verdict, F76-F82, K34-K39 and A6-A10 |
+| Hardware used | The same CPU, and no GPU. Nothing in this sign-off is `[MEASURED_HW]` |
+
+This signs off what the evidence shows at `02b9a8f`. It does not say that everything passes: one regression FAILs, and two findings are FAIL. Sections 1-7 stay as written. Where they conflict with this sign-off, read the sign-off.
+
+### 8.1 Status by item
+
+| Item | Status at `02b9a8f` | Where |
+|---|---|---|
+| F70 / A6: the R03 anchor dropped through the pre-registration | **FAIL (narrowed); not closed.**<br>- Refused for every trial outside the legacy allow-list `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]`.<br>- Open through the allow-list: R04 FAILs (exit 1). Run 8, with poisoned reference data in `raw.npz`, passes `closure verify`, and its floor bound drops from 980.2 s to 0.0 s `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]`. The poison is synthetic | AUDIT_REPORT F70 (re-audit), F77 |
+| F76 (new): raw data not checked on re-read | **FAIL.** The signed chain holds digests of the raw arrays, but no command recomputes them. On a new simulated trial, an edit made after signing passes `verify` and lowers the floor bound from 178.5 s to 100.5 s `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]` (`[SIMULATED_ONLY]` data) | F76 |
+| Black-box F70 red-team check (`6055d7c`) | Findings confirmed where re-run. Isolation was by instruction only (A8 OPEN) | F82 |
+| A7: the kit's freeze omitted the scoring code | **CLOSED as specified.**<br>- `PREREGISTRATION_v2.md` and `FREEZE_v2.json` pin 10 files, including `link.py`, `trial.py`, `cli.py` and `criteria.py`. All 10 match at `82ce559`, at `02b9a8f` and in the working tree.<br>- Fixing F70 or F76 changes the frozen `cli.py`, so a v3 is needed before any GPU data | F78-F80; K36, K38 |
+| A9: regression binary provenance | **CLOSED.** R01 builds from the checkout or takes an explicit binary, and it logs the path, the SHA-256 and HEAD. "Fresh build" means "current according to lake" (K37) | F81 |
+| A10 (new): no regression for F76 outside the allow-list | OPEN | AUDIT_REPORT P5.14 |
+| Regressions | - R03: PASS at `02b9a8f` `[SIMULATED_ONLY]`.<br>- R04: **FAIL** at `02b9a8f` `[MEASURED_CPU:Intel64 Family 6 Model 186:02b9a8f]`.<br>- R01 and R02: PASS at `2376ea3` `[MEASURED_CPU:Intel64 Family 6 Model 186:2376ea3]`, not re-run | `phase4/step5_closure/run_all.log`; this audit's runs |
+| R03 / TC-POISON-C0 | CLOSED in simulation, under TA-BUSY, for trials outside the legacy allow-list only | F72; AUDIT_REPORT P5.15 |
+| A2, A3, A8 | OPEN | Unchanged |
+
+How to read sections 7.3-7.6 now:
+- **7.3, rows A6, A7 and A9:** read them as in the table above.
+- **7.4, Claim Cards:** no petal changed. Card (g)'s caps are now C-FAIL (F70, F76) and C-RT2 (AUDIT_REPORT P5.16).
+- **7.5, row `track4_hw/FREEZE.json`:** "all 6 match" was true at `3ab2ea5`. At `02b9a8f`, 4 of the 6 match, because `run_sidechannel_cloud.sh` and `kit.py` changed for v2 in `82ce559`. v1 is superseded by `FREEZE_v2.json`, which the kit now checks.
+- **7.6, "The R03 fix has limits":** an operator can no longer drop the anchor through the pre-registration of a trial outside the legacy allow-list. Two things are still not claimed: that the legacy allow-list is safe (R04), and that `raw.npz` is checked on re-read (F76).
+
+### 8.2 Pinned SHAs verified by the re-audit
+
+| What | Value | How verified |
+|---|---|---|
+| Audited tree | `02b9a8f997414a159364f416ae7fa07ff8e1f0b7` | resolved; clean at start and at end |
+| F70 fix: code / evidence / merge / builder note | `3cae191d7c708d3ab7893a3594096c86b36af18d` / `743840f9526c068acd164f091213b3c70de96672` / `6db93f9ba1b060d8395f838e5d54a560b2838df8` / `7392c56ab8a9030f6340ba756f11daffa939d36a` | resolved |
+| A9: R01 change / closure run | `f38b6e193b42afae760d049f559536c5fe3f9406` / `f776ffc68896271d84a0a010a7442df46b8745dd` (the log's git_head is `2376ea3496a7e28d77bcff5d489614e762d595cd`) | resolved |
+| A7: v2 and kit / FREEZE_v2 / kit tests | `82ce559c63ab1a420bb138c6039646ec4cf4f5b6` / `aa20e5b46f4829dc5dc5b5c8df3a9257e1ae350d` / `2376ea3496a7e28d77bcff5d489614e762d595cd` | resolved |
+| Red-team check / aborted attempt / merge | `6055d7c2f75954ae7e9bbc5fee825e4e40bcd5c8` / `54262b3624618c2c1efd5766f22668c3bbb6ef2d` / `02b9a8f997414a159364f416ae7fa07ff8e1f0b7` | resolved |
+| `packages/pilot` tree | `ea7dc4ab3baed2e57641ecb13e205336d909831f` | identical from `3cae191` to `02b9a8f` |
+| `git archive` of `3cae191` (WSL pytest) | `bd8308eaba63fc7a20f3a2f9564a3d284ce46187c28e6d45e6318126bcb1e499` | re-derived; equals `redteam/phase4/f70_fix/pytest_pilot_wsl.log` |
+| `track4_hw/FREEZE_v2.json` | the file: `3441a3c27616d6b8b79cbd68f5b17a50cdc360b5d4b44ccf2b93e24f5158814d`; 10 pinned hashes, among them `cli.py` `951412352f7a6a802f00f8b5c0813f96d078780fa9120273b5f7d689bc5964fb` | all 10 re-hashed at `82ce559`, at `02b9a8f` and in the working tree |
+| `cvf-lookup.exe` used by R01 at `2376ea3` | `18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c` | re-hashed on disk; last written 2026-12-05T08:11:23Z (UTC) |
+| Run 8 bundle / its allow-listed pre-registration | `3efade48adb610882a635fc18f7644b4fbba4b4a09800e43510d5d445911f569` / canonical `2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd` | re-hashed / recomputed |
+| `redteam/regressions/R04_f70_busy_floor_allowlist_omit.py` | `e1195d057dc6c89ce67269c1fdce2af890bbe5335b98b94a149e2f59aa9bee03` | re-hashed; run here, exit 1 |
+
+### 8.3 What this sign-off does not claim
+
+- That F70 is closed, or that `closure verify` checks raw data.
+- Any GPU result. Nothing here ran on an H100, an H200 or any other GPU.
+- That the red team was isolated at OS level.
+- Any Canary status change. P018, P019 and P022 stay Blocked, and none is Done.
