@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:50:15.413Z wall_ms=730.3 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_raise_1em12 --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_raise_1em12_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+
+# ---- stderr ----
+refusing C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_raise_1em12: busy_idle_floor is 1e-12, not the a-priori 0.0
+

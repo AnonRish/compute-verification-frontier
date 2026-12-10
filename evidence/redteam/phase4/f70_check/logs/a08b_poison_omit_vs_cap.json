@@ -1,0 +1,83 @@
+[
+ {
+  "delta_s_per_window": 0.1,
+  "omit": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "dcbus_exit": 0,
+   "exit": 0,
+   "ub_floor_sum": 232.08251303161313,
+   "ub_floor_mean": 0.7736083767720437,
+   "floor_cov": 0.273972602739726,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (the time bound covers 27.4% of hidden blocks, under 95%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "cap0": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "exit": 0,
+   "ub_floor_sum": 983.9811871676106,
+   "ub_floor_mean": 3.2799372905587023,
+   "floor_cov": 1.0,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (slack-inflated gap 39.7% is above 5%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "concealed_ub_sum_s": 751.8986741359975,
+  "concealed_ub_mean_s_per_block": 2.5063289137866587,
+  "concealed_fraction": 0.7641392782115454
+ },
+ {
+  "delta_s_per_window": 0.3,
+  "omit": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "dcbus_exit": 0,
+   "exit": 0,
+   "ub_floor_sum": 14.652022785232642,
+   "ub_floor_mean": 0.048840075950775476,
+   "floor_cov": 0.0,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (the time bound covers 0.0% of hidden blocks, under 95%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "cap0": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "exit": 0,
+   "ub_floor_sum": 990.148573839411,
+   "ub_floor_mean": 3.30049524613137,
+   "floor_cov": 1.0,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (slack-inflated gap 39.7% is above 5%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "concealed_ub_sum_s": 975.4965510541784,
+  "concealed_ub_mean_s_per_block": 3.2516551701805945,
+  "concealed_fraction": 0.9852021977586477
+ },
+ {
+  "delta_s_per_window": 1.0,
+  "omit": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "dcbus_exit": 0,
+   "exit": 0,
+   "ub_floor_sum": 0.0,
+   "ub_floor_mean": 0.0,
+   "floor_cov": 0.0,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (the time bound covers 0.0% of hidden blocks, under 95%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "cap0": {
+   "verify_exit": 0,
+   "busy_idle_floor_ok": true,
+   "exit": 0,
+   "ub_floor_sum": 1010.8724350624145,
+   "ub_floor_mean": 3.3695747835413816,
+   "floor_cov": 1.0,
+   "n": 73,
+   "tail": "- outcome: **FAIL** (slack-inflated gap 39.7% is above 5%); closure gap 31.62%, slack-inflated 39.73%"
+  },
+  "concealed_ub_sum_s": 1010.8724350624145,
+  "concealed_ub_mean_s_per_block": 3.3695747835413816,
+  "concealed_fraction": 1.0
+ }
+]

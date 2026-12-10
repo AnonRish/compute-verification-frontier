@@ -1,0 +1,16 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:41:08.376Z wall_ms=1302.7 exit=0
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\legacy\run7\tier0-20261111-195848-gpu1\T1-long --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\baseline_reanalyze_run7.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+reanalysis (link) written to C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\baseline_reanalyze_run7.json
+- scope: shakedown reading: NVML only, so assumption A6 does not hold; what these data would decide, not a Plan A claim
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 8.1e-10, n_eff 144.0; busy: Jarque-Bera p 8.5e-05, n_eff 144.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): holds: 0/204 (95% upper bound 1.5%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 36/36 holds; idle_gap 9/9 holds; duty 24/24 holds; dilute 36/36 holds. Pooled over classes: 105/105, 95% lower bound 97.2% (certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 46/48 holds; idle_gap 13/13 holds; duty 36/36 holds; dilute 47/48 holds. Pooled over classes: 142/145, 95% lower bound 94.7% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 161, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 98.1%; the energy bound covers the hidden load's solo energy in 98.1% (calibrated) and 100.0% (floor)
+- outcome: **FAIL** (slack-inflated gap 11.7% is above 5%); closure gap 5.62%, slack-inflated 11.73%
+
+# ---- stderr ----
+

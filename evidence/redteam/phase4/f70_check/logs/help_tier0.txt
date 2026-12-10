@@ -1,0 +1,23 @@
+usage: closure tier0 [-h] [--out OUT] [--gpu GPU] [--mock]
+                     [--confirm-hardware] [--skip-tests]
+                     [--trial-profile {smoke,medium,long}]
+                     [--campaign NAME:i/N] [--seed SEED]
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT
+  --gpu GPU
+  --mock
+  --confirm-hardware
+  --skip-tests          skip the unit tests at the start
+  --trial-profile {smoke,medium,long}
+                        smoke: a 1 h trial that checks the pipeline (the
+                        default); medium: under 4 h, the smallest that can
+                        decide the registered rules H1.1 to H1.4 (a free Colab
+                        session); long: about 9 h, the same rules with blocks
+                        twice as long (a 12-hour Kaggle session)
+  --campaign NAME:i/N   this run's trial is number i of N declared together
+                        (two GPUs of one session, say); `closure pool` then
+                        reads them as one
+  --seed SEED           trial seed (load sequence and schedule); default:
+                        drawn fresh on hardware, 1 with --mock

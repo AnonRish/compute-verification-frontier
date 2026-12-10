@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:50:59.561Z wall_ms=836.2 exit=2
+# cmd: closure pool --runs C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_unicode_key C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_unicode_key --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_unicode_key_pool.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+refusing: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_unicode_key and C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\fb_unicode_key are the same trial (one schedule commitment)
+
+# ---- stderr ----
+

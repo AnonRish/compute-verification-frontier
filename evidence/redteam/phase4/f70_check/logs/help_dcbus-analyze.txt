@@ -1,0 +1,12 @@
+usage: closure dcbus-analyze [-h] --run RUN --csv CSV [--offset OFFSET]
+                             [--scale SCALE] [--ts-unit {s,ms,us,ns}]
+                             [--force-meter]
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN
+  --csv CSV
+  --offset OFFSET
+  --scale SCALE
+  --ts-unit {s,ms,us,ns}
+  --force-meter

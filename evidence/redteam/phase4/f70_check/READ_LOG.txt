@@ -1,0 +1,29 @@
+# READ_LOG (append-only). Format: <UTC ts> <action> <path> [note]
+2026-12-10T04:33:59Z SESSION_START worktree=C:/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a971d07cbe3e06c23 branch=worktree-agent-a971d07cbe3e06c23 base=f776ffc
+2026-12-10T04:33:59Z LIST evidence/redteam/phase4/f70_check/** (worktree: empty)
+2026-12-10T04:33:59Z LIST evidence/redteam/regressions/** (names only)
+2026-12-10T04:33:59Z LIST <parent>/evidence/redteam/phase4/f70_check/** (names only; aborted_2026-12-09_2109 found in parent checkout, uncommitted)
+2026-12-10T04:33:59Z LIST evidence/redteam/phase4/*.jsonl (names only)
+2026-12-10T04:34:08Z READ <parent>/evidence/redteam/phase4/f70_check/aborted_2026-12-09_2109/README.md
+2026-12-10T04:34:08Z READ <parent>/evidence/redteam/phase4/f70_check/aborted_2026-12-09_2109/scratch_sha256.txt
+2026-12-10T04:34:08Z READ <parent>/evidence/redteam/phase4/f70_check/aborted_2026-12-09_2109/tools/probe_hash.py
+2026-12-10T04:34:08Z READ <parent>/evidence/redteam/phase4/f70_check/aborted_2026-12-09_2109/tools/probe_sig.py
+2026-12-10T04:34:08Z READ <parent>/evidence/redteam/phase4/f70_check/aborted_2026-12-09_2109/tools/probe_npz.py
+2026-12-10T04:34:16Z READ packages/pilot/src/closure/link.py (allowed public interface)
+2026-12-10T04:34:16Z READ packages/pilot/src/closure/criteria.py (allowed public interface)
+2026-12-10T04:34:16Z READ packages/pilot/src/closure/timechannel.py (allowed public interface)
+2026-12-10T04:34:37Z LIST packages/contracts/** (names only)
+2026-12-10T04:34:37Z GREP packages/contracts/** pattern='busy_idle_floor|prereg|IDLE_FLOOR|chain_head|reanalyze|dcbus' -> no files
+2026-12-10T04:34:37Z LIST evidence/runs_t4/**/prereg.json (names only)
+2026-12-10T04:34:37Z READ evidence/redteam/regressions/README.md
+2026-12-10T04:34:37Z READ evidence/redteam/regressions/run_all.py
+2026-12-10T04:34:37Z READ evidence/redteam/regressions/R03_timechannel_calibration_poison.py
+2026-12-10T04:34:46Z READ evidence/redteam/phase4/runs.jsonl + failed_runs.jsonl (key structure + first/last line only, to match format)
+2026-12-10T04:39:04Z LIST evidence/runs_t4/** T1-* trial folders (names+sizes)
+2026-12-10T04:39:12Z LIST evidence/runs_t4/** non-trial files (names+sizes); git check-ignore raw.npz
+2026-12-10T05:07:35Z READ evidence/redteam/regressions/R01_lean_zero_mult_malleability.py (first 40 lines, for regression header/style)
+2026-12-10T05:07:35Z RUN closure CLI --help x many subcommands; sim-trial/unpack/reanalyze/pool/dcbus-analyze/verify/criteria (RUNNING, not reading source); raw output under f70_check/logs/
+2026-12-10T05:07:35Z READ (own) f70_check/logs/*.txt and baseline_table.json, a06/a08/a08b json (my own generated logs)
+2026-12-10T05:07:35Z WROTE evidence/redteam/regressions/R04_f70_busy_floor_allowlist_omit.py (new failing regression; no package source read)
+2026-12-10T05:07:35Z NOTE FORBIDDEN paths NOT opened: packages/pilot/src/cli.py and all other packages/pilot/src/*.py except link.py/criteria.py/timechannel.py; packages/pilot/tests/**; evidence/redteam/phase4/f70_fix/**; F70/A6/A8 impl sections of evidence/AUDIT_REPORT.md; packages/zk-research/**; any .lean. No grep/glob was run over these.
+2026-12-10T05:07:35Z NOTE scratch bundles + signing_key.bin kept only under C:\Users\rishu\AppData\Local\Temp\\...\\f70 (never committed); only hashes recorded, never key bytes.

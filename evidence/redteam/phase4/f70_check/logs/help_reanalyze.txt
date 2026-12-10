@@ -1,0 +1,8 @@
+usage: closure reanalyze [-h] --run RUN [--analysis {linear,link,link-full}]
+                         [--out OUT]
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN
+  --analysis {linear,link,link-full}
+  --out OUT

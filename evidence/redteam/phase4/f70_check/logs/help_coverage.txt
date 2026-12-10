@@ -1,0 +1,5 @@
+usage: closure coverage [-h] [--write WRITE]
+
+options:
+  -h, --help     show this help message and exit
+  --write WRITE

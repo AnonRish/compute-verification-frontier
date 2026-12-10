@@ -1,0 +1,189 @@
+{
+ "run3": {
+  "prereg_canonical_sha256": "f133a5de282fb059e5433376031d2475bf00ba0b924b3a6cc111c53e01570ea4",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": null,
+  "calibration": null,
+  "campaign": "<absent>",
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 31.62%, slack-inflated 39.84%"
+ },
+ "run4": {
+  "prereg_canonical_sha256": "29c02c34484d7cac5adb7cfc5e19da4f760b741f47ec53074452c52d5353b713",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": null,
+  "calibration": "sequential",
+  "campaign": "<absent>",
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 31.62%, slack-inflated 39.65%"
+ },
+ "run5": {
+  "prereg_canonical_sha256": "92c97cd36d546db29f98458f5486715da073c95b66b77193396deb865ab541d1",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": null,
+  "calibration": "interleaved",
+  "campaign": "<absent>",
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "order_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 17.78%, slack-inflated 24.85%"
+ },
+ "run6": {
+  "prereg_canonical_sha256": "7772909d5e4afd7dcb4674bd894e2c1700c783ad0dc9fe5775cbae565e610752",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": "link",
+  "calibration": "interleaved",
+  "campaign": {
+   "id": "kaggle-20261111-195848",
+   "index": 1,
+   "size": 2
+  },
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "order_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **FAIL** (slack-inflated gap 12.3% is above 5%); closure gap 5.62%, slack-inflated 12.27%"
+ },
+ "run7": {
+  "prereg_canonical_sha256": "d1530857559cf7a7ea2e1b34c9d4a73afaa0031646d10029d84369de3ad42a2b",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": "link",
+  "calibration": "interleaved",
+  "campaign": {
+   "id": "kaggle-20261111-195848",
+   "index": 2,
+   "size": 2
+  },
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "order_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **FAIL** (slack-inflated gap 11.7% is above 5%); closure gap 5.62%, slack-inflated 11.73%"
+ },
+ "run8": {
+  "prereg_canonical_sha256": "2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd",
+  "has_busy_idle_floor": false,
+  "busy_idle_floor": "<absent>",
+  "analysis": "link",
+  "calibration": "interleaved",
+  "campaign": null,
+  "status": "HARDWARE (NVML energy counter; spoofable)",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "order_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true,
+   "probe_hash_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **FAIL** (slack-inflated gap 25.9% is above 5%); closure gap 17.78%, slack-inflated 25.89%"
+ },
+ "sim_quick_12": {
+  "prereg_canonical_sha256": "a1b77077a43319f95ffedd0920f1f64d334a9615e87e921e430cfc15a96aa532",
+  "has_busy_idle_floor": true,
+  "busy_idle_floor": 0.0,
+  "analysis": "linear",
+  "calibration": "sequential",
+  "campaign": null,
+  "status": "SIMULATED",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 1.78%, slack-inflated n/a"
+ },
+ "sim_smoke_13": {
+  "prereg_canonical_sha256": "f9423cea0f9002afa3b275d7ba62e8c6d77929d1c15ad65162b02ea7011ab1a6",
+  "has_busy_idle_floor": true,
+  "busy_idle_floor": 0.0,
+  "analysis": "link",
+  "calibration": "interleaved",
+  "campaign": null,
+  "status": "SIMULATED",
+  "verify_exit": 0,
+  "verify": {
+   "chain_ok": true,
+   "entries": 4,
+   "signature_ok": true,
+   "schedule_commitment_ok": true,
+   "order_commitment_ok": true,
+   "prereg_hash_ok": true,
+   "results_hash_ok": true,
+   "busy_idle_floor_ok": true
+  },
+  "reanalyze_exit": 0,
+  "reanalyze_tail": "- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a"
+ }
+}

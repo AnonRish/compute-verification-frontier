@@ -1,0 +1,24 @@
+{
+ "c0": 7.769894844832677e-05,
+ "omit": {
+  "exit": 0,
+  "floor_sum": 980.156012991448,
+  "floor_cov": 1.0,
+  "n": 73,
+  "outcome_tail": "- outcome: **FAIL** (slack-inflated gap 25.9% is above 5%); closure gap 17.78%, slack-inflated 25.89%"
+ },
+ "cap0": {
+  "exit": 0,
+  "floor_sum": 980.8569579281576,
+  "floor_cov": 1.0,
+  "n": 73,
+  "outcome_tail": "- outcome: **FAIL** (slack-inflated gap 25.9% is above 5%); closure gap 17.78%, slack-inflated 25.89%"
+ },
+ "delta": {
+  "mean_floor_bound_omit": 3.2671867099714933,
+  "mean_floor_bound_cap0": 3.2695231930938586,
+  "mean_inflation_s_per_block": -0.00233648312236537,
+  "floor_cov_omit": 1.0,
+  "floor_cov_cap0": 1.0
+ }
+}

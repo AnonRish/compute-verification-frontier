@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:53:49.832Z wall_ms=1007.0 exit=0
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\leg_resign_only
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "busy_idle_floor_ok": true, "probe_hash_ok": true}
+
+# ---- stderr ----
+

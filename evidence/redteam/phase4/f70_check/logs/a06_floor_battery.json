@@ -1,0 +1,145 @@
+{
+ "raise_0p2": {
+  "spell": "0.2",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "raise_1em12": {
+  "spell": "1e-12",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "raise_neg0": {
+  "spell": "-0.0",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "str_0p0": {
+  "spell": "\"0.0\"",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "int_0": {
+  "spell": "0",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "exp_0e0": {
+  "spell": "0e0",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "tiny_1e-400": {
+  "spell": "1e-400",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "nan": {
+  "spell": "NaN",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "inf": {
+  "spell": "Infinity",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "bool_false": {
+  "spell": "false",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "null": {
+  "spell": "null",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ },
+ "unicode_key": {
+  "spell": "0.0",
+  "verify_exit": 0,
+  "busy_idle_floor_ok": true,
+  "reanalyze_exit": 0,
+  "floor_sum": 905.1229337270362,
+  "floor_cov": 1.0,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 0,
+  "pool_exit": 2
+ },
+ "dup_last_0p2": {
+  "spell": "0.0",
+  "verify_exit": 1,
+  "busy_idle_floor_ok": false,
+  "reanalyze_exit": 1,
+  "floor_sum": null,
+  "floor_cov": null,
+  "scoring_honoured_floor": false,
+  "dcbus_exit": 1,
+  "pool_exit": 2
+ }
+}

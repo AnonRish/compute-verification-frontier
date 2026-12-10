@@ -1,0 +1,16 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:f776ffc]
+# utc=2026-12-10T04:41:22.225Z wall_ms=10880.4 exit=0
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\sim_quick_12 --out C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\baseline_reanalyze_sim_quick_12.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70
+# ---- stdout ----
+reanalysis (linear) written to C:\Users\rishu\AppData\Local\Temp\claude\s\314857123175\scratchpad\f70\baseline_reanalyze_sim_quick_12.json
+- scope: SIMULATED: validates the code and estimators only, no physical claim
+- H1.1 calibration valid (Jarque-Bera p >= 0.01 and n_eff >= 15 in every regime): fails (energy 0: Jarque-Bera p 0.9, n_eff 13.6; energy 1: Jarque-Bera p 0.36, n_eff 13.6; energy 2: Jarque-Bera p 0.99, n_eff 13.6; busy 0: Jarque-Bera p 0.068, n_eff 75.4; busy 1: Jarque-Bera p 0.61, n_eff 75.4; busy 2: Jarque-Bera p 0.49, n_eff 75.4)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/111 (95% upper bound 2.7%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 11/11 holds; idle_gap 2/2 not decided; duty 5/5 not decided; dilute 8/8 holds. Pooled over classes: 26/26, 95% lower bound 89.1% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 15/15 holds; idle_gap 4/4 not decided; duty 14/14 holds; dilute 14/14 holds. Pooled over classes: 47/47, 95% lower bound 93.8% (not certified at 95%)
+- H1.4 hidden-energy bound covers at least 95% of non-slack hidden blocks (against the hidden energy recorded; on hardware, what the load was set to inject): holds (100.0%)
+- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 1.78%, slack-inflated n/a
+
+# ---- stderr ----
+

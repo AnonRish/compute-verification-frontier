@@ -1,0 +1,6 @@
+usage: closure criteria [-h] --run RUN [--json]
+
+options:
+  -h, --help  show this help message and exit
+  --run RUN
+  --json

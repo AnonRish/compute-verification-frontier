@@ -1,0 +1,9 @@
+usage: closure pool [-h] --runs RUNS [RUNS ...] [--out OUT]
+                    [--results RESULTS] [--allow-partial]
+
+options:
+  -h, --help            show this help message and exit
+  --runs RUNS [RUNS ...]
+  --out OUT
+  --results RESULTS     the results file to pool in each trial folder
+  --allow-partial

@@ -1,0 +1,10 @@
+usage: closure sim-trial [-h] --out OUT [--seed SEED]
+                         [--profile {sim,quick,smoke,rehearsal,medium,hw-short,hw-full,long}]
+                         [--probe PROBE]
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT
+  --seed SEED
+  --profile {sim,quick,smoke,rehearsal,medium,hw-short,hw-full,long}
+  --probe PROBE

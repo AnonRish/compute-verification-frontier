@@ -1,0 +1,12 @@
+usage: closure retrofit [-h] [--us-racks US_RACKS] [--cn-racks CN_RACKS]
+                        [--us-taps US_TAPS] [--cn-taps CN_TAPS]
+                        [--taps-per-month TAPS_PER_MONTH] [--months MONTHS]
+
+options:
+  -h, --help            show this help message and exit
+  --us-racks US_RACKS
+  --cn-racks CN_RACKS
+  --us-taps US_TAPS
+  --cn-taps CN_TAPS
+  --taps-per-month TAPS_PER_MONTH
+  --months MONTHS
