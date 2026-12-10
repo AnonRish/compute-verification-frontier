@@ -1,0 +1,14 @@
+snapshot_commit: 6d5f45a (git archive, unpacked under /var/tmp/cvf-f76fix-6d5f45a)
+snapshot_sha256: c8e91e12937df5345730fec6c53b4d5400b54d63223300d8b8c6755fec5199cf
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+cpu: Intel(R) Core(TM) 7 240H
+python: Python 3.14.4 (/home/rishu/cvf-wsl-venv/bin/python); numpy 2.5.5 torch 2.13.0+cpu
+command: cd packages/pilot; /home/rishu/cvf-wsl-venv/bin/python -m pytest -q
+start_utc: 2026-12-10T15:49:02Z
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 68%]
+......................................................................
+KILLED (incomplete run, no exit code): the harness stopped this background run because the host was critically low on memory (noted by the builder at 2026-12-10T16:03:36Z). Last progress shown above: past 68% (about 82% of the dots), no failure shown up to it. Not re-run: the harness asks not to restart it while memory may be short.

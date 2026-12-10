@@ -1,0 +1,16 @@
+snapshot_commit: 6d5f45a (git archive, unpacked under /var/tmp/cvf-f76fix-6d5f45a)
+snapshot_sha256: c8e91e12937df5345730fec6c53b4d5400b54d63223300d8b8c6755fec5199cf
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+cpu: Intel(R) Core(TM) 7 240H
+python: Python 3.14.4; Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import numpy, torch; print("numpy", numpy.__version__, "torch", torch.__version__)
+    ^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'torch'
+command: cd packages/pilot; python3 -m pytest -q
+start_utc: 2026-12-10T15:45:16Z
+........................................................................ [ 14%]
+......................................F................................. [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+.......................................ABORTED by the builder at 2026-12-10T15:48:08Z: this attempt used the system python3 (numpy 2.3.5, no torch), not the venv ~/cvf-wsl-venv that f70_fix used; killed (pytest pid 476) and re-run with the venv in pytest_pilot_wsl.log

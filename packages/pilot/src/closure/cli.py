@@ -115,39 +115,106 @@ def cmd_sim_trial(a) -> int:
     return 0
 
 
-def verify_checks(out: Path) -> dict:
-    """A run directory's evidence, checked: hash chain, signature, schedule commitment, prereg and results hashes."""
-    from .evidence import sha256_hex, verify_commit
+def _bundle(out: Path) -> tuple:
+    """The one integrity check of a finished trial folder, shared by every command that reads one (AUDIT_REPORT F76):
+    `verify` reports it; `reanalyze`, `dcbus-analyze`, `pool`, `criteria` and `drift` refuse a folder that fails it
+    (_require_bundle); `physics`, a diagnostic, warns. Returns (checks, arrays): every `*_ok` entry must be true, and
+    arrays are raw.npz's arrays read from the very bytes whose digests were checked.
+
+    Checked: the hash chain; the signature over its head; the schedule (and order) commitments; for a trial calibrated
+    first, that the pre-registration's calibration_head is the chain's calibration record; the prereg and results
+    hashes the chain records; raw.npz against the per-array digests the chain signs (ref_digest, audit_digest) and,
+    for trials since the F76 fix, the signed file hash, with no signed array missing and no array trial.py never
+    writes; the busy-floor anchor (busy_floor_problem, which binds the legacy exemption to the exact legacy bundle);
+    the probe's seal and hash when one was bound."""
+    from .evidence import raw_npz_check, sha256_hex, verify_commit
     out = Path(out)
     ok, n, head = Chain.verify(out / "chain.jsonl")
-    recs = [json.loads(l)["record"] for l in open(out / "chain.jsonl", encoding="utf-8")]
+    entries = [json.loads(l) for l in open(out / "chain.jsonl", encoding="utf-8")]
+    recs = [e["record"] for e in entries]
     by = {r.get("phase"): r for r in recs}
     sig = json.loads((out / "signature.json").read_text()) if (out / "signature.json").exists() else None
     sig_ok = bool(sig and sig["chain_head"] == head and verify_sig(sig["public_key"], sig["signature"], head.encode()))
     pre = json.loads((out / "prereg.json").read_text())
     rev = json.loads((out / "schedule_reveal.json").read_text())
     res = json.loads((out / "results.json").read_text())
+    res_sha = sha256_hex(canonical(res))
+    raw_problems, arrays, raw_sha = raw_npz_check(out / "raw.npz", recs)
+    facts = {"raw_npz_sha256": raw_sha, "results_sha256": res_sha, "signature_ok": sig_ok,
+             "public_key": sig.get("public_key") if isinstance(sig, dict) else None}
+    floor_why = busy_floor_problem(pre, facts)
     checks = {"chain_ok": ok, "entries": n, "signature_ok": sig_ok,
               "schedule_commitment_ok": verify_commit(rev["schedule"], pre["schedule_commitment"], rev["nonce"]),
               **({"order_commitment_ok": bool("order" in rev and "order_nonce" in rev and verify_commit(
                   rev["order"], pre["order_commitment"], rev["order_nonce"]))} if "order_commitment" in pre else {}),
+              **({"calibration_head_ok": _calibration_head_ok(entries, pre["calibration_head"])}
+                 if "calibration_head" in pre else {}),
               "prereg_hash_ok": sha256_hex(canonical(pre)) == by.get("prereg", {}).get("prereg_sha256"),
-              "results_hash_ok": sha256_hex(canonical(res)) == by.get("results", {}).get("results_sha256"),
-              "busy_idle_floor_ok": busy_floor_problem(pre) is None}
+              "results_hash_ok": res_sha == by.get("results", {}).get("results_sha256"),
+              "raw_digest_ok": not raw_problems,
+              "raw_digest": "; ".join(raw_problems) if raw_problems else "every signed array of raw.npz matches",
+              "busy_idle_floor_ok": floor_why is None,
+              "busy_idle_floor": pre["cfg"].get("busy_idle_floor", "omitted"),
+              "busy_idle_floor_basis": _floor_basis(pre, floor_why)}
     if pre["cfg"].get("probe_sha256"):
         from .hw.probe import verify_seal
         pf = out / "probe.json"
         pr = json.loads(pf.read_text()) if pf.exists() else None
         checks["probe_hash_ok"] = bool(pr and verify_seal(pr) and pr.get("sha256") == pre["cfg"]["probe_sha256"])
-    return checks
+    return checks, arrays
+
+
+def _calibration_head_ok(entries: list, head: str) -> bool:
+    """A trial calibrated before its audit records the chain head after calibrating in prereg.json: it must be the
+    calibration record that comes right before the prereg record."""
+    for i, e in enumerate(entries):
+        if e["record"].get("phase") == "prereg":
+            return bool(i > 0 and e.get("prev") == head and entries[i - 1].get("hash") == head
+                        and entries[i - 1]["record"].get("phase") == "calibration")
+    return False
+
+
+def verify_checks(out: Path) -> dict:
+    """A run directory's evidence, checked (_bundle): hash chain, signature, commitments, prereg and results hashes,
+    raw.npz against the signed digests, the busy-floor anchor and the probe."""
+    return _bundle(out)[0]
+
+
+def _failed(checks: dict) -> list:
+    """The checks that failed. Only `*_ok` entries are checks; the others (entries, raw_digest, busy_idle_floor,
+    busy_idle_floor_basis) report what was found."""
+    return [k for k, v in checks.items() if k.endswith("_ok") and not v]
 
 
 def _verified(checks: dict) -> bool:
-    return all(v for k, v in checks.items() if k != "entries")
+    return not _failed(checks)
+
+
+def _require_bundle(run: Path, signed: bool = False) -> tuple:
+    """(checks, arrays) of a trial folder that passes _bundle, or SystemExit saying why not (AUDIT_REPORT F76).
+
+    signed=False lets an unsigned trial through (one made without a key, as `run_trial(..., signer=None)` does), with
+    a warning: everything else must hold. A signature.json that is present must verify. pool asks for signed=True."""
+    run = Path(run)
+    try:
+        checks, arrays = _bundle(run)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise SystemExit(f"refusing: {run} is not a complete trial folder ({type(e).__name__}: {e})")
+    bad = _failed(checks)
+    unsigned = bad == ["signature_ok"] and not (run / "signature.json").exists()
+    if bad and not (unsigned and not signed):
+        why = ([f"raw.npz: {checks['raw_digest']}"] if not checks["raw_digest_ok"] else []) + \
+              ([checks["busy_idle_floor_basis"]] if not checks["busy_idle_floor_ok"] else [])
+        raise SystemExit(f"refusing: {run} fails `closure verify` ({', '.join(bad)})" + (f": {'; '.join(why)}" if why else ""))
+    if unsigned:
+        print(f"WARNING: {run} is UNSIGNED (no signature.json): its chain and raw.npz agree, but nothing outside the "
+              "folder vouches for them", file=sys.stderr)
+    return checks, arrays
 
 
 def cmd_verify(a) -> int:
-    """Re-verify a run directory: hash chain, signature, schedule commitment, prereg and results hashes."""
+    """Re-verify a run directory: hash chain, signature, commitments, prereg and results hashes, raw.npz against the
+    signed per-array digests, the busy-floor anchor (its value and basis are printed too)."""
     checks = verify_checks(Path(a.run))
     print(json.dumps(checks))
     return 0 if _verified(checks) else 1
@@ -619,24 +686,37 @@ def cmd_hw_state(a) -> int:
 def cmd_drift(a) -> int:
     """Calibration against audit in a finished trial folder: a check on assumption A2 (drift.py)."""
     from .drift import report
+    _require_bundle(Path(a.run))                    # the signed trial's data, or nothing (AUDIT_REPORT F76)
     print(json.dumps(clean(report(a.run)), indent=2))
     return 0
 
 
 def cmd_criteria(a) -> int:
-    """The pre-registered T1 decision rules read off a finished trial folder (criteria.py)."""
+    """The pre-registered T1 decision rules read off a finished trial folder (criteria.py), once the folder passes
+    the integrity check and the busy-floor gate; the floor value and its basis are printed with the rules."""
     from .criteria import evaluate, summary_lines
     run = Path(a.run)
+    checks, _ = _require_bundle(run)                # signed results, raw data and busy-floor anchor (F70, F76)
     res = json.loads((run / "results.json").read_text())
     alpha = float(json.loads((run / "prereg.json").read_text())["cfg"]["alpha"])
     ev = evaluate(res, alpha)
-    print(json.dumps(clean(ev), indent=2) if a.json else "\n".join(summary_lines(ev)))
+    floor = {"busy_idle_floor": checks["busy_idle_floor"], "busy_idle_floor_basis": checks["busy_idle_floor_basis"]}
+    print(json.dumps(clean({**ev, **floor}), indent=2) if a.json else "\n".join(
+        summary_lines(ev) + [f"busy floor: busy_idle_floor = {floor['busy_idle_floor']} ({floor['busy_idle_floor_basis']})"]))
     return 0
 
 
 def cmd_physics(a) -> int:
-    """What the GPU did in a finished trial, by requested load level, and what each hidden load did to it (physics.py)."""
+    """What the GPU did in a finished trial, by requested load level, and what each hidden load did to it (physics.py).
+    A diagnostic that decides nothing: a folder that fails the integrity check is read with a warning, not refused."""
     from .physics import report, summary_lines
+    try:
+        bad = _failed(_bundle(Path(a.run))[0])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        bad = [f"{type(e).__name__}: {e}"]
+    if bad:
+        print(f"WARNING: {a.run} fails `closure verify` ({', '.join(bad)}): this diagnostic reads data that are not "
+              "the signed data, and decides nothing", file=sys.stderr)
     try:
         rep = report(a.run)
     except (OSError, KeyError, ValueError) as e:
@@ -650,11 +730,25 @@ def cmd_reanalyze(a) -> int:
     """Apply an analysis to a finished trial's raw data. With the analysis the trial pre-registered, this reproduces
     results.json. With another it is a post hoc reading: labelled as one, written beside the signed results and never
     over them, and deciding nothing (the analysis was chosen after the data were seen)."""
-    from dataclasses import replace
     from .criteria import evaluate, summary_lines
     run = Path(a.run)
     cfg, ref, aud, sched = _load_run(run)
     analysis = a.analysis or cfg.analysis
+    res = _reanalysis(cfg, ref, aud, sched, analysis)
+    post_hoc, declared = res["reanalysis"]["post_hoc"], res["reanalysis"]["declared_comparison"]
+    kind = "posthoc" if post_hoc else "comparison"
+    out = Path(a.out) if a.out else run / (f"results_{kind}_{analysis}.json" if post_hoc or declared else "results_reanalysis.json")
+    out.write_text(json.dumps(clean(res), indent=2, sort_keys=True))
+    label = "POST HOC reading" if post_hoc else "declared comparison" if declared else "reanalysis"
+    print(f"{label} ({analysis}) written to {out}")
+    print("\n".join(summary_lines(evaluate(res, cfg.alpha))))
+    return 0
+
+
+def _reanalysis(cfg, ref: dict, aud: dict, sched: list, analysis: str) -> dict:
+    """One analysis applied to a trial's raw data, labelled as reanalyze labels it (shared with pool, which re-derives
+    any reading it is given instead of trusting the file)."""
+    from dataclasses import replace
     declared = analysis != cfg.analysis and analysis in tuple(cfg.comparisons or ())
     post_hoc = analysis != cfg.analysis and not declared
     cfg2 = replace(cfg, analysis=analysis)
@@ -667,13 +761,31 @@ def cmd_reanalyze(a) -> int:
     res = analyze_any(cfg2, calibrate(ref, cfg2), aud, sched, EnergyFloor(cfg.e_floor_j_per_flop, cfg.e_floor_source))
     res["reanalysis"] = {"pre_registered_analysis": cfg.analysis, "analysis": analysis, "post_hoc": post_hoc,
                          "declared_comparison": declared, "package": __version__}
-    kind = "posthoc" if post_hoc else "comparison"
-    out = Path(a.out) if a.out else run / (f"results_{kind}_{analysis}.json" if post_hoc or declared else "results_reanalysis.json")
-    out.write_text(json.dumps(clean(res), indent=2, sort_keys=True))
-    label = "POST HOC reading" if post_hoc else "declared comparison" if declared else "reanalysis"
-    print(f"{label} ({analysis}) written to {out}")
-    print("\n".join(summary_lines(evaluate(res, cfg.alpha))))
-    return 0
+    return res
+
+
+def _pool_results(r: Path, cfg, arrays: dict, name: str):
+    """The results pool reads for one verified trial, or (None, why). results.json is bound by the chain's results
+    hash. Any other file must be a `closure reanalyze` reading, and pool re-derives it from the verified raw data and
+    refuses the file unless it is exactly that reading (AUDIT_REPORT F76: no result file is laundered through pool)."""
+    if name == "results.json":
+        return json.loads((r / name).read_text()), None
+    f = r / name
+    try:
+        given = json.loads(f.read_text())
+    except (OSError, ValueError) as e:
+        return None, f"refusing: {f} cannot be read ({type(e).__name__}: {e})"
+    ana = (given.get("reanalysis") or {}).get("analysis") if isinstance(given, dict) else None
+    if ana not in ("linear", "link", "link-full"):
+        return None, (f"refusing: {f} is neither the signed results.json nor a `closure reanalyze` reading, so nothing "
+                      "binds it to the trial's signed data")
+    ref, aud = _windows(arrays)
+    sched = json.loads((r / "schedule_reveal.json").read_text())["schedule"]
+    again = json.loads(json.dumps(clean(_reanalysis(cfg, ref, aud, sched, ana)), sort_keys=True))
+    if again != given:
+        return None, (f"refusing: {f} is not what `closure reanalyze --analysis {ana}` gives from this trial's verified "
+                      "raw data (edited, or written by another version or machine: run reanalyze here again)")
+    return again, None
 
 
 def cmd_pool(a) -> int:
@@ -686,24 +798,25 @@ def cmd_pool(a) -> int:
     loaded, seen = [], {}
     for r in map(Path, a.runs):
         try:                                    # a pooled reading rests on every trial's evidence: check it first
-            checks = verify_checks(r)
-        except (OSError, ValueError, KeyError) as e:
-            print(f"refusing: {r} is not a complete trial folder ({type(e).__name__}: {e})")
-            return 2
-        if not _verified(checks):
-            print(f"refusing: {r} fails `closure verify` ({', '.join(k for k, v in checks.items() if not v)})")
+            _, arrays = _require_bundle(r, signed=True)
+        except SystemExit as e:
+            print(e)
             return 2
         pre = json.loads((r / "prereg.json").read_text())
         if pre["schedule_commitment"] in seen:  # the same trial twice would count its blocks twice
             print(f"refusing: {r} and {seen[pre['schedule_commitment']]} are the same trial (one schedule commitment)")
             return 2
         seen[pre["schedule_commitment"]] = r
-        res = json.loads((r / a.results).read_text())
+        cfg = _load_cfg(r)
+        res, why = _pool_results(r, cfg, arrays, a.results)
+        if why:
+            print(why)
+            return 2
         if "blocks" not in res:
             print(f"refusing: {r / a.results} has no block table (results from before 0.8.0). `closure reanalyze --run "
                   f"{r}` writes one; pass its file name with --results")
             return 2
-        loaded.append((r, _load_cfg(r), res))
+        loaded.append((r, cfg, res))
     cfgs = [c for _, c, _ in loaded]
     design = {(c.L, c.dt, c.n_ref_blocks, c.n_audit_blocks, c.alpha, tuple(c.classes), tuple(c.intensities),
                c.schedule, c.n_per_cell, c.calibration, c.n_gpu, r.get("analysis", "linear"), c.busy_idle_floor)
@@ -1173,53 +1286,131 @@ def cmd_meter_log(a) -> int:
     return 0
 
 
-# Pre-registrations (sha256 of canonical prereg.json) of the signed T4 runs 3-8 (evidence/runs_t4), registered before
-# Step 4.4: they have no busy_idle_floor and the floor they signed used the fitted zero-work level. Only these may be
-# read that way. Any other trial must carry the a-priori level (link.IDLE_FLOOR): otherwise the operator, who writes and
-# signs prereg.json, could drop the R03 fix by leaving the field out, setting it to null or raising it (AUDIT_REPORT F70).
-LEGACY_FITTED_FLOOR = frozenset({
-    "f133a5de282fb059e5433376031d2475bf00ba0b924b3a6cc111c53e01570ea4",   # run 3
-    "29c02c34484d7cac5adb7cfc5e19da4f760b741f47ec53074452c52d5353b713",   # run 4
-    "92c97cd36d546db29f98458f5486715da073c95b66b77193396deb865ab541d1",   # run 5
-    "7772909d5e4afd7dcb4674bd894e2c1700c783ad0dc9fe5775cbae565e610752",   # run 6
-    "d1530857559cf7a7ea2e1b34c9d4a73afaa0031646d10029d84369de3ad42a2b",   # run 7
-    "2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd",   # run 8
-})
+# The signed T4 runs 3-8 (evidence/runs_t4), registered before Step 4.4: they have no busy_idle_floor and the floor
+# they signed used the fitted zero-work level. Only these exact bundles may be read that way (AUDIT_REPORT F70, F76).
+# Any other trial must carry the a-priori level (link.IDLE_FLOOR): otherwise the operator, who writes and signs
+# prereg.json, could drop the R03 fix by leaving the field out, setting it to null or raising it.
+# Each row: (prereg_sha256, raw_npz_sha256, results_sha256, public_key), from the committed tier0 bundles, whose own
+# SHA-256 test_runs_on_record.py pins. prereg_sha256 and results_sha256 are SHA-256 of the canonical JSON (compact,
+# sorted keys: evidence.canonical), the form the chain itself signs; raw_npz_sha256 is SHA-256 of the raw.npz file's
+# bytes as unpacked from the bundle; public_key is the Ed25519 key in the bundle's signature.json. A legacy
+# pre-registration on any other raw data, results or key is not exempt: before the F76 fix it was keyed on the
+# pre-registration alone, and R04 scored poisoned reference data with the fitted floor.
+LEGACY_FITTED_FLOOR = {
+    "run3": ("f133a5de282fb059e5433376031d2475bf00ba0b924b3a6cc111c53e01570ea4",
+             "4d9ee834f1a8ddb01bce077966112df093c532b8756774280cbf26d1c98108d2",
+             "29978602e6bc7aa4e12f4ed86628a585789c739d676ed83bb55f9e71628a5154",
+             "83e152d02cf8ae7053c8d38a92b15d3b40456ced95cdd8935d62adfcba61f622"),
+    "run4": ("29c02c34484d7cac5adb7cfc5e19da4f760b741f47ec53074452c52d5353b713",
+             "f2c7141fccb87b0ebb17471b884306adeaafa89cef35a0b74f84b3926199a1c1",
+             "0ce481625acd32cf65a361e5ab9b32c8307bce69ea634ce20512dab0d964252c",
+             "7a09471fe7fca96ee87b5c5cbe62de21ce29773c7495679a6ddb3b3d42320e20"),
+    "run5": ("92c97cd36d546db29f98458f5486715da073c95b66b77193396deb865ab541d1",
+             "e2ce7a8697bf4718463c8601119d9970c6d6c48da836c3ae3930c890f858953e",
+             "f29faece75f9cc604d48079126f1af12a97e545bbca3b2c151afb40fffe02eda",
+             "840e04d32f020e2f08578f815f116cd979acd8eb1bef3ca7ea6f157fe54d701d"),
+    "run6": ("7772909d5e4afd7dcb4674bd894e2c1700c783ad0dc9fe5775cbae565e610752",
+             "7efbd8d1261c94b0c25693ab038d95cb9ea62ef3945a5057a57b3b375bca07f7",
+             "af5a69ad8421f0cb5ba7faacd0180ebb04bc20c5c38e697d896a81ca74776d5f",
+             "4e0343f2f317bfa5a1a2a02a8397728cb3fb9b0d95ac7ec8f10e92e3cc376e03"),
+    "run7": ("d1530857559cf7a7ea2e1b34c9d4a73afaa0031646d10029d84369de3ad42a2b",
+             "70c249d2e0eaa4ca9706a3052d5145700985a7ea0af41be61881a1b08f8dbfd5",
+             "f0125f206360fd07865f3813cab05d069fa59c1356d6ddfb2beb93e1a14be2b2",
+             "f21adcc2e52fb1549e75af3ee67e4284ec174b7f4cb74cf0fb1894cefd3a864b"),
+    "run8": ("2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd",
+             "8bea16810b4ecbcbf7d4a15f59897fe388929dc4f784592f98bb83c7d050cf4c",
+             "3ea5aa8ce602198c8effc6c2bce95fcf83b2cf309473d3e380baa8e76103539e",
+             "3b44d79579925e285d5f89905a5d0ca38a1c1a78870627217984ccd22b94e2c9"),
+}
 
 
-def busy_floor_problem(pre: dict) -> str | None:
-    """Why a pre-registration's busy-floor anchor cannot be accepted, or None if it can."""
-    from . import link
+def _legacy_run(pre: dict) -> str | None:
     from .evidence import sha256_hex
+    h = sha256_hex(canonical(pre))
+    return next((name for name, row in LEGACY_FITTED_FLOOR.items() if row[0] == h), None)
+
+
+def busy_floor_problem(pre: dict, facts: dict | None = None) -> str | None:
+    """Why a pre-registration's busy-floor anchor cannot be accepted, or None if it can.
+
+    facts describes the bundle the pre-registration came with (_bundle, _bundle_facts): raw_npz_sha256, results_sha256,
+    public_key and signature_ok. Only a legacy run's exact bundle may omit the field; without facts it never can."""
+    from . import link
     cfg = pre["cfg"]
     if "busy_idle_floor" not in cfg:
-        if sha256_hex(canonical(pre)) in LEGACY_FITTED_FLOOR:
-            return None
-        return "the pre-registration has no busy_idle_floor (only the signed runs registered before Step 4.4 may omit it)"
+        name = _legacy_run(pre)
+        if name is None:
+            return ("the pre-registration has no busy_idle_floor (only the exact signed bundles of T4 runs 3-8, "
+                    "registered before Step 4.4, may omit it)")
+        _, raw, results, key = LEGACY_FITTED_FLOOR[name]
+        facts = facts or {}
+        wrong = [what for what, ok in (("raw.npz", facts.get("raw_npz_sha256") == raw),
+                                       ("results.json", facts.get("results_sha256") == results),
+                                       ("signing key", facts.get("public_key") == key),
+                                       ("signature", bool(facts.get("signature_ok")))) if not ok]
+        if wrong:
+            return (f"the pre-registration is legacy T4 {name}'s, which may omit busy_idle_floor only with that run's "
+                    f"exact bundle, and this bundle's {', '.join(wrong)} differ")
+        return None
     if cfg["busy_idle_floor"] != link.IDLE_FLOOR["busy"]:
         return f"busy_idle_floor is {cfg['busy_idle_floor']!r}, not the a-priori {link.IDLE_FLOOR['busy']!r}"
     return None
 
 
+def _floor_basis(pre: dict, why: str | None) -> str:
+    from . import link
+    if why:
+        return f"refused: {why}"
+    if "busy_idle_floor" not in pre["cfg"]:
+        return (f"the fitted zero-work level: legacy T4 {_legacy_run(pre)}, exact prereg, raw.npz, results and key "
+                "(LEGACY_FITTED_FLOOR)")
+    return f"the a-priori anchor link.IDLE_FLOOR['busy'] = {link.IDLE_FLOOR['busy']!r}"
+
+
+def _bundle_facts(run: Path) -> dict:
+    """What busy_floor_problem needs to know of a folder's bundle, read from the folder (missing parts are None)."""
+    from .evidence import sha256_hex
+    run, facts = Path(run), {"raw_npz_sha256": None, "results_sha256": None, "public_key": None, "signature_ok": False}
+    try:
+        facts["raw_npz_sha256"] = sha256_hex((run / "raw.npz").read_bytes())
+        facts["results_sha256"] = sha256_hex(canonical(json.loads((run / "results.json").read_text())))
+        ok, _, head = Chain.verify(run / "chain.jsonl")
+        sig = json.loads((run / "signature.json").read_text())
+        facts["public_key"] = sig["public_key"]
+        facts["signature_ok"] = bool(ok and sig["chain_head"] == head
+                                     and verify_sig(sig["public_key"], sig["signature"], head.encode()))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return facts
+
+
 def _load_cfg(run: Path) -> TrialConfig:
     pre = json.loads((run / "prereg.json").read_text())
-    why = busy_floor_problem(pre)
+    why = busy_floor_problem(pre, _bundle_facts(run) if "busy_idle_floor" not in pre["cfg"] else None)
     if why:
         raise SystemExit(f"refusing {run}: {why}")
     cfgd = pre["cfg"]
     for k in ("intensities", "classes"):
         cfgd[k] = tuple(cfgd[k])
-    cfgd.setdefault("busy_idle_floor", None)     # an allow-listed run registered before Step 4.4: the fitted level
+    cfgd.setdefault("busy_idle_floor", None)     # a legacy run's exact bundle (before Step 4.4): the fitted level
     return TrialConfig(**{f.name: cfgd[f.name] for f in fields(TrialConfig) if f.name in cfgd})
 
 
-def _load_run(run: Path):
-    """(cfg, reference windows, audit windows, schedule) of a finished trial folder, as the trial itself had them."""
-    z = np.load(run / "raw.npz")
-    cfg = _load_cfg(run)
+def _windows(z: dict) -> tuple:
+    """(reference windows, audit windows) from raw.npz's arrays, as the trial itself had them."""
     keys = ("X", "E", "B", "t0", "hid", "lev", "hs")
-    ref = {k: z[f"ref_{k}"] for k in keys if f"ref_{k}" in z.files}
-    aud = {k: z[f"aud_{k}"] for k in keys if f"aud_{k}" in z.files}
+    return ({k: z[f"ref_{k}"] for k in keys if f"ref_{k}" in z},
+            {k: z[f"aud_{k}"] for k in keys if f"aud_{k}" in z})
+
+
+def _load_run(run: Path):
+    """(cfg, reference windows, audit windows, schedule) of a finished trial folder, as the trial itself had them.
+    The folder must pass the integrity check first (_require_bundle, AUDIT_REPORT F76), and the windows are read from
+    the bytes that were checked."""
+    run = Path(run)
+    _, z = _require_bundle(run)
+    cfg = _load_cfg(run)
+    ref, aud = _windows(z)
     return cfg, ref, aud, json.loads((run / "schedule_reveal.json").read_text())["schedule"]
 
 

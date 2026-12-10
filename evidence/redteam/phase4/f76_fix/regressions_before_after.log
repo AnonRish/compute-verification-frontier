@@ -1,0 +1,17 @@
+﻿## BEFORE the fix: base commit a9a7043 (main), clean tree, native Windows, Python 3.12.10
+## (run before any file of this fix was edited)
+# R03/R04 BEFORE at a9a7043261720bdc708250275eacd177dd86f1ac (2026-12-10T10:23:25.4311577-05:00)
+$ python -I R03_timechannel_calibration_poison.py
+R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+exit=0
+$ python -I R04_f70_busy_floor_allowlist_omit.py
+R04 f70-busy-floor-allowlist-omit: FAIL (bypass present) baseline floor_sum=980.2 poisoned floor_sum=0.0 ratio=0.000 (delta +1.0s/ref-window); verify exit=0 busy_idle_floor_ok=True signature_ok=True [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=1
+
+## AFTER the fix: commit 6d5f45af5ea2743c12b497fc29f11cda0e4b671b (2026-12-10T10:45:10.9672414-05:00), native Windows, Python 3.12.10; git diff a9a7043 HEAD -- evidence/redteam/regressions: empty
+$ python -I evidence/redteam/regressions/R03_timechannel_calibration_poison.py
+R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+exit=0
+$ python -I evidence/redteam/regressions/R04_f70_busy_floor_allowlist_omit.py
+R04 f70-busy-floor-allowlist-omit: PASS (reanalyze refused the raw-poisoned bundle: exit 1; baseline floor sum 980.2)
+exit=0

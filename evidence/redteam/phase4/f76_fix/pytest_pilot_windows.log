@@ -1,0 +1,14 @@
+﻿commit: 6d5f45af5ea2743c12b497fc29f11cda0e4b671b (worktree branch worktree-agent-ad379120bcc975c4f)
+git status --porcelain: ?? .scratch_f76/ (.scratch_f76/ is this session's untracked scratch folder, outside packages/)
+host: Windows 11 Pro 10.0.26300 (native, PowerShell 5.1); no GPU
+cpu: Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+python: Python 3.12.10; numpy 2.5.2
+command: cd packages/pilot; python -m pytest -q
+start_utc: 2026-12-10T15:44:45Z
+........................................................................ [ 13%]
+.........................................................sssssss..s...ss [ 27%]
+....ssss................................................................ [ 41%]
+........................................................................ [ 55%]
+...........s.................sssss...................................... [ 68%]
+
+KILLED (incomplete run, no exit code): the harness stopped this background run because the host was critically low on memory (noted by the builder at 2026-12-10T16:03:36Z; about 1.8 GB of 32 GB free afterwards). Last progress line above: 68%, no failure shown up to it. Not re-run: the harness asks not to restart it while memory may be short.

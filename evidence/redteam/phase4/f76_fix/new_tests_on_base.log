@@ -1,0 +1,620 @@
+﻿# new tests (packages/pilot/tests/test_bundle_integrity.py from the fix) run against the UNFIXED pilot tree of a9a7043 (git archive), Windows python 3.12.10 2026-12-10T10:40:24.6044366-05:00
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF                                             [100%]
+================================== FAILURES ===================================
+_________________ test_verify_fails_a_tampered_raw_npz[run3] __________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run3'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_verify_fails_a_tampered_r0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECEE0CFB0>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_verify_fails_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and checks["raw_digest_ok"] is False and "ref_B does not match" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:99: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+status=SIMULATED  FPR=0/40 (95% upper 0.0722)  closure_gap=0.05623413251903491  coverage=1.0
+wrote C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\fresh0\t/results.md results.json chain.jsonl signature.json prereg.json raw.npz
+---------------------------- Captured stderr setup ----------------------------
+note: signing_key.bin in the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)
+_________________ test_verify_fails_a_tampered_raw_npz[run8] __________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run8'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_verify_fails_a_tampered_r1')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF24AD50>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_verify_fails_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and checks["raw_digest_ok"] is False and "ref_B does not match" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:99: AssertionError
+_________________ test_verify_fails_a_tampered_raw_npz[fresh] _________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'fresh'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_verify_fails_a_tampered_r2')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF106810>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_verify_fails_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and checks["raw_digest_ok"] is False and "ref_B does not match" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:99: AssertionError
+_______________ test_reanalyze_refuses_a_tampered_raw_npz[run3] _______________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run3'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_reanalyze_refuses_a_tampe0')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_reanalyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+>       with pytest.raises(SystemExit, match=r"refusing: .* fails `closure verify` \(.*raw_digest_ok"):
+E       Failed: DID NOT RAISE <class 'SystemExit'>
+
+tests\test_bundle_integrity.py:109: Failed
+---------------------------- Captured stdout call -----------------------------
+POST HOC reading (link) written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_reanalyze_refuses_a_tampe0\re.json
+- scope: post hoc reading: this analysis was chosen after these data were seen, so it describes them and decides nothing
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): fails (threshold: student-t (too few reference blocks for a distribution-free threshold); reported only: energy: Jarque-Bera p 0.17, n_eff 52.3; busy: Jarque-Bera p 0, n_eff 52.3)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/23 (95% upper bound 12.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 5/5 not decided; duty 3/3 not decided; dilute 7/7 not decided. Pooled over classes: 24/24, 95% lower bound 88.3% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 5/5 not decided; duty 4/5 not decided; dilute 7/7 not decided. Pooled over classes: 25/26, 95% lower bound 83.0% (not certified at 95%)
+- H1.4 hidden-energy bound covers at least 95% of non-slack hidden blocks (against the hidden energy recorded; on hardware, what the load was set to inject): fails (83.3%)
+- outcome: **UNDERPOWERED** (H1.1 fails, so no false-alarm claim is made); closure gap 31.62%, slack-inflated 39.98%
+_______________ test_reanalyze_refuses_a_tampered_raw_npz[run8] _______________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run8'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_reanalyze_refuses_a_tampe1')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_reanalyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+>       with pytest.raises(SystemExit, match=r"refusing: .* fails `closure verify` \(.*raw_digest_ok"):
+E       Failed: DID NOT RAISE <class 'SystemExit'>
+
+tests\test_bundle_integrity.py:109: Failed
+---------------------------- Captured stdout call -----------------------------
+reanalysis (link) written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_reanalyze_refuses_a_tampe1\re.json
+- scope: shakedown reading: NVML only, so assumption A6 does not hold; what these data would decide, not a Plan A claim
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 4.1e-05, n_eff 150.0; busy: Jarque-Bera p 1.6e-45, n_eff 150.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): holds: 0/204 (95% upper bound 1.5%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 6/18 fails; idle_gap 0/0 not decided; duty 4/9 fails; dilute 9/18 fails. Pooled over classes: 19/45, 95% lower bound 29.7% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 6/24 fails; idle_gap 0/1 not decided; duty 4/18 fails; dilute 9/24 fails. Pooled over classes: 19/67, 95% lower bound 19.4% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: fails (0.0% of 73, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 0.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **FAIL** (the time bound covers 0.0% of hidden blocks, under 95%); closure gap 31.62%, slack-inflated 39.73%
+______________ test_reanalyze_refuses_a_tampered_raw_npz[fresh] _______________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'fresh'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_reanalyze_refuses_a_tampe2')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_reanalyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run)
+>       with pytest.raises(SystemExit, match=r"refusing: .* fails `closure verify` \(.*raw_digest_ok"):
+E       Failed: DID NOT RAISE <class 'SystemExit'>
+
+tests\test_bundle_integrity.py:109: Failed
+---------------------------- Captured stdout call -----------------------------
+reanalysis (link) written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_reanalyze_refuses_a_tampe2\re.json
+- scope: SIMULATED: validates the code and estimators only, no physical claim
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 0.11, n_eff 100.0; busy: Jarque-Bera p 0.53, n_eff 100.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/40 (95% upper bound 7.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 2/2 not decided; duty 5/5 not decided; dilute 10/10 holds. Pooled over classes: 26/26, 95% lower bound 89.1% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 4/4 not decided; duty 9/9 holds; dilute 10/10 holds. Pooled over classes: 32/32, 95% lower bound 91.1% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 34, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 0.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+_____________ test_dcbus_analyze_refuses_a_tampered_raw_npz[run3] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run3'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_dcbus_analyze_refuses_a_t0')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_dcbus_analyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_E", -5.0)
+        with pytest.raises(SystemExit, match=r"fails `closure verify` \(.*raw_digest_ok"):
+>           main(["dcbus-analyze", "--run", str(run), "--csv", str(tmp_path / "never_read.csv")])
+
+tests\test_bundle_integrity.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\closure\cli.py:1444: in main
+    return a.f(a)
+src\closure\cli.py:1231: in cmd_dcbus
+    t, p = dcbus.load_csv(a.csv, scale=a.scale, ts_unit=a.ts_unit)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t0\\never_read.csv'
+ts_col = 'timestamp_s', p_col = 'power_w', scale = 1.0, ts_unit = 's'
+
+    def load_csv(path, ts_col: str = "timestamp_s", p_col: str = "power_w", scale: float = 1.0, ts_unit: str = "s"):
+        """Read `timestamp_s,power_w` (header optional). `scale` converts the power column to watts, `ts_unit` the time column
+        to seconds. Loads the whole file: reduce very large traces first with `decimate_csv`."""
+        import csv
+>       with open(path, newline="") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t0\\never_read.csv'
+
+src\closure\dcbus.py:16: FileNotFoundError
+_____________ test_dcbus_analyze_refuses_a_tampered_raw_npz[run8] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run8'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_dcbus_analyze_refuses_a_t1')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_dcbus_analyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_E", -5.0)
+        with pytest.raises(SystemExit, match=r"fails `closure verify` \(.*raw_digest_ok"):
+>           main(["dcbus-analyze", "--run", str(run), "--csv", str(tmp_path / "never_read.csv")])
+
+tests\test_bundle_integrity.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\closure\cli.py:1444: in main
+    return a.f(a)
+src\closure\cli.py:1231: in cmd_dcbus
+    t, p = dcbus.load_csv(a.csv, scale=a.scale, ts_unit=a.ts_unit)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t1\\never_read.csv'
+ts_col = 'timestamp_s', p_col = 'power_w', scale = 1.0, ts_unit = 's'
+
+    def load_csv(path, ts_col: str = "timestamp_s", p_col: str = "power_w", scale: float = 1.0, ts_unit: str = "s"):
+        """Read `timestamp_s,power_w` (header optional). `scale` converts the power column to watts, `ts_unit` the time column
+        to seconds. Loads the whole file: reduce very large traces first with `decimate_csv`."""
+        import csv
+>       with open(path, newline="") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t1\\never_read.csv'
+
+src\closure\dcbus.py:16: FileNotFoundError
+____________ test_dcbus_analyze_refuses_a_tampered_raw_npz[fresh] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'fresh'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_dcbus_analyze_refuses_a_t2')
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_dcbus_analyze_refuses_a_tampered_raw_npz(pristine, name, tmp_path):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_E", -5.0)
+        with pytest.raises(SystemExit, match=r"fails `closure verify` \(.*raw_digest_ok"):
+>           main(["dcbus-analyze", "--run", str(run), "--csv", str(tmp_path / "never_read.csv")])
+
+tests\test_bundle_integrity.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\closure\cli.py:1444: in main
+    return a.f(a)
+src\closure\cli.py:1231: in cmd_dcbus
+    t, p = dcbus.load_csv(a.csv, scale=a.scale, ts_unit=a.ts_unit)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t2\\never_read.csv'
+ts_col = 'timestamp_s', p_col = 'power_w', scale = 1.0, ts_unit = 's'
+
+    def load_csv(path, ts_col: str = "timestamp_s", p_col: str = "power_w", scale: float = 1.0, ts_unit: str = "s"):
+        """Read `timestamp_s,power_w` (header optional). `scale` converts the power column to watts, `ts_unit` the time column
+        to seconds. Loads the whole file: reduce very large traces first with `decimate_csv`."""
+        import csv
+>       with open(path, newline="") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_dcbus_analyze_refuses_a_t2\\never_read.csv'
+
+src\closure\dcbus.py:16: FileNotFoundError
+_________________ test_pool_refuses_a_tampered_raw_npz[run3] __________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run3'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_pool_refuses_a_tampered_r0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF0AB0E0>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_pool_refuses_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_B", -0.5)
+        capsys.readouterr()
+        out = tmp_path / "pooled.json"
+        assert main(["pool", "--runs", str(run), "--allow-partial", "--out", str(out)]) == 2
+        text = capsys.readouterr().out
+>       assert "fails `closure verify`" in text and "raw_digest_ok" in text and not out.exists()
+E       AssertionError: assert ('fails `closure verify`' in 'refusing: C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_r0\\run3\...p\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_r0\\run3` writes one; pass its file name with --results\n')
+
+tests\test_bundle_integrity.py:131: AssertionError
+_________________ test_pool_refuses_a_tampered_raw_npz[run8] __________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run8'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_pool_refuses_a_tampered_r1')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECED0F560>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_pool_refuses_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_B", -0.5)
+        capsys.readouterr()
+        out = tmp_path / "pooled.json"
+>       assert main(["pool", "--runs", str(run), "--allow-partial", "--out", str(out)]) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = main(['pool', '--runs', 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_...', 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_r1\\pooled.json'])
+
+tests\test_bundle_integrity.py:129: AssertionError
+---------------------------- Captured stdout call -----------------------------
+POOLED POST HOC (1 trials not declared together beforehand, or not all of them); written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_pool_refuses_a_tampered_r1\pooled.json
+- scope: post hoc reading: this analysis was chosen after these data were seen, so it describes them and decides nothing
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 4.1e-05, n_eff 150.0; busy: Jarque-Bera p 4e-42, n_eff 150.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): holds: 0/204 (95% upper bound 1.5%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 17/18 fails; idle_gap 0/0 not decided; duty 9/9 holds; dilute 17/18 fails. Pooled over classes: 43/45, 95% lower bound 86.7% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 20/24 fails; idle_gap 1/1 not decided; duty 17/18 fails; dilute 20/24 fails. Pooled over classes: 58/67, 95% lower bound 77.7% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 73, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 100.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **FAIL** (slack-inflated gap 25.9% is above 5%); closure gap 17.78%, slack-inflated 25.89%
+_________________ test_pool_refuses_a_tampered_raw_npz[fresh] _________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'fresh'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_pool_refuses_a_tampered_r2')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF12CFE0>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_pool_refuses_a_tampered_raw_npz(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        _poison(run, "aud_B", -0.5)
+        capsys.readouterr()
+        out = tmp_path / "pooled.json"
+>       assert main(["pool", "--runs", str(run), "--allow-partial", "--out", str(out)]) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = main(['pool', '--runs', 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_...', 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_refuses_a_tampered_r2\\pooled.json'])
+
+tests\test_bundle_integrity.py:129: AssertionError
+---------------------------- Captured stdout call -----------------------------
+POOLED POST HOC (1 trials not declared together beforehand, or not all of them); written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_pool_refuses_a_tampered_r2\pooled.json
+- scope: post hoc reading: this analysis was chosen after these data were seen, so it describes them and decides nothing
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 0.11, n_eff 100.0; busy: Jarque-Bera p 0.53, n_eff 100.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/40 (95% upper bound 7.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 2/2 not decided; duty 5/5 not decided; dilute 10/10 holds. Pooled over classes: 26/26, 95% lower bound 89.1% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 4/4 not decided; duty 9/9 holds; dilute 10/10 holds. Pooled over classes: 32/32, 95% lower bound 91.1% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 34, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 100.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+_____ test_criteria_and_drift_refuse_a_tampered_raw_npz_and_physics_warns _____
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_criteria_and_drift_refuse0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF12D280>
+
+    def test_criteria_and_drift_refuse_a_tampered_raw_npz_and_physics_warns(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        _poison(run, "aud_B", -0.5)
+        for cmd in (["criteria", "--run", str(run)], ["drift", "--run", str(run)]):
+>           with pytest.raises(SystemExit, match="raw_digest_ok"):
+E           Failed: DID NOT RAISE <class 'SystemExit'>
+
+tests\test_bundle_integrity.py:138: Failed
+---------------------------- Captured stdout call -----------------------------
+- scope: SIMULATED: validates the code and estimators only, no physical claim
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 0.11, n_eff 100.0; busy: Jarque-Bera p 0.53, n_eff 100.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/40 (95% upper bound 7.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 9/9 holds; dilute 10/10 holds; duty 5/5 not decided; idle_gap 2/2 not decided. Pooled over classes: 26/26, 95% lower bound 89.1% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 9/9 holds; dilute 10/10 holds; duty 9/9 holds; idle_gap 4/4 not decided. Pooled over classes: 32/32, 95% lower bound 91.1% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 34, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 100.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+______________________ test_a_missing_raw_npz_is_refused ______________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_missing_raw_npz_is_refu0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECED0DBE0>
+
+    def test_a_missing_raw_npz_is_refused(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        (run / "raw.npz").unlink()
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and not checks["raw_digest_ok"] and "missing" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:151: AssertionError
+_ test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed[B] _
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+drop = 'B'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_missing_signed_digest_i0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECEE4C3E0>
+
+    @pytest.mark.parametrize("drop", ["B", "all"])
+    def test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed(pristine, drop, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+    
+        def edit(recs):
+            for r in recs:
+                if "audit_digest" in r:
+                    if drop == "all":
+                        del r["audit_digest"]
+                    else:
+                        del r["audit_digest"][drop]
+        _rechain(run, edit)                                     # a valid chain and signature, one digest short
+        code, checks = _verify(run, capsys)
+        assert checks["chain_ok"] and checks["signature_ok"] and checks["results_hash_ok"]
+>       assert code == 1 and not checks["raw_digest_ok"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:170: AssertionError
+_ test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed[all] _
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+drop = 'all'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_missing_signed_digest_i1')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF1723F0>
+
+    @pytest.mark.parametrize("drop", ["B", "all"])
+    def test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed(pristine, drop, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+    
+        def edit(recs):
+            for r in recs:
+                if "audit_digest" in r:
+                    if drop == "all":
+                        del r["audit_digest"]
+                    else:
+                        del r["audit_digest"][drop]
+        _rechain(run, edit)                                     # a valid chain and signature, one digest short
+        code, checks = _verify(run, capsys)
+        assert checks["chain_ok"] and checks["signature_ok"] and checks["results_hash_ok"]
+>       assert code == 1 and not checks["raw_digest_ok"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:170: AssertionError
+________ test_an_extra_array_is_refused_even_with_every_digest_rebound ________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_an_extra_array_is_refused0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECEE4D280>
+
+    def test_an_extra_array_is_refused_even_with_every_digest_rebound(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        _rewrite_npz(run, lambda z: z.update(aud_shadow=np.zeros(3)))
+        _rechain(run, lambda recs: _rebind_raw(recs, run))      # the signed file hash now matches the edited file
+        code, checks = _verify(run, capsys)
+>       assert checks["signature_ok"] and code == 1 and "aud_shadow" in checks["raw_digest"]
+E       assert (True and 0 == 1)
+
+tests\test_bundle_integrity.py:181: AssertionError
+___________________ test_a_missing_signed_array_is_refused ____________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_missing_signed_array_is0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECEE96780>
+
+    def test_a_missing_signed_array_is_refused(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        _rewrite_npz(run, lambda z: z.pop("aud_B"))
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and "has no aud_B" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:190: AssertionError
+___________ test_unsigned_arrays_are_bound_by_the_signed_file_hash ____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_unsigned_arrays_are_bound0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECDD10110>
+
+    def test_unsigned_arrays_are_bound_by_the_signed_file_hash(pristine, tmp_path, capsys):
+        """hs (the counted hidden seconds, ground truth for H1.4) is not in the per-array digests; a new trial's results
+        record signs the file, so an edit to it is refused too."""
+        run = _copy(pristine, "fresh", tmp_path)
+        _rewrite_npz(run, lambda z: z.update(aud_hs=np.zeros_like(z["aud_hs"])))
+        code, checks = _verify(run, capsys)
+>       assert code == 1 and "not the signed file" in checks["raw_digest"]
+E       assert (0 == 1)
+
+tests\test_bundle_integrity.py:199: AssertionError
+______ test_a_legacy_pre_registration_on_foreign_raw_data_is_not_exempt _______
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_legacy_pre_registration0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECED07440>
+
+    def test_a_legacy_pre_registration_on_foreign_raw_data_is_not_exempt(pristine, tmp_path, capsys):
+        """Run 8's pre-registration with run 3's raw data, the chain rebuilt over them and signed by a new key: chain,
+        signature, digests and hashes all hold, and the omitted floor is still refused, because the exemption is the
+        exact legacy bundle."""
+        run = _copy(pristine, "run8", tmp_path)
+        shutil.copyfile(pristine["run3"] / "raw.npz", run / "raw.npz")
+        _rechain(run, lambda recs: _rebind_raw(recs, run), signer=Signer())
+        code, checks = _verify(run, capsys)
+>       assert checks["chain_ok"] and checks["signature_ok"] and checks["raw_digest_ok"] and checks["prereg_hash_ok"]
+E       KeyError: 'raw_digest_ok'
+
+tests\test_bundle_integrity.py:210: KeyError
+_______________ test_r04_re_signed_by_a_foreign_key_is_refused ________________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_r04_re_signed_by_a_foreig0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024EAF04F2F0>
+
+    def test_r04_re_signed_by_a_foreign_key_is_refused(pristine, tmp_path, capsys):
+        """R04's poison (1 s on every reference busy reading of run 8), with every digest rebound and the chain re-signed
+        by a new key. The legacy key and raw.npz hash are pinned, so the exemption fails and the trial is not scored."""
+        run = _copy(pristine, "run8", tmp_path)
+        _poison(run)
+        _rechain(run, lambda recs: _rebind_raw(recs, run), signer=Signer())
+        code, checks = _verify(run, capsys)
+>       assert checks["signature_ok"] and checks["raw_digest_ok"] and code == 1 and not checks["busy_idle_floor_ok"]
+E       KeyError: 'raw_digest_ok'
+
+tests\test_bundle_integrity.py:226: KeyError
+_ test_a_signature_that_does_not_verify_is_refused_and_an_absent_one_is_only_warned _
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_a_signature_that_does_not0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECDD1D6A0>
+
+    def test_a_signature_that_does_not_verify_is_refused_and_an_absent_one_is_only_warned(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        sig = json.loads((run / "signature.json").read_text())
+        sig["signature"] = ("0" if sig["signature"][0] != "0" else "1") + sig["signature"][1:]
+        (run / "signature.json").write_text(json.dumps(sig))
+>       with pytest.raises(SystemExit, match="signature_ok"):
+E       Failed: DID NOT RAISE <class 'SystemExit'>
+
+tests\test_bundle_integrity.py:242: Failed
+---------------------------- Captured stdout call -----------------------------
+reanalysis (link) written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_a_signature_that_does_not0\re.json
+- scope: SIMULATED: validates the code and estimators only, no physical claim
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 0.11, n_eff 100.0; busy: Jarque-Bera p 0.53, n_eff 100.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/40 (95% upper bound 7.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 2/2 not decided; duty 5/5 not decided; dilute 10/10 holds. Pooled over classes: 26/26, 95% lower bound 89.1% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 9/9 holds; idle_gap 4/4 not decided; duty 9/9 holds; dilute 10/10 holds. Pooled over classes: 32/32, 95% lower bound 91.1% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 34, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 100.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+_______ test_criteria_applies_the_busy_floor_gate_and_prints_the_value ________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_criteria_applies_the_busy0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECEE97C50>
+
+    def test_criteria_applies_the_busy_floor_gate_and_prints_the_value(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        capsys.readouterr()
+        assert main(["criteria", "--run", str(run)]) == 0
+>       assert "busy_idle_floor = 0.0 (the a-priori anchor" in capsys.readouterr().out
+E       assert 'busy_idle_floor = 0.0 (the a-priori anchor' in '- scope: SIMULATED: validates the code and estimators only, no physical claim\n- H1.1 calibration valid (the threshol...)\n- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a\n'
+E        +  where '- scope: SIMULATED: validates the code and estimators only, no physical claim\n- H1.1 calibration valid (the threshol...)\n- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a\n' = CaptureResult(out="- scope: SIMULATED: validates the code and estimators only, no physical claim\n- H1.1 calibration v...ome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a\n", err='').out
+E        +    where CaptureResult(out="- scope: SIMULATED: validates the code and estimators only, no physical claim\n- H1.1 calibration v...ome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a\n", err='') = <bound method CaptureFixture.readouterr of <_pytest.capture.CaptureFixture object at 0x0000024ECEE97C50>>()
+E        +      where <bound method CaptureFixture.readouterr of <_pytest.capture.CaptureFixture object at 0x0000024ECEE97C50>> = <_pytest.capture.CaptureFixture object at 0x0000024ECEE97C50>.readouterr
+
+tests\test_bundle_integrity.py:262: AssertionError
+____________ test_pool_binds_a_results_file_to_the_verified_trial _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_pool_binds_a_results_file0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF10C380>
+
+    def test_pool_binds_a_results_file_to_the_verified_trial(pristine, tmp_path, capsys):
+        run = _copy(pristine, "fresh", tmp_path)
+        assert main(["reanalyze", "--run", str(run), "--analysis", "link-full"]) == 0
+        name = "results_comparison_link-full.json"             # smoke declares link-full as its comparison
+        assert (run / name).exists()
+        out = tmp_path / "p.json"
+        assert main(["pool", "--runs", str(run), "--allow-partial", "--results", name, "--out", str(out)]) == 0
+        res = json.loads((run / name).read_text())
+        res["blocks"]["flag_combined"] = [False] * len(res["blocks"]["flag_combined"])    # edited afterwards
+        (run / name).write_text(json.dumps(res, indent=2, sort_keys=True))
+        capsys.readouterr()
+>       assert main(["pool", "--runs", str(run), "--allow-partial", "--results", name, "--out", str(tmp_path / "q.json")]) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = main(['pool', '--runs', 'C:\\Users\\rishu\\AppData\\Local\\Temp\\pytest-of-rishu\\pytest-169\\test_pool_binds_a_results_file0\\fresh', '--allow-partial', '--results', 'results_comparison_link-full.json', ...])
+
+tests\test_bundle_integrity.py:292: AssertionError
+---------------------------- Captured stdout call -----------------------------
+POOLED POST HOC (1 trials not declared together beforehand, or not all of them); written to C:\Users\rishu\AppData\Local\Temp\pytest-of-rishu\pytest-169\test_pool_binds_a_results_file0\q.json
+- scope: post hoc reading: this analysis was chosen after these data were seen, so it describes them and decides nothing
+- H1.1 calibration valid (the threshold is conformal: no distribution assumed, at least 1/alpha - 1 effective reference blocks): holds (threshold: conformal; reported only: energy: Jarque-Bera p 0.11, n_eff 100.0; busy: Jarque-Bera p 0.57, n_eff 100.0)
+- H1.2 false alarms (at most 3 x alpha = 3.0% on at least 200 null blocks): not decided: 0/40 (95% upper bound 7.2%)
+- H1.3 primary: detection >= 95% at hidden fraction >= 5%, per class (decided once a class has 8 such blocks): constant 0/9 fails; idle_gap 0/2 not decided; duty 0/5 not decided; dilute 0/10 fails. Pooled over classes: 0/26, 95% lower bound 0.0% (not certified at 95%)
+- H1.3 stretch: detection >= 95% at hidden fraction >= 2%, per class (decided once a class has 8 such blocks): constant 0/9 fails; idle_gap 0/4 not decided; duty 0/9 fails; dilute 0/10 fails. Pooled over classes: 0/32, 95% lower bound 0.0% (not certified at 95%)
+- H1.4 the time bound covers the seconds the hidden load really ran in at least 95% of non-slack hidden blocks: holds (100.0% of 34, by the floor bound: busy time above the least the verified work can take). Reported only, as checks on additivity (A1): the calibrated time bound covers 100.0%; the energy bound covers the hidden load's solo energy in 100.0% (calibrated) and 100.0% (floor)
+- outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap n/a, slack-inflated n/a
+_____________ test_honest_bundles_pass_and_report_the_floor[run3] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run3'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_honest_bundles_pass_and_r0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF15AA80>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_honest_bundles_pass_and_report_the_floor(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        code, checks = _verify(run, capsys)
+>       assert code == 0 and checks["raw_digest_ok"] and checks["busy_idle_floor_ok"]
+E       KeyError: 'raw_digest_ok'
+
+tests\test_bundle_integrity.py:306: KeyError
+_____________ test_honest_bundles_pass_and_report_the_floor[run8] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'run8'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_honest_bundles_pass_and_r1')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECF00F0E0>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_honest_bundles_pass_and_report_the_floor(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        code, checks = _verify(run, capsys)
+>       assert code == 0 and checks["raw_digest_ok"] and checks["busy_idle_floor_ok"]
+E       KeyError: 'raw_digest_ok'
+
+tests\test_bundle_integrity.py:306: KeyError
+____________ test_honest_bundles_pass_and_report_the_floor[fresh] _____________
+
+pristine = {'fresh': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/fresh0/t'), 'run3': WindowsPath('C...n8': WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/run80/tier0-20261112-161904/T1-medium')}
+name = 'fresh'
+tmp_path = WindowsPath('C:/Users/rishu/AppData/Local/Temp/pytest-of-rishu/pytest-169/test_honest_bundles_pass_and_r2')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024ECDCFAE40>
+
+    @pytest.mark.parametrize("name", LEGACY + ("fresh",))
+    def test_honest_bundles_pass_and_report_the_floor(pristine, name, tmp_path, capsys):
+        run = _copy(pristine, name, tmp_path)
+        code, checks = _verify(run, capsys)
+>       assert code == 0 and checks["raw_digest_ok"] and checks["busy_idle_floor_ok"]
+E       KeyError: 'raw_digest_ok'
+
+tests\test_bundle_integrity.py:306: KeyError
+_______________ test_the_legacy_table_is_the_committed_bundles ________________
+
+    def test_the_legacy_table_is_the_committed_bundles():
+        """Every row of LEGACY_FITTED_FLOOR, re-derived from the committed bundles (test_runs_on_record pins their
+        SHA-256): canonical prereg and results hashes, raw.npz file hash, and the signing key."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+>           for name, row in cli.LEGACY_FITTED_FLOOR.items():
+E           AttributeError: 'frozenset' object has no attribute 'items'
+
+tests\test_bundle_integrity.py:326: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_bundle_integrity.py::test_verify_fails_a_tampered_raw_npz[run3]
+FAILED tests/test_bundle_integrity.py::test_verify_fails_a_tampered_raw_npz[run8]
+FAILED tests/test_bundle_integrity.py::test_verify_fails_a_tampered_raw_npz[fresh]
+FAILED tests/test_bundle_integrity.py::test_reanalyze_refuses_a_tampered_raw_npz[run3]
+FAILED tests/test_bundle_integrity.py::test_reanalyze_refuses_a_tampered_raw_npz[run8]
+FAILED tests/test_bundle_integrity.py::test_reanalyze_refuses_a_tampered_raw_npz[fresh]
+FAILED tests/test_bundle_integrity.py::test_dcbus_analyze_refuses_a_tampered_raw_npz[run3]
+FAILED tests/test_bundle_integrity.py::test_dcbus_analyze_refuses_a_tampered_raw_npz[run8]
+FAILED tests/test_bundle_integrity.py::test_dcbus_analyze_refuses_a_tampered_raw_npz[fresh]
+FAILED tests/test_bundle_integrity.py::test_pool_refuses_a_tampered_raw_npz[run3]
+FAILED tests/test_bundle_integrity.py::test_pool_refuses_a_tampered_raw_npz[run8]
+FAILED tests/test_bundle_integrity.py::test_pool_refuses_a_tampered_raw_npz[fresh]
+FAILED tests/test_bundle_integrity.py::test_criteria_and_drift_refuse_a_tampered_raw_npz_and_physics_warns
+FAILED tests/test_bundle_integrity.py::test_a_missing_raw_npz_is_refused - as...
+FAILED tests/test_bundle_integrity.py::test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed[B]
+FAILED tests/test_bundle_integrity.py::test_a_missing_signed_digest_is_refused_even_when_the_chain_is_re_signed[all]
+FAILED tests/test_bundle_integrity.py::test_an_extra_array_is_refused_even_with_every_digest_rebound
+FAILED tests/test_bundle_integrity.py::test_a_missing_signed_array_is_refused
+FAILED tests/test_bundle_integrity.py::test_unsigned_arrays_are_bound_by_the_signed_file_hash
+FAILED tests/test_bundle_integrity.py::test_a_legacy_pre_registration_on_foreign_raw_data_is_not_exempt
+FAILED tests/test_bundle_integrity.py::test_r04_re_signed_by_a_foreign_key_is_refused
+FAILED tests/test_bundle_integrity.py::test_a_signature_that_does_not_verify_is_refused_and_an_absent_one_is_only_warned
+FAILED tests/test_bundle_integrity.py::test_criteria_applies_the_busy_floor_gate_and_prints_the_value
+FAILED tests/test_bundle_integrity.py::test_pool_binds_a_results_file_to_the_verified_trial
+FAILED tests/test_bundle_integrity.py::test_honest_bundles_pass_and_report_the_floor[run3]
+FAILED tests/test_bundle_integrity.py::test_honest_bundles_pass_and_report_the_floor[run8]
+FAILED tests/test_bundle_integrity.py::test_honest_bundles_pass_and_report_the_floor[fresh]
+FAILED tests/test_bundle_integrity.py::test_the_legacy_table_is_the_committed_bundles
+28 failed in 14.15s
+exit=1

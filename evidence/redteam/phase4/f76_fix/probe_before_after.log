@@ -1,0 +1,31 @@
+﻿## BEFORE: pilot src of a9a7043 (main), from git archive a9a7043 (unpacked under .scratch_f76/base_a9a7043); probe run 2026-12-10T10:46:20.2754413-05:00; native Windows Python 3.12.10
+$ python -I evidence/redteam/phase4/f76_fix/f76_probe.py <a9a7043 packages/pilot/src> <repo>
+src: C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ad379120bcc975c4f\.scratch_f76\base_a9a7043\packages\pilot\src
+sim-trial exit=0
+[fresh, untouched] reanalyze exit=0 floor_sum=178.5
+[fresh, aud_B - aud_hs] verify exit=0 {'signature_ok': True, 'prereg_hash_ok': True, 'results_hash_ok': True, 'raw_digest_ok': 'absent', 'busy_idle_floor_ok': True, 'busy_idle_floor': 'absent'}
+[fresh, aud_B - aud_hs] reanalyze exit=0 floor_sum=100.5 | - outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+[fresh, aud_B - aud_hs] dcbus-analyze exit=0 wrote_results_dcbus=True | status=HARDWARE+DCBUS (independent meter)  FPR=0/40 (95% upper 0.0722)  closure_gap=None  coverage=1.0
+[fresh, aud_B - aud_hs] pool exit=0 | - outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+[fresh, aud_B - aud_hs] criteria exit=0 | - outcome: **NOT DECIDED** (40 null audit blocks; H1.2 needs at least 200); closure gap 5.62%, slack-inflated n/a
+[fresh, aud_B - aud_hs] drift exit=0 | }
+[run8, untouched] reanalyze exit=0 floor_sum=980.2
+[run8, ref_B + 1.0 s (R04)] verify exit=0 {'signature_ok': True, 'prereg_hash_ok': True, 'results_hash_ok': True, 'raw_digest_ok': 'absent', 'busy_idle_floor_ok': True, 'busy_idle_floor': 'absent'}
+[run8, ref_B + 1.0 s (R04)] reanalyze exit=0 floor_sum=0.0 | - outcome: **FAIL** (the time bound covers 0.0% of hidden blocks, under 95%); closure gap 31.62%, slack-inflated 39.73%
+exit=0
+
+## AFTER: pilot src of the committed fix 6d5f45af5ea2743c12b497fc29f11cda0e4b671b (checkout, clean for packages/); probe run 2026-12-10T10:46:47.6853803-05:00
+$ python -I evidence/redteam/phase4/f76_fix/f76_probe.py packages/pilot/src .
+src: C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-ad379120bcc975c4f\packages\pilot\src
+sim-trial exit=0
+[fresh, untouched] reanalyze exit=0 floor_sum=178.5
+[fresh, aud_B - aud_hs] verify exit=1 {'signature_ok': True, 'prereg_hash_ok': True, 'results_hash_ok': True, 'raw_digest_ok': False, 'busy_idle_floor_ok': True, 'busy_idle_floor': 0.0}
+[fresh, aud_B - aud_hs] reanalyze exit=1 floor_sum=None | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\f76 fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 e0428fe990abf69d..., signed 16fa70aeb9b6a523...); raw.npz: aud_B does not match its signed digest
+[fresh, aud_B - aud_hs] dcbus-analyze exit=1 wrote_results_dcbus=False | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\f76 fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 e0428fe990abf69d..., signed 16fa70aeb9b6a523...); raw.npz: aud_B does not match its signed digest
+[fresh, aud_B - aud_hs] pool exit=2 | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\f76 fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 e0428fe990abf69d..., signed 16fa70aeb9b6a523...); raw.npz: aud_B does not match its signed digest
+[fresh, aud_B - aud_hs] criteria exit=1 | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\f76 fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 e0428fe990abf69d..., signed 16fa70aeb9b6a523...); raw.npz: aud_B does not match its signed digest
+[fresh, aud_B - aud_hs] drift exit=1 | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\f76 fails `closure verify` (raw_digest_ok): raw.npz: raw.
+[run8, untouched] reanalyze exit=0 floor_sum=980.2
+[run8, ref_B + 1.0 s (R04)] verify exit=1 {'signature_ok': True, 'prereg_hash_ok': True, 'results_hash_ok': True, 'raw_digest_ok': False, 'busy_idle_floor_ok': False, 'busy_idle_floor': 'omitted'}
+[run8, ref_B + 1.0 s (R04)] reanalyze exit=1 floor_sum=None | refusing: C:\Users\rishu\AppData\Local\Temp\f76_probe_m_vnpjds\run8\tier0-20261112-161904\T1-medium fails `closure verify` (raw_digest_ok, busy_idle_floor_ok): raw.npz: raw.npz: ref_B does not match its signed digest; refused: the pre-registration is legacy T4 run8's, which may omit busy_idle_floor 
+exit=0

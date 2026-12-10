@@ -1,0 +1,4 @@
+﻿run_all.py: NOT RUN at 6d5f45a.
+Reason: the harness had just killed both full pytest runs because the host was critically low on memory (3909 MB of 32310 MB free at 2026-12-10T16:04:03Z). run_all.py runs R01 (lake build cvf-lookup) and R02 (cargo build), which were not started under that pressure.
+R03 and R04 were run individually before and after the fix: regressions_before_after.log (R03 PASS/PASS, R04 FAIL->PASS).
+R01 and R02: no result at this commit (last recorded PASS at 2376ea3, phase4/step5_closure/run_all.log). Their code (packages/zk-research) is not touched by this fix.
