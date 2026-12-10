@@ -9,11 +9,15 @@ SECURE behaviour (asserted here, so this test FAILS while the bypass exists): a 
 entry with multiplicity 0 is rejected (the multiplicity list must be the canonical minimal one).
 
 This tests the verifier built FROM THE CURRENT CHECKOUT, so it turns PASS once the bug is fixed and
-the binary is rebuilt. Binary resolution, in order: $CVF_LOOKUP_EXE; else
-<repo>/packages/zk-research/.lake/build/bin/cvf-lookup[.exe] (native); else, on Windows, the WSL
-build at /var/tmp/cvf-lean/... via wsl.exe. The chosen path and its SHA-256 are printed (provenance,
-not a pin). SKIP (never PASS) only when no binary is found or the honest proof does not accept.
-No network; writes only to a temp dir.
+the binary is rebuilt. Binary resolution (AUDIT_REPORT A9: no silent fallback to a stale build):
+  1. $CVF_LOOKUP_EXE, if set: that exact file (it must exist, else SKIP); labelled as operator-supplied.
+  2. Otherwise `lake build cvf-lookup` is run in <repo>/packages/zk-research first (incremental: a no-op
+     when the build is current), and then <repo>/packages/zk-research/.lake/build/bin/cvf-lookup[.exe]
+     is used. If lake is missing or the build fails: SKIP. There is no other fallback (the former WSL
+     /var/tmp fallback could pick up a build older than the checkout).
+The binary's path, SHA-256, the checkout's git HEAD and how it was obtained are printed in the result
+line, so run_all.py's table records them. SKIP (never PASS) when no fresh binary exists or the honest
+proof does not accept. No network; writes only to a temp dir (and lake's own build directory).
 """
 from __future__ import annotations
 
@@ -27,8 +31,8 @@ from pathlib import Path
 
 PINNED_TABLE = "10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e"
 REPO = Path(__file__).resolve().parents[3]
-NATIVE = REPO / "packages" / "zk-research" / ".lake" / "build" / "bin" / ("cvf-lookup.exe" if os.name == "nt" else "cvf-lookup")
-WSL_EXE = "/var/tmp/cvf-lean/packages/zk-research/.lake/build/bin/cvf-lookup"
+ZK = REPO / "packages" / "zk-research"
+NATIVE = ZK / ".lake" / "build" / "bin" / ("cvf-lookup.exe" if os.name == "nt" else "cvf-lookup")
 CODES = 65536
 SLUG = "R01 lean-zero-mult-malleability"
 
@@ -43,32 +47,33 @@ def hswish(u):
     return 32768 - ((32768 - u) * hsA(u) + 1535) // 1536
 
 
-def _to_wsl(p):
-    p = str(p)
-    if len(p) > 1 and p[1] == ":":
-        return "/mnt/" + p[0].lower() + p[2:].replace("\\", "/")
-    return p.replace("\\", "/")
+def git_head():
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=30)
+        return r.stdout.strip() or "?"
+    except OSError:
+        return "?"
 
 
 def resolve():
-    """(exe, prefix, mapper, label) for the verifier under test, or None."""
+    """(exe, prefix, mapper, label) for the verifier under test, or (None, reason)."""
     env = os.environ.get("CVF_LOOKUP_EXE")
-    if env and Path(env).exists():
-        return (env, [], str, f"CVF_LOOKUP_EXE={env}")
-    if NATIVE.exists():
-        return (str(NATIVE), [], str, f"native {NATIVE}")
-    if os.name == "nt":
-        prefix = ["wsl.exe", "-d", "Ubuntu", "--"]
-        r = subprocess.run(prefix + ["test", "-f", WSL_EXE], capture_output=True)
-        if r.returncode == 0:
-            return (WSL_EXE, prefix, _to_wsl, f"WSL {WSL_EXE}")
-    return None
+    if env:
+        if Path(env).is_file():
+            return (env, [], str, "operator-supplied $CVF_LOOKUP_EXE")
+        return (None, f"$CVF_LOOKUP_EXE={env} does not exist")
+    lake = shutil.which("lake")
+    if not lake:
+        return (None, "lake not on PATH: cannot build cvf-lookup from this checkout (no fallback)")
+    b = subprocess.run([lake, "build", "cvf-lookup"], cwd=str(ZK), capture_output=True, text=True, timeout=1800)
+    if b.returncode != 0:
+        return (None, f"`lake build cvf-lookup` failed (exit {b.returncode}): {(b.stderr or b.stdout)[-300:]!r}")
+    if not NATIVE.is_file():
+        return (None, f"`lake build cvf-lookup` succeeded but {NATIVE} is missing")
+    return (str(NATIVE), [], str, "fresh `lake build cvf-lookup` of this checkout")
 
 
 def sha256_of(prefix, exe):
-    if prefix:
-        r = subprocess.run(prefix + ["sha256sum", exe], capture_output=True, text=True, timeout=60)
-        return r.stdout.split()[0] if r.returncode == 0 and r.stdout.split() else "?"
     return hashlib.sha256(Path(exe).read_bytes()).hexdigest()
 
 
@@ -94,11 +99,12 @@ def skip(msg):
 
 def main() -> int:
     r = resolve()
-    if r is None:
-        return skip(f"no cvf-lookup found (looked at $CVF_LOOKUP_EXE, {NATIVE}, WSL {WSL_EXE})")
+    if r[0] is None:
+        return skip(r[1])
     exe, prefix, mapper, label = r
     sha = sha256_of(prefix, exe)
-    print(f"# cvf-lookup under test: {label} sha256={sha}")
+    prov = f"[binary {exe} sha256={sha} ({label}); checkout HEAD {git_head()}]"
+    print(f"# cvf-lookup under test: {prov}")
 
     tmp = Path(tempfile.mkdtemp(prefix="r01_"))
     try:
@@ -106,7 +112,7 @@ def main() -> int:
         rc, _ = run(prefix, exe, mapper, "dump-table", model)
         commit = hashlib.sha256(model.read_bytes()).hexdigest() if model.exists() else "?"
         if commit != PINNED_TABLE:
-            return skip(f"dump-table commitment {commit} != pinned {PINNED_TABLE} (environment)")
+            return skip(f"dump-table commitment {commit} != pinned {PINNED_TABLE} (environment) {prov}")
 
         req = [100, 2000, 40000, 32768, 65535]
         claimed = [hswish(x) for x in req]
@@ -120,7 +126,7 @@ def main() -> int:
 
         code, last = run(prefix, exe, mapper, "verify", commit, tmp / "request.txt", tmp / "claimed.txt", proof)
         if not (code == 0 and last == "YES"):
-            return skip(f"honest proof did not accept (exit {code}, '{last}'): environment problem")
+            return skip(f"honest proof did not accept (exit {code}, '{last}'): environment problem {prov}")
 
         unused = next(x for x in range(CODES) if x not in set(req))
         padded = sorted(ents + [(unused, 0)])
@@ -130,9 +136,9 @@ def main() -> int:
 
         if code2 == 0 and last2 == "YES":
             print(f"{SLUG}: FAIL (bypass present) -- zero-multiplicity-padded proof ACCEPTED "
-                  f"(exit {code2}, '{last2}'); a non-canonical proof of the same statement is accepted")
+                  f"(exit {code2}, '{last2}'); a non-canonical proof of the same statement is accepted {prov}")
             return 1
-        print(f"{SLUG}: PASS -- padded proof rejected (exit {code2}, '{last2}')")
+        print(f"{SLUG}: PASS -- padded proof rejected (exit {code2}, '{last2}') {prov}")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
