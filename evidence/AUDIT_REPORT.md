@@ -544,3 +544,10 @@ These checks were made after P5.1-P5.8 were written. They add one finding and up
 Updates to statements above:
 - **P5.3 count:** with F75 there are 33 findings: VERIFIED 23, PARTIAL 9, UNBACKED 0, FAIL 1.
 - **P5.8, the bullet on silicon figures:** the SMT contracts' 21/21 has since been re-derived. `logs/gate2_smt_contracts.log` has 21 "expected X, z3 said X" lines, all matching, and `gate2.run2.log:18` agrees. `tb_core` 29/29 has also been re-derived (`logs/gate2_native_tb_core.log:1`; `gate2.run2.log:15`). The Gate-1 per-check list was still not re-derived.
+
+### Builder note after the Step 5 audit (2026-12-10): F70 / A6 fix merged. This is not an audit verdict
+- **Fix:** branch `f70-busy-floor-prereg`, code commit `3cae191`, evidence `743840f`, merged into `main` as `6db93f9`.
+- **What it does:** `cli._load_cfg` now refuses a `prereg.json` whose `busy_idle_floor` is missing, `null`, or differs from `link.IDLE_FLOOR["busy"]`. The six signed T4 runs 3-8 are allow-listed by canonical SHA-256 (`cli.LEGACY_FITTED_FLOOR`). `closure verify` reports `busy_idle_floor_ok`, and `pool`'s design tuple includes the floor.
+- **Probe:** before the fix, missing / null / 0.2 all loaded; after it, all three are refused (`redteam/phase4/f70_fix/probe_before_after.log`).
+- **Tests:** pilot pytest 471 passed + 24 skipped on Windows, 495 passed on WSL. `run_all` R01-R03 PASS. All `[MEASURED_CPU:Intel64 Family 6 Model 186:3cae191]`.
+- **Still open:** F70 should be re-verified by the auditor and is not upgraded here. A7 (pre-registration v2 + FREEZE v2 pinning the scoring code), A8 and A9 remain open.
