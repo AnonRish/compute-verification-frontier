@@ -1,0 +1,18 @@
+commit: 46ae31740f890bcc9a8eaff3922faa81c3a34ec8
+start_utc: 2026-12-10T20:50:08Z
+host: DESKTOP-7KRFGJH Windows
+python: Python 3.12.10
+cwd: packages/pilot (main checkout)
+command: python -B -m pytest -q -p no:cacheprovider
+note: second full run at this commit; the first (same command) had 1 failed (test_torch_cpu timing fit r2 0.891 < 0.9), 512 passed, 24 skipped, and is kept as pytest_pilot_windows_run1_FAIL.log
+----
+........................................................................ [ 13%]
+.......................................................................s [ 26%]
+ssssss..s...ss....ssss.................................................. [ 40%]
+........................................................................ [ 53%]
+.........................s.................sssss........................ [ 67%]
+........................................................................ [ 80%]
+..................................................................ssss.. [ 93%]
+.................................                                        [100%]
+513 passed, 24 skipped in 1723.22s (0:28:43)
+EXIT=0 end_utc=2026-12-10T21:18:56Z

@@ -1,0 +1,45 @@
+commit: 46ae31740f890bcc9a8eaff3922faa81c3a34ec8
+start_utc: 2026-12-10T20:18:47Z
+host: DESKTOP-7KRFGJH Windows
+python: Python 3.12.10
+cwd: packages/pilot (main checkout)
+command: python -B -m pytest -q -p no:cacheprovider
+----
+........................................................................ [ 13%]
+.......................................................................s [ 26%]
+ssssss..s...ss....ssss.................................................. [ 40%]
+........................................................................ [ 53%]
+.........................s.................sssss........................ [ 67%]
+........................................................F............... [ 80%]
+..................................................................ssss.. [ 93%]
+.................................                                        [100%]
+================================== FAILURES ===================================
+_ test_a_unit_longer_than_the_slot_reproduces_the_t4_failure_and_sizing_fixes_it _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001585DFC35F0>
+
+    def test_a_unit_longer_than_the_slot_reproduces_the_t4_failure_and_sizing_fixes_it(monkeypatch):
+        """The Colab T4 run at a fifth of the time scale: a 20 ms slot and a 108 ms unit (a 100 ms slot and a 540 ms unit on
+        the T4), idle 30 W and 68 W while a unit runs (the T4 is capped at 70 W)."""
+        from closure.hw.workloads import TorchLoad
+        meter = ExactMeter()
+        monkeypatch.setattr(torch, "matmul", _slow_matmul(meter, 0.108))
+        old = _selftest(TorchLoad([0], dim=512, mem_elems=1 << 12, slot_s=0.02, device="cpu", auto_size=False), meter)
+        assert not old["pass"] and not old["levels_distinct"] and old["work_ratio_25_to_100"] > 0.8
+        assert "did not change the work done" in old["diagnosis"]
+    
+        meter = ExactMeter()
+        monkeypatch.setattr(torch, "matmul", _slow_matmul(meter, 0.108))
+        load = TorchLoad([0], dim=512, mem_elems=1 << 12, slot_s=0.02, device="cpu")
+        u = load.describe()
+        assert u["dim"] == 128 and u["fits_slot"] and [x["dim"] for x in u["tried"]] == [512, 256, 128]
+        new = _selftest(load, meter)
+>       assert new["pass"] and new["levels_distinct"] and new["r2"] > 0.95, new
+E       AssertionError: {'diagnosis': 'energy did not track the counted work (r2 0.891, needs > 0.9) although the load levels differed: look i...er process on the GPU, a noisy meter)', 'idle_power_w': 29.96199944206627, 'levels_distinct': True, 'pass': False, ...}
+E       assert (False)
+
+tests\test_torch_cpu.py:160: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_torch_cpu.py::test_a_unit_longer_than_the_slot_reproduces_the_t4_failure_and_sizing_fixes_it
+1 failed, 512 passed, 24 skipped in 1765.97s (0:29:25)
+EXIT=1 end_utc=2026-12-10T20:48:17Z

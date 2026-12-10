@@ -1,0 +1,17 @@
+Command: python evidence/redteam/regressions/run_all.py
+git_head: 46ae31740f890bcc9a8eaff3922faa81c3a34ec8
+utc: 2026-12-10T21:34:52.1363166Z
+exit: 0
+----
+================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      PASS    R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)') [binary C:\Users\rishu\dev\compute-verification-frontier\packages\zk-research\.lake\build\bin\cvf-lookup.exe sha256=18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c (fresh `lake build cvf-lookup` of this checkout); checkout HEAD 46ae31740f890bcc9a8eaff3922faa81c3a34ec8]
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (10889, 411, 583, 712) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+R03_timechannel_calibration_poison.py   PASS    R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+R04_f70_busy_floor_allowlist_omit.py    PASS    R04 f70-busy-floor-allowlist-omit: PASS (reanalyze refused the raw-poisoned bundle: exit 1; baseline floor sum 980.2)
+R05_f76_missing_whole_npz_digest.py     PASS    R05 f76-missing-whole-npz-digest: PASS (verify refused a new trial missing the whole-file raw_npz_sha256) verify exit=1 raw_digest_ok=False raw_digest="the chain records no raw_npz_sha256 that is a valid SHA-256 equal to  (removed whole-file raw_npz_sha256; aud_hid mutated so raw.npz 14d77941183e -> e42202e6c18a; re-signed with the trial's OWN key) [MEASURED_CPU:Intel64 Family 6 Model 186]
+R06_f89_null_raw_npz_sha256.py          PASS    R06 f89-null-raw-npz-sha256: PASS (every command refused) exits verify=1 reanalyze=1 pool=2 dcbus-analyze=1 (raw_npz_sha256=null, aud_hs x3, re-signed with the trial's OWN key; plus 0/''/upper/short/other-file values on verify) [MEASURED_CPU:Intel64 Family 6 Model 186]
+================================================================================
+6 regressions: 0 FAIL, 6 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
