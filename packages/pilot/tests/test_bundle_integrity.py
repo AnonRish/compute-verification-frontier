@@ -69,8 +69,10 @@ def _rechain(run, edit=lambda recs: None, signer=None):
                                                     "signature": s.sign_hex(head.encode())}))
 
 
-def _rebind_raw(recs, run):
-    """Point every signed digest (and the signed file hash, where there is one) at raw.npz as it now is."""
+def _rebind_raw(recs, run, add_file_hash=False):
+    """Point every signed digest (and the signed file hash, where there is one) at raw.npz as it now is. add_file_hash
+    also writes a signed file hash into a chain that has none (a legacy chain): the attacker then forges a complete,
+    self-consistent bundle, so only the legacy exemption's pinned bundle can refuse it."""
     from closure.trial import _digest
     z = dict(np.load(run / "raw.npz", allow_pickle=False))
     for r in recs:
@@ -79,7 +81,7 @@ def _rebind_raw(recs, run):
                 keys = set(r[field])
                 r[field] = {k: v for k, v in _digest({k[len(prefix):]: z[k] for k in z if k.startswith(prefix)},
                                                      "lev" in keys).items()}
-        if r.get("phase") == "results" and "raw_npz_sha256" in r:
+        if r.get("phase") == "results" and ("raw_npz_sha256" in r or add_file_hash):
             r["raw_npz_sha256"] = sha256_hex((run / "raw.npz").read_bytes())
 
 
@@ -205,7 +207,7 @@ def test_a_legacy_pre_registration_on_foreign_raw_data_is_not_exempt(pristine, t
     exact legacy bundle."""
     run = _copy(pristine, "run8", tmp_path)
     shutil.copyfile(pristine["run3"] / "raw.npz", run / "raw.npz")
-    _rechain(run, lambda recs: _rebind_raw(recs, run), signer=Signer())
+    _rechain(run, lambda recs: _rebind_raw(recs, run, add_file_hash=True), signer=Signer())
     code, checks = _verify(run, capsys)
     assert checks["chain_ok"] and checks["signature_ok"] and checks["raw_digest_ok"] and checks["prereg_hash_ok"]
     assert code == 1 and checks["busy_idle_floor_ok"] is False
@@ -221,7 +223,7 @@ def test_r04_re_signed_by_a_foreign_key_is_refused(pristine, tmp_path, capsys):
     by a new key. The legacy key and raw.npz hash are pinned, so the exemption fails and the trial is not scored."""
     run = _copy(pristine, "run8", tmp_path)
     _poison(run)
-    _rechain(run, lambda recs: _rebind_raw(recs, run), signer=Signer())
+    _rechain(run, lambda recs: _rebind_raw(recs, run, add_file_hash=True), signer=Signer())
     code, checks = _verify(run, capsys)
     assert checks["signature_ok"] and checks["raw_digest_ok"] and code == 1 and not checks["busy_idle_floor_ok"]
     assert "signing key" in checks["busy_idle_floor_basis"]
@@ -333,3 +335,37 @@ def test_the_legacy_table_is_the_committed_bundles():
                    json.loads((t / "signature.json").read_text())["public_key"])
             assert got == row, name
     assert set(cli.LEGACY_FITTED_FLOOR) == {"run3", "run4", "run5", "run6", "run7", "run8"}
+
+
+# --- red-team F76 check B1 (R05): the signed file hash is required, not optional ------------------------------------
+
+@pytest.mark.parametrize("mutate", [False, True])
+def test_a_chain_without_the_signed_file_hash_is_refused(pristine, mutate, tmp_path, capsys):
+    """A new trial's results record must carry raw_npz_sha256: it alone binds hid, hs and warm_*. Dropping it and
+    re-signing with the trial's own key (with or without then editing an unsigned array) is refused everywhere."""
+    run = _copy(pristine, "fresh", tmp_path)
+
+    def edit(recs):
+        for r in recs:
+            if r.get("phase") == "results":
+                r.pop("raw_npz_sha256", None)
+    if mutate:
+        _rewrite_npz(run, lambda z: z.update(aud_hid=np.zeros_like(z["aud_hid"])))
+    _rechain(run, edit)
+    code, checks = _verify(run, capsys)
+    assert checks["chain_ok"] and checks["signature_ok"] and checks["results_hash_ok"]
+    assert code == 1 and not checks["raw_digest_ok"] and "no raw_npz_sha256" in checks["raw_digest"]
+    with pytest.raises(SystemExit, match="raw_digest_ok"):
+        main(["reanalyze", "--run", str(run), "--out", str(tmp_path / "re.json")])
+    with pytest.raises(SystemExit, match="raw_digest_ok"):
+        main(["dcbus-analyze", "--run", str(run), "--csv", str(tmp_path / "never_read.csv")])
+    capsys.readouterr()
+    assert main(["pool", "--runs", str(run), "--allow-partial", "--out", str(tmp_path / "p.json")]) == 2
+
+
+@pytest.mark.parametrize("name", LEGACY)
+def test_the_exact_legacy_bundles_need_no_signed_file_hash(pristine, name, tmp_path, capsys):
+    """Runs 3-8 predate raw_npz_sha256; their exact file hash is pinned in LEGACY_FITTED_FLOOR instead."""
+    run = _copy(pristine, name, tmp_path)
+    code, checks = _verify(run, capsys)
+    assert code == 0 and checks["raw_digest_ok"]

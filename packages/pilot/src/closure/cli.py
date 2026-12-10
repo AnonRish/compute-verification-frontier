@@ -142,6 +142,13 @@ def _bundle(out: Path) -> tuple:
     raw_problems, arrays, raw_sha = raw_npz_check(out / "raw.npz", recs)
     facts = {"raw_npz_sha256": raw_sha, "results_sha256": res_sha, "signature_ok": sig_ok,
              "public_key": sig.get("public_key") if isinstance(sig, dict) else None}
+    # The per-array digests leave hid, hs, warm_* (and lev when no analysis reads it) unbound; only the signed file
+    # hash binds them. So it is required: a chain without it is refused, except the exact legacy T4 bundles of runs 3-8,
+    # which predate it and are bound by LEGACY_FITTED_FLOOR's file hash instead (red-team F76 check B1, R05).
+    if raw_sha is not None and not any("raw_npz_sha256" in r for r in recs if r.get("phase") == "results") \
+            and not _legacy_exact(pre, facts):
+        raw_problems = raw_problems + ["the chain records no raw_npz_sha256 for raw.npz (only the exact legacy T4 "
+                                       "bundles of runs 3-8 predate it)"]
     floor_why = busy_floor_problem(pre, facts)
     checks = {"chain_ok": ok, "entries": n, "signature_ok": sig_ok,
               "schedule_commitment_ok": verify_commit(rev["schedule"], pre["schedule_commitment"], rev["nonce"]),
@@ -1328,6 +1335,16 @@ def _legacy_run(pre: dict) -> str | None:
     from .evidence import sha256_hex
     h = sha256_hex(canonical(pre))
     return next((name for name, row in LEGACY_FITTED_FLOOR.items() if row[0] == h), None)
+
+
+def _legacy_exact(pre: dict, facts: dict) -> bool:
+    """True only for the exact signed bundle of a legacy T4 run: its prereg, raw.npz file, results and pinned key."""
+    name = _legacy_run(pre)
+    if name is None:
+        return False
+    _, raw, results, key = LEGACY_FITTED_FLOOR[name]
+    return bool(facts.get("raw_npz_sha256") == raw and facts.get("results_sha256") == results
+                and facts.get("public_key") == key and facts.get("signature_ok"))
 
 
 def busy_floor_problem(pre: dict, facts: dict | None = None) -> str | None:
