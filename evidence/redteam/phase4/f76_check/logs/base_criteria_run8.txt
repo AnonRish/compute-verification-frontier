@@ -1,0 +1,147 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:59:19.584Z wall_ms=1174.2 exit=0
+# cmd: closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run8\tier0-20261112-161904\T1-medium --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{
+  "scope": "shakedown reading: NVML only, so assumption A6 does not hold; what these data would decide, not a Plan A claim",
+  "analysis": "link",
+  "H1.1": {
+    "holds": true,
+    "rule": "conformal threshold",
+    "threshold_methods": [
+      "conformal"
+    ],
+    "regimes": [
+      {
+        "channel": "energy",
+        "regime": 0,
+        "jarque_bera_p": 4.063849562914324e-05,
+        "n_eff": 150.0
+      },
+      {
+        "channel": "busy",
+        "regime": 0,
+        "jarque_bera_p": 4.005130262444247e-42,
+        "n_eff": 150.0
+      }
+    ]
+  },
+  "H1.2": {
+    "holds": true,
+    "k": 0,
+    "n": 204,
+    "rate": 0.0,
+    "cp95_upper": 0.014577663934354668,
+    "limit": 0.03,
+    "min_null_blocks": 200
+  },
+  "H1.3": {
+    "primary": {
+      "constant": {
+        "cp95_lower": 0.7623390849253591,
+        "k": 17,
+        "n": 18,
+        "rate": 0.9444444444444444,
+        "holds": false,
+        "certified": false
+      },
+      "dilute": {
+        "cp95_lower": 0.7623390849253591,
+        "k": 17,
+        "n": 18,
+        "rate": 0.9444444444444444,
+        "holds": false,
+        "certified": false
+      },
+      "duty": {
+        "cp95_lower": 0.7168711644368821,
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "holds": true,
+        "certified": false
+      },
+      "idle_gap": {
+        "cp95_lower": null,
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "holds": null,
+        "certified": false
+      },
+      "pooled_nonslack": {
+        "cp95_lower": 0.8666243539080734,
+        "k": 43,
+        "n": 45,
+        "rate": 0.9555555555555556,
+        "holds": true,
+        "certified": false
+      }
+    },
+    "stretch": {
+      "constant": {
+        "cp95_lower": 0.6581926505958844,
+        "k": 20,
+        "n": 24,
+        "rate": 0.8333333333333334,
+        "holds": false,
+        "certified": false
+      },
+      "dilute": {
+        "cp95_lower": 0.6581926505958844,
+        "k": 20,
+        "n": 24,
+        "rate": 0.8333333333333334,
+        "holds": false,
+        "certified": false
+      },
+      "duty": {
+        "cp95_lower": 0.7623390849253591,
+        "k": 17,
+        "n": 18,
+        "rate": 0.9444444444444444,
+        "holds": false,
+        "certified": false
+      },
+      "idle_gap": {
+        "cp95_lower": 0.04999999999999982,
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "pooled_nonslack": {
+        "cp95_lower": 0.7772988223432638,
+        "k": 58,
+        "n": 67,
+        "rate": 0.8656716417910447,
+        "holds": false,
+        "certified": false
+      }
+    }
+  },
+  "H1.4": {
+    "holds": true,
+    "basis": "time",
+    "coverage_nonslack": 1.0,
+    "energy_coverage_nonslack": 1.0,
+    "energy_coverage_floor_bound": 1.0,
+    "time": {
+      "coverage_floor_bound": 1.0,
+      "coverage_nonslack": 1.0,
+      "median_tightness_ratio": 1.9142425914756136,
+      "n": 73
+    }
+  },
+  "closure_gap_fraction": 0.1778279410038923,
+  "slack_inflated_gap_fraction": 0.25893560761470064,
+  "outcome": "FAIL",
+  "why": "slack-inflated gap 25.9% is above 5%",
+  "busy_idle_floor": "omitted",
+  "busy_idle_floor_basis": "the fitted zero-work level: legacy T4 run8, exact prereg, raw.npz, results and key (LEGACY_FITTED_FLOOR)"
+}
+
+# ---- stderr ----
+

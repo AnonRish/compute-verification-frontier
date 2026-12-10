@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:07:45.960Z wall_ms=834.5 exit=1
+# cmd: closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_warm_hs --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_warm_hs fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 20b612e47042bbc0..., signed 16fa70aeb9b6a523...)
+

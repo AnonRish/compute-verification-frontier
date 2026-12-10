@@ -1,0 +1,10 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:20:52.378Z wall_ms=1995.0 exit=0
+# cmd: closure dcbus-analyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsp_strip_none --csv C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsp_strip_none.csv
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+clock offset applied: -0.013 s
+status=HARDWARE+DCBUS (independent meter)  FPR=0/204 (95% upper 0.0146)  closure_gap=0.03162277660168379  coverage=1.0
+
+# ---- stderr ----
+

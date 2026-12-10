@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:06:56.956Z wall_ms=790.4 exit=1
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_ref_X
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": false, "raw_digest": "raw.npz is not the signed file (sha256 b27835699fc9a26d..., signed 16fa70aeb9b6a523...); raw.npz: ref_X does not match its signed digest", "busy_idle_floor_ok": true, "busy_idle_floor": 0.0, "busy_idle_floor_basis": "the a-priori anchor link.IDLE_FLOOR['busy'] = 0.0"}
+
+# ---- stderr ----
+

@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:27:24.351Z wall_ms=991.7 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\em_signed_drop_lev --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\em_signed_drop_lev_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\em_signed_drop_lev fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 153f06a512fc140a..., signed 16fa70aeb9b6a523...); raw.npz has no ref_lev, which the chain signs
+

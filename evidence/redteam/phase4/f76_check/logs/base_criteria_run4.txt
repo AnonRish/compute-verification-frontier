@@ -1,0 +1,140 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:11:39.524Z wall_ms=1002.9 exit=0
+# cmd: closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run4\tier0-20261108-231346\T1-smoke --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{
+  "scope": "shakedown reading: NVML only, so assumption A6 does not hold; what these data would decide, not a Plan A claim",
+  "analysis": "linear",
+  "H1.1": {
+    "holds": false,
+    "rule": "normality and n_eff",
+    "threshold_methods": [],
+    "regimes": [
+      {
+        "channel": "energy",
+        "regime": 0,
+        "jarque_bera_p": 0.07775366760162977,
+        "n_eff": 12.36264940967056
+      },
+      {
+        "channel": "busy",
+        "regime": 0,
+        "jarque_bera_p": 0.16644376498670127,
+        "n_eff": 7.426570848887084
+      }
+    ]
+  },
+  "H1.2": {
+    "holds": null,
+    "k": 0,
+    "n": 23,
+    "rate": 0.0,
+    "cp95_upper": 0.12212338890652319,
+    "limit": 0.03,
+    "min_null_blocks": 200
+  },
+  "H1.3": {
+    "primary": {
+      "constant": {
+        "cp95_lower": 0.7168711644368821,
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "holds": true,
+        "certified": false
+      },
+      "dilute": {
+        "cp95_lower": 0.6518363448688387,
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "duty": {
+        "cp95_lower": 0.3684031498640392,
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "idle_gap": {
+        "cp95_lower": 0.5492802716530605,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "pooled_nonslack": {
+        "cp95_lower": 0.8826538438450502,
+        "k": 24,
+        "n": 24,
+        "rate": 1.0,
+        "holds": true,
+        "certified": false
+      }
+    },
+    "stretch": {
+      "constant": {
+        "cp95_lower": 0.7168711644368821,
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "holds": true,
+        "certified": false
+      },
+      "dilute": {
+        "cp95_lower": 0.6518363448688387,
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "duty": {
+        "cp95_lower": 0.5492802716530605,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "idle_gap": {
+        "cp95_lower": 0.5492802716530605,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "holds": null,
+        "certified": false
+      },
+      "pooled_nonslack": {
+        "cp95_lower": 0.891169644239219,
+        "k": 26,
+        "n": 26,
+        "rate": 1.0,
+        "holds": true,
+        "certified": false
+      }
+    }
+  },
+  "H1.4": {
+    "holds": true,
+    "basis": "energy",
+    "coverage_nonslack": 1.0,
+    "energy_coverage_nonslack": 1.0,
+    "energy_coverage_floor_bound": null,
+    "time": null
+  },
+  "closure_gap_fraction": 0.31622776601683794,
+  "slack_inflated_gap_fraction": 0.3965487253831515,
+  "outcome": "UNDERPOWERED",
+  "why": "H1.1 fails, so no false-alarm claim is made",
+  "busy_idle_floor": "omitted",
+  "busy_idle_floor_basis": "the fitted zero-work level: legacy T4 run4, exact prereg, raw.npz, results and key (LEGACY_FITTED_FLOOR)"
+}
+
+# ---- stderr ----
+

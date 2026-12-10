@@ -1,0 +1,17 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:55:48.617Z wall_ms=928.7 exit=0
+# cmd: closure unpack --help
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+usage: closure unpack [-h] --out OUT [--sha256 SHA256] bundle
+
+positional arguments:
+  bundle
+
+options:
+  -h, --help       show this help message and exit
+  --out OUT        a new or empty folder
+  --sha256 SHA256  refuse the bundle unless its SHA-256 is this
+
+# ---- stderr ----
+

@@ -1,0 +1,63 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:55:40.691Z wall_ms=1706.9 exit=0
+# cmd: closure --help
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+usage: closure [-h]
+               {selftest,verify,doctor,preflight,sim-trial,hw-trial,hw-selftest,hw-probe,slack-left,drift,criteria,physics,reanalyze,pool,hw-state,cadence-check,tap-commit,tap-compare,redteam,metrics,external,hw-restore,tier0,unpack,claims,coverage,retrofit,assurance,repro-check,state-sim,traffic-check,dcbus-analyze,dcbus-decimate,dcbus-import,meter-log,pause,treaty}
+               ...
+
+plan-a-closure 0.12.0
+
+positional arguments:
+  {selftest,verify,doctor,preflight,sim-trial,hw-trial,hw-selftest,hw-probe,slack-left,drift,criteria,physics,reanalyze,pool,hw-state,cadence-check,tap-commit,tap-compare,redteam,metrics,external,hw-restore,tier0,unpack,claims,coverage,retrofit,assurance,repro-check,state-sim,traffic-check,dcbus-analyze,dcbus-decimate,dcbus-import,meter-log,pause,treaty}
+    doctor              what this kit can do on this machine: which pilot
+                        steps run on each GPU and why (about ten seconds;
+                        reads the machine and changes nothing)
+    slack-left          how much efficiency slack is left when a regime fixes
+                        clocks, the power limit, the software stack or
+                        accounts for the data (descriptive; decides nothing)
+    drift               did the energy model drift between calibration and
+                        audit? (a trial folder)
+    criteria            the pre-registered T1 decision rules (H1.1 to H1.4)
+                        read off a trial folder
+    physics             what the GPU did in a finished trial, by load level,
+                        and what hidden load did to it
+    reanalyze           apply an analysis to a finished trial's raw data;
+                        another analysis than the pre-registered one gives a
+                        labelled post hoc reading
+    pool                read several trials of one design as one (a campaign
+                        declared with --campaign)
+    cadence-check       defence in depth: is there a training cadence in a
+                        power trace?
+    tap-commit          hashing tap: commit to a capture's payload bytes in
+                        fixed-size groups
+    tap-compare         compare the tap's commitment with the prover's
+                        recomputed one
+    redteam             gateway sampling and recomputation against substituted
+                        models (toy model)
+    metrics             the Verification Plan's six evaluation metrics, scored
+                        per mechanism
+    external            the AnonRish repositories vendored under external/:
+                        list, check, run their tests
+    hw-restore          unlock the clocks and restore the power limit of one
+                        GPU (after a killed run)
+    tier0               the whole Tier 0 pilot on one GPU (about 2 h),
+                        unattended, bundled for sending back
+    unpack              extract a returned tier0 bundle safely, to verify or
+                        re-analyse it
+    dcbus-import        a meter's own log as timestamp_s,power_w window means
+                        for dcbus-analyze (a PowerSensor3 dump)
+    meter-log           record an independent PowerSensor3 meter during a run
+                        (absolute times), then write it as timestamp_s,power_w
+                        for dcbus-analyze
+    pause               hardwired-pause layer (thresholds, ledgers, census,
+                        fab balance, ...)
+    treaty              mechanisms from the halt and treaty proposals
+                        (docs/TREATY_COVERAGE.md)
+
+options:
+  -h, --help            show this help message and exit
+
+# ---- stderr ----
+

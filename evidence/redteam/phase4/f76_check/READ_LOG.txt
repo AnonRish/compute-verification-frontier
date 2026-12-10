@@ -1,0 +1,50 @@
+# READ_LOG (append-only, one line per open, UTC). Red-team F76/F70 black-box check on main @ e72b2c7, worktree branch worktree-agent-adb2eddcebc276e7f
+2026-12-10T16:54:13Z START safety-check: git rev-parse --show-toplevel = .claude/worktrees/agent-adb2eddcebc276e7f (OK)
+2026-12-10T16:54:24Z LIST evidence/redteam/regressions/ (allowed)
+2026-12-10T16:54:24Z LIST evidence/redteam/phase4/f70_check/ (allowed, recursive)
+2026-12-10T16:54:24Z LIST evidence/runs_t4/ (allowed, recursive)
+2026-12-10T16:54:24Z LIST packages/pilot/src/closure/ (names only, to locate allowed link.py/criteria.py/timechannel.py)
+2026-12-10T16:54:36Z READ evidence/redteam/phase4/f70_check/README.md (allowed: own earlier black-box work)
+2026-12-10T16:54:36Z READ evidence/redteam/regressions/R04_f70_busy_floor_allowlist_omit.py (allowed)
+2026-12-10T16:54:36Z READ evidence/redteam/regressions/README.md (allowed)
+2026-12-10T16:54:36Z READ evidence/redteam/regressions/run_all.py (allowed)
+2026-12-10T16:54:44Z READ evidence/redteam/phase4/f70_check/attacks/harness.py (allowed)
+2026-12-10T16:54:44Z READ evidence/redteam/phase4/f70_check/attacks/a00_setup.py (allowed)
+2026-12-10T16:54:44Z READ evidence/redteam/phase4/f70_check/attacks/probe_formats.py (allowed)
+2026-12-10T16:54:44Z READ evidence/redteam/phase4/f70_check/attacks/a05_reread_integrity.py (allowed)
+2026-12-10T16:54:56Z READ-KEYS-ONLY evidence/redteam/phase4/runs.jsonl + failed_runs.jsonl (printed only JSON key sets + line counts of last lines, to match the existing format; no values viewed)
+2026-12-10T16:55:38Z RUN closure --help and <cmd> --help for verify reanalyze pool dcbus-analyze criteria drift physics sim-trial unpack (CLI usage output, allowed) -> logs/help_*.txt
+2026-12-10T16:55:56Z STAT (size/line count only) packages/pilot/src/closure/{link,criteria,timechannel}.py (allowed interface files)
+2026-12-10T16:55:56Z LIST packages/contracts/ (allowed, recursive names)
+2026-12-10T16:56:02Z GREP packages/contracts/** for raw_npz|ref_digest|audit_digest|busy_idle_floor|signature.json|chain.jsonl (allowed)
+2026-12-10T16:56:10Z READ packages/pilot/src/closure/link.py (allowed interface file)
+2026-12-10T16:56:10Z READ packages/pilot/src/closure/criteria.py (allowed interface file)
+2026-12-10T16:56:18Z READ evidence/runs_t4/README.md (allowed)
+2026-12-10T16:56:18Z READ evidence/runs_t4/EXCLUDED_LARGE_FILES.json (allowed)
+2026-12-10T16:56:27Z READ evidence/redteam/phase4/f70_check/logs/{setup_sim_smoke_13,setup_sim_quick_12,setup_sim_medium_21,setup_unpack_run8,pbase_pool_run6_run7,pbase_dcbus_run8}.txt (allowed: own earlier logs)
+2026-12-10T16:56:34Z READ evidence/redteam/phase4/f70_check/attacks/a03_pool_dcbus_baseline.py (allowed)
+2026-12-10T16:56:34Z READ evidence/redteam/phase4/f70_check/attacks/a04_raw_binding.py (allowed)
+2026-12-10T16:56:56Z RUN a01_setup.py: closure unpack of evidence/runs_t4/*/tier0_bundle.tar.gz (runs 3-8, allowed) -> %TEMP%\cvf-rt-f76\legacy; closure sim-trial smoke:13 medium:21 -> scratch
+2026-12-10T16:57:33Z RUN a02_probe.py on scratch sim_smoke_13 (own sim) and legacy run8 (unpacked from evidence/runs_t4) -> logs/probe_formats.txt
+2026-12-10T16:57:50Z READ evidence/redteam/phase4/f70_check/logs/probe_formats_ctrl.txt, logs/probe_npz2_ctrl.txt, attacks/probe_npz2.py (allowed: own earlier work)
+2026-12-10T16:58:21Z RUN a02b_digest_search.py on scratch sim_smoke_13 (own sim) -> logs/digest_search.txt
+2026-12-10T16:59:05Z RUN a03_baseline.py sim_smoke_13 run8 (CLI runs on scratch bundles) -> logs/base_*.txt
+2026-12-10T17:00:49Z RUN a03_baseline.py sim_medium_21 run7 run6 (CLI runs on scratch bundles, incl. pool run6+run7) -> logs/base_*.txt
+2026-12-10T17:04:55Z RUN a04_coverage.py run8 (poison each raw array +1.0 on legacy run8; CLI on scratch copies) -> logs/a04_coverage_run8.json
+2026-12-10T17:06:49Z RUN a04_coverage.py sim_smoke_13 (poison each raw array on fresh sim; CLI on scratch copies) -> logs/a04_coverage_sim_smoke_13.json
+2026-12-10T17:08:47Z RUN a05_reread_gate.py (uncovered-array poison on legacy run8 across verify/reanalyze/criteria/drift/dcbus + unsigned downgrade; CLI on scratch copies) -> logs/gate_*.txt
+2026-12-10T17:10:54Z RUN a06_cfg_probe.py (read prereg.json/chain.jsonl of unpacked legacy runs 3-8 + sims in scratch; allowed) -> stdout
+2026-12-10T17:11:25Z RUN a03_baseline.py run3 run4 (linear legacy baselines; CLI on scratch) -> logs/base_*run3/run4
+2026-12-10T17:12:22Z RUN a07_linear_legacy.py run3 run4 (uncovered-array poison on linear legacy runs; CLI on scratch copies) -> logs/lin_*.txt
+2026-12-10T17:12:43Z RUN a07_linear_legacy.py run3 run4 (retry with missing-array guard) -> logs/lin_*.txt
+2026-12-10T17:14:53Z RUN a08_structural.py (#3/#5/#8: resign-newkey, splices, repack, trailing bytes, pickled npz, dup zip member, del results, truncate/extra chain, strip-wholesha+poison; CLI on scratch copies; my Ed25519 seed in scratch only) -> logs/struct_*.txt
+2026-12-10T17:17:17Z RUN a09_wholesha_gap.py sim_medium_21 (strip whole-file sha + poison hid/hs/warm, re-sign my key; control keeps sha; CLI on scratch copies) -> logs/a09_wholesha_gap.json
+2026-12-10T17:20:44Z RUN a10_wholesha_paths.py sim_medium_21 (strip-sha bypass across verify/reanalyze/criteria/drift/dcbus/pool + keep-sha control; CLI on scratch) -> logs/a10_wholesha_paths.json
+2026-12-10T17:22:46Z RUN a11_unsigned_physics_toctou.py (#6 unsigned clean sim+run8, physics-only-warns, #4 cross-process TOCTOU; CLI on scratch) -> logs/uns_*,phys_*,toctou_*
+2026-12-10T17:24:16Z RUN a12_pool.py (#7 pool: clean, --results match/edited laundering, mix honest+tampered, duplicate; CLI on scratch) -> logs/pool_*.txt
+2026-12-10T17:25:22Z STAT %TEMP%/cvf-rt-f76/sim_smoke_13/signing_key.bin length (own sim key; length only, not committed) via python
+2026-12-10T17:26:25Z RUN regressions/R05_f76_missing_whole_npz_digest.py (new failing regression; builds SUT from checkout, CLI only) -> stdout
+2026-12-10T17:27:19Z RUN a13_extra_missing.py sim_smoke_13 (#3 extra-array / missing-signed-array on signed vs whole-sha-stripped fresh; CLI on scratch) -> logs/em_*.txt
+2026-12-10T17:27:54Z RUN regressions/R04_f70_busy_floor_allowlist_omit.py (positive control: should PASS at e72b2c7) -> stdout
+2026-12-10T17:30:49Z CLEANUP delete scratch %TEMP%\cvf-rt-f76 (all copied/forged bundles + signing keys live only there)
+2026-12-10T17:30:49Z END of read log.

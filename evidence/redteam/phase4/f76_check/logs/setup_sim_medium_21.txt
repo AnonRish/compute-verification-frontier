@@ -1,0 +1,11 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:57:06.362Z wall_ms=1799.3 exit=0
+# cmd: closure sim-trial --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\sim_medium_21 --seed 21 --profile medium
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+status=SIMULATED  FPR=0/204 (95% upper 0.0146)  closure_gap=0.05623413251903491  coverage=1.0
+wrote C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\sim_medium_21/results.md results.json chain.jsonl signature.json prereg.json raw.npz
+
+# ---- stderr ----
+note: signing_key.bin in the run directory is the PRIVATE signing key: never publish it (.gitignore excludes it; a hand-made zip would not)
+

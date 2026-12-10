@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:15:09.008Z wall_ms=773.4 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\struct_del_results --analysis link --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\del_results_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\struct_del_results is not a complete trial folder (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\AppData\\Local\\Temp\\cvf-rt-f76\\struct_del_results\\results.json')
+

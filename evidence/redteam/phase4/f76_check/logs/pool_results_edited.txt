@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:24:30.676Z wall_ms=2892.3 exit=2
+# cmd: closure pool --runs C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_c6 C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_c7 --results reanalyze.json --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_redit.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_c7\reanalyze.json is not what `closure reanalyze --analysis link` gives from this trial's verified raw data (edited, or written by another version or machine: run reanalyze here again)
+
+# ---- stderr ----
+

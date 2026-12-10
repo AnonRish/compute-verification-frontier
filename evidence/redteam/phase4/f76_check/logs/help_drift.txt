@@ -1,0 +1,13 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:55:45.893Z wall_ms=915.3 exit=0
+# cmd: closure drift --help
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+usage: closure drift [-h] --run RUN
+
+options:
+  -h, --help  show this help message and exit
+  --run RUN
+
+# ---- stderr ----
+

@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:17:40.236Z wall_ms=936.6 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsg_keep_hid_zero --analysis link --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsg_keep_hid_zero_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsg_keep_hid_zero fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 7db06810e6ada9ac..., signed 56085ab212f79f81...)
+
