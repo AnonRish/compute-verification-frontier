@@ -1,0 +1,7 @@
+# commit: 49d3f93cfd39cf72bced2f9df096b9eec1e6137b (clean tree)
+# utc: 2026-12-10T23:28:44.2916538Z
+# cmd: python -B -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+# host: native Windows, Python 3.12.10, no GPU
+.....                                                                    [100%]
+5 passed in 2.01s
+EXIT=0

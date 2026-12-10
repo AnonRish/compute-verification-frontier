@@ -1,0 +1,9 @@
+# commit: 8f0083fba27c53b4c8a9607060f0e744c0ed5e17 (red-team branch = 2a5f8c6 + the two reproducers; clean)
+# utc: 2026-12-10T23:28:56.3596530Z
+# host: native Windows, Python 3.12.10, no GPU
+## python -I evidence/redteam/phase6/RP6a_arena_recompute_self_report.py   (in the red-team worktree)
+RP6a arena-recompute-self-report: FAIL (bypass present: a prover storing 1 of 1024 labels passes check once recompute_hashes is forged to 0) n=1024 stored_labels=1 honest_recompute>64 honest_accept=False forged_recompute_hashes=0 forged_accept=True [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=1
+## python -I evidence/redteam/phase6/RP6b_arena_hex64_newline.py   (in the red-team worktree)
+RP6b arena-hex64-newline: FAIL (bypass present: a commitment with a non-64-lowercase-hex state_sha256 is accepted) state_sha256=<hex>+chr(10) len=65 is_64lc_hex=False receive_commitment_problems=[] full_protocol_accept=True [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=1

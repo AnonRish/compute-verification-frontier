@@ -1,39 +1,49 @@
 # evidence/benchmarks/verification_arena
 
-Code: `benchmarks/verification_arena/` at `8238cc165d713eb35422eb29f9ccaf080f4634f3`. Native Windows, Python 3.12.10,
-no GPU.
+Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU. Every run is kept.
 
 ## Files
 
 | File | What | Tag |
 |---|---|---|
-| `logs/pytest.run1_8238cc1.log` | `python -B -m pytest -q -p no:cacheprovider benchmarks/verification_arena/tests`: **25 passed**, EXIT=0 (`verification_arena/` is unchanged in `c813c7c`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` |
-| `pruning_cost.json` | `python -I benchmarks/verification_arena/pruning_cost.py --out ...`: recomputation paid by a space-pruning prover, 20 sessions per row, 110.4 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` |
+| `logs/pytest.run1_8238cc1.log` | 25 passed at `8238cc1` | `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` |
+| `pruning_cost.json` | run 1 at `8238cc1`: the deadline was a **prover-reported** hash count, the design the Phase 6 red team broke (RP6a). Kept as a record. Its "rejected" column is void as a security result | `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` |
+| `logs/pytest.run2_49d3f93.log` | 29 passed at `49d3f93`, after the RP6a / RP6b fixes | `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` |
+| `pruning_cost.run2_49d3f93.json` | run 2: the deadline is the verifier's own clock, 20 sessions per row, 158.3 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` |
 
-## Pruning cost
+Phase 6 red-team results and the reproducer logs from before and after the fix are in `evidence/redteam/phase6/`.
 
-Label hash evaluations per session: 32 challenges, each with its parents.
+## Run 2: what the time deadline separates
 
-| n | keep every m-th label | mean | min | max | rejected at a deadline of 64 |
-|---|---|---|---|---|---|
-| 1024 | 1 (honest) | 0 | 0 | 0 | 0/20 |
-| 1024 | 2 | 117.1 | 84 | 192 | 20/20 |
-| 1024 | 4 | 3,748 | 1,677 | 5,642 | 20/20 |
-| 1024 | 8 | 14,916 | 10,324 | 19,491 | 20/20 |
-| 1024 | 16 | 22,690 | 17,683 | 27,707 | 20/20 |
-| 4096 | 1 (honest) | 0 | 0 | 0 | 0/20 |
-| 4096 | 2 | 115.7 | 82 | 160 | 20/20 |
-| 4096 | 4 | 12,415 | 5,202 | 20,455 | 20/20 |
-| 4096 | 8 | 63,818 | 48,722 | 76,012 | 20/20 |
-| 4096 | 16 | 93,190 | 77,065 | 109,693 | 20/20 |
+Setup:
+- 32 challenges per session;
+- deadline = allowance 0.05 s + 64 x the verifier's own measured time per label evaluation (about 11 us here), so
+  about 0.0507 s;
+- "recomputed" is the pruner's own instrumentation, which the verifier never reads;
+- "answer time" is measured by the verifier, from reveal to check.
+
+| n | keep every m-th label | recomputed: mean (min-max) | answer time: median / max | rejected on time |
+|---|---|---|---|---|
+| 1024 | 1 (honest) | 0 | 0.0007 / 0.0011 s | 0/20 |
+| 1024 | 2 | 127 (100-172) | 0.0058 / 0.0087 s | **0/20** |
+| 1024 | 4 | 3,720 (1,884-5,554) | 0.134 / 0.193 s | 20/20 |
+| 1024 | 8 | 15,077 (11,347-18,809) | 0.515 / 0.655 s | 20/20 |
+| 1024 | 16 | 22,255 (18,909-26,225) | 0.784 / 0.943 s | 20/20 |
+| 4096 | 1 (honest) | 0 | 0.0007 / 0.0011 s | 0/20 |
+| 4096 | 2 | 122 (99-143) | 0.0070 / 0.0142 s | **0/20** |
+| 4096 | 4 | 13,172 (7,458-20,818) | 0.413 / 0.624 s | 20/20 |
+| 4096 | 8 | 61,070 (46,392-74,255) | 2.19 / 2.61 s | 20/20 |
+| 4096 | 16 | 93,665 (76,925-106,326) | 3.27 / 4.22 s | 20/20 |
 
 **How to read it:**
-- **The costs are as coded.** The pruner recomputes each requested label from its kept ancestors with a fresh memo,
-  and does not cache across the 32 challenges. A pruner that caches pays less, so these are upper bounds on this
-  strategy's cost, not lower bounds on what an adversary must pay.
-- **The count is self-reported** (`recompute_hashes`). A deployed verifier would measure time, as the arena's timing
-  rules do.
-- **No GPU time is claimed.** What one hash evaluation costs on an H200, and so whether any of this beats the
-  arena's chase, is not measured.
-- **Nothing ran on an H200.** `run_h200_arena.sh` has not been run, so no overhead (against the arena's 0.9x) and no
-  covert-training ratio (against its 36x and 100x) is claimed.
+- **Half the labels is enough to pass.** A prover that stores half the labels (m = 2) is **accepted in every session**:
+  about 125 recomputations take 6-14 ms, well inside the 50 ms allowance. Run 1 "rejected" it only because the prover
+  reported its own count honestly. Storing a quarter of the labels or fewer is rejected every time, on this CPU, in
+  Python.
+- **The allowance sets the floor.** The 0.05 s allowance covers an honest answer (at most 1.1 ms measured), so a
+  verifier could tighten it to 0.005 s. The deadline would then be about 0.0057 s, close to the m = 2 median at
+  n = 1024 (0.0058 s), so roughly half of those sessions would still pass. At that margin timing noise decides m = 2,
+  not the protocol. These numbers are for this host. No allowance is recommended for other hardware.
+- **No GPU result.** Whether any of this separates provers on an H200, against the arena's own chase, is not measured.
+  `run_h200_arena.sh` has not been run, so no overhead (against the arena's 0.9x) and no covert-training ratio
+  (against its 36x and 100x) is claimed.

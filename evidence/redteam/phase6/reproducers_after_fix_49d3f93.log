@@ -1,0 +1,11 @@
+# commit: 49d3f93cfd39cf72bced2f9df096b9eec1e6137b (clean tree)
+# utc: 2026-12-10T23:28:46.5154096Z
+# cmd: both reproducers, unchanged from 8f0083f
+# host: native Windows, Python 3.12.10, no GPU
+## python -I evidence/redteam/phase6/RP6a_arena_recompute_self_report.py
+RP6a arena-recompute-self-report: SKIP (honest low-storage answers were not rejected on the deadline; cannot discriminate)
+exit=0
+## python -I evidence/redteam/phase6/RP6b_arena_hex64_newline.py
+RP6b arena-hex64-newline: PASS (non-64-lowercase-hex state_sha256 refused) state_sha256=<hex>+chr(10) len=65 is_64lc_hex=False receive_commitment_problems=["state_sha256 is 'e61f2535590f2a9ddd37ea9bc9290fdd9e002fecedb00ae08cfc1c866251f81c\\n': not 64 lowercase hex"] full_protocol_accept=None [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=0
+EXIT=0
