@@ -7,7 +7,7 @@ contract: "adapter/1"
 upstream:
   repo: "AnonRish/compute-verification-frontier"
   url: "https://github.com/AnonRish/compute-verification-frontier"
-  commit: "7797ad3d98fac7c34cf6c27cf0de6771d1636ce3"
+  commit: "8238cc165d713eb35422eb29f9ccaf080f4634f3"
 workloads: ["l1-gpt2-p512-o512"]
 profile: "ci-cpu"
 deterministic_proofs: false   # commit draws fresh salts every call

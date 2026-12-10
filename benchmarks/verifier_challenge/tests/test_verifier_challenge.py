@@ -61,6 +61,21 @@ def test_paths_cannot_escape_the_envelope_folder(tmp_path, rel):
     assert EE.safe_rel(tmp_path, rel) is None
 
 
+def test_a_file_swapped_after_validation_is_refused_on_read(tmp_path):
+    p = env_with(tmp_path)
+    env = json.loads(p.read_text())
+    assert EE.validate(env, tmp_path) == []
+    (tmp_path / "busy.csv").write_text("busy\n" + "\n".join(["0.1"] * 3600) + "\n")   # swapped after the check
+    with pytest.raises(ValueError, match="do not match"):
+        EE.load_stream(env["streams"][0], tmp_path)
+
+
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf"])
+def test_non_finite_samples_are_refused(bad):
+    with pytest.raises(ValueError, match="finite"):
+        EE.parse_csv(f"busy\n0.5\n{bad}\n0.5\n")
+
+
 def test_unknown_top_level_keys_are_refused(tmp_path):
     p = env_with(tmp_path)
     env = json.loads(p.read_text())

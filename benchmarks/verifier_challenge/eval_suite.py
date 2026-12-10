@@ -325,9 +325,10 @@ def ledgers():
           "sha256:" + hashlib.sha256(b"cvf-bf16 table").hexdigest(): "cvf-bf16 (example)"}
     c1, c2 = list(wl)
     other = "sha256:" + hashlib.sha256(b"unlisted model").hexdigest()
-    ev = hashlib.sha256(b"evidence").hexdigest()
 
-    def job(i, g, c=c1, kind="inference-proof", verdict="accept", e=ev):
+    def job(i, g, c=c1, kind="inference-proof", verdict="accept", e="per-job"):
+        if e == "per-job":
+            e = hashlib.sha256(f"evidence of job {i}".encode()).hexdigest()
         return {"job_id": f"j{i}", "gpu_seconds": g, "model_commitment": c,
                 "verification": {"kind": kind, "verdict": verdict, "evidence_sha256": e}}
 
@@ -345,6 +346,9 @@ def ledgers():
         ("pinned evidence missing on 20%", L([job(0, 8e5), job(1, 2e5, e=None)]), "FAIL"),
         ("whitelisted model, verdict reject on 15%", L([job(0, 8.5e5), job(1, 1.5e5, verdict="reject")]), "FAIL"),
         ("over-declared (double counting)", L([job(0, 9e5), job(1, 9e5)]), "FAIL"),
+        ("one verified job listed twice, total under the meter", L([job(0, 8.5e5), dict(job(0, 5e4))]), "FAIL"),
+        ("two jobs sharing one evidence hash", L([job(0, 8.5e5), job(1, 5e4, e=hashlib.sha256(
+            b"evidence of job 0").hexdigest())]), "FAIL"),
     ]
 
 

@@ -62,6 +62,15 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> d
     declared = verified = 0.0
     unverified_wl = non_wl = 0.0
     reasons = defaultdict(float)
+    ids = [j.get("job_id") for j in jobs]
+    evs = [(j.get("verification") or {}).get("evidence_sha256") for j in jobs]
+    dup_ids = sorted({str(x) for x in ids if ids.count(x) > 1})
+    dup_ev = sorted({str(x) for x in evs if x is not None and evs.count(x) > 1})
+    if dup_ids or None in ids:
+        out["problems"].append(f"job_id missing or repeated: {dup_ids[:3] or 'missing'} (a job counted twice "
+                               "inflates the verified share)")
+    if dup_ev:
+        out["problems"].append(f"one evidence_sha256 backs several jobs: {[x[:16] for x in dup_ev[:3]]}")
     for j in jobs:
         g = float(j.get("gpu_seconds", 0) or 0)
         if g < 0 or not math.isfinite(g):

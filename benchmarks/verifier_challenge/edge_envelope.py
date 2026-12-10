@@ -209,6 +209,8 @@ def parse_csv(text: str):
             if n == 0:
                 continue
             raise ValueError(f"line {n + 1}: not numeric: {ln[:60]!r}")
+        if not all(math.isfinite(x) for x in nums):
+            raise ValueError(f"line {n + 1}: not a finite number: {ln[:60]!r}")
         if len(nums) == 1:
             vs.append(nums[0])
         elif len(nums) == 2:
@@ -222,11 +224,20 @@ def parse_csv(text: str):
 
 
 def load_stream(s: dict, base: Path):
-    """(t_s list, values list) of a stream whose hash was already validated. Regular streams get t0 + k * period."""
+    """(t_s list, values list). The file is read ONCE and its hash is checked on the very bytes that are parsed, so
+    a file swapped after validate() is refused here (no check-then-read gap). Regular streams get t0 + k * period."""
     if "values" in s:
+        if inline_digest(s["values"]) != s.get("sha256"):
+            raise ValueError(f"{s.get('name')}: sha256 does not match its values")
         t, v = None, [float(x) for x in s["values"]]
     else:
-        t, v = parse_csv(safe_rel(base, s["file"]).read_text(encoding="utf-8"))
+        p = safe_rel(base, s["file"])
+        if p is None:
+            raise ValueError(f"{s.get('name')}: unsafe path")
+        raw = p.read_bytes()
+        if sha256_bytes(raw) != s.get("sha256"):
+            raise ValueError(f"{s.get('name')}: the bytes read do not match sha256 (changed after validation?)")
+        t, v = parse_csv(raw.decode("utf-8"))
     if t is None:
         t0, dt = float(s.get("t0_s", 0.0)), float(s["period_s"])
         t = [t0 + k * dt for k in range(len(v))]

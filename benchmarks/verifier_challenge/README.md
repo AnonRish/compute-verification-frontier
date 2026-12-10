@@ -1,0 +1,41 @@
+# verifier_challenge/: inspector, auditor triage and a vendor-neutral telemetry envelope
+
+Standard-library Python, plus numpy for trial folders and `cryptography` for Ed25519. Nothing here imports or edits
+the scoring code: `inspector.py` runs `closure verify` as a subprocess and re-implements its binding checks on its
+own. That gives two independent implementations of one rule; when they disagree, the inspector reports FAIL.
+
+The challenge's own track rules and submission format were not read for this phase (see `../README.md`).
+
+## Tools
+
+| File | Input | What it decides |
+|---|---|---|
+| `edge_envelope.py` | any device's telemetry as CSV or inline values | `cvf-edge-envelope/1`: a JSON wrapper in which every stream and artifact carries its whole-file SHA-256 (64 lowercase hex). Paths may not escape the folder. Vendor extensions are `x-*` keys. `schema` prints the JSON Schema; `validate`, `wrap` and `from-trial` build or check an envelope |
+| `inspector.py` | a closure trial folder (`--trial`), or an envelope (`--envelope`) | checks I1-I6 and E1-E3 (the docstring lists them, each with the finding or regression it comes from). The verdict is `FAIL`, `PASS_WITH_LIMITS` (something could not be decided, for example an unpinned key or no golden reference) or `PASS` |
+| `auditor_triage.py` | a cluster ledger and a whitelist (`whitelist`); a request log (`traffic`) | `DeploymentLagWhitelistCheck`: the share of **independently metered** compute that ran whitelisted weights under an accepted verification with pinned evidence, and the unverified residual in GPU-seconds and as a FLOP ceiling. Traffic flags: four rollout heuristics, of which two must fire before a stream is flagged |
+| `eval_suite.py` | nothing (it builds its own corpus) | TPR and FPR of the above. Results are in `evidence/benchmarks/verifier_challenge/` |
+| `PROTOCOL_BREAKS.md` | — | the Track 2 adversarial protocol audit summary |
+
+## Downstream edge hook (for example `edgeproof-soti`)
+
+A fleet manager emits an envelope with no code from this repository:
+
+    python edge_envelope.py schema > cvf-edge-envelope-1.schema.json      # the contract, once
+    # the device side writes busy.csv / units.csv / level.csv (one value per line, or t_s,value)
+    python edge_envelope.py wrap --device-id <opaque id> --device-class edge-accelerator --producer "<mdm> <ver>" \
+        --start 2026-12-01T00:00:00Z --end 2026-12-01T01:00:00Z \
+        --stream busy=busy:fraction:1.0:busy.csv --stream units=units:count:1.0:units.csv \
+        --stream level=level:fraction:1.0:level.csv --out env.json
+    python inspector.py --envelope env.json [--golden golden.json] --json report.json   # exit 1 on FAIL
+
+The inspector never trusts a value it cannot hash. A stream without a valid hash, a file whose bytes differ, samples
+missing against the declared window and period, and timestamps that go backwards are each a FAIL. The rate check
+(I6) needs one `busy`, one `units` and one `level` stream on one time grid, plus a golden reference.
+
+## The golden reference (assumption TA-GOLDEN)
+
+`mimic_overlap` and slope poisoning raise busy-seconds per verified unit. In the repository's own trace model they are
+invisible to the busy floor, and to energy at the power limit. A slower device looks the same as either attack unless
+there is a trusted per-unit cost. `inspector.py golden --trial ...` builds one from honest devices of the same SKU, run
+under the verifier's control. Its threshold includes the spread between devices, so a fleet whose chips differ by a
+few percent hides hidden work of that size. The detection-limit table is in the evidence README.

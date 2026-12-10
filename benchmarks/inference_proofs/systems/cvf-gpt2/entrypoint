@@ -34,9 +34,9 @@ from pathlib import Path
 SYSTEM = "cvf-gpt2"
 WORKLOADS = ["l1-gpt2-p512-o512"]
 PROFILE = "ci-cpu"
-# The commit of compute-verification-frontier this draft was written against (packages/ unchanged since). The image
-# build overrides it with the commit it builds from (Dockerfile ARG IPROOFS_CVF_UPSTREAM).
-UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "7797ad3d98fac7c34cf6c27cf0de6771d1636ce3")
+# The commit of compute-verification-frontier that adds this adapter (system.yaml and claim.yaml name the same one).
+# The image build overrides it with the commit it builds from (Dockerfile ARG IPROOFS_CVF_UPSTREAM).
+UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "8238cc165d713eb35422eb29f9ccaf080f4634f3")
 INPUTS = Path("/opt/iproofs/inputs.json")
 NOT_IMPLEMENTED = ("cvf-gpt2: prove is not implemented: no GPT-2 circuit exists in compute-verification-frontier "
                    "(see benchmarks/inference_proofs/README.md)")

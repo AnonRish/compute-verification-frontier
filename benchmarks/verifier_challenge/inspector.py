@@ -108,6 +108,8 @@ def rate_residuals(levels, units, busy, golden: dict):
     out = []
     lv = golden["levels"]
     for lev, u, b in zip(levels, units, busy):
+        if not (math.isfinite(lev) and math.isfinite(u) and math.isfinite(b)):
+            raise ValueError("non-finite telemetry reached the rate check")     # I5 / parse_csv refuse it first
         if lev <= 0 or u <= 0 or b <= 0:
             continue
         key = _lkey(lev)
