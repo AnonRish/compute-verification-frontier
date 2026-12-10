@@ -1,0 +1,25 @@
+# id pytest_pilot_windows
+# start_utc 2026-12-09T23:47:44.315041+00:00
+# cwd packages/pilot
+# cmd ["python", "-m", "pytest", "-q", "-rfEs", "tests"]
+# env_overrides []
+# git_head 3d2551fee71f63e5c041c0121d022937519f510a
+# packages_dirty False
+........................................................................ [ 14%]
+........................sssssss..s...ss....ssss......................... [ 29%]
+........................................................................ [ 44%]
+..................................................s.................ssss [ 58%]
+s....................................................................... [ 73%]
+........................................................................ [ 88%]
+...................ssss...................................               [100%]
+=========================== short test summary info ===========================
+SKIPPED [2] tests\test_hw_rehearsal.py: POSIX-only on native Windows (evidence/BLOCKER.md): the fake rig's nvidia-smi is an extensionless '#!python' script on PATH, which Windows CreateProcess cannot execute (WinError 2); needs POSIX SIGTERM delivery to a handler (Windows send_signal(SIGTERM) is TerminateProcess)
+SKIPPED [6] tests\test_hw_rehearsal.py: POSIX-only on native Windows (evidence/BLOCKER.md): the fake rig's nvidia-smi is an extensionless '#!python' script on PATH, which Windows CreateProcess cannot execute (WinError 2)
+SKIPPED [6] tests\test_launchers.py: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [1] tests\test_probe.py:324: pynvml is installed here
+SKIPPED [1] tests\test_run_anywhere.py: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [4] tests\test_run_anywhere.py:25: POSIX-only on native Windows (evidence/BLOCKER.md): runs `bash <script>`; here `bash` is C:\WINDOWS\system32\bash.exe (WSL), which cannot open a Windows path (exit 127), and Git Bash fails with the MSYS fork error 0xC0000142
+SKIPPED [4] tests\test_treaty_torch.py: POSIX-only on native Windows (evidence/BLOCKER.md): closure.treaty.mockrun's CPU meter uses POSIX-only `resource`, os.sysconf('SC_CLK_TCK') and /proc
+466 passed, 24 skipped in 1754.17s (0:29:14)
+
+# exit 0 outcome ok wall_s 1761.377 peak_tree_rss_bytes 543584256 min_system_available_bytes 1287540736
