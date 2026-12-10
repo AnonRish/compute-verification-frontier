@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:01:01.125Z wall_ms=909.2 exit=0
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run7\tier0-20261111-195848-gpu1\T1-long
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": true, "raw_digest": "every signed array of raw.npz matches", "busy_idle_floor_ok": true, "busy_idle_floor": "omitted", "busy_idle_floor_basis": "the fitted zero-work level: legacy T4 run7, exact prereg, raw.npz, results and key (LEGACY_FITTED_FLOOR)", "probe_hash_ok": true}
+
+# ---- stderr ----
+

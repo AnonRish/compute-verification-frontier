@@ -1,0 +1,29 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:15:08.230Z wall_ms=936.2 exit=1
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\struct_del_results
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\packages\pilot\src\closure\cli.py", line 1635, in main
+    return a.f(a)
+           ^^^^^^
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\packages\pilot\src\closure\cli.py", line 218, in cmd_verify
+    checks = verify_checks(Path(a.run))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\packages\pilot\src\closure\cli.py", line 180, in verify_checks
+    return _bundle(out)[0]
+           ^^^^^^^^^^^^
+  File "C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\packages\pilot\src\closure\cli.py", line 140, in _bundle
+    res = json.loads((out / "results.json").read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rishu\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rishu\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rishu\\AppData\\Local\\Temp\\cvf-rt-f76\\struct_del_results\\results.json'
+

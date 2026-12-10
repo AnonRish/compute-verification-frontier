@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:27:23.352Z wall_ms=1025.3 exit=1
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\em_signed_drop_lev
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": false, "raw_digest": "raw.npz is not the signed file (sha256 153f06a512fc140a..., signed 16fa70aeb9b6a523...); raw.npz has no ref_lev, which the chain signs", "busy_idle_floor_ok": true, "busy_idle_floor": 0.0, "busy_idle_floor_basis": "the a-priori anchor link.IDLE_FLOOR['busy'] = 0.0"}
+
+# ---- stderr ----
+

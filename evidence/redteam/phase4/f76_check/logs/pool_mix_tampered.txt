@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:24:32.388Z wall_ms=1536.4 exit=2
+# cmd: closure pool --runs C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_c7b --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_mix.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\pool_c7b fails `closure verify` (raw_digest_ok, busy_idle_floor_ok): raw.npz: raw.npz: ref_B does not match its signed digest; refused: the pre-registration is legacy T4 run7's, which may omit busy_idle_floor only with that run's exact bundle, and this bundle's raw.npz differ
+
+# ---- stderr ----
+

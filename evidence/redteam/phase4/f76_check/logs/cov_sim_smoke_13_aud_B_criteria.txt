@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:07:12.389Z wall_ms=842.6 exit=1
+# cmd: closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_aud_B --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_aud_B fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 dce9e1f3221e4909..., signed 16fa70aeb9b6a523...); raw.npz: aud_B does not match its signed digest
+

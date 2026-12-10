@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:05:25.237Z wall_ms=766.1 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_run8_aud_t0 --analysis link --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_run8_aud_t0_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_run8_aud_t0 fails `closure verify` (raw_digest_ok, busy_idle_floor_ok): raw.npz: raw.npz: aud_t0 does not match its signed digest; refused: the pre-registration is legacy T4 run8's, which may omit busy_idle_floor only with that run's exact bundle, and this bundle's raw.npz differ
+

@@ -1,0 +1,14 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:55:46.775Z wall_ms=877.6 exit=0
+# cmd: closure physics --help
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+usage: closure physics [-h] --run RUN [--json]
+
+options:
+  -h, --help  show this help message and exit
+  --run RUN
+  --json
+
+# ---- stderr ----
+

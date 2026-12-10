@@ -1,0 +1,8 @@
+﻿run3           analysis=None    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+run4           analysis=None    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+run5           analysis=None    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+run6           analysis=link    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+run7           analysis=link    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+run8           analysis=link    busy_idle_floor_in_cfg=False value=None   whole_file_sha_signed=False per_array_digests=['B', 'E', 'X', 't0']
+sim_smoke_13   analysis=link    busy_idle_floor_in_cfg=True  value=0.0    whole_file_sha_signed=True  per_array_digests=['B', 'E', 'X', 'lev', 't0']
+sim_medium_21  analysis=link    busy_idle_floor_in_cfg=True  value=0.0    whole_file_sha_signed=True  per_array_digests=['B', 'E', 'X', 'lev', 't0']

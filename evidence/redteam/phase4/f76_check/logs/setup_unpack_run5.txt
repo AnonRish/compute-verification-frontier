@@ -1,0 +1,10 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:56:59.206Z wall_ms=873.3 exit=0
+# cmd: closure unpack --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5 --sha256 dd7e99973459c74557a4fc5707ebef6f16f54d937bfac564c31a6f300d710a1f C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\evidence\runs_t4\shakedown-2026-11-08-kaggle-t4-run5\tier0_bundle.tar.gz
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+unpacked to C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5\tier0-20261108-210349
+trial folder: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5\tier0-20261108-210349\T1-long   (closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5\tier0-20261108-210349\T1-long; closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5\tier0-20261108-210349\T1-long; closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run5\tier0-20261108-210349\T1-long)
+
+# ---- stderr ----
+

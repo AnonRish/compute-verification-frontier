@@ -1,0 +1,118 @@
+﻿====================================================================================================
+TRIAL C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\sim_smoke_13
+files: ['chain.jsonl', 'prereg.json', 'raw.npz', 'results.json', 'results.md', 'schedule_reveal.json', 'signature.json', 'signing_key.bin']
+raw.npz size 84675 sha256 16fa70aeb9b6a52378bface550efaa1ee2c6feaf14ae8815e0b990754b4aa15e
+prereg top keys: ['analysis', 'assumptions', 'cfg', 'code', 'order_commitment', 'schedule_commitment']
+prereg cfg keys: ['L', 'alpha', 'analysis', 'beta', 'busy_idle_floor', 'calibration', 'campaign', 'classes', 'comparisons', 'dt', 'e_floor_j_per_flop', 'e_floor_source', 'intensities', 'n_audit_blocks', 'n_gpu', 'n_per_cell', 'n_ref_blocks', 'n_regimes', 'p_hidden', 'p_max_w', 'probe_sha256', 'schedule', 'seed', 'slack_s_max', 'slack_source', 'status', 'warmup_blocks', 'workload']
+prereg canonical sha: 09618b854d83b38f7148a669644405b90d445588fa76c145d3a3341fb314ef01  results canonical sha: 6578d2deaccd8d696cfe1770ece5707410875b8b890b627fc9b154078fbdca40
+prereg.calibration_head: None
+chain: 4 entries; linkage+hash convention holds: True
+raw.npz arrays: {'ref_X': ('float64', (2000, 4)), 'ref_E': ('float64', (2000,)), 'ref_B': ('float64', (2000,)), 'ref_t0': ('float64', (2000,)), 'ref_hid': ('float64', (2000,)), 'ref_lev': ('float64', (2000,)), 'ref_hs': ('float64', (2000,)), 'aud_X': ('float64', (1600, 4)), 'aud_E': ('float64', (1600,)), 'aud_B': ('float64', (1600,)), 'aud_t0': ('float64', (1600,)), 'aud_hid': ('float64', (1600,)), 'aud_lev': ('float64', (1600,)), 'aud_hs': ('float64', (1600,)), 'warm_X': ('float64', (60, 4)), 'warm_E': ('float64', (60,)), 'warm_B': ('float64', (60,)), 'warm_t0': ('float64', (60,)), 'warm_hid': ('float64', (60,)), 'warm_lev': ('float64', (60,)), 'warm_hs': ('float64', (60,))}
+   zip member 'ref_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=0 size=64128
+   zip member 'ref_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=11383 size=16128
+   zip member 'ref_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=26357 size=16128
+   zip member 'ref_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=40188 size=16128
+   zip member 'ref_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=43271 size=16128
+   zip member 'ref_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=43445 size=16128
+   zip member 'ref_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=43785 size=16128
+   zip member 'aud_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=43958 size=51328
+   zip member 'aud_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=53368 size=12928
+   zip member 'aud_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=65031 size=12928
+   zip member 'aud_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=76156 size=12928
+   zip member 'aud_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=78681 size=12928
+   zip member 'aud_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=79507 size=12928
+   zip member 'aud_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=79848 size=12928
+   zip member 'warm_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=80903 size=2048
+   zip member 'warm_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=81547 size=608
+   zip member 'warm_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=82171 size=608
+   zip member 'warm_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=82803 size=608
+   zip member 'warm_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=83061 size=608
+   zip member 'warm_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=83197 size=608
+   zip member 'warm_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=83338 size=608
+   zip comment: b''
+-- chain[0] phase='prereg' keys=['order_commitment', 'phase', 'prereg_sha256', 'schedule_commitment'] ts=1796921823.9906437
+     order_commitment = 5c56f63df3ddef6c..  [] []
+     prereg_sha256 = 09618b854d83b38f..  [] ['== canonical prereg']
+     schedule_commitment = 7d12187b83ce5e56..  [] []
+-- chain[1] phase='audit_data' keys=['audit_digest', 'phase', 'ref_digest'] ts=1796921824.042162
+     audit_digest.B = 3f420a7394a42c21..  [] []
+     audit_digest.E = 4fd046a4590e0432..  [] []
+     audit_digest.X = eea21d0b6cbd1a87..  [] []
+     audit_digest.lev = c28f6e18b3fdbf13..  [] []
+     audit_digest.t0 = f5b28a70fb705476..  [] []
+     ref_digest.B = 3467430c06a81fbc..  [] []
+     ref_digest.E = f9d1fc8f092b41e2..  [] []
+     ref_digest.X = 82624b0e5eb872fc..  [] []
+     ref_digest.lev = aca0174e2c4aeb2c..  [] []
+     ref_digest.t0 = 494b001e9d23118b..  [] []
+-- chain[2] phase='calibration' keys=['L', 'analysis', 'cfg', 'channels', 'exchangeable_by_design', 'n_eff', 'n_reference_blocks', 'phase', 'ref_digest', 'rho'] ts=1796921824.3406534
+     cfg.probe_sha256 = None
+     ref_digest.B = 3467430c06a81fbc..  [] []
+     ref_digest.E = f9d1fc8f092b41e2..  [] []
+     ref_digest.X = 82624b0e5eb872fc..  [] []
+     ref_digest.lev = aca0174e2c4aeb2c..  [] []
+     ref_digest.t0 = 494b001e9d23118b..  [] []
+-- chain[3] phase='results' keys=['phase', 'raw_npz_sha256', 'results_sha256'] ts=1796921824.3894885
+     raw_npz_sha256 = 16fa70aeb9b6a523..  [] ['== sha256(raw.npz file bytes)']
+     results_sha256 = 6578d2deaccd8d69..  [] ['== canonical results']
+arrays covered by a per-array digest: []
+arrays NOT covered by any per-array digest: ['aud_B', 'aud_E', 'aud_X', 'aud_hid', 'aud_hs', 'aud_lev', 'aud_t0', 'ref_B', 'ref_E', 'ref_X', 'ref_hid', 'ref_hs', 'ref_lev', 'ref_t0', 'warm_B', 'warm_E', 'warm_X', 'warm_hid', 'warm_hs', 'warm_lev', 'warm_t0']
+signature.json keys: ['chain_head', 'public_key', 'signature']  chain_head==last hash: True  pubkey sha256: b5fe3d42646d3fdfd53dda0b3d01622a6de3590db56be3d19425513fc94fd961
+  signature verifies over ASCII-hex chain head: True
+====================================================================================================
+TRIAL C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run8\tier0-20261112-161904\T1-medium
+files: ['chain.jsonl', 'prereg.json', 'prereg.json.ots', 'probe.json', 'raw.npz', 'results.json', 'results.md', 'schedule_reveal.json', 'signature.json']
+raw.npz size 247215 sha256 8bea16810b4ecbcbf7d4a15f59897fe388929dc4f784592f98bb83c7d050cf4c
+prereg top keys: ['analysis', 'assumptions', 'cfg', 'code', 'order_commitment', 'schedule_commitment']
+prereg cfg keys: ['L', 'alpha', 'analysis', 'beta', 'calibration', 'campaign', 'classes', 'dt', 'e_floor_j_per_flop', 'e_floor_source', 'intensities', 'n_audit_blocks', 'n_gpu', 'n_per_cell', 'n_ref_blocks', 'n_regimes', 'p_hidden', 'p_max_w', 'probe_sha256', 'schedule', 'seed', 'slack_s_max', 'slack_source', 'status', 'warmup_blocks', 'workload']
+prereg canonical sha: 2d4d20895ecb7ab357d5e2188fc376fc01b4b176ef2ac53d2270106cde623cdd  results canonical sha: 3ea5aa8ce602198c8effc6c2bce95fcf83b2cf309473d3e380baa8e76103539e
+prereg.calibration_head: None
+chain: 4 entries; linkage+hash convention holds: True
+raw.npz arrays: {'ref_X': ('float64', (4500, 4)), 'ref_E': ('float64', (4500,)), 'ref_B': ('float64', (4500,)), 'ref_t0': ('float64', (4500,)), 'ref_hid': ('float64', (4500,)), 'ref_lev': ('float64', (4500,)), 'ref_hs': ('float64', (4500,)), 'aud_X': ('float64', (9000, 4)), 'aud_E': ('float64', (9000,)), 'aud_B': ('float64', (9000,)), 'aud_t0': ('float64', (9000,)), 'aud_hid': ('float64', (9000,)), 'aud_lev': ('float64', (9000,)), 'aud_hs': ('float64', (9000,)), 'warm_X': ('float64', (150, 4)), 'warm_E': ('float64', (150,)), 'warm_B': ('float64', (150,)), 'warm_t0': ('float64', (150,)), 'warm_hid': ('float64', (150,)), 'warm_lev': ('float64', (150,)), 'warm_hs': ('float64', (150,))}
+   zip member 'ref_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=0 size=144128
+   zip member 'ref_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=17006 size=36128
+   zip member 'ref_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=34183 size=36128
+   zip member 'ref_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=55636 size=36128
+   zip member 'ref_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=74221 size=36128
+   zip member 'ref_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=74416 size=36128
+   zip member 'ref_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=75039 size=36128
+   zip member 'aud_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=75338 size=288128
+   zip member 'aud_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=108989 size=72128
+   zip member 'aud_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=141965 size=72128
+   zip member 'aud_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=185764 size=72128
+   zip member 'aud_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=222550 size=72128
+   zip member 'aud_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=229900 size=72128
+   zip member 'aud_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=230656 size=72128
+   zip member 'warm_X.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=241888 size=4928
+   zip member 'warm_E.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=242649 size=1328
+   zip member 'warm_B.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=243597 size=1328
+   zip member 'warm_t0.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=244767 size=1328
+   zip member 'warm_hid.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=245569 size=1328
+   zip member 'warm_lev.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=245711 size=1328
+   zip member 'warm_hs.npy' comp=8 flags=0x0 extra=0B comment=b'' hdr_off=245864 size=1328
+   zip comment: b''
+-- chain[0] phase='prereg' keys=['order_commitment', 'phase', 'prereg_sha256', 'schedule_commitment'] ts=1794504432.748149
+     order_commitment = 956919d41ac3cbd5..  [] []
+     prereg_sha256 = 2d4d20895ecb7ab3..  [] ['== canonical prereg']
+     schedule_commitment = 19e96033fd3579be..  [] []
+-- chain[1] phase='audit_data' keys=['audit_digest', 'phase', 'ref_digest'] ts=1794518196.5860436
+     audit_digest.B = 5cfe0b274ee00d22..  [] []
+     audit_digest.E = f8304b8e4ba3c8d9..  [] []
+     audit_digest.X = c0fd2dfbb5095bb7..  [] []
+     audit_digest.t0 = d3270b82adbdc015..  [] []
+     ref_digest.B = dccc2ebdad5596b0..  [] []
+     ref_digest.E = 35a4df8c2763df8a..  [] []
+     ref_digest.X = a01eb542c7396c9b..  [] []
+     ref_digest.t0 = dfe8f50ceeca069a..  [] []
+-- chain[2] phase='calibration' keys=['L', 'analysis', 'cfg', 'channels', 'exchangeable_by_design', 'n_eff', 'n_reference_blocks', 'phase', 'ref_digest', 'rho'] ts=1794518196.779331
+     cfg.probe_sha256 = e823a6f861246687..  [] []
+     ref_digest.B = dccc2ebdad5596b0..  [] []
+     ref_digest.E = 35a4df8c2763df8a..  [] []
+     ref_digest.X = a01eb542c7396c9b..  [] []
+     ref_digest.t0 = dfe8f50ceeca069a..  [] []
+-- chain[3] phase='results' keys=['phase', 'results_sha256'] ts=1794518196.8341424
+     results_sha256 = 3ea5aa8ce602198c..  [] ['== canonical results']
+arrays covered by a per-array digest: []
+arrays NOT covered by any per-array digest: ['aud_B', 'aud_E', 'aud_X', 'aud_hid', 'aud_hs', 'aud_lev', 'aud_t0', 'ref_B', 'ref_E', 'ref_X', 'ref_hid', 'ref_hs', 'ref_lev', 'ref_t0', 'warm_B', 'warm_E', 'warm_X', 'warm_hid', 'warm_hs', 'warm_lev', 'warm_t0']
+signature.json keys: ['chain_head', 'public_key', 'signature']  chain_head==last hash: True  pubkey sha256: 566f0f71675024f06cbdee00d6be620ea058649e63be66a11bd6ab8911f35ecd
+  signature verifies over ASCII-hex chain head: True

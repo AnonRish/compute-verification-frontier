@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:05:29.509Z wall_ms=887.7 exit=1
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_run8_aud_hid
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": true, "raw_digest": "every signed array of raw.npz matches", "busy_idle_floor_ok": false, "busy_idle_floor": "omitted", "busy_idle_floor_basis": "refused: the pre-registration is legacy T4 run8's, which may omit busy_idle_floor only with that run's exact bundle, and this bundle's raw.npz differ", "probe_hash_ok": true}
+
+# ---- stderr ----
+

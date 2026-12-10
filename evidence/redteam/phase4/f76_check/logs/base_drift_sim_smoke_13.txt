@@ -1,0 +1,38 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:59:12.209Z wall_ms=1045.3 exit=0
+# cmd: closure drift --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\sim_smoke_13
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{
+  "block_windows": 20,
+  "calibration_design": "interleaved",
+  "calibration_trend_sds": -0.7484384049291296,
+  "calibration": {
+    "blocks": 100,
+    "idle_power_w": 956.2079752743554,
+    "linear": {
+      "windows": 1562,
+      "w_per_second": 955.5132430195011,
+      "j_per_unit": 0.1164107438650654
+    },
+    "block_residual_sd_j": 279.72724348477993
+  },
+  "audit_without_hidden_energy": {
+    "blocks": 46,
+    "idle_power_w": 954.2972237188599,
+    "linear": {
+      "windows": 888,
+      "w_per_second": 956.2606781587729,
+      "j_per_unit": 0.11644590148798185
+    },
+    "block_residual_mean_j": 22.364382559270148,
+    "block_residual_sd_j": 320.8104217770008
+  },
+  "mean_shift_in_calibration_sds": 0.07995067724065641,
+  "mean_shift_standard_error": 0.17815479346563373,
+  "spread_ratio": 1.1468687060309741,
+  "drift_suspected": false
+}
+
+# ---- stderr ----
+

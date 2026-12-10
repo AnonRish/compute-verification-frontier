@@ -49,3 +49,13 @@ is stated in `../REDTEAM_REPORT.md`:
   and 321/321 is the repo's own non-adaptive T4 shakedown. Status: `OPEN_UNTESTED_ON_GPU`; see
   `../RESIDUALS.md`.
 - T3-DOS: reclassified as a hardening note (Info). The SUT never reaches the n = 0 panic.
+
+**F76 whole-file npz digest (Phase 4, `main` @ `e72b2c7`): `R05_f76_missing_whole_npz_digest.py` (FAILs).** The
+bundle check binds `raw.npz` well (R04 `f70-busy-floor-allowlist-omit` now PASSes: the poison is caught, legacy
+exemption revoked), but `closure verify` does not enforce the whole-file `raw_npz_sha256` the spec lists as mandatory
+for new trials: a new trial whose chain omits that record is accepted (exit 0, `raw_digest_ok=true`) and scored by
+every re-read path, re-signed with the trial's own key, with `hid`/`hs`/`warm_*` left unbound. R05 asserts verify must
+refuse such a bundle and so FAILs at `e72b2c7`. Measured impact is a spec-conformance / over-stated-assurance gap, not
+a hidden-compute concealment (those arrays did not move a scored decision on the sims tested). Full write-up and the
+HELD results for the other attack families: `../phase4/f76_check/README.md`
+`[MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]`.

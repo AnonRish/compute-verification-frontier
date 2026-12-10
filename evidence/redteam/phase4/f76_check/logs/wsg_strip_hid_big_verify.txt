@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:17:27.633Z wall_ms=1038.9 exit=0
+# cmd: closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\wsg_strip_hid_big
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{"chain_ok": true, "entries": 4, "signature_ok": true, "schedule_commitment_ok": true, "order_commitment_ok": true, "prereg_hash_ok": true, "results_hash_ok": true, "raw_digest_ok": true, "raw_digest": "every signed array of raw.npz matches", "busy_idle_floor_ok": true, "busy_idle_floor": 0.0, "busy_idle_floor_basis": "the a-priori anchor link.IDLE_FLOOR['busy'] = 0.0"}
+
+# ---- stderr ----
+

@@ -1,0 +1,10 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T16:57:00.196Z wall_ms=956.1 exit=0
+# cmd: closure unpack --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6 --sha256 b0d99770ef90d069555a4acab85d4d08d9db1d5b431f3fd6dc105ca0ba4345d3 C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-adb2eddcebc276e7f\evidence\runs_t4\shakedown-2026-11-11-kaggle-t4-runs6-7\gpu0-tier0_bundle.tar.gz
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+unpacked to C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0
+trial folder: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long   (closure verify C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long; closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long; closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long)
+
+# ---- stderr ----
+

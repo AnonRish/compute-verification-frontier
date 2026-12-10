@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:09:06.422Z wall_ms=726.2 exit=1
+# cmd: closure criteria --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\gate_run8_ref_hid --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\gate_run8_ref_hid fails `closure verify` (signature_ok, busy_idle_floor_ok): refused: the pre-registration is legacy T4 run8's, which may omit busy_idle_floor only with that run's exact bundle, and this bundle's raw.npz, signing key, signature differ
+

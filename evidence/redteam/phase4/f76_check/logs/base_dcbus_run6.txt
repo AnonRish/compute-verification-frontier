@@ -1,0 +1,11 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:01:18.795Z wall_ms=2390.0 exit=0
+# cmd: closure dcbus-analyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\legacy\run6\tier0-20261111-195848-gpu0\T1-long --csv C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\meter_run6.csv
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+clock offset applied: -0.057 s
+status=HARDWARE+DCBUS (independent meter)  FPR=5/204 (95% upper 0.0508)  closure_gap=0.01778279410038923  coverage=0.96875
+slack_inflated_gap=0.0843  (s_max=0.0910; measured by hw-probe (HARDWARE-PROBE (NVML energy counter; spoofable)), sha256 ebfc67d0e8dfc30b)
+
+# ---- stderr ----
+

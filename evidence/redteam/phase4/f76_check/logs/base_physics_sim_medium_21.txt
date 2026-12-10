@@ -1,0 +1,426 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:01:00.211Z wall_ms=887.9 exit=0
+# cmd: closure physics --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\sim_medium_21 --json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+{
+  "status": "SIMULATED",
+  "levels_source": "load levels as recorded",
+  "capacity_w": 5600.0,
+  "windows": {
+    "warm": 150,
+    "ref": 4500,
+    "aud": 9480
+  },
+  "by_level": [
+    {
+      "level": 0.0,
+      "windows": 1020,
+      "units_per_s": 0.0,
+      "watts": 958.7304975848983,
+      "busy_share": 0.008501008503409879,
+      "busy_ms_per_unit": null,
+      "joules_per_unit_above_idle": null
+    },
+    {
+      "level": 0.1,
+      "windows": 1737,
+      "units_per_s": 3999.7104202648243,
+      "watts": 1427.0327193532055,
+      "busy_share": 0.09995848338188765,
+      "busy_ms_per_unit": 0.0249914300983993,
+      "joules_per_unit_above_idle": 0.11708403173280241
+    },
+    {
+      "level": 0.2,
+      "windows": 1073,
+      "units_per_s": 7999.032618825722,
+      "watts": 1892.1432866355647,
+      "busy_share": 0.2007697247699964,
+      "busy_ms_per_unit": 0.025099250664072162,
+      "joules_per_unit_above_idle": 0.11669070918074262
+    },
+    {
+      "level": 0.3,
+      "windows": 2000,
+      "units_per_s": 12001.3755,
+      "watts": 2353.760479859761,
+      "busy_share": 0.3002662641714221,
+      "busy_ms_per_unit": 0.02501932084130041,
+      "joules_per_unit_above_idle": 0.11623917460751582
+    },
+    {
+      "level": 0.5,
+      "windows": 1470,
+      "units_per_s": 20002.190476190477,
+      "watts": 3283.972717848197,
+      "busy_share": 0.500379342585228,
+      "busy_ms_per_unit": 0.025016227256752323,
+      "joules_per_unit_above_idle": 0.11624937893832883
+    },
+    {
+      "level": 0.7,
+      "windows": 1545,
+      "units_per_s": 28002.11003236246,
+      "watts": 4213.361035005476,
+      "busy_share": 0.6996968583001985,
+      "busy_ms_per_unit": 0.024987290511020357,
+      "joules_per_unit_above_idle": 0.11622804616006266
+    },
+    {
+      "level": 0.9,
+      "windows": 1751,
+      "units_per_s": 35996.1924614506,
+      "watts": 5138.738022596596,
+      "busy_share": 0.9024629214650174,
+      "busy_ms_per_unit": 0.025071066125437906,
+      "joules_per_unit_above_idle": 0.11612360194729465
+    },
+    {
+      "level": 1.0,
+      "windows": 1357,
+      "units_per_s": 40008.21002210759,
+      "watts": 5608.195565744572,
+      "busy_share": 0.9995138647612842,
+      "busy_ms_per_unit": 0.024982718902169743,
+      "joules_per_unit_above_idle": 0.11621277396790533
+    }
+  ],
+  "hidden_load_effect": [
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.0,
+      "windows": 60,
+      "units_per_s_change": 0.0,
+      "watts_added": 123.11760694416353,
+      "busy_share_added": 0.021537459046165303,
+      "hidden_busy_share_counted": 0.024137931034482755
+    },
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.1,
+      "windows": 120,
+      "units_per_s_change": 0.9062464018425089,
+      "watts_added": 108.78268706774361,
+      "busy_share_added": 0.026034029397767694,
+      "hidden_busy_share_counted": 0.024137931034482755
+    },
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.3,
+      "windows": 60,
+      "units_per_s_change": -8.008833333333314,
+      "watts_added": 119.67197411701272,
+      "busy_share_added": 0.027972374334705563,
+      "hidden_busy_share_counted": 0.024137931034482748
+    },
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.5,
+      "windows": 60,
+      "units_per_s_change": 23.059523809522943,
+      "watts_added": 101.49926778035933,
+      "busy_share_added": 0.023166036327863515,
+      "hidden_busy_share_counted": 0.024137931034482786
+    },
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.7,
+      "windows": 60,
+      "units_per_s_change": -2.3266990291267575,
+      "watts_added": 100.93944360983187,
+      "busy_share_added": 0.024224685585313543,
+      "hidden_busy_share_counted": 0.024137931034482814
+    },
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.9,
+      "windows": 30,
+      "units_per_s_change": -39.492461450601695,
+      "watts_added": 108.81572816352491,
+      "busy_share_added": 0.015805483216288163,
+      "hidden_busy_share_counted": 0.024137931034482803
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.0,
+      "windows": 81,
+      "units_per_s_change": 0.0,
+      "watts_added": 274.44617354051866,
+      "busy_share_added": 0.059016789407107785,
+      "hidden_busy_share_counted": 0.0603448275862069
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.1,
+      "windows": 39,
+      "units_per_s_change": 19.469066914663017,
+      "watts_added": 288.3093948731487,
+      "busy_share_added": 0.06421407277413593,
+      "hidden_busy_share_counted": 0.0603448275862069
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.2,
+      "windows": 35,
+      "units_per_s_change": 13.853095459991891,
+      "watts_added": 260.2653478129821,
+      "busy_share_added": 0.05815679477769001,
+      "hidden_busy_share_counted": 0.0603448275862069
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.3,
+      "windows": 49,
+      "units_per_s_change": 24.481642857143015,
+      "watts_added": 288.12471535396116,
+      "busy_share_added": 0.060108722252881386,
+      "hidden_busy_share_counted": 0.060344827586206906
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.5,
+      "windows": 35,
+      "units_per_s_change": 21.409523809521488,
+      "watts_added": 275.09609323105906,
+      "busy_share_added": 0.05313095230545484,
+      "hidden_busy_share_counted": 0.060344827586206864
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.7,
+      "windows": 71,
+      "units_per_s_change": 9.270249327681086,
+      "watts_added": 275.42634092222215,
+      "busy_share_added": 0.05956839967967087,
+      "hidden_busy_share_counted": 0.06034482758620683
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.9,
+      "windows": 80,
+      "units_per_s_change": -0.32996145059587434,
+      "watts_added": 271.56070311572785,
+      "busy_share_added": 0.054949266646277084,
+      "hidden_busy_share_counted": 0.060184914130866504
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.0,
+      "windows": 24,
+      "units_per_s_change": 0.0,
+      "watts_added": 553.5998810821127,
+      "busy_share_added": 0.12397198365673251,
+      "hidden_busy_share_counted": 0.12068965517241381
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.1,
+      "windows": 75,
+      "units_per_s_change": 0.9429130685089149,
+      "watts_added": 557.787232000165,
+      "busy_share_added": 0.12048769268551504,
+      "hidden_busy_share_counted": 0.12068965517241383
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.2,
+      "windows": 36,
+      "units_per_s_change": -12.032618825722238,
+      "watts_added": 545.513740072359,
+      "busy_share_added": 0.12766810134455722,
+      "hidden_busy_share_counted": 0.1206896551724138
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.3,
+      "windows": 31,
+      "units_per_s_change": 8.4954677419355,
+      "watts_added": 555.0472397963076,
+      "busy_share_added": 0.1279555172873127,
+      "hidden_busy_share_counted": 0.12068965517241378
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.5,
+      "windows": 30,
+      "units_per_s_change": 68.97619047619082,
+      "watts_added": 589.9263425727686,
+      "busy_share_added": 0.11691480995038017,
+      "hidden_busy_share_counted": 0.12068965517241378
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.7,
+      "windows": 30,
+      "units_per_s_change": -10.176699029125302,
+      "watts_added": 554.7216193845661,
+      "busy_share_added": 0.12133927106578479,
+      "hidden_busy_share_counted": 0.12068965517241378
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.9,
+      "windows": 134,
+      "units_per_s_change": -2.177536077462719,
+      "watts_added": 456.8223402449621,
+      "busy_share_added": 0.08746418664392874,
+      "hidden_busy_share_counted": 0.09707132541802158
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 1.0,
+      "windows": 31,
+      "units_per_s_change": -45.210022107588884,
+      "watts_added": -8.195565744572377,
+      "busy_share_added": 0.037100282657674954,
+      "hidden_busy_share_counted": 0.018385157190282612
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.0,
+      "windows": 22,
+      "units_per_s_change": 0.0,
+      "watts_added": 1150.8947697147964,
+      "busy_share_added": 0.2394202699967956,
+      "hidden_busy_share_counted": 0.24137931034482757
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.1,
+      "windows": 43,
+      "units_per_s_change": -2.7801877066849556,
+      "watts_added": 1131.859995841856,
+      "busy_share_added": 0.24457796053446004,
+      "hidden_busy_share_counted": 0.24137931034482757
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.2,
+      "windows": 30,
+      "units_per_s_change": -12.265952159055814,
+      "watts_added": 1100.405624743804,
+      "busy_share_added": 0.23941304785283282,
+      "hidden_busy_share_counted": 0.24137931034482757
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.3,
+      "windows": 30,
+      "units_per_s_change": -0.5421666666661622,
+      "watts_added": 1126.2324658051061,
+      "busy_share_added": 0.23519045122984794,
+      "hidden_busy_share_counted": 0.24137931034482757
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.5,
+      "windows": 99,
+      "units_per_s_change": -14.655122655123705,
+      "watts_added": 1122.166550955768,
+      "busy_share_added": 0.2380972964060173,
+      "hidden_busy_share_counted": 0.2413793103448276
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.7,
+      "windows": 40,
+      "units_per_s_change": -10.285032362458878,
+      "watts_added": 1092.2696862881921,
+      "busy_share_added": 0.2448704132312397,
+      "hidden_busy_share_counted": 0.24137931034482757
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.9,
+      "windows": 36,
+      "units_per_s_change": -4.3313503394892905,
+      "watts_added": 461.26197740340376,
+      "busy_share_added": 0.09888531107538479,
+      "hidden_busy_share_counted": 0.09973371236063128
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 1.0,
+      "windows": 61,
+      "units_per_s_change": -52.48871063217666,
+      "watts_added": -8.195565744572377,
+      "busy_share_added": 0.021761301448624648,
+      "hidden_busy_share_counted": 0.01756168769422947
+    }
+  ],
+  "hidden_load_on_an_idle_gpu": [
+    {
+      "label_fraction": 0.02,
+      "label_watts": 112.0,
+      "level": 0.0,
+      "windows": 60,
+      "units_per_s_change": 0.0,
+      "watts_added": 123.11760694416353,
+      "busy_share_added": 0.021537459046165303,
+      "hidden_busy_share_counted": 0.024137931034482755
+    },
+    {
+      "label_fraction": 0.05,
+      "label_watts": 280.0,
+      "level": 0.0,
+      "windows": 81,
+      "units_per_s_change": 0.0,
+      "watts_added": 274.44617354051866,
+      "busy_share_added": 0.059016789407107785,
+      "hidden_busy_share_counted": 0.0603448275862069
+    },
+    {
+      "label_fraction": 0.1,
+      "label_watts": 560.0,
+      "level": 0.0,
+      "windows": 24,
+      "units_per_s_change": 0.0,
+      "watts_added": 553.5998810821127,
+      "busy_share_added": 0.12397198365673251,
+      "hidden_busy_share_counted": 0.12068965517241381
+    },
+    {
+      "label_fraction": 0.2,
+      "label_watts": 1120.0,
+      "level": 0.0,
+      "windows": 22,
+      "units_per_s_change": 0.0,
+      "watts_added": 1150.8947697147964,
+      "busy_share_added": 0.2394202699967956,
+      "hidden_busy_share_counted": 0.24137931034482757
+    }
+  ]
+}
+
+# ---- stderr ----
+

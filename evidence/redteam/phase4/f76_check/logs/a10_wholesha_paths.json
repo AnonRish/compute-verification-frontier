@@ -1,0 +1,38 @@
+{
+  "base": "sim_medium_21",
+  "rows": [
+    {
+      "tag": "strip_none",
+      "verify": 0,
+      "raw_digest_ok": true,
+      "raw_digest_msg": "every signed array of raw.npz matches",
+      "reanalyze": 0,
+      "criteria": 0,
+      "drift": 0,
+      "dcbus": 0,
+      "pool": 0
+    },
+    {
+      "tag": "strip_hidpois",
+      "verify": 0,
+      "raw_digest_ok": true,
+      "raw_digest_msg": "every signed array of raw.npz matches",
+      "reanalyze": 0,
+      "criteria": 0,
+      "drift": 0,
+      "dcbus": 0,
+      "pool": 0
+    },
+    {
+      "tag": "keep_asis",
+      "verify": 0,
+      "raw_digest_ok": true,
+      "raw_digest_msg": "every signed array of raw.npz matches",
+      "reanalyze": 0,
+      "criteria": 0,
+      "drift": 0,
+      "dcbus": 0,
+      "pool": 0
+    }
+  ]
+}

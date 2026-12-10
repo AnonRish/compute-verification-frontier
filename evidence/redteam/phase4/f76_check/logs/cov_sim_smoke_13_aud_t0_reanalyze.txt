@@ -1,0 +1,9 @@
+# [MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]
+# utc=2026-12-10T17:07:19.110Z wall_ms=824.7 exit=1
+# cmd: closure reanalyze --run C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_aud_t0 --analysis link --out C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_aud_t0_re.json
+# cwd: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76
+# ---- stdout ----
+
+# ---- stderr ----
+refusing: C:\Users\rishu\AppData\Local\Temp\cvf-rt-f76\cov_sim_smoke_13_aud_t0 fails `closure verify` (raw_digest_ok): raw.npz: raw.npz is not the signed file (sha256 cfa1632a4429c162..., signed 16fa70aeb9b6a523...); raw.npz: aud_t0 does not match its signed digest
+
