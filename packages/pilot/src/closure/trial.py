@@ -74,6 +74,10 @@ class TrialConfig:
     # Analyses declared before the run to be read beside the registered one (amendment v0.7 (c)). They decide nothing;
     # declaring them here is what separates them from a reading chosen after the data were seen.
     comparisons: tuple = ()
+    # Step 4.4 (evidence/redteam/regressions/R03): the most busy time a second the link floor bound counts as necessary
+    # at zero verified work, fixed a priori (link.IDLE_FLOOR), not learned from reference blocks the operator runs.
+    # None: the fitted zero-work level, as trials registered before this field were analysed (cli._load_cfg).
+    busy_idle_floor: float | None = 0.0
 
 
 def _src_sha256() -> str:
@@ -271,7 +275,8 @@ def _score_linear(cfg: TrialConfig, calE, calB, aud: dict) -> dict:
 def _score_link(cfg: TrialConfig, cal, aud: dict) -> dict:
     from . import link
     X = _link_X(aud, cfg)
-    a = link.audit(cal, X, {"energy": aud["E"], "busy": aud["B"]}, cfg.alpha)
+    a = link.audit(cal, X, {"energy": aud["E"], "busy": aud["B"]}, cfg.alpha,
+                   {} if cfg.busy_idle_floor is None else {"busy": float(cfg.busy_idle_floor)})
     cap, cap_s = block_capacity_j(cfg.n_gpu, cfg.p_max_w, cfg.L, cfg.dt), cfg.L * cfg.dt
     return {"analysis": cfg.analysis, "flag": a["flag"], "ub_energy": a["ub"]["energy"], "ub_busy": a["ub"]["busy"],
             "ub_floor": a["ub_floor"], "pred_energy": a["pred_energy"],

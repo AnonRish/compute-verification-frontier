@@ -1,0 +1,10 @@
+# id R03_before
+# start_utc 2026-12-09T23:38:27.478896+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a63bc1bd2150f0a46
+# cmd ["python", "-I", "evidence/redteam/regressions/R03_timechannel_calibration_poison.py"]
+# env_overrides []
+# git_head 31913efc4a3ee71ad106ca00de190a83af70d66e
+# packages_dirty False
+R03 timechannel-calibration-poison: FAIL (bypass present) poison[ws=0.354 flag=0.000 cov=0.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+
+# exit 1 outcome nonzero wall_s 23.744 peak_tree_rss_bytes 44630016 min_system_available_bytes 4642369536

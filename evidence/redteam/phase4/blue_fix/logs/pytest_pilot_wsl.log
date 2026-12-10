@@ -1,0 +1,25 @@
+# id pytest_pilot_wsl
+# start_utc 2026-12-09T23:48:37.150903+00:00
+# cwd C:\Users\rishu\dev\compute-verification-frontier\.claude\worktrees\agent-a63bc1bd2150f0a46
+# cmd ["wsl", "-d", "Ubuntu", "-e", "bash", "/mnt/c/Users/rishu/dev/compute-verification-frontier/.claude/worktrees/agent-a63bc1bd2150f0a46/evidence/redteam/phase4/blue_fix/wsl_pytest.sh", "/mnt/c/Users/rishu/AppData/Local/Temp/cvf-bluefix-3d2551f.tar", "3d2551f"]
+# env_overrides []
+# git_head 3d2551fee71f63e5c041c0121d022937519f510a
+# packages_dirty False
+snapshot_commit: 3d2551f (git archive, unpacked under /var/tmp/cvf-bluefix-3d2551f)
+snapshot_sha256: a74ce6350a0a5353906e7f4f9a78e6d9bd8bb3c6abf39b9d37fcdb285360bd64
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Ubuntu 26.04 LTS
+cpu: Intel(R) Core(TM) 7 240H
+python: Python 3.14.4; numpy 2.5.5 torch 2.13.0+cpu
+start_utc: 2026-12-09T23:49:08Z
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+..........................................................               [100%]
+490 passed in 718.45s (0:11:58)
+end_utc: 2026-12-10T00:01:08Z
+exit_code: 0
+
+# exit 0 outcome ok wall_s 751.880 peak_tree_rss_bytes 45477888 min_system_available_bytes 1287352320

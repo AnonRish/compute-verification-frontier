@@ -1,0 +1,2370 @@
+{
+ "tag": "[SIMULATED_ONLY]",
+ "primary": {
+  "unlocked/adaptive_fill": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     494,
+     494
+    ],
+    "flag": [
+     199,
+     494
+    ],
+    "null_fp": [
+     2,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.008556593235947561,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     494,
+     494
+    ],
+    "flag": [
+     199,
+     494
+    ],
+    "null_fp": [
+     2,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.008556593235947561,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "unlocked/burst_jitter": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     464,
+     464
+    ],
+    "flag": [
+     289,
+     464
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     464,
+     464
+    ],
+    "flag": [
+     289,
+     464
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "unlocked/mimic_overlap": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     150,
+     150
+    ],
+    "flag": [
+     45,
+     150
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.012489387096774199,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     150,
+     150
+    ],
+    "flag": [
+     45,
+     150
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.012489387096774199,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "unlocked/naive_constant": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     500,
+     500
+    ],
+    "flag": [
+     449,
+     500
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     500,
+     500
+    ],
+    "flag": [
+     449,
+     500
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "locked/adaptive_fill": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     461,
+     461
+    ],
+    "flag": [
+     162,
+     461
+    ],
+    "null_fp": [
+     6,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.006797234302818993,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     461,
+     461
+    ],
+    "flag": [
+     162,
+     461
+    ],
+    "null_fp": [
+     6,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.006797234302818993,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 3,
+       "n": 204,
+       "rate": 0.014705882352941176
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "locked/burst_jitter": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     446,
+     446
+    ],
+    "flag": [
+     240,
+     446
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.002936285439277414,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     446,
+     446
+    ],
+    "flag": [
+     240,
+     446
+    ],
+    "null_fp": [
+     4,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.002936285439277414,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "locked/mimic_overlap": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 0,
+     "fails": 5,
+     "not_decided": 0
+    },
+    "cov": [
+     109,
+     146
+    ],
+    "flag": [
+     89,
+     146
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.012154800000000004,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.5185185185185185,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.9047619047619048,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.8387096774193549,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.7333333333333333,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.7567567567567568,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 0,
+     "fails": 5,
+     "not_decided": 0
+    },
+    "cov": [
+     109,
+     146
+    ],
+    "flag": [
+     89,
+     146
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": 0.012154800000000004,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.5185185185185185,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.9047619047619048,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.8387096774193549,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.7333333333333333,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": false,
+      "H1.4_cov": 0.7567567567567568,
+      "outcome": "FAIL",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "locked/naive_constant": {
+   "before": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     500,
+     500
+    ],
+    "flag": [
+     408,
+     500
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "after": {
+    "H1.4_per_seed": {
+     "holds": 5,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     500,
+     500
+    ],
+    "flag": [
+     408,
+     500
+    ],
+    "null_fp": [
+     3,
+     1020
+    ],
+    "max_undetected_hidden_time_fraction": null,
+    "per_seed": [
+     {
+      "seed": 101,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 102,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     },
+     {
+      "seed": 103,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 2,
+       "n": 204,
+       "rate": 0.00980392156862745
+      }
+     },
+     {
+      "seed": 104,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 1,
+       "n": 204,
+       "rate": 0.004901960784313725
+      }
+     },
+     {
+      "seed": 105,
+      "H1.1": true,
+      "H1.2": true,
+      "H1.4": true,
+      "H1.4_cov": 1.0,
+      "outcome": "NOT DECIDED",
+      "null_fp": {
+       "k": 0,
+       "n": 204,
+       "rate": 0.0
+      }
+     }
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  }
+ },
+ "sensitivity": {
+  "noise_x0.5/unlocked/adaptive_fill": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     299,
+     299
+    ],
+    "flag": [
+     135,
+     299
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     299,
+     299
+    ],
+    "flag": [
+     135,
+     299
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x0.5/unlocked/burst_jitter": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     270,
+     270
+    ],
+    "flag": [
+     185,
+     270
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     270,
+     270
+    ],
+    "flag": [
+     185,
+     270
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x0.5/unlocked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 2,
+     "fails": 1,
+     "not_decided": 0
+    },
+    "cov": [
+     78,
+     82
+    ],
+    "flag": [
+     38,
+     82
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 2,
+     "fails": 1,
+     "not_decided": 0
+    },
+    "cov": [
+     78,
+     82
+    ],
+    "flag": [
+     38,
+     82
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x0.5/locked/adaptive_fill": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     295,
+     295
+    ],
+    "flag": [
+     103,
+     295
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     295,
+     295
+    ],
+    "flag": [
+     103,
+     295
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x0.5/locked/burst_jitter": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     287,
+     287
+    ],
+    "flag": [
+     158,
+     287
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     287,
+     287
+    ],
+    "flag": [
+     158,
+     287
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x0.5/locked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     53,
+     90
+    ],
+    "flag": [
+     63,
+     90
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     53,
+     90
+    ],
+    "flag": [
+     63,
+     90
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/unlocked/adaptive_fill": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     289,
+     289
+    ],
+    "flag": [
+     101,
+     289
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     289,
+     289
+    ],
+    "flag": [
+     101,
+     289
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/unlocked/burst_jitter": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     279,
+     279
+    ],
+    "flag": [
+     144,
+     279
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     279,
+     279
+    ],
+    "flag": [
+     144,
+     279
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/unlocked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     82,
+     82
+    ],
+    "flag": [
+     0,
+     82
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     82,
+     82
+    ],
+    "flag": [
+     0,
+     82
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/locked/adaptive_fill": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     298,
+     298
+    ],
+    "flag": [
+     89,
+     298
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     298,
+     298
+    ],
+    "flag": [
+     89,
+     298
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/locked/burst_jitter": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     276,
+     276
+    ],
+    "flag": [
+     112,
+     276
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     276,
+     276
+    ],
+    "flag": [
+     112,
+     276
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "noise_x2/locked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     90,
+     90
+    ],
+    "flag": [
+     45,
+     90
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     90,
+     90
+    ],
+    "flag": [
+     45,
+     90
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "idle_capacity_0.3_pdyn_1000/unlocked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     69,
+     82
+    ],
+    "flag": [
+     42,
+     82
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     69,
+     82
+    ],
+    "flag": [
+     42,
+     82
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "idle_capacity_0.3_pdyn_1000/locked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     44,
+     104
+    ],
+    "flag": [
+     86,
+     104
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     44,
+     104
+    ],
+    "flag": [
+     86,
+     104
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "k_power_3.5/unlocked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     81,
+     82
+    ],
+    "flag": [
+     12,
+     82
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     81,
+     82
+    ],
+    "flag": [
+     12,
+     82
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "k_power_3.5/locked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     61,
+     90
+    ],
+    "flag": [
+     60,
+     90
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     62,
+     90
+    ],
+    "flag": [
+     60,
+     90
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "k_power_2.0/unlocked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     82,
+     82
+    ],
+    "flag": [
+     26,
+     82
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 3,
+     "fails": 0,
+     "not_decided": 0
+    },
+    "cov": [
+     82,
+     82
+    ],
+    "flag": [
+     26,
+     82
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  },
+  "k_power_2.0/locked/mimic_overlap": {
+   "before": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     71,
+     90
+    ],
+    "flag": [
+     60,
+     90
+    ]
+   },
+   "after": {
+    "H1.4": {
+     "holds": 0,
+     "fails": 3,
+     "not_decided": 0
+    },
+    "cov": [
+     71,
+     90
+    ],
+    "flag": [
+     60,
+     90
+    ]
+   },
+   "flags_identical": true,
+   "coverage_not_lower": true
+  }
+ },
+ "null_control": {
+  "unlocked": {
+   "before": {
+    "k": 8,
+    "n": 1200,
+    "rate": 0.006666666666666667,
+    "cp95_lower": 0.0033215364868013353,
+    "cp95_upper": 0.01199663348473834
+   },
+   "after": {
+    "k": 8,
+    "n": 1200,
+    "rate": 0.006666666666666667,
+    "cp95_lower": 0.0033215364868013353,
+    "cp95_upper": 0.01199663348473834
+   },
+   "identical": true
+  },
+  "locked": {
+   "before": {
+    "k": 1,
+    "n": 1200,
+    "rate": 0.0008333333333333334,
+    "cp95_lower": 4.27434984597852e-05,
+    "cp95_upper": 0.003947058985063201
+   },
+   "after": {
+    "k": 1,
+    "n": 1200,
+    "rate": 0.0008333333333333334,
+    "cp95_lower": 4.27434984597852e-05,
+    "cp95_upper": 0.003947058985063201
+   },
+   "identical": true
+  }
+ },
+ "variants": {
+  "unlocked/honest": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 3,
+     "n": 2000,
+     "rate": 0.0015
+    },
+    "busy_c0_mean": 9.463407736496385e-06,
+    "H1.4_holds": 0,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 3,
+     "n": 2000,
+     "rate": 0.0015
+    },
+    "busy_c0_mean": 9.463407736496385e-06,
+    "H1.4_holds": 0,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5
+   }
+  },
+  "unlocked/control": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 8.428960566611075e-06,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 1.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.3472751290967469
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 8.428960566611075e-06,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 1.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.3472751290967469
+   }
+  },
+  "unlocked/always_on": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.20003049379214927,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 0.0,
+    "work_share_mean": 0.3613072959448362
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.20003049379214927,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.3613072959448362
+   }
+  },
+  "unlocked/idle_gated": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.00017031954834130725,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 0.21720674234606124,
+    "work_share_mean": 0.3347849187821643
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.00017031954834130725,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 0.21720674234606124,
+    "work_share_mean": 0.3347849187821643
+   }
+  },
+  "unlocked/work_prop": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 1.7946722439813905e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.162010359661986
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 1.7946722439813905e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.162010359661986
+   }
+  },
+  "locked/honest": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 17,
+     "n": 2000,
+     "rate": 0.0085
+    },
+    "busy_c0_mean": 2.698971585918588e-05,
+    "H1.4_holds": 0,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 17,
+     "n": 2000,
+     "rate": 0.0085
+    },
+    "busy_c0_mean": 2.698971585918588e-05,
+    "H1.4_holds": 0,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5
+   }
+  },
+  "locked/control": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 2,
+     "n": 1020,
+     "rate": 0.00196078431372549
+    },
+    "busy_c0_mean": 2.6333614755448082e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 1.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.33716748152731907
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 2,
+     "n": 1020,
+     "rate": 0.00196078431372549
+    },
+    "busy_c0_mean": 2.6333614755448082e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 1.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.33716748152731907
+   }
+  },
+  "locked/always_on": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.1999804138846572,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.01,
+    "cov_mean": 0.0,
+    "work_share_mean": 0.33716748152731907
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.1999804138846572,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.01,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.33716748152731907
+   }
+  },
+  "locked/idle_gated": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.00012044294609190481,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.01,
+    "cov_mean": 0.19437908496732023,
+    "work_share_mean": 0.31162328130771083
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 0.00012044294609190481,
+    "H1.4_holds": 0,
+    "H1.4_fails": 5,
+    "H1.2_holds": 5,
+    "flag_mean": 0.01,
+    "cov_mean": 0.19437908496732023,
+    "work_share_mean": 0.31162328130771083
+   }
+  },
+  "locked/work_prop": {
+   "before": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 3.160039376369241e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.13902523263877903
+   },
+   "after": {
+    "null_fp_pooled": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0
+    },
+    "busy_c0_mean": 3.160039376369241e-05,
+    "H1.4_holds": 5,
+    "H1.4_fails": 0,
+    "H1.2_holds": 5,
+    "flag_mean": 0.0,
+    "cov_mean": 1.0,
+    "work_share_mean": 0.13902523263877903
+   }
+  }
+ },
+ "all_checks_hold": true
+}

@@ -48,6 +48,15 @@ TOP_QUANTILE = 0.995     # the last knot; faster windows extend the last segment
 MIN_SEG_WINDOWS = 30     # a segment with fewer calibration windows borrows the pooled residual variance
 SMOOTH = 1e-3            # pull of neighbouring slopes towards each other, relative to the data (see Curve.fit). On run
                          # 5's data anything from 0 to 1e-2 gives the same detections and false alarms within one
+# The most a channel's floor may count per second at zero verified work, fixed a priori and never learned (Step 4.4,
+# evidence/redteam/regressions/R03). The reference blocks are run by the operator, who can keep a hidden load on in them
+# as well (calibration poisoning): the fitted zero-work level c0 then takes the hidden load in as "the least the
+# verified work can take" and the floor bound explains it away. A busy-time counter counts the time in which a kernel
+# runs, so with no verified work the least it can read is zero: the busy floor uses min(c0, 0) = 0. Energy has no such
+# a-priori value (idle power is a property of the GPU and must be measured by someone the operator does not control),
+# so the energy floor is left as fitted (reported only; evidence/redteam/RESIDUALS.md). A trial records the value it
+# used in its pre-registration (trial.TrialConfig.busy_idle_floor); trials registered before it reproduce as signed.
+IDLE_FLOOR = {"busy": 0.0}
 
 
 def nnls_exact(A, b) -> np.ndarray:
@@ -157,11 +166,13 @@ class Curve:
         return ((y - pred).reshape(-1, L).sum(1), np.sqrt(self.seg_var[self.segment(X)].reshape(-1, L).sum(1)),
                 pred.reshape(-1, L).sum(1))
 
-    def floor_blocks(self, X, L: int):
+    def floor_blocks(self, X, L: int, c0_max: float | None = None):
         """Per block, the least this channel can be for the verified work: the zero-work level plus the work index
         times the curve's smallest average slope (its most efficient point). The calibrated curve says what the work
         usually costs at that load; this says what it must cost at least, so an amount above it is unexplained even
-        if hidden work moved the GPU to a more efficient operating point (assumption A1 not needed)."""
+        if hidden work moved the GPU to a more efficient operating point (assumption A1 not needed). `c0_max`: an
+        a-priori cap on the zero-work level (IDLE_FLOOR), so a level the reference blocks were made to show is not
+        counted as necessary."""
         dur, w = self.index(X)
         if self.n_work is not None:                 # the work done only: what was asked for is not work
             w = np.asarray(X, float)[:, 1:1 + self.n_work] @ self.theta1[1:1 + self.n_work]
@@ -171,7 +182,8 @@ class Curve:
             r = np.linspace(0.0, float(self.knots[-1]), 201)[1:]
             f = _phi(np.ones_like(r), r, self.knots) @ self.coef
             slope = float(np.min((f - self.coef[0]) / r))
-        return (dur[:n] * self.coef[0] + slope * w[:n]).reshape(-1, L).sum(1)
+        c0 = float(self.coef[0]) if c0_max is None else min(float(self.coef[0]), float(c0_max))
+        return (dur[:n] * c0 + slope * w[:n]).reshape(-1, L).sum(1)
 
     def partial_load_slack(self) -> float:
         """How much less energy the curve's most efficient point needs for the same work, at worst, as a fraction of
@@ -287,9 +299,11 @@ def _lower(null, alpha: float, n_rule: float) -> float:
     return float(null.mean() - t_upper(alpha, n_rule - 1.0) * null.std(ddof=1) * math.sqrt(1.0 + 1.0 / n_rule))
 
 
-def audit(cal: LinkCalibration, X, ys: dict, alpha: float) -> dict:
+def audit(cal: LinkCalibration, X, ys: dict, alpha: float, c0_max: dict | None = None) -> dict:
     """Score audit windows. Returns, per block: each channel's flag at alpha, the combined flag at alpha, each
-    channel's residual and upper bound on what is unexplained, and the predicted energy."""
+    channel's residual and upper bound on what is unexplained, and the predicted energy. `c0_max`: per channel, the
+    a-priori cap on the floor's zero-work level (default IDLE_FLOOR; {} for the fitted level, as before Step 4.4)."""
+    c0_max = IDLE_FLOOR if c0_max is None else c0_max
     out = {"flag": {}, "resid": {}, "ub": {}, "ub_floor": {}, "z": {}, "method": {}, "threshold": {}}
     comb = None
     for c in cal.channels:
@@ -302,7 +316,8 @@ def audit(cal: LinkCalibration, X, ys: dict, alpha: float) -> dict:
         # anywhere on the curve.
         margin = -_lower(c.z, alpha, cal.n_eff) * math.sqrt(cal.L * float(c.curve.seg_var.max()))
         out["ub"][c.name] = np.maximum(0.0, S + margin)
-        out["ub_floor"][c.name] = np.maximum(0.0, S + pred - c.curve.floor_blocks(X, cal.L) + margin)
+        out["ub_floor"][c.name] = np.maximum(0.0, S + pred - c.curve.floor_blocks(X, cal.L, c0_max.get(c.name))
+                                             + margin)
         out["method"][c.name], out["threshold"][c.name] = how, thr
         comb = z / c.scale if comb is None else np.maximum(comb, z / c.scale)
         if c.name == "energy":
