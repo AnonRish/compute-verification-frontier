@@ -1,0 +1,6 @@
+# run 2: HEAD 8238cc165d713eb35422eb29f9ccaf080f4634f3 plus the uncommitted upstream pin (entrypoint default commit and a comment changed)
+# utc: 2026-12-10T22:23:17.3576092Z
+# cmd: python -B -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+.....                                                                    [100%]
+5 passed in 1.97s
+EXIT=0

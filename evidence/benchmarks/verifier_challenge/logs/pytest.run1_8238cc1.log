@@ -1,0 +1,7 @@
+# commit: 8238cc165d713eb35422eb29f9ccaf080f4634f3
+# utc: 2026-12-10T22:21:43.7615429Z
+# cmd: python -B -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
+# host: native Windows, Python Python 3.12.10, no GPU
+......................                                                   [100%]
+22 passed in 2.52s
+EXIT=0

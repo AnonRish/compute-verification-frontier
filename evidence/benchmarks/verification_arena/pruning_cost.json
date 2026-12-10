@@ -1,0 +1,100 @@
+{
+ "schema": "cvf-arena-pruning/1",
+ "commit": "8238cc165d713eb35422eb29f9ccaf080f4634f3",
+ "seconds": 110.4,
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "python": "3.12.10",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:8238cc1]",
+ "rows": [
+  {
+   "n": 1024,
+   "keep_every": 1,
+   "sessions": 20,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "rejected_at_deadline_64": 0
+  },
+  {
+   "n": 1024,
+   "keep_every": 2,
+   "sessions": 20,
+   "mean": 117.1,
+   "min": 84,
+   "max": 192,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 1024,
+   "keep_every": 4,
+   "sessions": 20,
+   "mean": 3748.3,
+   "min": 1677,
+   "max": 5642,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 1024,
+   "keep_every": 8,
+   "sessions": 20,
+   "mean": 14916.35,
+   "min": 10324,
+   "max": 19491,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 1024,
+   "keep_every": 16,
+   "sessions": 20,
+   "mean": 22689.8,
+   "min": 17683,
+   "max": 27707,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 4096,
+   "keep_every": 1,
+   "sessions": 20,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "rejected_at_deadline_64": 0
+  },
+  {
+   "n": 4096,
+   "keep_every": 2,
+   "sessions": 20,
+   "mean": 115.65,
+   "min": 82,
+   "max": 160,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 4096,
+   "keep_every": 4,
+   "sessions": 20,
+   "mean": 12415,
+   "min": 5202,
+   "max": 20455,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 4096,
+   "keep_every": 8,
+   "sessions": 20,
+   "mean": 63817.75,
+   "min": 48722,
+   "max": 76012,
+   "rejected_at_deadline_64": 20
+  },
+  {
+   "n": 4096,
+   "keep_every": 16,
+   "sessions": 20,
+   "mean": 93189.9,
+   "min": 77065,
+   "max": 109693,
+   "rejected_at_deadline_64": 20
+  }
+ ]
+}

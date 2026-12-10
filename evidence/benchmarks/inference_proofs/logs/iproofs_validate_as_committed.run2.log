@@ -1,0 +1,7 @@
+# run 2. this repository: HEAD 8238cc165d713eb35422eb29f9ccaf080f4634f3 plus the uncommitted pin of upstream.commit / sources to 8238cc165d713eb35422eb29f9ccaf080f4634f3 (committed next)
+# benchmark: ai-verification-observatory/inference-proofs @ 25769c4a10ae4e14681c886da0f64ef64e1d4db6 (git archive, core.autocrlf=false, harness/tests/fixtures/host excluded)
+# utc: 2026-12-10T22:22:47.7168316Z
+# setup: systems/cvf-gpt2 copied into the scratch harness tree unchanged
+# cmd: uv run --frozen iproofs validate systems/cvf-gpt2
+iproofs: config: ~\AppData\Local\Temp\claude\s\707968602269\scratchpad\iproofs_src\systems\cvf-gpt2\system.yaml: /: 'image' is a required property
+EXIT=1

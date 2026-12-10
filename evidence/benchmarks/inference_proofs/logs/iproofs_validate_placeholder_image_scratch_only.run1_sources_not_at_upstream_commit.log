@@ -1,0 +1,18 @@
+# commit (this repository): 8238cc165d713eb35422eb29f9ccaf080f4634f3
+# benchmark: ai-verification-observatory/inference-proofs @ 25769c4a10ae4e14681c886da0f64ef64e1d4db6 (git archive, core.autocrlf=false, harness/tests/fixtures/host excluded)
+# utc: 2026-12-10T22:22:02.9375936Z
+# setup: systems/cvf-gpt2 copied into the scratch harness tree; claim.yaml PENDING_COMMIT replaced by 8238cc165d713eb35422eb29f9ccaf080f4634f3; PLACEHOLDER image block (all-zero digest) appended to system.yaml in the scratch copy ONLY
+# cmd: uv run --frozen iproofs validate systems/cvf-gpt2
+validate: 11 failures in 1 files
+G2 systems/cvf-gpt2/claim.yaml#/binding/edges/0/source INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/binding/edges/1/source INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/assumptions INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/availability INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/binding INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/coverage INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/forbidden_flags INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/system.yaml@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/relation INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/residual INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/security.model INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+G2 systems/cvf-gpt2/claim.yaml#/sources/zero_knowledge INV-CLAIM-3: source 'benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3' is not at 7797ad3d98fac7c34cf6c27cf0de6771d1636ce3
+EXIT=1
