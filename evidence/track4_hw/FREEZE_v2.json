@@ -1,0 +1,21 @@
+{
+ "status": "OPEN_UNTESTED_ON_GPU",
+ "version": 2,
+ "what": "PREREGISTRATION_v2.md, the Side Channel Cloud kit, and the scoring code it runs, frozen before any GPU data exist (AUDIT_REPORT A7)",
+ "supersedes": "evidence/track4_hw/FREEZE.json (v1, kept unchanged)",
+ "frozen_at_commit": "82ce559c63ab1a420bb138c6039646ec4cf4f5b6",
+ "frozen_utc": "2026-12-10T02:03:12.871659+00:00",
+ "note": "each file's SHA-256 is of its git blob at frozen_at_commit (core.autocrlf=false, so equal to the checkout bytes). scripts/sidechannel/kit.py (FREEZE_FILE) checks this file; a real run refuses (exit 6) when any differs (override --allow-unfrozen, recorded: exploratory). Changing any of them needs a new pre-registration version and a new FREEZE file.",
+ "files": {
+  "evidence/track4_hw/PREREGISTRATION_v2.md": "7ce249dba80c34cb7cb2ccb4e719362641eb527a4093ab252f85a8d58c7f1a6a",
+  "scripts/run_sidechannel_cloud.sh": "045947a10fbd57e1b2e9055eeb47194e0cbe10c2c86f75dbf8497d4ea38b61ca",
+  "scripts/sidechannel/kit.py": "17e18ec20df2e79ff93964a3ff2d3ed4676ac3c9f44d2776011c336a908acbd8",
+  "scripts/sidechannel/gemm_determinism.py": "e2abc8116da8d772768851eed4f01d5020d38339d20e03f211e51d88c28f1140",
+  "packages/pilot/src/closure/hw/attackload.py": "cb99f9584807191cd69ff933b574df9e3386e87630e5f8a333032b769ebce26e",
+  "packages/pilot/src/closure/timechannel.py": "c52704446f2e95f51757aded32deda42cf848516ae950c727bb1646a06a61230",
+  "packages/pilot/src/closure/link.py": "66c54849a4a67c7960808081b7db8122ddb9d93ab9d2d8c757cdf420d94d9c4d",
+  "packages/pilot/src/closure/trial.py": "240801e097d0c80cb5626e599ebe006a3b939a02f8fa957a01f4869272223e20",
+  "packages/pilot/src/closure/cli.py": "951412352f7a6a802f00f8b5c0813f96d078780fa9120273b5f7d689bc5964fb",
+  "packages/pilot/src/closure/criteria.py": "d2755a137865c250c3efeea7f76807362b635b768c5b14002859534d3ed0bb21"
+ }
+}
