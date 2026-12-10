@@ -59,3 +59,10 @@ refuse such a bundle and so FAILs at `e72b2c7`. Measured impact is a spec-confor
 a hidden-compute concealment (those arrays did not move a scored decision on the sims tested). Full write-up and the
 HELD results for the other attack families: `../phase4/f76_check/README.md`
 `[MEASURED_CPU:Intel64 Family 6 Model 186:e72b2c7]`.
+
+**F89 null file hash (Step 5 final sign-off, `main` @ `fd82bfc`): `R06_f89_null_raw_npz_sha256.py` (written by the
+builder, FAILs before the fix).** The B1 fix (`092398d`) required the whole-file `raw_npz_sha256` key but not its value:
+`"raw_npz_sha256": null` with `aud_hs` edited and the chain re-signed with the trial's own key passed `verify` and was
+scored by `reanalyze` and `pool` (AUDIT_REPORT F89). R06 asserts that `verify`, `reanalyze`, `pool` and
+`dcbus-analyze` refuse it, and that `verify` refuses 0, "", upper case, short hex and another file's hash. FAIL at
+`fd82bfc`, PASS with the F89 fix: `../phase4/f89_fix/r06_before_after.log` `[MEASURED_CPU:Intel64 Family 6 Model 186]`.

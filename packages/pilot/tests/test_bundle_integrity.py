@@ -369,3 +369,52 @@ def test_the_exact_legacy_bundles_need_no_signed_file_hash(pristine, name, tmp_p
     run = _copy(pristine, name, tmp_path)
     code, checks = _verify(run, capsys)
     assert code == 0 and checks["raw_digest_ok"]
+
+# --- AUDIT_REPORT F89 (R06): a signed file hash that is present must be a real SHA-256 equal to raw.npz's ----------
+
+def _set_file_hash(value):
+    def edit(recs):
+        for r in recs:
+            if r.get("phase") == "results":
+                r["raw_npz_sha256"] = value
+    return edit
+
+
+@pytest.mark.parametrize("value", [None, 0, "", [], "UPPER", "short", "nonhex", "other-file"])
+def test_a_malformed_signed_file_hash_is_refused(pristine, value, tmp_path, capsys):
+    """null, a non-string, an empty or short string, upper case, non-hex characters, or a well-formed hash of another
+    file: each, re-signed with the trial's own key, fails raw_digest_ok (the F89 bypass accepted null)."""
+    run = _copy(pristine, "fresh", tmp_path)
+    real = sha256_hex((run / "raw.npz").read_bytes())
+    value = {"UPPER": real.upper(), "short": real[:63], "nonhex": "g" * 64,
+             "other-file": sha256_hex(b"not raw.npz")}.get(value, value) if isinstance(value, str) else value
+    _rechain(run, _set_file_hash(value))
+    code, checks = _verify(run, capsys)
+    assert checks["chain_ok"] and checks["signature_ok"] and checks["results_hash_ok"]
+    assert code == 1 and not checks["raw_digest_ok"]
+
+
+def test_a_null_signed_file_hash_is_refused_on_every_scoring_path(pristine, tmp_path, capsys):
+    """The F89 attack: aud_hs (H1.4's ground truth, bound only by the file hash) edited, the hash set to null, the chain
+    re-signed with the trial's own key. verify, reanalyze, dcbus-analyze, criteria and pool all refuse."""
+    run = _copy(pristine, "fresh", tmp_path)
+    _rewrite_npz(run, lambda z: z.update(aud_hs=z["aud_hs"] * 3.0))
+    _rechain(run, _set_file_hash(None))
+    code, checks = _verify(run, capsys)
+    assert code == 1 and not checks["raw_digest_ok"] and "not a SHA-256" in checks["raw_digest"]
+    for cmd in (["reanalyze", "--run", str(run), "--analysis", "link", "--out", str(tmp_path / "re.json")],
+                ["dcbus-analyze", "--run", str(run), "--csv", str(tmp_path / "never_read.csv")],
+                ["criteria", "--run", str(run)]):
+        with pytest.raises(SystemExit, match="raw_digest_ok"):
+            main(cmd)
+    capsys.readouterr()
+    assert main(["pool", "--runs", str(run), "--allow-partial", "--out", str(tmp_path / "p.json")]) == 2
+    assert not (tmp_path / "re.json").exists()
+
+
+def test_a_correct_re_signed_file_hash_still_verifies(pristine, tmp_path, capsys):
+    """Control: re-chaining with the true file hash and re-signing with the trial's own key still passes."""
+    run = _copy(pristine, "fresh", tmp_path)
+    _rechain(run, _set_file_hash(sha256_hex((run / "raw.npz").read_bytes())))
+    code, checks = _verify(run, capsys)
+    assert code == 0 and checks["raw_digest_ok"]

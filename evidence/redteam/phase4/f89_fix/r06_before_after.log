@@ -1,0 +1,14 @@
+R06 before/after  [MEASURED_CPU:Intel64 Family 6 Model 186]  utc: 2026-12-10T20:16:46
+BEFORE: git archive of fd82bfc (unfixed) with R06 copied in; command: python -I <archive>/evidence/redteam/regressions/R06_f89_null_raw_npz_sha256.py
+R06 f89-null-raw-npz-sha256: FAIL (bypass present: accepted by verify, reanalyze, pool, dcbus-analyze) exits verify=0 reanalyze=0 pool=0 dcbus-analyze=1 (raw_npz_sha256=null, aud_hs x3, re-signed with the trial's OWN key; plus 0/''/upper/short/other-file values on verify) [MEASURED_CPU:Intel64 Family 6 Model 186]
+EXIT=1
+(dcbus-analyze exit 1 there is a crash on the absent CSV after the check let the trial through, not a refusal: R06 counts only a refusal message.)
+AFTER: working tree = fd82bfc + the F89 fix (cli.py, evidence.py); command: python -I evidence/redteam/regressions/R06_f89_null_raw_npz_sha256.py
+R06 f89-null-raw-npz-sha256: PASS (every command refused) exits verify=1 reanalyze=1 pool=2 dcbus-analyze=1 (raw_npz_sha256=null, aud_hs x3, re-signed with the trial's OWN key; plus 0/''/upper/short/other-file values on verify) [MEASURED_CPU:Intel64 Family 6 Model 186]
+EXIT=0
+Harness note: a first draft of R06 judged `verify` by a refusal message, which verify never prints (it prints a JSON verdict). That draft reported false "accepted" rows for verify on both trees; it was corrected before commit to require exit != 0 AND a false *_ok field. Both runs above are with the corrected R06.
+New unit tests against the unfixed tree (git archive of fd82bfc, test file copied in), command: python -B -m pytest -q -p no:cacheprovider tests/test_bundle_integrity.py -k "malformed or null_signed or correct_re_signed"
+FAILED test_a_malformed_signed_file_hash_is_refused[None]
+FAILED test_a_null_signed_file_hash_is_refused_on_every_scoring_path
+2 failed, 8 passed, 32 deselected  (the other malformed values were already refused before the fix; the null cases are the F89 bypass)
+On the fixed working tree: tests/test_bundle_integrity.py 42 passed.

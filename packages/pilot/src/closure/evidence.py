@@ -55,6 +55,10 @@ RAW_SIGNED = ("X", "E", "B", "t0")
 RAW_SIGNED_OPTIONAL = ("lev",)
 
 
+def _is_sha256_hex(v) -> bool:
+    return isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+
+
 def raw_npz_check(path, records) -> tuple:
     """Check a finished trial's raw.npz against the signed chain records (AUDIT_REPORT F76).
 
@@ -66,13 +70,19 @@ def raw_npz_check(path, records) -> tuple:
     path = Path(path)
     problems = []
     signed = {"ref_": [], "aud_": []}
-    file_sha = None
+    file_sha, file_sha_given = None, False
     for r in records:
         for field, prefix in (("ref_digest", "ref_"), ("audit_digest", "aud_")):
             if field in r:
                 signed[prefix].append(r[field])
         if r.get("phase") == "results" and "raw_npz_sha256" in r:
-            file_sha = r["raw_npz_sha256"]
+            file_sha, file_sha_given = r["raw_npz_sha256"], True
+    # A signed file hash that is present must be a real SHA-256: null, a non-string, upper case or anything but 64 hex
+    # digits is refused, never read as "no hash" (AUDIT_REPORT F89). Its absence is judged by the caller (cli._bundle),
+    # which allows it only for the exact legacy bundles.
+    if file_sha_given and not _is_sha256_hex(file_sha):
+        problems.append(f"the chain's raw_npz_sha256 is not a SHA-256 (64 lower-case hex digits): {file_sha!r}")
+        file_sha = None
     for prefix, field in (("ref_", "ref_digest"), ("aud_", "audit_digest")):
         if not signed[prefix]:
             problems.append(f"the chain carries no {field}: nothing binds the {prefix[:-1]} windows of raw.npz")

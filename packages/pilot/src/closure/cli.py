@@ -127,7 +127,7 @@ def _bundle(out: Path) -> tuple:
     for trials since the F76 fix, the signed file hash, with no signed array missing and no array trial.py never
     writes; the busy-floor anchor (busy_floor_problem, which binds the legacy exemption to the exact legacy bundle);
     the probe's seal and hash when one was bound."""
-    from .evidence import raw_npz_check, sha256_hex, verify_commit
+    from .evidence import _is_sha256_hex, raw_npz_check, sha256_hex, verify_commit
     out = Path(out)
     ok, n, head = Chain.verify(out / "chain.jsonl")
     entries = [json.loads(l) for l in open(out / "chain.jsonl", encoding="utf-8")]
@@ -143,12 +143,15 @@ def _bundle(out: Path) -> tuple:
     facts = {"raw_npz_sha256": raw_sha, "results_sha256": res_sha, "signature_ok": sig_ok,
              "public_key": sig.get("public_key") if isinstance(sig, dict) else None}
     # The per-array digests leave hid, hs, warm_* (and lev when no analysis reads it) unbound; only the signed file
-    # hash binds them. So it is required: a chain without it is refused, except the exact legacy T4 bundles of runs 3-8,
-    # which predate it and are bound by LEGACY_FITTED_FLOOR's file hash instead (red-team F76 check B1, R05).
-    if raw_sha is not None and not any("raw_npz_sha256" in r for r in recs if r.get("phase") == "results") \
-            and not _legacy_exact(pre, facts):
-        raw_problems = raw_problems + ["the chain records no raw_npz_sha256 for raw.npz (only the exact legacy T4 "
-                                       "bundles of runs 3-8 predate it)"]
+    # hash binds them. So it is required: a chain without a signed raw_npz_sha256 that is a real SHA-256 (64 lower-case
+    # hex digits) equal to this raw.npz's is refused, except the exact legacy T4 bundles of runs 3-8, which predate it
+    # and are bound by LEGACY_FITTED_FLOOR's file hash instead (red-team F76 check B1, R05; AUDIT_REPORT F89, R06:
+    # a key that is present but null, or not a hash, must not count as one).
+    if raw_sha is not None and not _legacy_exact(pre, facts) and not any(
+            _is_sha256_hex(r.get("raw_npz_sha256")) and r.get("raw_npz_sha256") == raw_sha
+            for r in recs if r.get("phase") == "results"):
+        raw_problems = raw_problems + ["the chain records no raw_npz_sha256 that is a valid SHA-256 equal to raw.npz's "
+                                       "(only the exact legacy T4 bundles of runs 3-8 predate it)"]
     floor_why = busy_floor_problem(pre, facts)
     checks = {"chain_ok": ok, "entries": n, "signature_ok": sig_ok,
               "schedule_commitment_ok": verify_commit(rev["schedule"], pre["schedule_commitment"], rev["nonce"]),
