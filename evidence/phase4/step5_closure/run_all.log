@@ -1,0 +1,14 @@
+command: python evidence/redteam/regressions/run_all.py
+git_head: 2376ea3496a7e28d77bcff5d489614e762d595cd
+utc: 2026-12-10T02:08:40.8865901Z
+exit: 0
+----
+================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      PASS    R01 lean-zero-mult-malleability: PASS -- padded proof rejected (exit 1, 'NO: zero-multiplicity entry (non-canonical proof)') [binary C:\Users\rishu\dev\compute-verification-frontier\packages\zk-research\.lake\build\bin\cvf-lookup.exe sha256=18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c (fresh `lake build cvf-lookup` of this checkout); checkout HEAD 2376ea3496a7e28d77bcff5d489614e762d595cd]
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (7861, 189, 633, 719) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+R03_timechannel_calibration_poison.py   PASS    R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+================================================================================
+3 regressions: 0 FAIL, 3 PASS, 0 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
