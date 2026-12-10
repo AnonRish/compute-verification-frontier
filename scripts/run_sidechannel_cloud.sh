@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Side Channel Cloud H100/H200 kit: one command, any Linux host with NVIDIA GPU(s) and Python 3.10+.
-# STATUS: OPEN_UNTESTED_ON_GPU. Frozen with evidence/track4_hw/PREREGISTRATION_v3.md (evidence/track4_hw/FREEZE_v3.json;
-# v1 and v2, PREREGISTRATION{,_v2}.md / FREEZE{,_v2}.json, are superseded and kept unchanged).
+# STATUS: OPEN_UNTESTED_ON_GPU. Frozen with evidence/track4_hw/PREREGISTRATION_v4.md (evidence/track4_hw/FREEZE_v4.json;
+# v1 to v3, PREREGISTRATION{,_v2,_v3}.md / FREEZE{,_v2,_v3}.json, are superseded and kept unchanged).
 #
 #   bash scripts/run_sidechannel_cloud.sh --dry-run     the plan and a read-only preflight; nothing runs on a GPU and
 #                                                       nothing is written
@@ -20,16 +20,16 @@
 #   --allow-sku        run on a GPU that is not an H100/H200 (recorded in the bundle; the preregistration's
 #                      hypotheses are about H100/H200, so such a run decides none of them)
 #   --allow-dirty      run from a checkout that differs from its commit, or without git (recorded)
-#   --allow-unfrozen   run although the frozen files differ from FREEZE_v3.json (recorded)
+#   --allow-unfrozen   run although the frozen files differ from FREEZE_v4.json (recorded)
 #
 # Steps, in order (every one is logged with a header and its exit code; a failed step is kept, never retried):
 #   0 preflight     nvidia-smi: SKU, UUIDs, serials, driver, CUDA, clocks, power limits; kernel; git commit and a
-#                   clean-tree check; FREEZE_v3.json hashes; Python modules; DC-bus meter detection. Refuses with exit 3
+#                   clean-tree check; FREEZE_v4.json hashes; Python modules; DC-bus meter detection. Refuses with exit 3
 #                   (no NVIDIA GPU), 4 (not H100/H200), 7 (modules missing), 6 (not frozen) or 5 (tree not clean).
 #   1 tier0         closure tier0 --confirm-hardware (unit tests, selftest, preflight, hw-selftest, hw-probe, hw-state,
 #                   hw-trial, verify, the declared comparison), then closure criteria on its trial
 #   1b busy-idle    kit.py busy-idle on the tier0 trial, once it passes closure verify (else exit 2): the busy counter in
-#                   requested-idle windows, and nvidia-smi's CC lines (TA-BUSY, descriptive; PREREGISTRATION_v3.md H5.1/H5.2)
+#                   requested-idle windows, and nvidia-smi's CC lines (TA-BUSY, descriptive; PREREGISTRATION_v4.md H5.1/H5.2)
 #   2 hw-probe      closure hw-probe --confirm-hardware, six rounds (amendment v0.8), at tier0's unit of work
 #   3 dcbus         closure meter-log (PowerSensor3) records from before step 1 to after step 5, then
 #                   closure dcbus-analyze on the tier0 trial and on the attack trial; NOT_RUN when no meter is found
