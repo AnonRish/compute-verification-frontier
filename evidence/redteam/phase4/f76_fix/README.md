@@ -131,3 +131,14 @@ Tags: CLI and test behaviour on this host is `[MEASURED_CPU:Intel64 Family 6 Mod
 - A8: this fix has not been attacked by an isolated red team.
 - Full pilot pytest (Windows and WSL) and `run_all.py` (R01, R02) must be re-run at `6d5f45a` when the host has
   memory to spare; the runs here were killed (see Evidence).
+
+## Update (orchestrator, 2026-12-10): the full runs, re-done one at a time
+The full runs above were killed for low host memory. They were re-run one after another (not in parallel). All tagged `[MEASURED_CPU:Intel64 Family 6 Model 186:db42cb2]` (pytest) and `[MEASURED_CPU:Intel64 Family 6 Model 186:d6b58f8]` (regressions).
+
+| What | Result | Log |
+|---|---|---|
+| Pilot pytest, Windows, tree of `db42cb2` | 499 passed, 24 skipped, exit 0 (baseline 471 + 24, plus 28 new) | `pytest_pilot_windows_full.log` |
+| Pilot pytest, WSL Ubuntu, `git archive` of `db42cb2` (sha256 `b79b605a...`) | 523 passed, exit 0 (baseline 495, plus 28 new) | `pytest_pilot_wsl_full.log` |
+| `run_all.py` on merged `main` @ `d6b58f8` | R01, R02, R03, R04 PASS (4/4), exit 0 | `run_all_main.log` |
+
+`run_all_main.log` notes that a first invocation's output was lost to a logging error and the run was repeated.
