@@ -1,0 +1,24 @@
+﻿# mode real
+# utc_start 2026-12-10T02:04:49Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4
+# nvidia-smi absent; /dev/nvidia* 0
+# git aa20e5b46f4829dc5dc5b5c8df3a9257e1ae350d
+run 20261210T020449Z-DESKTOP-7KRFGJH -> /tmp/tmp.GxEScRWFJ7/run
+  preflight: exit 3 (log logs/01-preflight.log)
+wsl : refusing: no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+At line:32 char:178
++ ... nfrozen') { wsl -d Ubuntu -e bash /mnt/c/Users/rishu/dev/compute-veri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (refusing: no NV... NVIDIA driver):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+refusing: python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+refusing: the checkout differs from aa20e5b46f4829dc5dc5b5c8df3a9257e1ae350d: ['?? evidence/track4_hw/kit_tests_v2/'] 
+(override: --allow-dirty, recorded)
+step summary (exit codes; no step is a verdict):
+  preflight              RAN              exit 3
+manifest: 6 files, /tmp/tmp.GxEScRWFJ7/run/MANIFEST.sha256
+--- preflight.json freeze section:
+{"present": true, "frozen_at_commit": "82ce559c63ab1a420bb138c6039646ec4cf4f5b6", "matches": true, "mismatches": []}
+# utc_end 2026-12-10T02:06:35Z exit 3

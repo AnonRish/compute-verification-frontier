@@ -1,0 +1,9 @@
+﻿# mode busyidle
+# utc_start 2026-12-10T02:06:36Z
+# host DESKTOP-7KRFGJH kernel 6.18.33.2-microsoft-standard-WSL2 Ubuntu 26.04 LTS
+# python Python 3.14.4
+# nvidia-smi absent; /dev/nvidia* 0
+# git aa20e5b46f4829dc5dc5b5c8df3a9257e1ae350d
+{"ref": {"available": true, "windows": 214, "window_s_total": 214.0, "busy_s_total": 1.7838681221725126, "busy_s_max": 0.05492193843250402, "busy_fraction_max": 0.05492193843250402, "busy_fraction_p99": 0.035524366188001956, "windows_exactly_zero": 111}, "aud": {"available": true, "windows": 87, "window_s_total": 87.0, "busy_s_total": 0.572362288204466, "busy_s_max": 0.034252692518606444, "busy_fraction_max": 0.034252692518606444, "busy_fraction_p99": 0.03249432193539454, "windows_exactly_zero": 43}}
+['Confidential Compute', 'CC State : OFF']
+# utc_end 2026-12-10T02:06:43Z exit 0
