@@ -532,11 +532,12 @@ def _run(source, cfg, out, signer, schedule, floor, pause_hook, interleaved, cha
     (out / "schedule_reveal.json").write_text(json.dumps(reveal))
     np.savez_compressed(out / "raw.npz", **{f"ref_{k}": v for k, v in ref.items()}, **{f"aud_{k}": v for k, v in aud.items()},
                         **({f"warm_{k}": v for k, v in warm.items()} if warm else {}))
+    raw_sha = sha256_hex((out / "raw.npz").read_bytes())    # signed below: binds the arrays the digests leave out (F76)
     if interleaved:
         cal = fit(ref)
     res = analyze_any(cfg, cal, aud, schedule, floor)
     (out / "results.json").write_text(json.dumps(clean(res), indent=2, sort_keys=True))
-    head = chain.append({"phase": "results", "results_sha256": sha256_hex(canonical(res))})
+    head = chain.append({"phase": "results", "results_sha256": sha256_hex(canonical(res)), "raw_npz_sha256": raw_sha})
     if signer:
         (out / "signature.json").write_text(json.dumps(
             {"chain_head": head, "public_key": signer.public_hex(), "signature": signer.sign_hex(head.encode())}))
