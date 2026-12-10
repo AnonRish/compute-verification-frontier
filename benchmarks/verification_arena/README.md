@@ -42,8 +42,20 @@ from the same statement).
 - a `busy_idle_floor` that is not the literal float 0.0, including `0`, `False`, `-0.0` and a missing value (the
   R03 / F70 / K36 lessons);
 - a body edited after signing, and a signer other than a pinned key;
-- a reveal before a commitment;
-- answers whose recomputation exceeds a deadline in hash evaluations.
+- a reveal before a commitment, and a commitment that does not name this session (its graph seed and nonce
+  commitment are inside the signed body, so a commitment cannot be replayed into another session);
+- answers that arrive after a deadline on **the verifier's own clock**, measured from the reveal. The deadline is an
+  allowance for an honest answer (0.05 s by default) plus 64 times the verifier's own measured time per label
+  evaluation. Nothing the prover reports about its work is read.
+
+**Phase 6 red team (`evidence/redteam/phase6/`).** It confirmed two breaks in the first version, both since fixed:
+- **RP6a:** the deadline was checked against a `recompute_hashes` count that the prover reported about itself.
+- **RP6b:** the 64-hex check used `re.match` with `$`, which accepts a trailing newline.
+
+**On the RP6a fix and its limit.** A wall-clock deadline separates a pruner from an honest prover only when the
+pruner's recomputation is large next to the allowance and the timing noise. `pruning_cost.py` measures where that
+holds on this CPU. A verifier that fixes its own nonce (the `_nonce` test hook) lets answers be precomputed, which
+voids any deadline.
 
 Overhead against the arena's 0.9x is **not measured**: nothing here ran in vLLM or on a GPU.
 
@@ -85,6 +97,6 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 25 CPU tests
+    python -m pytest -q benchmarks/verification_arena/tests            # 29 CPU tests
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only

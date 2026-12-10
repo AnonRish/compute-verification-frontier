@@ -161,3 +161,11 @@ def test_traffic_flags_rollouts_and_not_chat():
     assert AT.traffic_flags(ES.traffic("chat", 1))["flagged_streams"] == []
     assert AT.traffic_flags(ES.traffic("agentic_coding", 1))["flagged_streams"] == []
     assert AT.traffic_flags(ES.traffic("rl_plain", 1))["flagged_streams"] == ["rl"]
+
+
+def test_a_trailing_newline_does_not_make_a_64_hex_evidence_pin():
+    c = "sha256:" + "a" * 64
+    led = {"metered": {"gpu_seconds": 100.0}, "jobs": [{"job_id": "j0", "gpu_seconds": 100.0, "model_commitment": c,
+           "verification": {"kind": "inference-proof", "verdict": "accept", "evidence_sha256": "b" * 64 + "\n"}}]}
+    assert AT.whitelist_check(led, {"commitments": {c: "x"}})["verified_gpu_s"] == 0.0
+    assert AT.whitelist_check(led, {"commitments": {c + "\n": "x"}})["status"] == "FAIL"

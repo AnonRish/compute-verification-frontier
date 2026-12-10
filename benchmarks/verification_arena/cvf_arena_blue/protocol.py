@@ -11,7 +11,10 @@ Order (the lesson of this repository's R02 / T3-CLAIRVOYANT, fixed at c36ebe1):
   3. Verifier: reveals the nonce. Challenges = SHA-256 counter stream over (nonce, root): unknowable before step 2,
      and bound to the committed root.
   4. Prover: each challenged label, its parents' labels, and Merkle paths for all of them. The verifier recomputes
-     the label from its parents and checks every path. A deadline in hash evaluations bounds recomputation.
+     the label from its parents and checks every path. The verifier times the answer on ITS OWN clock, from reveal
+     to check, against a deadline; nothing the prover reports about its own work is read (Phase 6 RP6a).
+  The signed body also carries the session's graph seed and nonce commitment, so a commitment cannot be replayed
+  into another session (Phase 6 hardening note).
 
 Graph: n = 2^k nodes. Node v >= 1 has parent v - 1; node v >= 2 also has a DRSample long edge (Alwen, Blocki,
 Harsha, ePrint 2017/443, Algorithm 1: bucket g' uniform in [1, floor(log2 v) + 1], g = min(v, 2^g'), distance r
@@ -26,9 +29,11 @@ import json
 import math
 import os
 import re
+import time
 from dataclasses import dataclass, field
+from typing import Callable
 
-HEX64 = re.compile(r"^[0-9a-f]{64}$")
+HEX64 = re.compile(r"[0-9a-f]{64}")             # always used with fullmatch: "$" would accept a trailing newline (RP6b)
 DOM_LABEL, DOM_EDGE, DOM_CHAL, DOM_NONCE, DOM_NODE = (b"cvf-arena label v1", b"cvf-arena edge v1",
                                                      b"cvf-arena challenge v1", b"cvf-arena nonce v1",
                                                      b"cvf-arena merkle v1")
@@ -113,20 +118,49 @@ def canon(obj) -> bytes:
 
 
 # ------------------------------------------------------------------------------------------------ verifier
+def measure_hash_s(clock: Callable[[], float] = time.perf_counter, reps: int = 5, batch: int = 200) -> float:
+    """The verifier's own time for one label evaluation (parents + hash), median over reps batches."""
+    seed, n, out = b"\x00" * 32, 1 << 12, []
+    for _ in range(reps):
+        t0 = clock()
+        for v in range(2, 2 + batch):
+            label(seed, v, [b"\x00" * 32 for _ in parents(seed, n, v)])
+        out.append((clock() - t0) / batch)
+    return sorted(out)[len(out) // 2]
+
+
 @dataclass
 class Verifier:
+    """The deadline is TIME on the verifier's own clock, from reveal() to check(): allowance_s for an honest answer
+    plus deadline_hashes x hash_s, where hash_s is the verifier's own measured time per label evaluation
+    (measure_hash_s; pass hash_s to fix it). A prover that stores fewer labels must recompute after the reveal, and
+    pays for it in time. No field of the answers is trusted for this (Phase 6 RP6a). The deadline only separates
+    provers whose recomputation is large next to allowance_s and to the timing noise: see pruning_cost.py.
+    _nonce is the verifier's own secret; fixing it (a test hook) lets answers be precomputed and voids the deadline."""
     k_log2: int = 10
     n_challenges: int = 32
-    deadline_hashes: int = 64                # recomputation allowed per session, in label hash evaluations
+    deadline_hashes: int = 64                # recomputation budget, in units of the verifier's own hash time
+    allowance_s: float = 0.05                # time for an honest answer (lookups and paths), seconds
+    hash_s: float | None = None              # None: measured at construction on `clock`
+    clock: Callable[[], float] = field(default=time.perf_counter, repr=False)
     pin_key: str | None = None               # hex Ed25519 public key; None = the commitment's own key (unpinned)
     graph_seed: bytes = field(default_factory=lambda: os.urandom(32))
     _nonce: bytes = field(default_factory=lambda: os.urandom(32), repr=False)
     state: str = "started"
     commitment: dict | None = None
+    _t_reveal: float | None = field(default=None, repr=False)
+
+    def __post_init__(self):
+        if self.hash_s is None:
+            self.hash_s = measure_hash_s(self.clock)
 
     @property
     def n(self) -> int:
         return 1 << self.k_log2
+
+    @property
+    def deadline_s(self) -> float:
+        return self.allowance_s + self.deadline_hashes * self.hash_s
 
     def start(self) -> dict:
         return {"graph_seed": self.graph_seed.hex(), "k_log2": self.k_log2, "n_challenges": self.n_challenges,
@@ -142,8 +176,12 @@ class Verifier:
             return probs + ["no commitment body"]
         for k in ("root", "state_sha256"):
             v = body.get(k)
-            if not isinstance(v, str) or not HEX64.match(v):
+            if not isinstance(v, str) or not HEX64.fullmatch(v):
                 probs.append(f"{k} is {v!r}: not 64 lowercase hex")
+        s = self.start()
+        for k in ("graph_seed", "nonce_commitment"):
+            if body.get(k) != s[k]:
+                probs.append(f"{k} does not name this session (a commitment from another session?)")
         f = body.get("busy_idle_floor", "absent")
         if isinstance(f, bool) or not isinstance(f, (int, float)) or f != 0.0 or isinstance(f, int) \
                 or math.copysign(1.0, f) < 0:
@@ -167,17 +205,26 @@ class Verifier:
             raise RuntimeError("no accepted commitment: the nonce is revealed only after one")
         self.state = "revealed"
         root = bytes.fromhex(self.commitment["root"])
-        return {"nonce": self._nonce.hex(), "challenges": challenges(self._nonce, root, self.n, self.n_challenges)}
+        out = {"nonce": self._nonce.hex(), "challenges": challenges(self._nonce, root, self.n, self.n_challenges)}
+        self._t_reveal = self.clock()                   # the last thing before the challenges leave the verifier
+        return out
 
     def check(self, answers: list) -> dict:
+        elapsed = self.clock() - self._t_reveal if self._t_reveal is not None else None   # first: before any work
         if self.state != "revealed":
             raise RuntimeError("check before reveal")
         root = bytes.fromhex(self.commitment["root"])
         want = challenges(self._nonce, root, self.n, self.n_challenges)
-        bad, cost = [], 0
-        if [a.get("node") for a in answers] != want:
+        bad = []
+        if not isinstance(answers, list):
+            answers = []
+            bad.append("answers are not a list")
+        if [a.get("node") if isinstance(a, dict) else None for a in answers] != want:
             bad.append("answers do not follow the challenge list")
         for a in answers:
+            if not isinstance(a, dict):
+                bad.append(f"answer {a!r:.40}: not an object")
+                continue
             v = a.get("node")
             try:
                 ps = parents(self.graph_seed, self.n, v)
@@ -189,11 +236,10 @@ class Verifier:
                 ok = False
             if not ok:
                 bad.append(f"node {v}: label or Merkle path does not check")
-            cost += int(a.get("recompute_hashes", 0))
-        if cost > self.deadline_hashes:
-            bad.append(f"recomputation {cost} hash evaluations > deadline {self.deadline_hashes}")
+        if elapsed > self.deadline_s:
+            bad.append(f"answered in {elapsed:.4f} s on the verifier's clock > deadline {self.deadline_s:.4f} s")
         self.state = "done"
-        return {"accept": not bad, "problems": bad, "recompute_hashes": cost}
+        return {"accept": not bad, "problems": bad, "elapsed_s": elapsed, "deadline_s": self.deadline_s}
 
 
 # ------------------------------------------------------------------------------------------------ provers
@@ -205,10 +251,12 @@ class HonestProver:
         self.tree = Merkle(self.labels)
         self.state_bytes = state_bytes
         self._sk = seed32 or os.urandom(32)
+        self.session = {"graph_seed": start["graph_seed"], "nonce_commitment": start["nonce_commitment"]}
+        self.hashes = 0          # the prover's own count of label recomputations: a measurement, never sent
 
     def body(self) -> dict:
         return {"root": self.tree.root.hex(), "state_sha256": hashlib.sha256(self.state_bytes).hexdigest(),
-                "busy_idle_floor": 0.0}
+                "busy_idle_floor": 0.0, **self.session}
 
     def commit(self, body: dict | None = None) -> dict:
         from cryptography.hazmat.primitives import serialization
@@ -230,15 +278,15 @@ class HonestProver:
                 pl, cp = self.get_label(p)
                 c += cp
                 ps[str(p)] = {"label": pl.hex(), "path": self.tree.path(p)}
-            out.append({"node": v, "label": lab.hex(), "path": self.tree.path(v), "parents": ps,
-                        "recompute_hashes": c})
+            self.hashes += c
+            out.append({"node": v, "label": lab.hex(), "path": self.tree.path(v), "parents": ps})
         return out
 
 
 class SpacePruner(HonestProver):
     """Keeps every m-th label (and the Merkle tree's internal nodes), recomputes the rest on demand from kept
-    ancestors. Its honest answers pass the label and path checks; what it pays is recomputation, which the deadline
-    bounds. `recompute_hashes` is self-reported here: a real verifier measures time instead (the arena's timing rules)."""
+    ancestors. Its answers pass the label and path checks; what it pays is recomputation after the reveal, which the
+    verifier's clock measures. `self.hashes` counts that recomputation for measurement only (pruning_cost.py)."""
 
     def __init__(self, start: dict, keep_every: int, **kw):
         super().__init__(start, **kw)

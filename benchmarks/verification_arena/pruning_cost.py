@@ -4,9 +4,11 @@
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
 
 For n = 2^k nodes and 32 challenges, a prover that keeps every m-th label answers correctly but recomputes the rest
-from kept ancestors. Reported: the mean, min and max recomputation over sessions (each with a fresh graph seed and
-nonce), and the share of sessions a deadline of 64 hash evaluations rejects. A CPU count, not a GPU time:
-[MEASURED_CPU] for the counts; what a hash evaluation costs on an H200 is not measured.
+from kept ancestors after the reveal. Reported per row, over sessions with a fresh graph seed and nonce:
+  - the prover's own recomputation count (instrumentation of the cheater model; the verifier never reads it);
+  - the answer time measured by the verifier on its own clock, the deadline (allowance 0.05 s + 64 x its own
+    measured hash time), and how many sessions the verifier rejected on that deadline.
+[MEASURED_CPU] on this host, in Python; what a hash evaluation and the timing noise are on an H200 is not measured.
 """
 from __future__ import annotations
 
@@ -35,17 +37,20 @@ def main() -> int:
     rows, t0 = [], time.time()
     for k in a.k:
         for m in a.keep:
-            costs, rejected = [], 0
+            costs, times, rejected, deadline = [], [], 0, None
             for _ in range(a.sessions):
-                v = P.Verifier(k_log2=k, n_challenges=32, deadline_hashes=64)
+                v = P.Verifier(k_log2=k, n_challenges=32, deadline_hashes=64, allowance_s=0.05)
                 s = v.start()
                 p = P.HonestProver(s) if m == 1 else P.SpacePruner(s, keep_every=m)
                 assert v.receive_commitment(p.commit()) == []
                 res = v.check(p.answer(v.reveal()))
-                costs.append(res["recompute_hashes"])
+                costs.append(p.hashes)
+                times.append(res["elapsed_s"])
+                deadline = res["deadline_s"]
                 rejected += not res["accept"]
             rows.append({"n": 1 << k, "keep_every": m, "sessions": a.sessions, "mean": statistics.mean(costs),
-                         "min": min(costs), "max": max(costs), "rejected_at_deadline_64": rejected})
+                         "min": min(costs), "max": max(costs), "elapsed_s_median": statistics.median(times),
+                         "elapsed_s_max": max(times), "deadline_s_last": deadline, "rejected_on_time": rejected})
             print(json.dumps(rows[-1]), flush=True)
     out = {"schema": "cvf-arena-pruning/1", "commit": commit, "seconds": round(time.time() - t0, 1),
            "host": f"{platform.processor()} / {platform.platform()}", "python": platform.python_version(),

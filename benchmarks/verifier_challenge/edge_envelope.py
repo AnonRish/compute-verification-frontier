@@ -139,7 +139,7 @@ def validate(env, base: Path) -> list[str]:
         if extra:
             probs.append(f"{tag} has unknown keys {sorted(extra)}")
         name = s.get("name")
-        if not isinstance(name, str) or not NAME.match(name):
+        if not isinstance(name, str) or not NAME.fullmatch(name):
             probs.append(f"{tag}.name must match {NAME.pattern}")
         elif name in seen:
             probs.append(f"{tag}.name {name!r} is duplicated")
@@ -153,7 +153,7 @@ def validate(env, base: Path) -> list[str]:
         if "t0_s" in s and not _num(s["t0_s"]):
             probs.append(f"{tag}.t0_s must be a finite number")
         digest = s.get("sha256")
-        if not isinstance(digest, str) or not HEX64.match(digest):
+        if not isinstance(digest, str) or not HEX64.fullmatch(digest):
             probs.append(f"{tag}.sha256 must be 64 lowercase hex characters (unhashed telemetry is refused)")
             digest = None
         has_v, has_f = "values" in s, "file" in s
@@ -184,7 +184,7 @@ def validate(env, base: Path) -> list[str]:
             probs.append(f"{tag} must be an object with name, path, sha256 only")
             continue
         digest = a.get("sha256")
-        if not isinstance(digest, str) or not HEX64.match(digest):
+        if not isinstance(digest, str) or not HEX64.fullmatch(digest):
             probs.append(f"{tag}.sha256 must be 64 lowercase hex characters")
             continue
         p = safe_rel(base, a.get("path"))

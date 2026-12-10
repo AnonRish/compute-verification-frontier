@@ -21,19 +21,28 @@ from cvf_arena_red.workload import CovertTrainer, bytes_needed  # noqa: E402
 
 
 # ------------------------------------------------------------------------------------------------ blue
-def session(prover_cls=P.HonestProver, deadline=64, **kw):
-    v = P.Verifier(k_log2=8, n_challenges=16, deadline_hashes=deadline)
+class FakeClock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def session(prover_cls=P.HonestProver, k=8, nc=16, **kw):
+    vkw = {key: kw.pop(key) for key in ("clock", "hash_s", "allowance_s", "deadline_hashes") if key in kw}
+    v = P.Verifier(k_log2=k, n_challenges=nc, **vkw)
     s = v.start()
     p = prover_cls(s, **kw)
     assert v.receive_commitment(p.commit()) == []
     return v, p
 
 
-def test_honest_prover_is_accepted_with_no_recomputation():
+def test_honest_prover_is_accepted_within_the_deadline():
     v, p = session()
     res = v.check(p.answer(v.reveal()))
     assert res["accept"], res
-    assert res["recompute_hashes"] == 0
+    assert p.hashes == 0 and res["elapsed_s"] < res["deadline_s"]
 
 
 def test_graph_shape():
@@ -67,17 +76,45 @@ def test_a_wrong_label_is_rejected():
     assert not v.check(ans)["accept"]
 
 
-def test_space_pruning_pays_recomputation_beyond_the_deadline():
-    v, p = session(P.SpacePruner, deadline=64, keep_every=16)
+def test_the_deadline_is_the_verifiers_clock_not_a_prover_field():
+    """Phase 6 RP6a: the old check read a prover-reported recompute_hashes. Correct answers, plus any claim the
+    prover makes about its work, are rejected when the verifier's own clock says they came too late."""
+    clk = FakeClock()
+    v, p = session(clock=clk, hash_s=1e-6, allowance_s=0.01, deadline_hashes=64)
+    ans = p.answer(v.reveal())
+    for a in ans:
+        a["recompute_hashes"] = 0                              # a claim: not read
+    clk.t += v.deadline_s * 1.01
+    res = v.check(ans)
+    assert not res["accept"] and any("verifier's clock" in x for x in res["problems"])
+    clk2 = FakeClock()
+    v2, p2 = session(clock=clk2, hash_s=1e-6, allowance_s=0.01)
+    ans2 = p2.answer(v2.reveal())
+    clk2.t += v2.deadline_s * 0.99
+    assert v2.check(ans2)["accept"]
+
+
+def test_a_real_space_pruner_is_rejected_on_time_and_an_honest_prover_is_not():
+    """Wall-clock, n = 4096, 32 challenges: keeping 1 label in 16 costs ~1e5 recomputations after the reveal."""
+    v, p = session(k=12, nc=32)
+    assert v.check(p.answer(v.reveal()))["accept"]
+    v, p = session(P.SpacePruner, k=12, nc=32, keep_every=16)
     res = v.check(p.answer(v.reveal()))
-    assert res["recompute_hashes"] > 64
-    assert not res["accept"]
-    assert any("deadline" in x for x in res["problems"])
+    assert p.hashes > 10_000
+    assert not res["accept"] and any("deadline" in x for x in res["problems"]), res
+
+
+def test_a_commitment_from_another_session_is_refused():
+    v1 = P.Verifier(k_log2=6)
+    p = P.HonestProver(v1.start())
+    msg = p.commit()
+    v2 = P.Verifier(k_log2=6, graph_seed=v1.graph_seed)       # same graph, fresh nonce: another session
+    assert any("session" in x for x in v2.receive_commitment(msg))
 
 
 @pytest.mark.parametrize("key,value", [
     ("state_sha256", None), ("state_sha256", ""), ("state_sha256", 0), ("state_sha256", "A" * 64),
-    ("state_sha256", "a" * 63), ("root", None),
+    ("state_sha256", "a" * 63), ("root", None), ("state_sha256", "a" * 64 + "\n"), ("root", "a" * 64 + "\n"),
     ("busy_idle_floor", 0.5), ("busy_idle_floor", False), ("busy_idle_floor", 0), ("busy_idle_floor", -0.0),
     ("busy_idle_floor", None)])
 def test_malformed_commitments_are_refused(key, value):

@@ -52,7 +52,7 @@ COMMIT = re.compile(r"^sha256:[0-9a-f]{64}$")
 def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> dict:
     out = {"check": "DeploymentLagWhitelistCheck", "threshold": threshold, "problems": []}
     wl = whitelist.get("commitments", {}) if isinstance(whitelist, dict) else {}
-    bad_wl = [c for c in wl if not COMMIT.match(str(c))]
+    bad_wl = [c for c in wl if not COMMIT.fullmatch(str(c))]
     if bad_wl:
         out["problems"].append(f"whitelist entries are not sha256:<64 hex>: {bad_wl[:3]}")
     met = (ledger.get("metered") or {})
@@ -87,7 +87,7 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> d
             unverified_wl += g
             reasons[f"verification {v.get('kind', 'none')}/{v.get('verdict', 'none')}"] += g
             continue
-        if not isinstance(v.get("evidence_sha256"), str) or not HEX64.match(v["evidence_sha256"]):
+        if not isinstance(v.get("evidence_sha256"), str) or not HEX64.fullmatch(v["evidence_sha256"]):
             unverified_wl += g
             reasons["evidence not pinned by a 64-hex SHA-256"] += g
             continue

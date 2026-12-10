@@ -365,7 +365,7 @@ def check_trial(d: Path, pin_key: str | None = None, golden: dict | None = None,
                              ["F83", "R05"]))
     else:
         v = res[-1]["raw_npz_sha256"]
-        if not isinstance(v, str) or not EE.HEX64.match(v):
+        if not isinstance(v, str) or not EE.HEX64.fullmatch(v):
             F.append(Finding("I2 whole_file", FAIL, f"raw_npz_sha256 is {v!r}: not 64 lowercase hex (F89 / R06)",
                              ["F89", "R06"]))
         elif v != raw_sha:
