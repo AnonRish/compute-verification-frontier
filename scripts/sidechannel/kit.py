@@ -12,7 +12,7 @@
 
 Status words used here and nowhere else: RAN (the step ran; its exit code is recorded and says whether the step's own
 check passed), NOT_RUN (with the reason), NOT_IMPLEMENTED (the repository has no such command), REFUSED (preflight).
-This file never judges a hypothesis: evidence/track4_hw/PREREGISTRATION_v2.md does, from the files the steps wrote.
+This file never judges a hypothesis: evidence/track4_hw/PREREGISTRATION_v3.md does, from the files the steps wrote.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 SKUS = ("H100", "H200")
-FREEZE_FILE = "FREEZE_v2.json"   # PREREGISTRATION_v2.md (Step 5 closure, A7); v1 (FREEZE.json) is superseded, never edited
+FREEZE_FILE = "FREEZE_v3.json"   # PREREGISTRATION_v3.md (F70/F76 fix); v1 (FREEZE.json) and v2 (FREEZE_v2.json) are superseded, never edited
 EXIT = {"no_gpu": 3, "sku": 4, "dirty": 5, "unfrozen": 6, "deps": 7}
 SMI_FIELDS = ("index,name,uuid,serial,driver_version,pci.bus_id,clocks.sm,clocks.max.sm,clocks.mem,clocks.max.mem,"
               "power.limit,power.default_limit,power.min_limit,power.max_limit,temperature.gpu,persistence_mode,"
@@ -270,13 +270,24 @@ def cmd_keys(a) -> int:
 
 
 def cmd_busy_idle(a) -> int:
-    """TA-BUSY, descriptive (evidence/track4_hw/PREREGISTRATION_v2.md, H5.1/H5.2): what the busy counter read in the
+    """TA-BUSY, descriptive (evidence/track4_hw/PREREGISTRATION_v3.md, H5.1/H5.2): what the busy counter read in the
     windows the verifier asked to be idle (requested level 0), in the trial's reference blocks and in its audit
     windows with no hidden load, and what `nvidia-smi -q` says about confidential computing (device attestation).
-    Needs numpy (a pilot dependency the preflight requires). Decides nothing."""
+    Needs numpy (a pilot dependency the preflight requires). Decides nothing. The trial folder must first pass
+    `closure verify` (PREREGISTRATION_v3.md V3.1: raw.npz is checked against the signed chain), else exit 2."""
     import numpy as np
-    z = np.load(Path(a.trial) / "raw.npz")
-    out = {"trial": str(a.trial), "utc": now(), "note": "descriptive only; PREREGISTRATION_v2.md H5.1/H5.2 read it"}
+    src = Path(__file__).resolve().parents[2] / "packages" / "pilot" / "src"
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(src)] + ([os.environ["PYTHONPATH"]]
+                                                                     if os.environ.get("PYTHONPATH") else [])))
+    v = subprocess.run([sys.executable, "-m", "closure.cli", "verify", str(a.trial)], capture_output=True, text=True,
+                       env=env, timeout=600)
+    if v.returncode != 0:
+        print(f"refusing: {a.trial} fails `closure verify` (exit {v.returncode}): "
+              f"{(v.stdout or v.stderr).strip()[-400:]}", file=sys.stderr)
+        return 2
+    z = np.load(Path(a.trial) / "raw.npz", allow_pickle=False)
+    out = {"trial": str(a.trial), "utc": now(), "note": "descriptive only; PREREGISTRATION_v3.md H5.1/H5.2 read it",
+           "closure_verify": v.stdout.strip().splitlines()[-1] if v.stdout.strip() else None}
     for part in ("ref", "aud"):
         if f"{part}_lev" not in z.files or f"{part}_B" not in z.files:
             out[part] = {"available": False, "why": f"raw.npz has no {part}_lev / {part}_B"}
@@ -313,7 +324,7 @@ def cmd_finish(a) -> int:
     summ = {"utc": now(), "steps": [{k: s.get(k) for k in ("step", "status", "exit", "wall_s", "log", "note")}
                                     for s in steps],
             "note": "RAN means the step ran; its exit code says whether its own check passed. Nothing here is a "
-                    "reading of a hypothesis: evidence/track4_hw/PREREGISTRATION_v2.md says how each is read."}
+                    "reading of a hypothesis: evidence/track4_hw/PREREGISTRATION_v3.md says how each is read."}
     (out / "summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name not in ("MANIFEST.sha256", "manifest.json"))
     lines, man = [], {}
