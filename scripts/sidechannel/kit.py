@@ -7,11 +7,12 @@
     python kit.py trial-args TRIAL_DIR [--lock]      # --dim/--mem-elems (and --lock-clock-mhz) of a finished trial
     python kit.py compare-determinism OUT.json A.json B.json ...
     python kit.py keys OUT_DIR KEY_DIR                # move private signing keys out of the evidence folder
+    python kit.py busy-idle TRIAL_DIR [--smi nvidia-smi-q.txt] [--json-out FILE]   # TA-BUSY, descriptive
     python kit.py finish OUT_DIR                      # summary.json, MANIFEST.sha256 and manifest.json
 
 Status words used here and nowhere else: RAN (the step ran; its exit code is recorded and says whether the step's own
 check passed), NOT_RUN (with the reason), NOT_IMPLEMENTED (the repository has no such command), REFUSED (preflight).
-This file never judges a hypothesis: evidence/track4_hw/PREREGISTRATION.md does, from the files the steps wrote.
+This file never judges a hypothesis: evidence/track4_hw/PREREGISTRATION_v2.md does, from the files the steps wrote.
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ import sys
 from pathlib import Path
 
 SKUS = ("H100", "H200")
+FREEZE_FILE = "FREEZE_v2.json"   # PREREGISTRATION_v2.md (Step 5 closure, A7); v1 (FREEZE.json) is superseded, never edited
 EXIT = {"no_gpu": 3, "sku": 4, "dirty": 5, "unfrozen": 6, "deps": 7}
 SMI_FIELDS = ("index,name,uuid,serial,driver_version,pci.bus_id,clocks.sm,clocks.max.sm,clocks.mem,clocks.max.mem,"
               "power.limit,power.default_limit,power.min_limit,power.max_limit,temperature.gpu,persistence_mode,"
@@ -66,9 +68,9 @@ def git_state(root: Path) -> dict:
 
 
 def freeze_state(root: Path) -> dict:
-    fz = root / "evidence" / "track4_hw" / "FREEZE.json"
+    fz = root / "evidence" / "track4_hw" / FREEZE_FILE
     if not fz.is_file():
-        return {"present": False, "matches": False, "mismatches": ["FREEZE.json missing"]}
+        return {"present": False, "matches": False, "mismatches": [f"{FREEZE_FILE} missing"]}
     d = json.loads(fz.read_text(encoding="utf-8"))
     bad = []
     for rel, want in d.get("files", {}).items():
@@ -158,7 +160,7 @@ def cmd_preflight(a) -> int:
     if miss:
         refuse.append(("deps", f"python modules missing: {', '.join(miss)} (pip install -e 'packages/pilot[hw,test]')"))
     if not rec["freeze"]["matches"] and not a.allow_unfrozen:
-        refuse.append(("unfrozen", "the files frozen in evidence/track4_hw/FREEZE.json differ from this checkout: "
+        refuse.append(("unfrozen", f"the files frozen in evidence/track4_hw/{FREEZE_FILE} differ from this checkout: "
                                    f"{rec['freeze']['mismatches']} (override: --allow-unfrozen, recorded)"))
     gs = rec["git"]
     if not gs["available"] and not a.allow_dirty:
@@ -181,7 +183,7 @@ def cmd_preflight(a) -> int:
     p(f"  host {rec['machine']['host']}; {rec['machine']['os']}; kernel {platform.release()}; "
       f"python {rec['machine']['python']}")
     p(f"  git: {gs['head'] or 'unavailable'}; {'clean' if gs['clean'] else 'NOT clean' if gs['available'] else gs['error']}")
-    p(f"  freeze: {'matches FREEZE.json' if rec['freeze']['matches'] else rec['freeze']['mismatches']}")
+    p(f"  freeze: {f'matches {FREEZE_FILE}' if rec['freeze']['matches'] else rec['freeze']['mismatches']}")
     if g["available"]:
         p(f"  driver CUDA {g.get('driver_cuda_version')}; GPUs:")
         for r in g["list"]:
@@ -267,6 +269,41 @@ def cmd_keys(a) -> int:
     return 0
 
 
+def cmd_busy_idle(a) -> int:
+    """TA-BUSY, descriptive (evidence/track4_hw/PREREGISTRATION_v2.md, H5.1/H5.2): what the busy counter read in the
+    windows the verifier asked to be idle (requested level 0), in the trial's reference blocks and in its audit
+    windows with no hidden load, and what `nvidia-smi -q` says about confidential computing (device attestation).
+    Needs numpy (a pilot dependency the preflight requires). Decides nothing."""
+    import numpy as np
+    z = np.load(Path(a.trial) / "raw.npz")
+    out = {"trial": str(a.trial), "utc": now(), "note": "descriptive only; PREREGISTRATION_v2.md H5.1/H5.2 read it"}
+    for part in ("ref", "aud"):
+        if f"{part}_lev" not in z.files or f"{part}_B" not in z.files:
+            out[part] = {"available": False, "why": f"raw.npz has no {part}_lev / {part}_B"}
+            continue
+        lev, busy, dur = z[f"{part}_lev"].ravel(), z[f"{part}_B"].ravel(), z[f"{part}_X"][:, 0]
+        sel = lev <= 0
+        if part == "aud" and f"{part}_hs" in z.files:
+            sel &= z[f"{part}_hs"].ravel() <= 0              # no hidden load in fact (the revealed truth)
+        b, d = busy[sel], dur[sel]
+        frac = b / np.where(d > 0, d, np.nan)
+        out[part] = {"available": True, "windows": int(sel.sum()), "window_s_total": float(d.sum()),
+                     "busy_s_total": float(b.sum()), "busy_s_max": float(b.max()) if b.size else None,
+                     "busy_fraction_max": float(np.nanmax(frac)) if b.size else None,
+                     "busy_fraction_p99": float(np.nanquantile(frac, 0.99)) if b.size else None,
+                     "windows_exactly_zero": int((b == 0).sum())}
+    cc = []
+    if a.smi and Path(a.smi).is_file():
+        cc = [ln.strip() for ln in Path(a.smi).read_text(encoding="utf-8", errors="replace").splitlines()
+              if re.search(r"confidential|\bCC\b|attestation", ln, re.I)]
+    out["nvidia_smi_cc_lines"] = cc if a.smi else None
+    if a.json_out:
+        Path(a.json_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json_out).write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("ref", "aud")}))
+    return 0
+
+
 def cmd_finish(a) -> int:
     out = Path(a.out)
     steps = []
@@ -276,7 +313,7 @@ def cmd_finish(a) -> int:
     summ = {"utc": now(), "steps": [{k: s.get(k) for k in ("step", "status", "exit", "wall_s", "log", "note")}
                                     for s in steps],
             "note": "RAN means the step ran; its exit code says whether its own check passed. Nothing here is a "
-                    "reading of a hypothesis: evidence/track4_hw/PREREGISTRATION.md says how each is read."}
+                    "reading of a hypothesis: evidence/track4_hw/PREREGISTRATION_v2.md says how each is read."}
     (out / "summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name not in ("MANIFEST.sha256", "manifest.json"))
     lines, man = [], {}
@@ -314,6 +351,8 @@ def main() -> int:
     s = sp.add_parser("compare-determinism"); s.add_argument("out"); s.add_argument("files", nargs="+")
     s.set_defaults(f=cmd_compare)
     s = sp.add_parser("keys"); s.add_argument("out"); s.add_argument("dest"); s.set_defaults(f=cmd_keys)
+    s = sp.add_parser("busy-idle"); s.add_argument("trial"); s.add_argument("--smi", default=None)
+    s.add_argument("--json-out", default=None); s.set_defaults(f=cmd_busy_idle)
     s = sp.add_parser("finish"); s.add_argument("out"); s.set_defaults(f=cmd_finish)
     a = ap.parse_args()
     return a.f(a)

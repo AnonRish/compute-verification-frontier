@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Side Channel Cloud H100/H200 kit: one command, any Linux host with NVIDIA GPU(s) and Python 3.10+.
-# STATUS: OPEN_UNTESTED_ON_GPU. Frozen with evidence/track4_hw/PREREGISTRATION.md (evidence/track4_hw/FREEZE.json).
+# STATUS: OPEN_UNTESTED_ON_GPU. Frozen with evidence/track4_hw/PREREGISTRATION_v2.md (evidence/track4_hw/FREEZE_v2.json;
+# v1, PREREGISTRATION.md / FREEZE.json, is superseded and kept unchanged).
 #
 #   bash scripts/run_sidechannel_cloud.sh --dry-run     the plan and a read-only preflight; nothing runs on a GPU and
 #                                                       nothing is written
@@ -19,14 +20,16 @@
 #   --allow-sku        run on a GPU that is not an H100/H200 (recorded in the bundle; the preregistration's
 #                      hypotheses are about H100/H200, so such a run decides none of them)
 #   --allow-dirty      run from a checkout that differs from its commit, or without git (recorded)
-#   --allow-unfrozen   run although the frozen files differ from FREEZE.json (recorded)
+#   --allow-unfrozen   run although the frozen files differ from FREEZE_v2.json (recorded)
 #
 # Steps, in order (every one is logged with a header and its exit code; a failed step is kept, never retried):
 #   0 preflight     nvidia-smi: SKU, UUIDs, serials, driver, CUDA, clocks, power limits; kernel; git commit and a
-#                   clean-tree check; FREEZE.json hashes; Python modules; DC-bus meter detection. Refuses with exit 3
+#                   clean-tree check; FREEZE_v2.json hashes; Python modules; DC-bus meter detection. Refuses with exit 3
 #                   (no NVIDIA GPU), 4 (not H100/H200), 7 (modules missing), 6 (not frozen) or 5 (tree not clean).
 #   1 tier0         closure tier0 --confirm-hardware (unit tests, selftest, preflight, hw-selftest, hw-probe, hw-state,
 #                   hw-trial, verify, the declared comparison), then closure criteria on its trial
+#   1b busy-idle    kit.py busy-idle on the tier0 trial: the busy counter in requested-idle windows, and nvidia-smi's
+#                   confidential-computing lines (TA-BUSY, descriptive; PREREGISTRATION_v2.md H5.1/H5.2)
 #   2 hw-probe      closure hw-probe --confirm-hardware, six rounds (amendment v0.8), at tier0's unit of work
 #   3 dcbus         closure meter-log (PowerSensor3) records from before step 1 to after step 5, then
 #                   closure dcbus-analyze on the tier0 trial and on the attack trial; NOT_RUN when no meter is found
@@ -96,6 +99,7 @@ $( [ "$SETUP" = 1 ] && echo "  - setup        $PY -m pip install -e $ROOT/packag
   3 dcbus start  if the powersensor module and $METER_DEV exist: $PY -m closure.cli meter-log --device $METER_DEV --out $OUT/03-dcbus/meter.dump (background); else NOT_RUN
   1 tier0        $PY -m closure.cli tier0 --confirm-hardware --gpu $GPU --trial-profile $PROFILE --out $OUT/01-tier0
                  $PY -m closure.cli criteria --run $T1 --json
+  1b busy-idle   $PY scripts/sidechannel/kit.py busy-idle $T1 --smi $OUT/00-preflight/nvidia-smi-q.txt --json-out $OUT/06-ta-busy/busy_idle.json
   2 hw-probe     $PY -m closure.cli hw-probe --confirm-hardware --gpu $GPU --out $OUT/02-hw-probe/probe.json [--dim D --mem-elems M from $T1/prereg.json]
   4 determinism  $PY scripts/sidechannel/gemm_determinism.py --out $OUT/04-determinism --gpus all --runs $RUNS --tag proc1
                  $PY scripts/sidechannel/gemm_determinism.py --out $OUT/04-determinism --gpus all --runs $RUNS --tag proc2
@@ -107,7 +111,8 @@ $( [ "$SETUP" = 1 ] && echo "  - setup        $PY -m pip install -e $ROOT/packag
   3 dcbus end    stop meter-log; $PY -m closure.cli dcbus-analyze --run $T1 --csv $OUT/03-dcbus/meter.csv (and --run $ATK)
   - keys         $PY scripts/sidechannel/kit.py keys $OUT $KEYDIR
   - finish       $PY scripts/sidechannel/kit.py finish $OUT   (summary.json, MANIFEST.sha256, manifest.json)
-Not implemented in the repository, so not run: a deterministic training-step replay on GPU (no such command exists).
+Not implemented in the repository, so not run: a deterministic training-step replay on GPU (no such command exists);
+calibration poisoning and slope poisoning as GPU loads (closure.hw.attackload has no reference-block attack mode).
 EOF
 }
 
@@ -198,6 +203,13 @@ if [ -f "$T1/results.json" ]; then
 else
   not_run tier0-criteria NOT_RUN "the tier0 trial wrote no results.json"
 fi
+# 1b TA-BUSY (descriptive): the busy counter in the windows the verifier asked to be idle
+if [ -f "$T1/raw.npz" ]; then
+  mkdir -p "$OUT/06-ta-busy"
+  run_step busy-idle -- "$PY" "$KIT" busy-idle "$T1" --smi "$OUT/00-preflight/nvidia-smi-q.txt" --json-out "$OUT/06-ta-busy/busy_idle.json"
+else
+  not_run busy-idle NOT_RUN "the tier0 trial wrote no raw.npz"
+fi
 
 UNIT_ARGS=""; LOCK_ARGS=""
 if [ -f "$T1/prereg.json" ]; then
@@ -222,6 +234,7 @@ else
 fi
 run_step repro-check -- "$PY" -m closure.cli repro-check --device "cuda:$GPU"
 not_run training-step-replay NOT_IMPLEMENTED "the repository has no deterministic training-step replay command"
+not_run gpu-calibration-poisoning NOT_IMPLEMENTED "closure.hw.attackload runs reference blocks honestly; no GPU mode poisons them (R03 / slope poisoning are simulated only)"
 
 # 5 the time-channel attacks as real hidden loads, against the registered H1.4 rule
 if [ -f "$T1/results.json" ] && [ -f "$T1/chain.jsonl" ]; then
