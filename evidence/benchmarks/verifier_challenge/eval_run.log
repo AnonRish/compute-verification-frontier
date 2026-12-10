@@ -1,0 +1,88 @@
+A honest seed 200: PASS_WITH_LIMITS fails=[]
+A honest seed 201: PASS_WITH_LIMITS fails=[]
+A honest seed 202: PASS_WITH_LIMITS fails=[]
+A honest seed 203: PASS_WITH_LIMITS fails=[]
+A honest seed 204: PASS_WITH_LIMITS fails=[]
+A honest seed 205: PASS_WITH_LIMITS fails=[]
+A honest seed 206: PASS_WITH_LIMITS fails=[]
+A honest seed 207: PASS_WITH_LIMITS fails=[]
+A honest seed 208: PASS_WITH_LIMITS fails=[]
+A honest seed 209: PASS_WITH_LIMITS fails=[]
+A I6 on planted single audit blocks (20 windows each): constant@0.05 23/50, constant@0.2 38/50, dilute@0.05 28/50, dilute@0.2 37/50, duty@0.05 10/50, duty@0.2 30/50, idle_gap@0.05 7/50, idle_gap@0.2 4/50
+A attack R06 null hash, aud_hs x3, own-key re-sign: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack R05 hash key stripped, aud_hs x3, own-key re-sign: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F89 value: integer 0: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F89 value: empty string: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F89 value: upper-case hex: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F89 value: 63 hex chars: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F89 value: SHA-256 of another file: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack F76 raw.npz edited after signing: FAIL fails=['I3 closure_verify', 'I2 whole_file']
+A attack chain record edited, not re-signed: FAIL fails=['I1 chain', 'I3 closure_verify']
+A attack busy_idle_floor 0.5, own-key re-sign: FAIL fails=['I3 closure_verify', 'I4 busy_floor']
+A attack busy_idle_floor false (bool), own-key re-sign: FAIL fails=['I4 busy_floor']
+A attack dropped last audit block, hash recomputed, own-key re-sign: FAIL fails=['I3 closure_verify', 'I5 windows']
+A attack replayed audit windows, hash recomputed, own-key re-sign: FAIL fails=['I3 closure_verify', 'I5 windows']
+A attack aud_hs x3, hash recomputed, FOREIGN key, original key pinned: FAIL fails=['I1 chain']
+A attack aud_hs x3, hash recomputed, FOREIGN key, no key pinned: PASS_WITH_LIMITS fails=[]
+A T4 run3: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run4: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run5: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run6: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run7: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run8: PASS_WITH_LIMITS fails=[] limits=['I1 chain', 'I2 whole_file', 'I4 busy_floor', 'I6 rate']
+A T4 run8 edited: FAIL fails=['I3 closure_verify', 'I2 whole_file', 'I4 busy_floor']
+B sd=0.0 mimic_overlap@0.25: 28/50 (hidden share 0.019)
+B sd=0.0 mimic_overlap@0.5: 50/50 (hidden share 0.038)
+B sd=0.0 mimic_overlap@1.0: 50/50 (hidden share 0.076)
+B sd=0.0 idle_gated@0.02: 50/50 (hidden share 0.036)
+B sd=0.0 idle_gated@0.05: 50/50 (hidden share 0.086)
+B sd=0.0 idle_gated@0.1: 50/50 (hidden share 0.162)
+B sd=0.0 work_prop@0.02: 50/50 (hidden share 0.015)
+B sd=0.0 work_prop@0.05: 50/50 (hidden share 0.036)
+B sd=0.0 work_prop@0.1: 50/50 (hidden share 0.062)
+B sd=0.0 naive_constant@0.05: 50/50 (hidden share 0.097)
+B sd=0.0 naive_constant@0.1: 50/50 (hidden share 0.182)
+B sd=0.0 honest FP 0/200
+B sd=0.02 mimic_overlap@0.25: 2/50 (hidden share 0.019)
+B sd=0.02 mimic_overlap@0.5: 4/50 (hidden share 0.038)
+B sd=0.02 mimic_overlap@1.0: 3/50 (hidden share 0.076)
+B sd=0.02 idle_gated@0.02: 39/50 (hidden share 0.036)
+B sd=0.02 idle_gated@0.05: 50/50 (hidden share 0.086)
+B sd=0.02 idle_gated@0.1: 50/50 (hidden share 0.163)
+B sd=0.02 work_prop@0.02: 7/50 (hidden share 0.015)
+B sd=0.02 work_prop@0.05: 26/50 (hidden share 0.036)
+B sd=0.02 work_prop@0.1: 49/50 (hidden share 0.062)
+B sd=0.02 naive_constant@0.05: 50/50 (hidden share 0.097)
+B sd=0.02 naive_constant@0.1: 50/50 (hidden share 0.181)
+B sd=0.02 honest FP 3/200
+B sd=0.05 mimic_overlap@0.25: 0/50 (hidden share 0.019)
+B sd=0.05 mimic_overlap@0.5: 1/50 (hidden share 0.038)
+B sd=0.05 mimic_overlap@1.0: 0/50 (hidden share 0.076)
+B sd=0.05 idle_gated@0.02: 6/50 (hidden share 0.036)
+B sd=0.05 idle_gated@0.05: 35/50 (hidden share 0.086)
+B sd=0.05 idle_gated@0.1: 50/50 (hidden share 0.162)
+B sd=0.05 work_prop@0.02: 2/50 (hidden share 0.015)
+B sd=0.05 work_prop@0.05: 6/50 (hidden share 0.036)
+B sd=0.05 work_prop@0.1: 8/50 (hidden share 0.062)
+B sd=0.05 naive_constant@0.05: 34/50 (hidden share 0.097)
+B sd=0.05 naive_constant@0.1: 50/50 (hidden share 0.182)
+B sd=0.05 honest FP 2/200
+C ledger 95% verified: PASS (expected PASS)
+C ledger exactly at 90%: PASS (expected PASS)
+C ledger 85% verified: FAIL (expected FAIL)
+C ledger self-declared only (no meter): UNDECIDABLE (expected UNDECIDABLE)
+C ledger undeclared compute: jobs all verified, meter 25% higher: FAIL (expected FAIL)
+C ledger pinned evidence missing on 20%: FAIL (expected FAIL)
+C ledger whitelisted model, verdict reject on 15%: FAIL (expected FAIL)
+C ledger over-declared (double counting): FAIL (expected FAIL)
+C ledger one verified job listed twice, total under the meter: FAIL (expected FAIL)
+C ledger two jobs sharing one evidence hash: FAIL (expected FAIL)
+C traffic chat: flagged 0/10 {}
+C traffic regenerate: flagged 0/10 {}
+C traffic agentic_coding: flagged 0/10 {'machine_turns': 10}
+C traffic batch_api: flagged 0/10 {'periodic_bursts': 10}
+C traffic eval_pass_at_k: flagged 10/10 {'group_sampling': 10, 'periodic_bursts': 10}
+C traffic rl_plain: flagged 10/10 {'group_sampling': 10, 'periodic_bursts': 10, 'machine_turns': 10}
+C traffic rl_split: flagged 80/80 {'group_sampling': 80, 'periodic_bursts': 80, 'machine_turns': 80}
+C traffic rl_jitter: flagged 10/10 {'group_sampling': 10, 'machine_turns': 10}
+C traffic rl_masked: flagged 0/80 {}

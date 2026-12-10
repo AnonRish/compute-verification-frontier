@@ -31,4 +31,38 @@ No break has been reproduced on a GPU.
 
 ## Measured detection (run 3)
 
-Filled in from eval run 3 in the commit after it.
+Eval run 3 at `2a5f8c6` (clean tree). Full tables: `evidence/benchmarks/verifier_challenge/README.md`.
+`[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`, data `[SIMULATED_ONLY]` except the committed T4 bundles.
+
+- **The binding breaks (R05, R06, the five F89 values, F76), dropped and replayed audit blocks, a non-0.0 or bool
+  floor, a chain edited without re-signing, and a foreign re-sign against a pinned key: 15/15 refused.** Honest:
+  0/16 refused (10 sim trials, 6 T4 bundles).
+- **Foreign re-sign without a pinned key: 0/1.** The verifier must know the trial's public key from somewhere other
+  than the folder.
+- **mimic_overlap and slope poisoning, rate check I6 against an 8-device golden, alpha 0.01:**
+  - with identical chips (sd 0), every variant is caught at a hidden share of 3.6% or more of busy time
+    (mimic_overlap@0.25, 1.9%, at 28/50);
+  - with a chip-to-chip spread of 2%:
+    - mimic_overlap is caught at most 4/50;
+    - work_prop at a 3.6% share 26/50;
+    - idle_gated at a 3.6% share 39/50;
+  - with a 5% spread, only hidden shares of 8.6% or more are caught reliably.
+
+  Honest false positives: 0/200, 3/200 and 2/200. Runs 1 and 2 had a miscalibrated threshold (9/200 at sd 0.02),
+  which was fixed in `2a5f8c6`.
+- **90/10 residual: the whitelist check classifies 10/10 ledger cases correctly.** On a passing ledger it reports
+  the residual, for example 10% of metered GPU-seconds, together with `residual_gpu_s x peak FLOP/s`. That figure is
+  an upper bound on what the residual could have trained. The check cannot say what the residual did.
+- **Disguised RL rollouts:**
+  - flagged: rl_plain 10/10, rl_split 80/80, rl_jitter 10/10;
+  - missed: rl_masked 0/80;
+  - honest eval pass@k is flagged 10/10, so a flag is a lead for an auditor, not a verdict.
+
+## What would close the open rows
+
+| Open row | What would close it |
+|---|---|
+| Foreign re-sign | A key registry, or the public key in the preregistration, so that `--pin-key` is always available |
+| mimic_overlap, slope poisoning | A per-device golden (the chip measured under verifier control before and after), or a signal that a co-runner cannot hide: memory-bandwidth or interconnect counters, or the arena's memory+link exhaustion challenge |
+| 90/10 residual | A lower threshold, or making the residual provable, for example with the arena's exhaustion challenge during the unverified time |
+| rl_masked | Not traffic shape: attestation of what the weights were updated with |
