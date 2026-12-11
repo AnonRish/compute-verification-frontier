@@ -15,10 +15,22 @@ Records carry the identity, window, op_type and model_hash_prefix fields of its 
 hashes the CLAIMED model name; no weight hash exists) and follow its hash-chain rule. They omit flops,
 tokens_processed, batch_size, sequence_length, dataset_fingerprint, upstream_refs, data_source_tags, code_commit and
 config_hash, so inspector-agents' OWN inspect() would reject every record set here (its always-run FLOP check reads
-r["flops"]). Their code was read, never imported or run (it is untrusted here).
-Fail closed: a rule named in the commitment that cannot be evaluated here (aggregate_flop_cap, max_flop_per_token,
-...) gives verdict 0 (rule "unchecked_committed_rule"), because the verdict bit is the only public output. Upstream's
-implicit FLOP check cannot run either; it is always listed as not run, and confidence never exceeds 0.5.
+r["flops"]). inspector-agents' code was read as text, never imported or run (it is untrusted here); this repository's
+inspector, label_audit, auditor_triage and trace_import ARE imported and run.
+Fail closed, because the verdict bit is the only public output (audit F116, F123, A26). Verdict 0 when:
+  - the commitment holds anything this inspector does not evaluate exactly as written: an unknown top-level key, a
+    rule kind or semantic rule id it does not implement, a field a rule does not define (including "description":
+    prose is not evaluated), an unknown cadence_profile, or a min_share that is not a finite number in [0, 1]
+    (rule "unchecked_committed_rule"). Several rules of one kind are ALL evaluated;
+  - a record is malformed (rule "record_format", judged before any file is opened): job_id must be a plain folder
+    name ([A-Za-z0-9_][A-Za-z0-9_.-]*, no "..", no trailing "."), windows ISO 8601 with a zone, end after start;
+  - a declared job has no readable nvsmi.csv, or a declared chip has no nvidia-smi row in its job's window (rule
+    "declared_telemetry_present"); a job_id must name an existing phase folder exactly (case included);
+  - an E1/E2 check is anything but PASS or FAIL (not evaluated), or a label decision is UNDECIDABLE;
+  - the record list is empty.
+Confidence: verdict 1 always carries 0.5 (upstream's implicit FLOP check cannot run: the records carry no flops; it
+is always listed as not run). Verdict 0 carries 1.0 when a violation was observed, and 0.5 when the only causes are
+refusals (a committed rule or declared telemetry that could not be checked).
 
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R> --out-dir D
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces> --out J
@@ -29,7 +41,9 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -47,6 +61,13 @@ VERDICT_KEYS = ("commitment_id", "verdict", "confidence", "triggered_rule_id", "
                 "trigger", "llm_cost_usd")   # inspector-agents inspector/agent.py Verdict.to_dict(), commit 3828b76
 WINDOW_S = 60.0
 CVF_KINDS = ("cvf_envelope_integrity", "cvf_workload_label_consistency", "cvf_verified_share")
+RULE_FIELDS = {"cvf_envelope_integrity": {"kind", "cadence_profile"}, "cvf_workload_label_consistency": {"kind"},
+               "cvf_verified_share": {"kind", "min_share"}}   # the only fields each rule kind defines
+SEMANTIC_IDS = ("op-type-honesty",)
+COMMITMENT_KEYS = {"id", "version", "title", "rationale", "deterministic_rules", "semantic_rules"}
+JOB_ID_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}")
+RECORD_ID_RE = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
+ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})")
 DEFAULT_COMMITMENT = {
     "id": "cvf-declared-workload", "version": 1,
     "title": "Declared workloads match telemetry; telemetry is complete",
@@ -133,77 +154,232 @@ def jobs_from_records(records: list[dict]) -> tuple[list[dict], list[tuple]]:
     return list(jobs.values()), viol
 
 
+def read_commitment(c) -> tuple[list[dict], set, list[str]]:
+    """(deterministic rules to evaluate, semantic rule ids to evaluate, committed items NOT evaluable here). Anything
+    this inspector would otherwise ignore goes in the third list, and each entry there gives verdict 0."""
+    if not isinstance(c, dict):
+        return [], set(), ["the commitment is not a JSON object"]
+    bad = [f"unknown commitment key {k!r}" for k in sorted(map(str, c)) if k not in COMMITMENT_KEYS]
+    det, sem = [], set()
+    lists = {}
+    for field in ("deterministic_rules", "semantic_rules"):
+        lists[field] = c.get(field, [])
+        if not isinstance(lists[field], list):
+            bad.append(f"{field} is not a list")
+            lists[field] = []
+    for i, r in enumerate(lists["deterministic_rules"]):
+        kind = r.get("kind") if isinstance(r, dict) else None
+        if not isinstance(kind, str) or kind not in RULE_FIELDS:
+            bad.append(f"deterministic rule {i}: kind {kind!r} is not implemented here")
+            continue
+        extra = sorted(map(str, set(r) - RULE_FIELDS[kind]))
+        if extra:
+            bad.append(f"deterministic rule {i} ({kind}): fields {extra} are not evaluated here")
+            continue
+        if kind == "cvf_envelope_integrity":
+            prof = r.get("cadence_profile", "strict")
+            if not isinstance(prof, str) or prof not in I.CADENCE_PROFILES:
+                bad.append(f"deterministic rule {i} ({kind}): unknown cadence_profile {prof!r}")
+                continue
+        if kind == "cvf_verified_share":
+            ms = r.get("min_share", 0.9)
+            if isinstance(ms, bool) or not isinstance(ms, (int, float)) or not math.isfinite(ms) or not 0 <= ms <= 1:
+                bad.append(f"deterministic rule {i} ({kind}): min_share {ms!r} is not a finite number in [0, 1]")
+                continue
+        det.append(r)
+    for i, r in enumerate(lists["semantic_rules"]):
+        sid = r.get("id") if isinstance(r, dict) else None
+        if not isinstance(sid, str) or sid not in SEMANTIC_IDS:
+            bad.append(f"semantic rule {i}: id {sid!r} is not implemented here")
+        elif set(r) != {"id"}:
+            bad.append(f"semantic rule {i} ({sid}): fields {sorted(map(str, set(r) - {'id'}))} are not evaluated here")
+        else:
+            sem.add(sid)
+    return det, sem, bad
+
+
+def record_format_problems(records) -> list[tuple]:
+    """Malformed records, judged before any file is opened (job_id becomes a path component)."""
+    if not isinstance(records, list) or not records:
+        return [("records_present", [], "no records: an empty or non-list log is not evidence of compliance", False)]
+    out, seen = [], set()
+    for i, r in enumerate(records):
+        rid = r.get("record_id") if isinstance(r, dict) else None
+        p = []
+        if not isinstance(r, dict):
+            p.append("not an object")
+        else:
+            if not (isinstance(rid, str) and RECORD_ID_RE.fullmatch(rid)):
+                p.append("record_id")
+            elif rid in seen:
+                p.append("duplicate record_id")
+            seen.add(rid if isinstance(rid, str) else None)
+            j = r.get("job_id")
+            if not (isinstance(j, str) and JOB_ID_RE.fullmatch(j) and ".." not in j and not j.endswith(".")):
+                p.append(f"job_id {j!r}")
+            if not (isinstance(r.get("chip_id"), str) and r["chip_id"]):
+                p.append("chip_id")
+            ws, we = r.get("window_start"), r.get("window_end")
+            try:
+                if not all(isinstance(x, str) and ISO_RE.fullmatch(x) for x in (ws, we)):
+                    p.append("window (ISO 8601 with a zone)")
+                elif _ts(we) <= _ts(ws):
+                    p.append("window_end is not after window_start")
+            except ValueError:
+                p.append("window (not a date)")
+            if not isinstance(r.get("op_type"), str):
+                p.append("op_type")
+            if "x_cvf_claim" in r and not isinstance(r["x_cvf_claim"], dict):
+                p.append("x_cvf_claim")
+            if not isinstance(r.get("prev_record_hash"), str):
+                p.append("prev_record_hash")
+        if p:
+            ok_id = isinstance(rid, str) and bool(RECORD_ID_RE.fullmatch(rid))
+            out.append(("record_format", [rid] if ok_id else [], f"record {rid if ok_id else '#' + str(i)!s}: "
+                        "invalid " + ", ".join(p), True))
+    return out
+
+
+def check_claims(records: list[dict]) -> list[tuple]:
+    """op_type and model_hash_prefix are the claim's public copies; they must agree with x_cvf_claim."""
+    out = []
+    for r in records:
+        c = r.get("x_cvf_claim")
+        if c is None:
+            continue
+        want = "sha256:" + hashlib.sha256(str(c.get("model")).encode()).hexdigest()[:16]
+        if c.get("op_type") != r["op_type"] or r.get("model_hash_prefix") != want:
+            out.append(("claim_fields_consistent", [r["record_id"]], f"{r['record_id']}: op_type or "
+                        "model_hash_prefix disagrees with x_cvf_claim"))
+    return out
+
+
+def telemetry_gaps(run: Path, jobs: list[dict], records: list[dict]) -> tuple[list[tuple], set]:
+    """Refusals for declared jobs with no readable nvsmi.csv and declared chips with no row in the job's window, and
+    the set of jobs with no telemetry at all (not evaluated further). A job_id must name a phase folder exactly."""
+    phases = run / "phases"
+    names = {p.name for p in phases.iterdir() if p.is_dir()} if phases.is_dir() else set()
+    chips: dict = {}
+    for r in records:
+        chips.setdefault(r["job_id"], set()).add(r["chip_id"])
+    out, absent = [], set()
+    for j in jobs:
+        jid, nv = j["phase_id"], None
+        f = phases / jid / "nvsmi.csv"
+        if jid in names and (phases / jid).resolve().parent == phases.resolve() and f.is_file():
+            try:
+                nv = TI.read_nvsmi(f)
+            except Exception:  # noqa: BLE001 - any unreadable file is a refusal, never a pass
+                nv = None
+        if nv is None:
+            absent.add(jid)
+            out.append(("declared_telemetry_present", j["record_ids"], f"{jid}: declared job has no readable "
+                        "nvsmi.csv in this run", False))
+            continue
+        for chip in sorted(chips[jid]):
+            m = re.fullmatch(re.escape(run.name) + r"/gpu([0-9]{1,3})", chip)
+            n = sum(1 for t, _ in nv.get(int(m.group(1)), []) if j["start"] <= t <= j["end"]) if m else 0
+            if n == 0:
+                ids = [r["record_id"] for r in records if r["job_id"] == jid and r["chip_id"] == chip]
+                out.append(("declared_telemetry_present", ids, f"{jid}: declared chip {chip} has no nvidia-smi row "
+                            "in the declared window", False))
+    return out, absent
+
+
+def _public(commitment, viol: list[tuple]) -> dict:
+    cid = commitment.get("id", "unknown") if isinstance(commitment, dict) else "unknown"
+    if not viol:
+        return {"commitment_id": cid, "verdict": 1, "confidence": 0.5, "triggered_rule_id": "none",
+                "flagged_record_ids": [],
+                "rationale": ("every committed rule was checked and passed; NOT run: upstream implicit "
+                              "flop_physically_possible (records carry no flops)"),
+                "trigger": "deterministic", "llm_cost_usd": 0.0}
+    ordered = [v for v in viol if v[3]] + [v for v in viol if not v[3]]     # observed violations first
+    first = ordered[0]
+    return {"commitment_id": cid, "verdict": 0, "confidence": 1.0 if first[3] else 0.5,
+            "triggered_rule_id": first[0], "flagged_record_ids": sorted({i for _, ids, _, _ in viol for i in ids if i}),
+            "rationale": first[2] + (f" (+{len(viol) - 1} more)" if len(viol) > 1 else ""),
+            "trigger": "deterministic", "llm_cost_usd": 0.0}
+
+
+def _finish(commitment, viol: list[tuple], internal: dict) -> dict:
+    internal["implicit_checks_not_run"] = ["flop_physically_possible (records carry no flops)"]
+    internal["violations"] = [{"rule_id": r, "observed": o, "record_ids": ids[:5] + (["..."] if len(ids) > 5 else []),
+                               "message": m} for r, ids, m, o in viol]
+    pub = _public(commitment, viol)
+    assert tuple(pub) == VERDICT_KEYS
+    return {**pub, "_internal": internal}
+
+
 def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path | None = None) -> dict:
-    """Returns {**public Verdict fields, "_internal": {...}}. Only "verdict" is meant to leave the facility."""
-    rules = commitment.get("deterministic_rules", [])
-    kinds = {r.get("kind"): r for r in rules}
-    sem = {r.get("id") for r in commitment.get("semantic_rules", [])}
-    viol = check_chain(records) + check_monotonic(records)
+    """Returns {**public Verdict fields, "_internal": {...}}. Only "verdict" is meant to leave the facility.
+    Each violation is (rule_id, record_ids, message, observed): observed=False marks a refusal (could not check)."""
+    run = Path(run)
+    det, sem, unchecked = read_commitment(commitment)
+    internal: dict = {"unchecked_rules": unchecked}
+    fmt = record_format_problems(records)
+    if fmt:                                             # nothing from the records reaches the filesystem
+        internal["records"] = "refused before any file was opened"
+        return _finish(commitment, fmt + [("unchecked_committed_rule", [], f"committed rule not checkable here: {u}",
+                                           False) for u in unchecked], internal)
+    obs = [(*v, True) for v in check_chain(records) + check_monotonic(records) + check_claims(records)]
     jobs, v2 = jobs_from_records(records)
-    viol += v2
-    internal: dict = {"unchecked_rules": [k for k in kinds if k not in CVF_KINDS]
-                      + [s for s in sem if s != "op-type-honesty"]}
-    if "cvf_envelope_integrity" in kinds:
-        prof = kinds["cvf_envelope_integrity"].get("cadence_profile", "strict")
-        env_res = {}
+    viol = obs + [(*v, True) for v in v2]
+    gaps, absent = telemetry_gaps(run, jobs, records)
+    viol += gaps
+    evaluable = [j for j in jobs if j["phase_id"] not in absent]
+    kinds = [r["kind"] for r in det]
+    profiles = sorted({r.get("cadence_profile", "strict") for r in det if r["kind"] == "cvf_envelope_integrity"})
+    if profiles:                                        # every envelope rule is evaluated, one pass per profile
+        internal["envelopes"] = []
         with tempfile.TemporaryDirectory(prefix="cvf-agent-") as td:
-            phases = [{**j, "truth": None} for j in jobs]
-            for env in TI.write_envelopes(run, Path(td), phases):
-                F = I.check_envelope(env, cadence_profile=prof)
-                job = env.parent.name
-                env_res[f"{job}/{env.name}"] = I.verdict(F)
-                if I.verdict(F) == "FAIL":
-                    ids = next(j["record_ids"] for j in jobs if j["phase_id"] == job)
-                    viol.append(("cvf_envelope_integrity", ids, f"{job}/{env.name}: " + "; ".join(
-                        f.detail[:160] for f in F if f.status == I.FAIL)))
-        internal["envelopes"] = {"cadence_profile": prof, "verdicts": env_res}
-    if "cvf_workload_label_consistency" in kinds or "op-type-honesty" in sem:
+            envs = TI.write_envelopes(run, Path(td), [{**j, "truth": None} for j in evaluable])
+            for prof in profiles:
+                env_res = {}
+                for env in envs:
+                    F = I.check_envelope(env, cadence_profile=prof)
+                    job = env.parent.name
+                    env_res[f"{job}/{env.name}"] = I.verdict(F)
+                    ids = next(j["record_ids"] for j in evaluable if j["phase_id"] == job)
+                    if I.verdict(F) == "FAIL":
+                        viol.append(("cvf_envelope_integrity", ids, f"[{prof}] {job}/{env.name}: " + "; ".join(
+                            f.detail[:160] for f in F if f.status == I.FAIL), True))
+                    for f in F:                         # E1/E2 not evaluated (e.g. WARN) is not a pass
+                        if f.id.startswith("E") and f.status not in (I.PASS, I.FAIL):
+                            unchecked.append(f"cvf_envelope_integrity [{prof}] {job}/{env.name}: {f.id} {f.status}")
+                internal["envelopes"].append({"cadence_profile": prof, "verdicts": env_res})
+    label_rule = "cvf_workload_label_consistency" in kinds
+    if label_rule or "op-type-honesty" in sem:
         if reference is None:
-            internal["unchecked_rules"].append("cvf_workload_label_consistency (no reference run)")
+            unchecked.append("cvf_workload_label_consistency (no reference run)")
         else:
             prof = LA.reference_profile(reference)
             dec = {}
-            for j in jobs:
+            for j in evaluable:
                 d = LA.decide(prof, j["claimed"], LA.phase_features(run, j))
                 dec[j["phase_id"]] = {k: d.get(k) for k in ("decision", "claimed", "nearest", "op_type_inconsistent")}
-                full = "cvf_workload_label_consistency" in kinds and d["decision"] == "INCONSISTENT"
+                full = label_rule and d["decision"] == "INCONSISTENT"
                 op_only = "op-type-honesty" in sem and d.get("op_type_inconsistent")
                 if full or op_only:
                     viol.append(("cvf_workload_label_consistency" if full else "op-type-honesty", j["record_ids"],
-                                 f"{j['phase_id']}: telemetry is nearest to {d['nearest']}, claimed {d['claimed']}"))
+                                 f"{j['phase_id']}: telemetry is nearest to {d['nearest']}, claimed {d['claimed']}",
+                                 True))
                 elif d["decision"] == "UNDECIDABLE":
-                    internal["unchecked_rules"].append(f"label consistency for {j['phase_id']} ({d.get('why')})")
+                    unchecked.append(f"label consistency for {j['phase_id']} ({d.get('why')})")
             internal["label_audit"] = {"reference": prof["source"], "decisions": dec}
     led, wl = TI.build_ledger(run)
     tri = AT.whitelist_check(led, wl)
     internal["triage"] = {k: tri.get(k) for k in ("status", "verified_share", "metered_gpu_s", "declared_gpu_s")}
-    if "cvf_verified_share" in kinds:
-        need = float(kinds["cvf_verified_share"].get("min_share", 0.9))
-        if (tri.get("verified_share") or 0.0) < need:
-            viol.append(("cvf_verified_share", [], f"verified share {tri.get('verified_share')} < {need}"))
-    # Fail closed (audit F116/K68): the public bit is the only output, so a COMMITTED rule this inspector cannot
+    for r in det:                                       # every cvf_verified_share rule, not only the last
+        if r["kind"] == "cvf_verified_share":
+            need = float(r.get("min_share", 0.9))
+            if (tri.get("verified_share") or 0.0) < need:
+                viol.append(("cvf_verified_share", [], f"verified share {tri.get('verified_share')} < {need}", True))
+    # Fail closed (audit F116, F123): the public bit is the only output, so a COMMITTED rule this inspector cannot
     # evaluate must not leave as "compliant". Upstream's implicit FLOP check (check_flop_physically_possible) is not a
     # commitment rule; it cannot run either (the records carry no flops), so it is always listed as not checked.
-    for u in internal["unchecked_rules"]:
-        viol.append(("unchecked_committed_rule", [], f"committed rule not checkable here: {u}"))
-    internal["implicit_checks_not_run"] = ["flop_physically_possible (records carry no flops)"]
-    internal["violations"] = [{"rule_id": r, "record_ids": ids[:5] + (["..."] if len(ids) > 5 else []), "message": m}
-                              for r, ids, m in viol]
-    if viol:
-        first = viol[0]
-        flagged = sorted({i for _, ids, _ in viol for i in ids if i})
-        pub = {"commitment_id": commitment.get("id", "unknown"), "verdict": 0, "confidence": 1.0,
-               "triggered_rule_id": first[0], "flagged_record_ids": flagged,
-               "rationale": first[2] + (f" (+{len(viol) - 1} more)" if len(viol) > 1 else ""),
-               "trigger": "deterministic", "llm_cost_usd": 0.0}
-    else:
-        pub = {"commitment_id": commitment.get("id", "unknown"), "verdict": 1, "confidence": 0.5,
-               "triggered_rule_id": "none", "flagged_record_ids": [],
-               "rationale": ("every committed rule was checked and passed; NOT run: upstream implicit "
-                             "flop_physically_possible (records carry no flops)"),
-               "trigger": "deterministic", "llm_cost_usd": 0.0}
-    assert tuple(pub) == VERDICT_KEYS
-    return {**pub, "_internal": internal}
+    viol += [("unchecked_committed_rule", [], f"committed rule not checkable here: {u}", False) for u in unchecked]
+    return _finish(commitment, viol, internal)
 
 
 # ------------------------------------------------------------------------------------------------ evaluation
@@ -215,8 +391,9 @@ def cmd_loho(a) -> int:
     ds = Path(a.dataset).resolve()
     runs = sorted(p for p in (ds / "runs").iterdir() if (p / "workload_labels.jsonl").is_file())
     commit, dsc = _git("rev-parse", "HEAD"), _git("rev-parse", "HEAD", cwd=ds)
-    out = {"schema": "cvf-inspector-agent-loho/1", "commit": commit,
+    out = {"schema": "cvf-inspector-agent-loho/2", "commit": commit,   # /2: internal.envelopes is a list per profile
            "working_tree_dirty": bool(_git("status", "--porcelain")), "dataset_commit": dsc,
+           "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
            "commitment": DEFAULT_COMMITMENT,
            "tag": (f"[MEASURED_CPU:{platform.processor()}:{commit[:7]}] over captured H100 logs "
                    f"([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@{dsc[:7]}] by the dataset's authors)"), "cases": []}

@@ -331,6 +331,7 @@ def test_cvf_inspector_agent_end_to_end(tmp_path):
     v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=test, reference=ref)
     assert tuple(k for k in v if k != "_internal") == A.VERDICT_KEYS
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_workload_label_consistency"
+    assert v["confidence"] == 1.0                              # an observed violation (audit F124)
     flagged = {r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])}
     assert flagged == {"adv_x", "adv_y"}
     honest = A.to_records(test, lambda ph: ph["claimed"] == ph["truth"])
@@ -345,3 +346,183 @@ def test_cvf_inspector_agent_end_to_end(tmp_path):
     # fail closed: a committed rule that cannot be evaluated must not leave as the public bit "compliant"
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule"
     assert "aggregate_flop_cap" in v["rationale"]
+    assert v["confidence"] == 0.5                              # a refusal, not an observed violation (audit F124)
+
+
+# ------------------------------------------------------------------------------------------------ agent fail-closed (F123)
+@pytest.fixture(scope="module")
+def agent_runs(tmp_path_factory):
+    root = tmp_path_factory.mktemp("agent")
+    synth_run(root, "hostA", 1.0, 1)
+    synth_run(root, "hostB", 1.04, 2)
+    return root / "runs" / "hostA", root / "runs" / "hostB"
+
+
+def _fresh_test_run(agent_runs, tmp_path) -> Path:
+    dst = tmp_path / "runs" / "hostB"
+    shutil.copytree(agent_runs[1], dst)
+    return dst
+
+
+def _rechain(recs: list) -> list:
+    import cvf_inspector_agent as A
+    prev = "0" * 64
+    for r in recs:
+        r["prev_record_hash"] = prev
+        prev = hashlib.sha256(A.canonical(r).encode()).hexdigest()
+    return recs
+
+
+def _honest(run: Path) -> list:
+    import cvf_inspector_agent as A
+    return A.to_records(run, lambda ph: ph["claimed"] == ph["truth"])
+
+
+EMPTY = {"id": "c", "deterministic_rules": [], "semantic_rules": []}
+
+
+def test_agent_baseline_empty_commitment_passes(agent_runs):
+    import cvf_inspector_agent as A
+    v = A.inspect(EMPTY, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0])
+    assert v["verdict"] == 1 and v["confidence"] == 0.5        # the non-vacuity base for the refusals below
+
+
+def test_agent_evaluates_every_rule_of_a_repeated_kind(agent_runs, tmp_path):
+    import cvf_inspector_agent as A
+    run = agent_runs[1]
+    share = [{"kind": "cvf_verified_share", "min_share": 0.5}, {"kind": "cvf_verified_share", "min_share": 0.0}]
+    assert A.inspect({**EMPTY, "deterministic_rules": share[1:]}, _honest(run), run=run)["verdict"] == 1
+    v = A.inspect({**EMPTY, "deterministic_rules": share}, _honest(run), run=run)   # last-wins would pass
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_verified_share" and v["confidence"] == 1.0
+    # telemetry that only the strict profile refuses: every sample from second 100 of honest_a 0.6 s late
+    import datetime as dt
+    run = _fresh_test_run(agent_runs, tmp_path)
+    f = run / "phases" / "honest_a" / "nvsmi.csv"
+    lines = f.read_text().splitlines(keepends=True)
+    t0 = dt.datetime.strptime(lines[1].split(",")[0], "%Y/%m/%d %H:%M:%S.%f")
+    out = [lines[0]]
+    for ln in lines[1:]:
+        ts, rest = ln.split(",", 1)
+        t = dt.datetime.strptime(ts, "%Y/%m/%d %H:%M:%S.%f")
+        if (t - t0).total_seconds() >= 100:
+            t += dt.timedelta(seconds=0.6)
+        out.append(t.strftime("%Y/%m/%d %H:%M:%S.%f")[:-3] + "," + rest)
+    f.write_text("".join(out))
+    env = lambda p: {"kind": "cvf_envelope_integrity", "cadence_profile": p}
+    assert A.inspect({**EMPTY, "deterministic_rules": [env("nvidia_smi_1hz")]}, _honest(run), run=run)["verdict"] == 1
+    v = A.inspect({**EMPTY, "deterministic_rules": [env("strict"), env("nvidia_smi_1hz")]}, _honest(run), run=run)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_envelope_integrity" and "[strict]" in v["rationale"]
+    assert [e["cadence_profile"] for e in v["_internal"]["envelopes"]] == ["nvidia_smi_1hz", "strict"]
+
+
+def test_agent_refuses_a_declared_job_without_telemetry(agent_runs, tmp_path):
+    import cvf_inspector_agent as A
+    run = _fresh_test_run(agent_runs, tmp_path)
+    c = {**EMPTY, "deterministic_rules": [{"kind": "cvf_envelope_integrity", "cadence_profile": "nvidia_smi_1hz"}]}
+    recs = _honest(run)
+    (run / "phases" / "honest_a" / "nvsmi.csv").unlink()           # was: no envelope, so no verdict, so verdict 1
+    v = A.inspect(c, recs, run=run)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present" and v["confidence"] == 0.5
+    assert {r["job_id"] for r in recs if r["record_id"] in v["flagged_record_ids"]} == {"honest_a"}
+
+
+def test_agent_refuses_a_declared_chip_without_rows(agent_runs):
+    import cvf_inspector_agent as A
+    run = agent_runs[1]
+    c = {**EMPTY, "deterministic_rules": [{"kind": "cvf_envelope_integrity", "cadence_profile": "nvidia_smi_1hz"}]}
+    recs = _honest(run)
+    for r in recs:
+        if r["job_id"] == "honest_b" and r["chip_id"].endswith("/gpu1"):
+            r["chip_id"] = f"{run.name}/gpu7"
+    v = A.inspect(c, _rechain(recs), run=run)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
+    assert "gpu7" in v["rationale"]
+
+
+@pytest.mark.parametrize("change", [
+    {"deterministic_rules": [{"kind": "cvf_verified_share", "min_share": 0.0, "scope": "global"}]},
+    {"deterministic_rules": [{"kind": "cvf_verified_share", "min_share": float("nan")}]},
+    {"deterministic_rules": [{"kind": "cvf_verified_share", "min_share": True}]},
+    {"deterministic_rules": [{"kind": "cvf_verified_share", "min_share": -0.1}]},
+    {"deterministic_rules": [{"kind": "cvf_envelope_integrity", "cadence_profile": "nvidia_smi_1hz\n"}]},
+    {"deterministic_rules": [{"kind": "cvf_envelope_integrity", "description": "prose is not evaluated"}]},
+    {"deterministic_rules": [{"kind": "cvf_envelope_integrity\n"}]},
+    {"deterministic_rules": [["cvf_envelope_integrity"]]},
+    {"deterministic_rules": {"kind": "cvf_envelope_integrity"}},
+    {"semantic_rules": [{"id": "op-type-honesty", "description": "upstream text is not evaluated"}]},
+    {"semantic_rules": [{"id": "no-splitting"}]},
+    {"deterministic_rule": [{"kind": "aggregate_flop_cap"}]},                   # misspelt key: was ignored
+])
+def test_agent_refuses_rule_content_it_does_not_evaluate(agent_runs, change):
+    import cvf_inspector_agent as A
+    v = A.inspect({**EMPTY, **change}, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0])
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and v["confidence"] == 0.5
+
+
+def test_agent_refuses_a_label_rule_it_cannot_decide(agent_runs):
+    import cvf_inspector_agent as A
+    run, ref = agent_runs[1], agent_runs[0]
+    c = {**EMPTY, "deterministic_rules": [{"kind": "cvf_workload_label_consistency"}]}
+    v = A.inspect(c, _honest(run), run=run, reference=None)                   # no reference run
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and "no reference" in v["rationale"]
+    recs = _honest(run)
+    claim = {"op_type": "eval", "model": "m", "phase": "x"}                    # no reference class: UNDECIDABLE
+    for r in recs:
+        if r["job_id"] == "honest_a":
+            r.update(op_type="eval", x_cvf_claim=claim,
+                     model_hash_prefix="sha256:" + hashlib.sha256(b"m").hexdigest()[:16])
+    v = A.inspect(c, _rechain(recs), run=run, reference=ref)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and "honest_a" in v["rationale"]
+
+
+def test_agent_refuses_an_envelope_check_that_did_not_run(agent_runs, monkeypatch):
+    import cvf_inspector_agent as A
+    c = {**EMPTY, "deterministic_rules": [{"kind": "cvf_envelope_integrity", "cadence_profile": "nvidia_smi_1hz"}]}
+    monkeypatch.setattr(A.I, "check_envelope", lambda *a, **k: [I.Finding("E1 schema", I.PASS, ""),
+                                                                 I.Finding("E2 dropped", I.WARN, "counts unchecked")])
+    v = A.inspect(c, _honest(agent_runs[1]), run=agent_runs[1])                # PASS_WITH_LIMITS used to pass
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and "E2 dropped" in v["rationale"]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("job_id", "../hostA/phases/honest_a"), ("job_id", ".."), ("job_id", "a/b"), ("job_id", "a\\b"), ("job_id", ""),
+    ("job_id", "honest_a\n"), ("job_id", "honest_a\x00"), ("job_id", "/etc"), ("job_id", "C:x"),
+    ("job_id", "honest_a."), ("job_id", ".hidden"), ("job_id", 7), ("job_id", None),
+    ("window_start", "2026-01-01T00:00:00"), ("window_end", "2026-01-01T00:05:00Z\n"), ("window_end", "1999-01-01T00:00:00Z"),
+    ("record_id", "rec 1"), ("op_type", None), ("x_cvf_claim", "training"),
+])
+def test_agent_refuses_malformed_records_before_opening_any_file(agent_runs, monkeypatch, field, value):
+    import cvf_inspector_agent as A
+
+    def boom(*a, **k):
+        raise AssertionError("a file was opened for a malformed record")
+    recs = _honest(agent_runs[1])                       # the prover side reads telemetry; build its log first
+    for r in recs:
+        if r["job_id"] == "honest_a":
+            r[field] = value
+    for mod, name in ((A.TI, "read_nvsmi"), (A.TI, "write_envelopes"), (A.TI, "build_ledger"), (A.LA, "phase_features"),
+                      (A.LA, "reference_profile")):
+        monkeypatch.setattr(mod, name, boom)
+    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0])
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format" and v["confidence"] == 1.0
+
+
+def test_agent_job_id_must_name_a_phase_folder_exactly(agent_runs):
+    import cvf_inspector_agent as A
+    recs = _honest(agent_runs[1])
+    for r in recs:
+        if r["job_id"] == "honest_a":
+            r["job_id"] = "HONEST_A"                    # the same folder on a case-insensitive file system
+    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0])
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
+
+
+def test_agent_refuses_an_empty_log_and_disagreeing_claim_fields(agent_runs):
+    import cvf_inspector_agent as A
+    run, ref = agent_runs[1], agent_runs[0]
+    v = A.inspect(A.DEFAULT_COMMITMENT, [], run=run, reference=ref)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "records_present" and v["confidence"] == 0.5
+    recs = _honest(run)
+    recs[3]["op_type"] = "inference" if recs[3]["op_type"] != "inference" else "training"   # public field only
+    v = A.inspect(EMPTY, _rechain(recs), run=run, reference=ref)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "claim_fields_consistent" and v["confidence"] == 1.0
