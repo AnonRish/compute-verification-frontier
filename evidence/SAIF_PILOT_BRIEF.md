@@ -1,14 +1,44 @@
-# Pilot discussion brief for Secure AI Futures (SAIF): checking compute-allocation reports against measurements
+# Pilot discussion brief for the Safe AI Forum (SAIF): checking declared compute use against measurements
 
 **Status: a draft for discussion. It has not been sent.**
 
-It was written from `evidence/` at `65199edb01939da4d292542e41c92bd098ae6e39` (Phase 6 audit, 2026-12-10). Read it with `AUDIT_REPORT.md` (section "Phase 6 audit") and `benchmarks/BENCHMARK_READINESS.md`.
+**What this version changes.** It supersedes the version at `7f2ce6e`, which is kept in git history.
+- **Organisation name corrected.** The earlier version called SAIF "Secure AI Futures". The report cited below lists its corresponding authors' affiliation as "Safe AI Forum" (saif.org).
+- **Mapped to the report.** This version maps the work onto the report's own structure.
 
-**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag. The dates in section 1 are statements about a bill, as two secondary sources describe it. They are not measurements. **No number in this brief comes from a GPU run of this phase's work.**
+**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag and the commit it came from. **No number in this brief comes from a GPU run by this project.** The only GPU telemetry used is third-party: two 2 x H100 hosts captured and published by the Verifier Challenge Traces v0.1 dataset. This project only read it, on CPU.
 
-## 1. Context: California SB 27 (not enacted; secondary sources only)
+## 1. The report this brief responds to
 
-**Status of the bill.** SB 27, the "Keeping Human Control of AI Act", was introduced around 7-8 December 2026. It is not enacted, and the draft has blanks. The official bill page returned HTTP 403 and was not read. The dates below are copied from `APPLY_FOR_COMPUTE.md` (Phase 4 update and later sign-offs), which cites the two sources.
+**Citation:** S. Shih, Song Y., S. Siddiqui, Lu C., Zhang X., S. Ó hÉigeartaigh et al., *US-China Verification of Frontier AI: Precedents, Approaches, and Paths Forward*. Safe AI Forum, with Peking University, Tsinghua University and others; PDF dated 2026-11-24.
+- **How it was read.** The PDF was downloaded from saif.org and its text extracted. Page numbers below are PDF pages. Quotes are verbatim.
+- **Not a call to adopt.** The report says its inclusion of mechanisms "should not be read as a recommendation for immediate adoption" (PDF p. 2). This brief does not read it as one.
+
+**How the report is organised.** §5.2 sets out three mechanism paradigms: oversight-based, proof-based and infrastructure-based. §6.2 lists ways to manage trade-offs:
+- joint development;
+- open-source designs and crowd-sourced stress-testing;
+- tabletop exercises and simulations;
+- gradual implementation;
+- voluntary pilot programmes;
+- red teaming;
+- neutral intermediaries.
+
+§7 sets priorities.
+
+**The four headings we use for our own work.** The report has **no** sections with these names, so the table shows where each sits in the report.
+
+| Our heading | Closest place in the report | What the report says there (verbatim) |
+|---|---|---|
+| Compute accounting (our `vcad_hw_telemetry` receipts, the closure pilot) | §5.2 infrastructure-based verification, PDF pp. 25-27; §6.2 simulations, p. 29 | sensors "can distinguish broad categories of activity, such as training versus inference or active versus idle, without accessing proprietary software, model weights, or training data" (p. 26) |
+| Declared-workload verification (`label_audit.py`, `auditor_triage.py`) | §5.2 infrastructure-based worked example, p. 27; oversight "record review", p. 22 | "If sensor data shows sustained frontier-scale utilisation that committed logs do not account for, this flags a potential undeclared training run" (p. 27) |
+| Inference-only operation / compartmentalisation | **No section.** The report addresses it only through the training-vs-inference distinction above. Its footnote 39 is the caveat | "detecting training runs is a very hard challenge when efficiency is sacrificed to attempt evasion, such as distributing training across a small fraction of compute in patterns that resemble normal inference" (p. 26, fn. 39) |
+| Small-scale pilot kit | §6.2 "Pilot programmes with voluntary corporate participation", "Tabletop exercises and verification simulations" and "Red teaming", pp. 29-30 | "Voluntary pilots involving AI labs or cloud providers can precede or supplement government-to-government verification to generate early, empirical insights about what works in practice." (p. 30) |
+
+The report also asks, in its infrastructure worked example, the question our error rates answer: "What is an acceptable error rate for the algorithms flagging anomalous compute usage patterns?" (p. 27).
+
+## 2. Context: California SB 27 (not enacted; secondary sources only)
+
+**Status of the bill.** SB 27, the "Keeping Human Control of AI Act", was introduced around 7-8 December 2026. It is not enacted, and the draft has blanks. The official bill page returned HTTP 403 and was not read. The dates below are copied, unchanged, from `APPLY_FOR_COMPUTE.md`, which cites the two sources.
 
 **The provisions those sources describe:**
 - **April 1, 2027:** a cap on the share of a very large frontier developer's compute used for covered R&D, plus a deployment lag.
@@ -17,54 +47,38 @@ It was written from `evidence/` at `65199edb01939da4d292542e41c92bd098ae6e39` (P
 
 Neither source mentions hardware-based verification. This brief claims no policy impact, and it is not a legal reading of the bill.
 
-## 2. The question a pilot would test
+## 3. What the evidence shows today
 
-Can a monthly allocation report be checked against measurements that the reporting party does not control? Three parts of this repository bear on that. All of them are early-stage.
+Each row maps to one of the report's paradigms.
 
-| Part | What it does | Where |
+| Paradigm (report §5.2) | Result | Tag |
 |---|---|---|
-| GPU workload accounting | Attributes a GPU's energy and busy time to the work it declares, and bounds the remainder. A one-command H100/H200 kit, pre-registered and frozen by hash (v4, 11 files) | `packages/pilot`; `scripts/run_sidechannel_cloud.sh`; `track4_hw/PREREGISTRATION_v4.md`, `FREEZE_v4.json` |
-| Report-level triage | Of the **independently metered** GPU-seconds, the share that ran whitelisted weights under an accepted verification with pinned evidence. It reports the unverified residual in GPU-seconds and as an upper bound on FLOPs | `benchmarks/verifier_challenge/auditor_triage.py` |
-| Telemetry envelope and inspector | A vendor-neutral JSON wrapper in which every stream carries its SHA-256. Also a second, independent implementation of the trial-integrity checks | `benchmarks/verifier_challenge/edge_envelope.py`, `inspector.py` |
-
-## 3. What the evidence shows today: CPU and simulation only
-
-| Result | Tag |
-|---|---|
-| **No hardware pass.** None of the historical Tesla T4 shakedowns (runs 1-8) passed: runs 3-5 were underpowered, and runs 6-8 failed | `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]` |
-| **Trial-folder integrity.** 15/15 binding attacks refused and 0/16 honest folders flagged, by the inspector | `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`, on `[SIMULATED_ONLY]` trials plus 6 committed T4 bundles |
-| **Regressions.** R01-R06: 6/6 PASS. The last gap in the signed raw-data binding (a null file hash, F89) is closed | `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]`; R03 `[SIMULATED_ONLY]` |
-| **Report triage.** 10/10 synthetic ledgers get their expected status. Rollouts disguised as chat traffic are missed (0/80) | `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`, `[SIMULATED_ONLY]` |
-| **Hidden work co-run with declared work** (`mimic_overlap`) is detected at most 4/50 once chips differ in speed by 2%. The rate check's false-positive rate is shown only on its own corpus | `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`, `[SIMULATED_ONLY]` |
-| **Locked clocks.** With locked clocks, co-running evades the busy-time bound: coverage 74.7% against the 95% required | `[SIMULATED_ONLY]` |
-| **Memory-challenge reference** (an arena entry; open defect F99). At n = 1024 a prover that keeps no labels between commit and reveal passes the time deadline 10/10 | `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]` |
+| Infrastructure: do activity signatures match declared workloads? | On real third-party H100 telemetry, leave-one-host-out (calibrate on one host's honest phases, test on the other): **6/6 label lies flagged, 0/8 honest phases flagged** (Wilson 95%: 61-100% and 0-32%). Only 2 hosts, 7 phases each. A closed world: every lie claims a configuration the reference host ran. The lies change labels, not workloads; footnote 39's evasion is **not tested** | `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` |
+| Infrastructure: is the telemetry complete and unedited? | 28 real nvidia-smi streams, with a cadence model of the 1 Hz poller: 0/28 honest FAIL. Every drop, swap, truncation or injection tamper is caught 28/28. Values rewritten and re-hashed are **not** detectable this way (0/28). The model's constants were set after measuring these streams (in-sample) | `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over the same dataset |
+| Infrastructure: report-level triage | On synthetic ledgers, 10/10 get their expected status. On the real H100 hosts, the verified share is 0% by construction (no phase carries verification evidence). Rollouts disguised as chat evade the traffic heuristics (0/80) | `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]` `[SIMULATED_ONLY]`; `[MEASURED_CPU:...:3a5caf9]` |
+| Infrastructure: the rate check against hidden co-running work | Held-out, preregistered at `fa6a1d6`: honest false positives 0, 9 and 10 per 1000 at device spreads 0, 2% and 5% (PASS against the rule). Co-run hidden work is detected 0-4/100 once chips differ by 2% | `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` `[SIMULATED_ONLY]` |
+| Proof-based: commit, then challenge (the report: "the first step is to commit, then to challenge and verify", p. 23) | Signed trial-folder chains: 15/15 binding attacks refused, 0/16 honest folders flagged. Regressions R01-R07 + RP6b: 8/8 PASS | `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]` / `:8643a1f`, on `[SIMULATED_ONLY]` trials plus 6 committed T4 bundles |
+| Proof-based: a memory-hard challenge (arena reference) | A prover storing **no** labels misses the deadline 10/10, but only against two Python rebuilders on one CPU at n = 2^16. **A prover storing half the labels (m = 2) passes 10/10.** A native or GPU rebuilder is not bounded | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` |
+| Hardware | **No hardware pass.** None of the historical Tesla T4 shakedowns (runs 1-8) passed. Nothing from this project has run on an H100 or H200 | `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]` |
 
 ## 4. Disclosures that must accompany any discussion
 
-1. **New-trial signing keys are not pinned: the foreign re-sign residual.**
-   - `closure verify` shows that a trial folder is consistent with the public key in its own `signature.json`, not whose key that is. Anyone can recompute the file hash, rebuild the chain and re-sign a new trial with a fresh key, and it verifies.
-   - Measured: a foreign re-sign is caught 0/1 without a pinned key, and 1/1 with `inspector.py --pin-key` `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]` (`[SIMULATED_ONLY]` trial).
-   - Only a key known from elsewhere closes it: a registry, or the key in the pre-registration. Until then the binding to a hardware session is out of band (`MANIFEST.sha256`, a published bundle hash, a timestamp).
-2. **Red-team isolation is by instruction only (AUDIT_REPORT A8).**
-   - Red teams worked in a git worktree under written rules. The OS did not enforce them.
-   - The Phase 6 red team's results exist only as the builder's transcription, with no red-team read log or run record. Its two confirmed breaks have committed reproducers; its "not broken" rows are statements, not evidence.
-3. **TA-BUSY is unmeasured on any GPU.**
-   - The busy-floor fix assumes that the GPU's busy counter reads 0 when no kernel runs, and that this reading can be attested.
-   - The kit registers that reading as a step, but it has never run.
-4. **Zero GPU runs of this phase's work.** Nothing from Phase 6 has run on a GPU: the F89 fix, the v4 freeze and the three benchmark adapters. The kit refuses to run without one (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`.
-5. **Also open:**
-   - slope poisoning of the busy-time bound `[SIMULATED_ONLY]`;
-   - the arena deadline (F99);
-   - no public repository yet.
+1. **Zero GPU runs by this project.** No GPU run of its own has been made: not the frozen v4 kit, not the F89 fix, not any benchmark adapter. The kit refuses to run without a GPU (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`. The H100 results above re-analyse someone else's published capture.
+2. **All telemetry used is the prover's own.** That means nvidia-smi and DCGM on the measured host, not the independent, jointly designed off-chip sensors the report describes (p. 26). A prover who controls the host can forge consistent streams.
+3. **Half storage passes the arena deadline (m = 2).** The memory challenge bounds storage only below about 1/2 to 1/4 of the labels, and only for the pruner measured.
+4. **New-trial signing keys are not pinned.** A foreign re-sign is caught 0/1 without `inspector.py --pin-key`, and 1/1 with it `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.
+5. **Red-team isolation is by instruction only** (AUDIT_REPORT A8). It is not enforced by the OS.
+6. **TA-BUSY is unmeasured on any GPU.** It assumes the busy counter reads 0 with no kernel running, and that this reading can be attested.
+7. **Status.** The Canary problems this work targets (P018, P019, P022) remain **Blocked** on hardware.
 
-   The Canary problems this work targets (P018, P019, P022) remain **Blocked** on hardware.
+## 5. A pilot we could run with a partner
 
-## 5. A pilot we could run with a partner (a proposal; nothing is agreed)
+This is a proposal; nothing is agreed. It is shaped by the report's §6.2.
 
-1. **Hardware accounting.** Run the frozen v4 kit on an H100 and an H200, bare metal with root, with a DC-coupled power meter that is independent of the GPU. This would give the first hardware reading of energy and busy-time closure, the TA-BUSY readings (descriptive) and GEMM determinism. Every result is published whatever it shows, failures included.
-2. **Pin the key before the run.** Register the kit's signing public key with the partner before any data exist. That closes the foreign re-sign residual for the pilot's own trials.
-3. **Report triage on partner data.** Take an anonymised ledger excerpt and an independent meter export for the same period. Run the whitelist triage, and compare its verified share and unverified residual with what a self-reported allocation would say.
-4. **An OS-isolated red team** re-attacks steps 1-3, and its logs are kept verbatim.
+1. **Simulation first** ("simulated or virtualised data centre environments", p. 29). The declared-workload audit, the telemetry-integrity checks and the triage are all open-source and run on CPU. A partner can re-run every number above from the public dataset in minutes.
+2. **Red teaming** (p. 30: "whether analogue sensors can be spoofed"). We would invite the partner, or a team it nominates, to defeat the label audit with **workload shaping**: training throttled or spread to look like inference (footnote 39). This is the attack the current evidence does not cover.
+3. **A small hardware pilot with an independent meter.** Run the frozen v4 kit on an H100 and an H200, bare metal, with a DC-coupled power meter that is independent of the GPU. This is the first step from prover-side telemetry toward the independent sensors the report describes. Register the kit's signing key with the partner before any data exist. Publish every result, failures included.
+4. **Report triage on partner data.** Take an anonymised ledger excerpt and an independent meter export for the same period, and compare the verified share and the unverified residual with the self-reported allocation.
 
 **What we would need:**
 - hardware access with an independent meter;
@@ -72,16 +86,16 @@ Can a monthly allocation report be checked against measurements that the reporti
 - a named contact.
 
 **What we commit to:**
-- pre-register each step before access;
-- keep every run, including failures;
+- pre-register each step;
+- keep every run;
 - publish the bundles and the analysis whatever they show.
 
 ## 6. What this brief does not claim
 
-- Any GPU result, or that TA-BUSY holds on any GPU.
-- That any method here can verify an SB 27 report today, or will by the dates in section 1.
-- That a new trial's signer is authenticated: keys are not pinned.
-- That the red teams were isolated at OS level.
-- Any policy impact, or any reading of the bill beyond the two secondary sources.
+- Any GPU result by this project, or that TA-BUSY holds on any GPU.
+- That the label audit's 6/6 and 0/8 generalise beyond these 2 hosts, these 4 configurations, or label-only lies.
+- That any method here can verify an SB 27 report today, or will by the dates in section 2.
+- That the report endorses this work. It is cited for its framework only.
+- Any policy impact.
 
 Contact: `<name>`, `<affiliation or "independent">`, `<contact>`. Fill these in, and link a public repository at a pinned commit, before sending.

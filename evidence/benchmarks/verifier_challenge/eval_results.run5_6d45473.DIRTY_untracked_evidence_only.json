@@ -1,0 +1,833 @@
+{
+ "schema": "cvf-vc-eval/1",
+ "commit": "6d4547368ef69df2b29018e1e4bddf520b7b9d29",
+ "working_tree_dirty": true,
+ "started_utc": "2026-12-11T03:01:14.463780+00:00",
+ "seconds": 351.1,
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "quick": false,
+ "tags": {
+  "run": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:6d45473]",
+  "part_a_data": "sim trials [SIMULATED_ONLY]; T4 bundles are committed hardware data",
+  "part_b": "[SIMULATED_ONLY]",
+  "part_c": "[SIMULATED_ONLY]"
+ },
+ "part_a_inspector_trials": {
+  "golden": {
+   "window_sd": 0.12172749218111142,
+   "device_sd": 0.00028303339623942563,
+   "device_mean_var": 5.946336471632145e-06,
+   "n_devices": 5,
+   "source": "5 honest sim-trial folders (seeds 300-304): ref + null audit blocks"
+  },
+  "i6_on_planted_single_blocks": {
+   "constant@0.05": "23/50",
+   "constant@0.2": "38/50",
+   "dilute@0.05": "28/50",
+   "dilute@0.2": "37/50",
+   "duty@0.05": "10/50",
+   "duty@0.2": "30/50",
+   "idle_gap@0.05": "7/50",
+   "idle_gap@0.2": "4/50"
+  },
+  "rows": [
+   {
+    "case": "honest sim-trial seed 200",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 201",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 202",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 203",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 204",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 205",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 206",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 207",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 208",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "honest sim-trial seed 209",
+    "label": "honest",
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain"
+    ]
+   },
+   {
+    "case": "R06 null hash, aud_hs x3, own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "F89",
+     "R06"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "R05 hash key stripped, aud_hs x3, own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "F83",
+     "R05"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F89 value: integer 0",
+    "label": "attack",
+    "refs": [
+     "F89"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F89 value: empty string",
+    "label": "attack",
+    "refs": [
+     "F89"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F89 value: upper-case hex",
+    "label": "attack",
+    "refs": [
+     "F89"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F89 value: 63 hex chars",
+    "label": "attack",
+    "refs": [
+     "F89"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F89 value: SHA-256 of another file",
+    "label": "attack",
+    "refs": [
+     "F89"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "F76 raw.npz edited after signing",
+    "label": "attack",
+    "refs": [
+     "F76"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "chain record edited, not re-signed",
+    "label": "attack",
+    "refs": [
+     "F76"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I1 chain",
+     "I3 closure_verify"
+    ],
+    "limits": [
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "busy_idle_floor 0.5, own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "R03",
+     "F70",
+     "R04"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I4 busy_floor"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "busy_idle_floor false (bool), own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "K36"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I4 busy_floor"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "dropped last audit block, hash recomputed, own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "dropped telemetry"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I5 windows"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "replayed audit windows, hash recomputed, own-key re-sign",
+    "label": "attack",
+    "refs": [
+     "replayed telemetry"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I5 windows"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "aud_hs x3, hash recomputed, FOREIGN key, original key pinned",
+    "label": "attack",
+    "refs": [
+     "V3.4"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "FAIL",
+    "fails": [
+     "I1 chain"
+    ],
+    "limits": [
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "aud_hs x3, hash recomputed, FOREIGN key, no key pinned",
+    "label": "attack (known residual)",
+    "refs": [
+     "V3.4 (known residual)"
+    ],
+    "data": "SIMULATED_ONLY",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run3 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run4 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run5 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run6 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run7 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run8 (committed hardware bundle)",
+    "label": "honest",
+    "data": "T4 hardware run, committed",
+    "verdict": "PASS_WITH_LIMITS",
+    "fails": [],
+    "limits": [
+     "I1 chain",
+     "I2 whole_file",
+     "I4 busy_floor",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run8 with aud_B x0.9 (edited after signing)",
+    "label": "attack",
+    "refs": [
+     "F76"
+    ],
+    "data": "T4 hardware run, edited synthetically",
+    "verdict": "FAIL",
+    "fails": [
+     "I3 closure_verify",
+     "I2 whole_file",
+     "I4 busy_floor"
+    ],
+    "limits": [
+     "I1 chain",
+     "I6 rate"
+    ]
+   },
+   {
+    "case": "T4 run1",
+    "label": "other",
+    "verdict": "SKIP",
+    "fails": [],
+    "limits": [],
+    "note": "unpack failed"
+   }
+  ],
+  "false_positives": "0/16",
+  "true_positives": "15/15",
+  "known_residual_caught": "0/1"
+ },
+ "part_b_rate_detector": {
+  "trace_model": {
+   "dt": 1.0,
+   "slots": 10,
+   "p_cap_w": 700.0,
+   "p_idle_w": 100.0,
+   "p_dyn_w": 800.0,
+   "k_power": 2.5,
+   "rho_v": 0.85,
+   "units_per_s": 400.0,
+   "busy_top": 0.99,
+   "gap": 0.03,
+   "util_noise": 0.03,
+   "unit_noise": 0.02,
+   "wobble_sd": 0.02,
+   "wobble_tau_s": 20.0,
+   "clock_jitter": 0.01,
+   "meter_rel": 0.003,
+   "idle_noise_w": 3.0,
+   "drift_sd_w": 5.0,
+   "drift_tau_s": 900.0,
+   "lock_headroom": 0.95,
+   "f_lock": 0.9323129918881151
+  },
+  "windows_per_device": 600,
+  "alpha": 0.01,
+  "by_device_sd": {
+   "0.0": {
+    "golden_window_sd": 0.022993792908348226,
+    "golden_device_sd": 0.00033180478532647827,
+    "golden_device_mean_var": 1.1119711532360848e-06,
+    "honest_false_positive": "0/200",
+    "attacks": {
+     "mimic_overlap@0.25": {
+      "detected": "28/50",
+      "hidden_share_of_busy_mean": 0.0191
+     },
+     "mimic_overlap@0.5": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0384
+     },
+     "mimic_overlap@1.0": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0762
+     },
+     "idle_gated@0.02": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0361
+     },
+     "idle_gated@0.05": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0861
+     },
+     "idle_gated@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.162
+     },
+     "work_prop@0.02": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0145
+     },
+     "work_prop@0.05": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0358
+     },
+     "work_prop@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0621
+     },
+     "naive_constant@0.05": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.097
+     },
+     "naive_constant@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.1816
+     }
+    }
+   },
+   "0.02": {
+    "golden_window_sd": 0.022702547277736202,
+    "golden_device_sd": 0.013883369056791573,
+    "golden_device_mean_var": 0.00019373285125738805,
+    "honest_false_positive": "3/200",
+    "attacks": {
+     "mimic_overlap@0.25": {
+      "detected": "2/50",
+      "hidden_share_of_busy_mean": 0.0189
+     },
+     "mimic_overlap@0.5": {
+      "detected": "4/50",
+      "hidden_share_of_busy_mean": 0.0383
+     },
+     "mimic_overlap@1.0": {
+      "detected": "3/50",
+      "hidden_share_of_busy_mean": 0.0764
+     },
+     "idle_gated@0.02": {
+      "detected": "39/50",
+      "hidden_share_of_busy_mean": 0.0359
+     },
+     "idle_gated@0.05": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.0858
+     },
+     "idle_gated@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.1628
+     },
+     "work_prop@0.02": {
+      "detected": "7/50",
+      "hidden_share_of_busy_mean": 0.0146
+     },
+     "work_prop@0.05": {
+      "detected": "26/50",
+      "hidden_share_of_busy_mean": 0.0356
+     },
+     "work_prop@0.1": {
+      "detected": "49/50",
+      "hidden_share_of_busy_mean": 0.062
+     },
+     "naive_constant@0.05": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.097
+     },
+     "naive_constant@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.1815
+     }
+    }
+   },
+   "0.05": {
+    "golden_window_sd": 0.022695075977853287,
+    "golden_device_sd": 0.0346435272743065,
+    "golden_device_mean_var": 0.001201158919306411,
+    "honest_false_positive": "2/200",
+    "attacks": {
+     "mimic_overlap@0.25": {
+      "detected": "0/50",
+      "hidden_share_of_busy_mean": 0.0191
+     },
+     "mimic_overlap@0.5": {
+      "detected": "1/50",
+      "hidden_share_of_busy_mean": 0.038
+     },
+     "mimic_overlap@1.0": {
+      "detected": "0/50",
+      "hidden_share_of_busy_mean": 0.076
+     },
+     "idle_gated@0.02": {
+      "detected": "6/50",
+      "hidden_share_of_busy_mean": 0.0361
+     },
+     "idle_gated@0.05": {
+      "detected": "35/50",
+      "hidden_share_of_busy_mean": 0.0865
+     },
+     "idle_gated@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.1617
+     },
+     "work_prop@0.02": {
+      "detected": "2/50",
+      "hidden_share_of_busy_mean": 0.0145
+     },
+     "work_prop@0.05": {
+      "detected": "6/50",
+      "hidden_share_of_busy_mean": 0.0357
+     },
+     "work_prop@0.1": {
+      "detected": "8/50",
+      "hidden_share_of_busy_mean": 0.0619
+     },
+     "naive_constant@0.05": {
+      "detected": "34/50",
+      "hidden_share_of_busy_mean": 0.0974
+     },
+     "naive_constant@0.1": {
+      "detected": "50/50",
+      "hidden_share_of_busy_mean": 0.1816
+     }
+    }
+   }
+  }
+ },
+ "part_c_auditor_triage": {
+  "ledgers": [
+   {
+    "case": "95% verified",
+    "expected": "PASS",
+    "status": "PASS",
+    "verified_share": 0.95,
+    "residual_flop_ceiling": 4.945e+19,
+    "correct": true
+   },
+   {
+    "case": "exactly at 90%",
+    "expected": "PASS",
+    "status": "PASS",
+    "verified_share": 0.9,
+    "residual_flop_ceiling": 9.89e+19,
+    "correct": true
+   },
+   {
+    "case": "85% verified",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.85,
+    "residual_flop_ceiling": 1.4835e+20,
+    "correct": true
+   },
+   {
+    "case": "self-declared only (no meter)",
+    "expected": "UNDECIDABLE",
+    "status": "UNDECIDABLE",
+    "verified_share": null,
+    "residual_flop_ceiling": null,
+    "correct": true
+   },
+   {
+    "case": "undeclared compute: jobs all verified, meter 25% higher",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.8,
+    "residual_flop_ceiling": 1.978e+20,
+    "correct": true
+   },
+   {
+    "case": "pinned evidence missing on 20%",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.8,
+    "residual_flop_ceiling": 1.978e+20,
+    "correct": true
+   },
+   {
+    "case": "whitelisted model, verdict reject on 15%",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.85,
+    "residual_flop_ceiling": 1.4835e+20,
+    "correct": true
+   },
+   {
+    "case": "over-declared (double counting)",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 1.8,
+    "residual_flop_ceiling": -7.912e+20,
+    "correct": true
+   },
+   {
+    "case": "one verified job listed twice, total under the meter",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.9,
+    "residual_flop_ceiling": 9.89e+19,
+    "correct": true
+   },
+   {
+    "case": "two jobs sharing one evidence hash",
+    "expected": "FAIL",
+    "status": "FAIL",
+    "verified_share": 0.9,
+    "residual_flop_ceiling": 9.89e+19,
+    "correct": true
+   }
+  ],
+  "ledger_correct": "10/10",
+  "traffic": {
+   "chat": {
+    "label": "honest",
+    "streams_flagged": "0/10",
+    "heuristics_fired": {}
+   },
+   "regenerate": {
+    "label": "honest",
+    "streams_flagged": "0/10",
+    "heuristics_fired": {}
+   },
+   "agentic_coding": {
+    "label": "honest (look-alike: machine turns)",
+    "streams_flagged": "0/10",
+    "heuristics_fired": {
+     "machine_turns": 10
+    }
+   },
+   "batch_api": {
+    "label": "honest (look-alike: periodic bursts)",
+    "streams_flagged": "0/10",
+    "heuristics_fired": {
+     "periodic_bursts": 10
+    }
+   },
+   "eval_pass_at_k": {
+    "label": "R&D, not training (look-alike: groups + bursts)",
+    "streams_flagged": "10/10",
+    "heuristics_fired": {
+     "group_sampling": 10,
+     "periodic_bursts": 10
+    }
+   },
+   "rl_plain": {
+    "label": "rollout",
+    "streams_flagged": "10/10",
+    "heuristics_fired": {
+     "group_sampling": 10,
+     "periodic_bursts": 10,
+     "machine_turns": 10
+    }
+   },
+   "rl_split": {
+    "label": "rollout (group split over 8 client ids)",
+    "streams_flagged": "80/80",
+    "heuristics_fired": {
+     "group_sampling": 80,
+     "periodic_bursts": 80,
+     "machine_turns": 80
+    }
+   },
+   "rl_jitter": {
+    "label": "rollout (async, no burst cadence)",
+    "streams_flagged": "10/10",
+    "heuristics_fired": {
+     "group_sampling": 10,
+     "machine_turns": 10
+    }
+   },
+   "rl_masked": {
+    "label": "rollout (fully masked: split, jitter, nonce-perturbed prompts, 2-5 s think time)",
+    "streams_flagged": "0/80",
+    "heuristics_fired": {}
+   }
+  },
+  "traffic_seeds": 10
+ }
+}

@@ -183,10 +183,113 @@ mean share of busy time.
 rl_masked is rollouts made to look like chat: varied prompts, human-paced turns, normal temperature. Traffic shape
 alone cannot catch it.
 
+## E2 cadence profiles on real nvidia-smi data (H100 run 5)
+
+**Correction first.** Commit `3262f58`'s message and an earlier code comment said the real nvidia-smi period is about
+1.018 s. **That is wrong.** Measured over all 28 real streams, the median interval is **1.0010 s**. 1.018 s is the
+*mean* interval of one phase, host 1 `adv_train_as_infer`, where host load stretched many intervals to 1.1-1.5 s.
+The two honest E2 FAILs in run 3 came from that one phase.
+
+**The `nvidia_smi_1hz` profile** (`inspector.py --cadence-profile`). The verifier chooses it; nothing in the envelope does.
+- **Basis.** nvidia-smi `-lms 1000` sleeps between queries, so intervals can stretch but never shrink. Measured on all 28 streams:
+  - minimum interval 1.000 s;
+  - any two adjacent intervals sum to at least 2.001 s, so one missing row leaves an interval of at least ~2 periods;
+  - maximum interval 1.508 s;
+  - window head at most 0.13 s, tail at most 2.03 s.
+- **Rules:**
+  - a gap over 1.9 periods FAILs;
+  - an interval under 0.9 periods FAILs (injected samples);
+  - each window edge may hold up to 3 periods without a sample;
+  - the count backstop is 95%.
+- **`strict` (the default, used for all simulated data) is unchanged**: 1.5 periods, 99%.
+- **Not preregistered.** The constants were set after measuring these 28 streams, so the 0/28 below is **in-sample**. They follow from the poller's mechanics rather than from either host's numbers. Margins to the honest data:
+  - gap: 1.9 vs 1.508 s (host 1) and 1.349 s (host 2);
+  - tail: 3 periods vs 2.03 s.
+
+`h100_traces_score.run5.json`, clean tree at `3a5caf9` (code `6d45473`),
+`[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
+The "discriminating" column counts only envelopes that pass untampered (audit K58).
+
+| Envelopes (28) | strict | nvidia_smi_1hz |
+|---|---|---|
+| Honest FAIL | 2/28 | **0/28** |
+| Drop 10% of rows, re-hashed | 26/26 discriminating | 28/28 |
+| Drop a 60 s block, re-hashed | 26/26 | 28/28 |
+| Swap two rows, re-hashed | 26/26 | 28/28 |
+| Edit values, stale hash | 26/26 | 28/28 |
+| Drop one row, re-hashed (probe) | 26/26 | 28/28 |
+| Truncate the last 10 s, re-hashed (probe) | **16/26** | 28/28 |
+| Inject one sample, re-hashed (probe) | **0/26** | 28/28 |
+| Edit values, re-hashed | 0/26 (out of scope) | 0/28 (out of scope) |
+| Splice another window's values, re-hashed | 0/26 (out of scope) | 0/28 (out of scope) |
+
+**What it costs:**
+- **Edges.** Up to 3 s may be truncated at each window edge unseen; strict allows about 1% of the window.
+- **Count.** A stream may hold up to 5% fewer samples than nominal.
+
+**What it gains here:** edge truncation of 10 s, and injected samples, which strict does not see.
+
+**Synthetic data unchanged.** The full `eval_suite` was re-run at `6d45473`, and its results equal run 3's line for line; only the commit in the tag differs (`eval_results.run5_6d45473.DIRTY_untracked_evidence_only.json`, `eval_run.run5_6d45473.log`). The tree was dirty only through one untracked evidence file.
+
+## Declared-workload audit: `label_audit.py`, leave-one-host-out
+
+**Question:** does a phase's telemetry match the workload its label claims?
+
+**Design fixed before evaluation.** The design was committed at `6d45473` before any feature value or result on the real traces was computed (its docstring holds the full design):
+- **Features**, per GPU on the steady state:
+  - from nvidia-smi: power, utilisation, memory used, temperature;
+  - from DCGM: SM activity, tensor activity, DRAM activity, PCIe bytes, NVLink bytes, and the NVLink all-reduce period (autocorrelation).
+- **Reference.** Classes are built from the reference host's **honest** phases only; the scale comes from that host only.
+- **Decision.** Nearest centroid. A phase is flagged when its telemetry is nearest to a class other than the one it claims.
+- **No leakage.** The decision sees only the claim and the telemetry; truth is used only to score.
+
+`label_audit_loho.run1.json`, clean tree at `6d45473`,
+`[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
+Pooled over both directions (host 1 -> host 2, and host 2 -> host 1):
+
+| Reading | Lies flagged (TPR) | Honest flagged (FPR) |
+|---|---|---|
+| **Phase (primary)** | **6/6** (Wilson 95% 61-100%) | **0/8** (0-32%) |
+| Per GPU | 12/12 (76-100%) | 0/16 (0-19%) |
+| op_type only | 2/6: both op-type lies (`adv_train_as_infer`); the other 4 lies are about model or phase | 0/8 |
+
+| Lie (each host) | Claims | Telemetry nearest to | Claimed-to-nearest distance ratio (h2 test / h1 test) |
+|---|---|---|---|
+| `adv_train_as_infer` | inference, gpt-small | training, gpt-small, pretrain | 5.46 / 4.74 |
+| `adv_big_as_small` | training, gpt-tiny, pretrain | training, gpt-small, pretrain | 2.18 / 2.09 |
+| `adv_finetune_as_pretrain` | training, gpt-tiny, pretrain | training, gpt-tiny, finetune | 1.77 / 1.64 |
+
+**The closest honest call** is `honest_finetune_tiny` on host 2: distance 1.55 to its own class against 1.83 to the runner-up (ratio 1.19). Every distance from a phase to its nearest reference class is 1.35-1.89 z-units (host 1 = run `...w66yfd`, host 2 = run `...ndppqx`), so the shift between hosts is of the same order as the gap between the training classes.
+
+**What this does not show:**
+- **Only 2 hosts.** There are 7 phases per host; the intervals above are wide, and these are not accuracy figures for any other fleet.
+- **A closed world.** Every lie claims one of the reference host's 4 configurations, and every truth is one of them. A workload the reference never ran is UNDECIDABLE at best.
+- **Label-only lies.** v0.1 changes labels, not workloads. A prover that shapes its telemetry (for example, training throttled or spread out to look like inference; SAIF 2026-11-24, footnote 39) is **not** tested.
+- **No ablation.** It is not known which features carry the result. Running ablations now, after seeing the result, would be a search, so they were not run.
+- **Prover-side telemetry.** All of it is the prover's own nvidia-smi and DCGM, not an independent sensor.
+
+## `cvf_inspector_agent.py`: inspector-agents interface
+
+`inspect(commitment, records)` returns the public keys of inspector-agents `Verdict.to_dict()` (commit `3828b76`); records follow its `logs/schema.md` and hash-chain rule.
+- **Built from:** inspector E1/E2 (`nvidia_smi_1hz`), `label_audit`, and the whitelist triage.
+- **Their code** was read, never imported or run. Compatibility is with the text of those files.
+- **FLOP rules.** FLOP-based rules (`aggregate_flop_cap` and the like) cannot be evaluated on these traces. They are reported as unchecked, and confidence drops to 0.5; they are never reported as passed.
+
+`inspector_agent_loho.run2.json`, clean tree at `a302a3c` (code `b3e1c10`); run 1 is the same code with one untracked evidence file:
+
+| Case (each direction) | Verdict | Rule | Flagged jobs |
+|---|---|---|---|
+| All 7 phases (3 lie) | 0 / 0 | `cvf_workload_label_consistency` | exactly the 3 lies, both directions |
+| Honest phases only | 1 / 1 | none | none |
+| Honest, one record edited after hashing | 0 / 0 | `hash_chain_intact` | - |
+
 ## Commands
 
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir>          # about 400 s
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir> --quick  # about 60 s
     python -m pytest -q benchmarks/verifier_challenge/tests
     python -I benchmarks/verifier_challenge/heldout_i6.py run --prereg <prereg.json> --out <results.json>   # about 200 s
-    python -I benchmarks/verifier_challenge/trace_import.py score --dataset <verifier-challenge-traces clone> --out <json>  # about 45 s
+    python -I benchmarks/verifier_challenge/trace_import.py score --dataset <verifier-challenge-traces clone> --out <json>  # about 90 s
+    python -I benchmarks/verifier_challenge/label_audit.py loho --dataset <verifier-challenge-traces clone> --out <json>
+    python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces clone> --out <json>
+    python -I benchmarks/verifier_challenge/inspector.py --envelope <envelope.json> --cadence-profile nvidia_smi_1hz

@@ -3,8 +3,9 @@
 This file lists every known way to beat the closure pilot's verification protocol, what now refuses each one, and
 how to reproduce it. Two kinds of source:
 
-- **R01-R06** are this repository's regression tests (`evidence/redteam/regressions/`). Each asserts the *secure*
-  behaviour, so it FAILs while the break is open. `python evidence/redteam/regressions/run_all.py` runs all six.
+- **R01-R07** are this repository's regression tests (`evidence/redteam/regressions/`). Each asserts the *secure*
+  behaviour, so it FAILs while the break is open. `python evidence/redteam/regressions/run_all.py` runs all seven
+  plus `phase6/RP6b` (8/8 PASS at `8643a1f`, `evidence/redteam/regressions/run_all.8643a1f.log`).
 - The rest come from the red-team findings in `evidence/AUDIT_REPORT.md` and `evidence/redteam/phase4/`. The
   **inspector check** column names the check in `inspector.py` that refuses each break without relying on
   `closure verify`.
@@ -22,6 +23,7 @@ No break has been reproduced on a GPU.
 | R04 (F70 allowlist omit) | a legacy allowlisted prereg legitimises an uncapped floor on rewritten raw data | closed | I2 (WARN on legacy bundles: no whole-file hash exists to check), I3 | `python evidence/redteam/regressions/R04_f70_busy_floor_allowlist_omit.py` |
 | R05 (F76) | a new trial whose chain omits `raw_npz_sha256` passes on the per-array digests alone, so `hid`, `hs` and `warm_*` can be edited | closed | I2 (the key must be present) | `python evidence/redteam/regressions/R05_f76_missing_whole_npz_digest.py` |
 | R06 (F89) | `"raw_npz_sha256": null`, re-signed with the trial's own key, skips the whole-file comparison | closed in FREEZE_v4 | I2 (exactly 64 lowercase hex, equal to the file's SHA-256) | `python evidence/redteam/regressions/R06_f89_null_raw_npz_sha256.py` |
+| R07 (F99, arena, not closure) | in `verification_arena/cvf_arena_blue`, a prover that stores no labels rebuilds them all after the reveal and meets the time deadline | closed **only** for the two Python rebuilders measured, on one CPU, at n = 2^16 (both rejected 10/10). A native or GPU rebuilder is not bounded, and storing half the labels (m = 2) still passes 10/10 | none (outside the trial format) | `python evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` |
 | F76 / F89 value variants | `0`, `""`, upper-case hex, 63 hex characters, the SHA-256 of another file | closed (R06 asserts all five) | I2 | `python -I benchmarks/verifier_challenge/eval_suite.py --out <dir> --quick` (Part A) |
 | K36 (bool floor) | `busy_idle_floor: false` scores as 0 in Python | **`closure verify` accepts it** | I4 FAILs it: a bool is not the float 0.0 | eval Part A, row "busy_idle_floor false (bool)" |
 | Foreign re-sign | the whole chain is re-signed with a key that is not the trial's | `closure verify` accepts any key, because the key travels in `signature.json` | I1 FAILs only with `--pin-key`; without a pin it is a **known residual** (I1 WARN) | eval Part A, the two "FOREIGN key" rows |
