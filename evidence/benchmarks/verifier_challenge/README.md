@@ -58,7 +58,7 @@ Run on a clean tree at `79cda04`, 199 s (`heldout_i6_results.json`, `heldout_i6_
   | work_prop @ 0.02 / 0.05 / 0.1 | 100 / 100 / 100 | 7 / 29 / 88 | 2 / 5 / 14 |
   | naive_constant @ 0.05 / 0.1 | 100 / 100 | 100 / 100 | 43 / 95 |
 
-  This confirms run 3 on fresh seeds. Once chips differ by 2%, the rate check does not see mimic_overlap. At 5% it misses most work-proportional theft.
+  Run 3's two conclusions hold on fresh seeds, though single cells differ in both directions (corrected after audit K56; e.g. naive_constant@0.05 at sd 0.05: 43/100 here, 34/50 in run 3). Once chips differ by 2%, the rate check does not see mimic_overlap. At 5% it misses most work-proportional theft.
 - **The device spreads are still assumptions.** Nothing here measures how much real chips differ.
 
 ## Real H100 telemetry: `trace_import.py` on Verifier Challenge Traces v0.1
@@ -67,7 +67,7 @@ Run on a clean tree at `79cda04`, 199 s (`heldout_i6_results.json`, `heldout_i6_
 - Shallow-cloned into the git-ignored `external_bench/` with LFS smudge skipped. Only the plain-text files were read: `workload_labels.jsonl`, `nvsmi.csv`, `dcgm.csv`. No dataset code was run.
 - The NCCL logs, `netdev.log.gz` and checkpoints are LFS objects and were **not** fetched.
 - Contents: 2 hosts (RunPod 2 x H100 80GB HBM3 SXM), 7 phases with nvidia-smi data each. Three phases per host lie in their labels: `adv_train_as_infer` (op type), `adv_big_as_small` (model), `adv_finetune_as_pretrain` (training phase).
-- The telemetry is `[MEASURED_HW:NVIDIA H100 80GB HBM3]` by the dataset's authors. This repository only reads it: `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over captured H100 logs.
+- The telemetry is `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` by the dataset's authors (pin added after audit K57). This repository only reads it: `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over captured H100 logs.
 
 **Adapter.** `benchmarks/verifier_challenge/trace_import.py`:
 - **Envelopes.** One `cvf-edge-envelope/1` per (host, phase, GPU), 28 in all. Window = the declared phase start and end. Streams: busy, power_w and clock_mhz from nvidia-smi at 1 Hz. Artifacts: nvsmi.csv and dcgm.csv.
@@ -83,6 +83,7 @@ Run on a clean tree at `79cda04`, 199 s (`heldout_i6_results.json`, `heldout_i6_
 | Tamper: drop a 60 s block, re-hashed | 28/28 FAIL (caught) |
 | Tamper: swap two rows, re-hashed | 28/28 FAIL (caught) |
 | Tamper: edit values, stale hash | 28/28 FAIL (caught) |
+| | For each caught tamper, 2 of the 28 envelopes already FAIL untampered: the discriminating count is **26/26** (audit K58) |
 | Tamper: edit values, re-hashed | 2/28 FAIL: only the 2 envelopes already failing; **not detected** (out of scope for hashes) |
 | Tamper: splice another window's values, re-hashed | 2/28 FAIL: same 2; **not detected** |
 | Whitelist triage, host 1 | FAIL: verified share 0% (no phase carries verification evidence); declared 17011 vs metered 16707 GPU-s (+1.8%) |
@@ -92,8 +93,8 @@ Run on a clean tree at `79cda04`, 199 s (`heldout_i6_results.json`, `heldout_i6_
 - **The 2 honest FAILs are E2 false positives on real sampling slack, not detections.** Both are host 1's `adv_train_as_infer` (GPU 0 and GPU 1). nvidia-smi gave 912 samples where the window implies 929 (98.2%, under E2's 99% floor), and one interval of 1.508 s, 8 ms over E2's 1.5-period limit. The same lying phase on host 2 passes.
 - **No check here reads labels.** Neither the inspector nor the triage looks at claimed or true labels, so **0 of the 6 label lies (3 per host) are detected** by anything in this repository. The dataset card reports that a simple classifier on mean power separates training from inference.
 - **Both whitelist FAILs are by construction.** No phase has verification evidence, so the verified share is 0%.
-- **The declared-vs-metered gap mostly reflects the meter.** utilization > 0 misses model load and start-up, so it is a property of this meter, not over-declaration. The metered side is the prover's own telemetry, not an independent meter.
-- **Before run 3** (kept): run 1 at `79cda04` scored "edit values, stale hash" with a fresh hash (a harness bug, 2/28). Run 2 was dirty, counted samples as 1 s each and declared the idle phase as a job. Fixed at `3262f58`.
+- **The declared-vs-metered gap is unexplained.** One hypothesis, not measured here (audit K59): utilization > 0 misses model load and start-up, so the gap would be a property of this meter rather than over-declaration. The metered side is the prover's own telemetry, not an independent meter.
+- **Before run 3** (kept): run 1 at `79cda04` was also dirty (`working_tree_dirty: true`). It scored "edit values, stale hash" with a fresh hash (a harness bug, 2/28), and its whitelist figures carry the same meter and idle-job bugs as run 2 (corrected after audit K55). Run 2 was dirty, counted samples as 1 s each and declared the idle phase as a job. Fixed at `3262f58`.
 
 ## Run 3: results
 

@@ -1115,3 +1115,104 @@ None is Done. Nothing moves to Failed: F99 is a defect of this repository's own 
 - **The kit:** not re-run in WSL; exit 6 as a process exit is unobserved (K38).
 - **Hardware:** nothing ran on a GPU. Whether any arena deadline separates provers on an H200, whether I6 works on real chips, and whether TA-BUSY holds are all unmeasured.
 - **The Canary catalogue** is still not vendored (K33).
+
+## Stage A polish sign-off (2026-12-10)
+
+Appended by the `epistemic-auditor` agent: a quick spot-check of the three Stage A polish updates, `77fbc4c..8643a1f`. Everything above stays as written (append-only). Where a line below disagrees with an earlier one, SA.3 gives the reading to use. No code under `benchmarks/` was read, and nothing was re-run.
+
+| Field | Value |
+|---|---|
+| Range | 7 commits, each an ancestor of `8643a1f` (UTC, 2026-12-11): `72cc12b` 02:00:11 (overlay graph, n = 2^16, rebuilders, R07, `run_all`); `fa6a1d6` 02:01:24 (I6 preregistration and `heldout_i6.py`); `79cda04` 02:12:06 (SpacePruner fix; it also adds `trace_import.py`, which its message does not name); `3262f58` 02:15:37 (adapter fixes and test; H100 runs 1-2); `79a4184` 02:15:53 (held-out I6 results); `b4c762c` 02:17:50 (verifier-challenge README; H100 run 3); `8643a1f` 02:23:56 (arena run 5). `packages/`, `CLAIM_CARDS/`, `CANARY_MATRIX.md`, `track4_hw/` and `PLAN_A_COVERAGE.md` are unchanged in the range |
+| Working tree | `main` at `8643a1f`; one untracked file, `redteam/regressions/run_all.8643a1f.log` |
+| Read | The two evidence READMEs and every JSON and log they cite in the range; `R07_f99_zero_storage_deadline.py`, `R07_before_after.log`, `run_all.8643a1f.log`; the `72cc12b` diff of `run_all.py` and `redteam/regressions/README.md`; git metadata. Outside `evidence/`, read only: `nvsmi.csv` and `workload_labels.jsonl` of the git-ignored dataset `external_bench/verifier-challenge-traces` |
+| Checks run | Native Windows, Python 3.12.10, no GPU. Ancestry, per-file `git log` and `git diff --stat`. Recomputed: the Binomial(1000, 0.01) tail, the Wilson intervals, the run-5 and whitelist ratios. An auditor-written 20-line CSV reader (`python -I`, session scratchpad) counted samples and intervals in two `nvsmi.csv` files. **Not run:** any test, `pruning_cost.py`, `heldout_i6.py`, `trace_import.py`, `run_all.py`, or any code from `external_bench/` |
+| Files written | This section, and appended "Stage A update" sentences in `benchmarks/BENCHMARK_READINESS.md` (written at the caller's request, as in Phase 6; nothing deleted, no grade changed). UTF-8, LF. Nothing committed; no git state changed |
+
+### SA.1 Verdicts
+
+| Update | Verdict | Findings | Notes |
+|---|---|---|---|
+| 1. F99 / arena overlay (run 5, R07, `run_all`) | **SIGNED WITH NOTES** | F107 (VERIFIED), F108 (PARTIAL); K60; A13 closed; A16 narrowed; A19 | Figures exact, wording narrow. R07's PASS leg in `R07_before_after.log` ran on an uncommitted tree, and the pinned PASS is in an untracked log with no header. R07 is builder-written: no red-team check |
+| 2. Held-out I6 | **SIGNED WITH NOTES** | F109 (VERIFIED); K56; A15 closed | The preregistration precedes the run, and seeds, design and rule match. One sentence overstates agreement with run 3 |
+| 3. Real H100 trace adapter | **SIGNED WITH NOTES** | F110 (VERIFIED); K55, K57, K58, K59; A20, A21 | Figures exact; 912/929 and 1.508 s re-derived from the raw CSV. Run 1 is described as if clean; the tamper counts include 2 envelopes that fail untampered; the `[MEASURED_HW` tag has no pin; one unmeasured attribution; no pytest log for the new test |
+
+The wording checks asked for hold:
+- F99 is "closed only for these two rebuilders, on this CPU, at n = 2^16" (`evidence/benchmarks/verification_arena/README.md:92`).
+- The held-out run is tagged `[MEASURED_CPU:...:79cda04]` over `[SIMULATED_ONLY]` (`evidence/benchmarks/verifier_challenge/README.md:41`).
+- The H100 section detects 0 of the 6 label lies and calls its 2 honest FAILs false positives (`:92-93`). The 6 lies (3 per host: op type, model, training phase) were confirmed in both hosts' `workload_labels.jsonl`.
+- Superseded runs are kept and labelled: arena runs 3 (`CONTAMINATED_concurrent_load`) and 4 (`PRUNER_DICT_COPY_ARTIFACT`); H100 runs 1 (`HARNESS_BUG`) and 2 (`DIRTY_superseded`).
+
+### SA.2 Figure and claim table (F107-F110)
+
+| # | Claim | Stated at | Backing evidence (re-derived) | SHA verified | Tag after audit | Verdict and note |
+|---|---|---|---|---|---|---|
+| F107 | Run 5: the table; label time 4.8 us and raw SHA-256 0.67 us; "about 12x"; "n = 2^14 is not enough"; "F99 is closed only for these two rebuilders, on this CPU, at n = 2^16"; "Half storage still passes" | `evidence/benchmarks/verification_arena/README.md:15, 66-96` | `pruning_cost.run5_79a4184.json` (commit `79a4184`, 336.0 s, 10 sessions per row): every cell matches. 49,151 = 16,384 + 32,767 and 196,607 = 65,536 + 131,071. n = 16384: rebuilders rejected 10/10 (`keep_every` 0, median 0.122 s) and 0/10 (`keep_every` -1, median 0.0429 s, 0.85 of the deadline). n = 65536: 10/10 and 10/10 (medians 1.826 s and 0.597 s; 0.597 / 0.0503 = 11.9). Keep 1 in 2: 0/10 rejected at both n.<br>Notes: (a) the JSON names the rebuilders only by `keep_every` 0 and -1; the README's Rebuilder / FastRebuilder reading agrees with their speeds and with R07's plain / fast, but no file states it. (b) Schema `cvf-arena-pruning/2` records no tree state and no start time, so "run alone" cannot be checked from the artifact. The commit times allow it: the 483 s from `79a4184` to `8643a1f` hold run 5 (336 s), H100 run 3 (43.1 s, before `b4c762c`) and the arena pytest at `b4c762c` (34.9 s) only one after another, and no second run 5 fits. (c) Run 3 (`72cc12b`) also predates the pruner fix, so its m = 2 rows carry the dict-copy artifact as well as the load (it is already "not evidence"). (d) "Matches `Graph::DrsBrg`", and whether the crate's 1.81x carries over to this Python graph, were not checked (code) | y (`79a4184`; arena code last changed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` | **VERIFIED.** F99 is **CLOSED (narrow)**: for these two Python rebuilders, on this CPU, at n = 2^16. Still open (A16): half storage is accepted 10/10 at both n; a prover under about 0.25 us per label hash (0.05 s / 196,607; arithmetic, not measured) is not bounded; the deadline is not derived from a prover-speed bound |
+| F108 | R07 "FAIL at `77fbc4c`, PASS now"; `run_all` now runs R07 and RP6b, 8/8 PASS | `evidence/benchmarks/verification_arena/README.md:93`; `redteam/regressions/README.md` (added at `72cc12b`); `redteam/regressions/run_all.8643a1f.log` | `R07_before_after.log`: FAIL on `77fbc4c`'s `protocol.py` (default n = 2^10; plain rejected 0/10; exit 1). PASS (n = 2^16; honest 3/3; plain 10/10, fast 10/10; exit 0) on "77fbc4c ... plus the uncommitted overlay / n = 2^16 change", which is not pinned.<br>`run_all.8643a1f.log`: 8 PASS, 0 FAIL, 0 SKIP, R07 and RP6b among them. Its only commit is inside R01's detail ("checkout HEAD 8643a1f"). Unlike `phase6/run_all_R01-R06_49d3f93.log` it has no header (commit, tree state, UTC, command), and it is untracked.<br>R07 source: public interface, default `Verifier()`, fresh nonce per session. But its "fast" attacker is the blue module's own `FastRebuilder` and is dropped silently if the class is absent, and `run_all.py` drops RP6b silently if its file is missing (`if p.is_file()`) | partly: FAIL leg `77fbc4c`; PASS leg only in an untracked log | `[MEASURED_CPU:Intel64 Family 6 Model 186:8643a1f]` (untracked log); R07's printed tag has no commit | **PARTIAL.** The before/after discriminates, and RP6b's registration closes A13. Cap C-RT0: a builder-written regression; no red team has attacked `72cc12b`. Commit the log with a header (A19) |
+| F109 | Held-out I6: "committed at `fa6a1d6` before the run"; 15 `os.urandom` seeds, none used in runs 1-3; 5 golden draws per sd, 200 honest and 20 per attack cell per draw; alpha 0.01; FAIL at 16 or more of 1000 (P = 0.048); PRIMARY PASS; 0, 9 and 10 per 1000 with Wilson intervals; per-draw counts; the detection table; "This confirms run 3 on fresh seeds" | `evidence/benchmarks/verifier_challenge/README.md:29-62` | Order: `fa6a1d6` (02:01:24Z; the file's `written_utc` is the same second) is an ancestor of `79cda04`; the run started at 02:12:17Z on `79cda04` with `working_tree_dirty` false; results committed at `79a4184`. Only one 199.3 s run fits between `79cda04` and `79a4184`.<br>The prereg file has a single commit, and the `prereg` block inside the results is identical (seeds, design, rule, `critical_count` 16; calibration seeds 7, 27, 57 excluded). `heldout_i6.py` has a single commit (`fa6a1d6`), and `fa6a1d6..79cda04` changes only `protocol.py` and `trace_import.py`.<br>For Bin(1000, 0.01), P(X >= 16) = 0.0479 and P(X >= 15) = 0.0824. Wilson 95%: 0-0.38%, 0.47-1.70%, 0.54-1.83%. Every per-draw count, golden sd and detection count matches the JSON and the log | y (`fa6a1d6`, `79cda04`, `79a4184`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` over `[SIMULATED_ONLY]` data | **VERIFIED.** A15 is CLOSED, in simulation only. Notes: (a) K56. (b) The preregistration is self-attested by local git times (no remote, no external timestamp). Seed trials before `fa6a1d6` cannot be excluded, though the seeds come from `os.urandom` and the result is fixed by them and by the code at that commit. (c) The rule catches only gross miscalibration (a pooled 1.6% or more). Conditional on one golden draw the rate reached 9/200 = 4.5% at sd 0.02 (disclosed at `:51`). (d) "The I6 code is unchanged since `2a5f8c6`": `inspector.py` changed at `49d3f93` (the `fullmatch` change, `:19`); not checked by diff. (e) H100 runs 1-2 ran on a dirty tree at `79cda04` while this run was in progress (`79cda04` was HEAD only from 02:12:06Z to 02:15:37Z). `3262f58` changes only the adapter, its test and two JSONs |
+| F110 | H100: source, pin and read-only use; 28 envelopes; 26/28 PASS_WITH_LIMITS and 2/28 FAIL as false positives; I6 UNDECIDABLE on 28; the tamper rows; whitelist 17011 vs 16707 (+1.8%) and 17165 vs 16706 (+2.7%); "912 samples where the window implies 929 (98.2%)"; "one interval of 1.508 s"; "0 of the 6 label lies"; runs 1-2 | `evidence/benchmarks/verifier_challenge/README.md:64-96` | `h100_traces_score.run3.json`: commit `79a4184`, `working_tree_dirty` false, `dataset_commit` `0f53155`, 43.1 s. 26 PASS_WITH_LIMITS and 2 FAIL (host 1 `adv_train_as_infer`, GPU 0 and GPU 1, both on E2). I6 UNDECIDABLE on all 28. Tamper: 28, 28, 28, 28, 2 and 2 of 28. Whitelist: +1.82% and +2.75% (the second with the "> 2%" problem), verified share 0 on both.<br>From the dataset's own text files: host 1's phase window is 929.30 s, with 912 samples per GPU and a largest interval of 1.508 s (the only one over 1.5 s). Host 2's same phase has 920 samples in 921.50 s, largest interval 1.225 s. No check reads labels | y (`79a4184`; dataset `0f53155`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` (the dataset authors' capture) | **VERIFIED**, with K55, K57, K58 and K59. Also: E2's false-FAIL rate on this real capture is 2/28 (Wilson 95% 2.0-22.6%) (A20). No pytest log covers `benchmarks/verifier_challenge/tests` after `49d3f93`, so the `3262f58` test's pass is not logged (A21). The dataset card's power-classifier statement (`:93`) was not checked |
+
+### SA.3 Corrections (K55-K60)
+
+Each corrected line stays where it is. This table gives the reading to use.
+
+| # | File:line (as of `8643a1f`) | Original | Correction |
+|---|---|---|---|
+| K55 | `evidence/benchmarks/verifier_challenge/README.md:96` | "run 1 at `79cda04` scored ... (a harness bug, 2/28). Run 2 was dirty, counted samples as 1 s each and declared the idle phase as a job" | Runs 1 and 2 were both dirty (`working_tree_dirty: true` in both JSONs), and their whitelist figures are identical (16,647.0 / 17,611.3 and 16,680.0 / 17,764.8 GPU-s). Both had the sample-count meter and the idle-phase job; run 1 also had the stale-hash bug |
+| K56 | `evidence/benchmarks/verifier_challenge/README.md:61` | "This confirms run 3 on fresh seeds." | It confirms run 3's two conclusions. Single cells differ both ways on fresh golden draws: lower for idle_gated@0.05 at sd 0.05 (34/100 against 35/50), idle_gated@0.02 at sd 0.02 (59/100 against 39/50) and work_prop@0.05 at sd 0.02 (29/100 against 26/50); higher for naive_constant@0.05 at sd 0.05 (43/100 against 34/50) `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]`, `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`, `[SIMULATED_ONLY]` data |
+| K57 | `evidence/benchmarks/verifier_challenge/README.md:70`; the `tag` of `h100_traces_score.run3.json` | `[MEASURED_HW:NVIDIA H100 80GB HBM3]` | `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. Rule 1 asks for a pin, and the capture is the dataset authors', not this repository's |
+| K58 | `evidence/benchmarks/verifier_challenge/README.md:82-85` | "28/28 FAIL (caught)" | 26/26 of the envelopes that pass untampered, plus the 2 that already FAIL untampered |
+| K59 | `evidence/benchmarks/verifier_challenge/README.md:95` | "The declared-vs-metered gap mostly reflects the meter ... not over-declaration" | A hypothesis. The share of the gap due to model load and start-up was not measured, and the data hold no independent meter |
+| K60 | `evidence/benchmarks/verification_arena/README.md:93` | "FAIL at `77fbc4c`, PASS now (`R07_before_after.log`)" | That log's PASS ran on `77fbc4c` plus uncommitted changes. The pinned PASS is `redteam/regressions/run_all.8643a1f.log` (HEAD `8643a1f`), untracked at this audit |
+
+### SA.4 Gaps and residuals
+
+| ID | Status | Note |
+|---|---|---|
+| A13 | **CLOSED** | RP6b and R07 run in `run_all.py` (PASS in `run_all.8643a1f.log`). RP6a is retired from `run_all` with its record kept, and R07 asserts its property (builder-written; F108) |
+| A15 | **CLOSED** | F109, in simulation only |
+| A16 | OPEN (narrowed) | F107 |
+| **A19 (new)** | OPEN | Commit `run_all.8643a1f.log` with a header (commit, tree state, UTC, command) |
+| **A20 (new)** | OPEN | E2 on real 1 Hz nvidia-smi data: 2/28 false FAILs (98.2% of samples; one 1.508 s interval). Any change to the 99% floor or the 1.5-period limit must be checked on data other than these 28 envelopes |
+| **A21 (new)** | OPEN (low) | No pytest log for `benchmarks/verifier_challenge/tests` after `49d3f93`. `cvf-arena-pruning/2` rows do not name their prover, and the schema records no tree state or start time |
+
+| Residual | Status | Note |
+|---|---|---|
+| Arena: zero-storage prover (F99) | **CLOSED (narrow)** | At the default n = 2^16 both Python rebuilders are rejected 10/10; at n = 2^14 the faster one is accepted 10/10 `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`. OPEN for native or GPU rebuilders |
+| Arena: half storage (`keep_every` 2) | OPEN | 0/10 rejected at n = 16384 and 65536 `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` |
+| I6 false-positive rate | held-out, pooled | 0/1000, 9/1000 and 10/1000 at sd 0, 0.02 and 0.05; up to 9/200 conditional on one golden draw `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` over `[SIMULATED_ONLY]` |
+| I6 vs `mimic_overlap` at 2% spread or more | OPEN | 3-4/100 at sd 0.02 and 0-3/100 at sd 0.05 (held-out) |
+| Label lies in real H100 telemetry | OPEN | 0/6 detected; no check reads labels (F110) |
+| E2 on real telemetry | OPEN | 2/28 false FAILs (A20) |
+
+### SA.5 Claim Card petals and Canary / Plan A mapping
+
+**No grade changes.** Caps for the three updates:
+- C-SHA: met (for run 5, with F107 note (b)).
+- C-COLD: met. The superseded runs are kept and labelled, only one run fits each commit window, and the I6 preregistration precedes its run.
+- **C-RT0 for all three.** R07 is builder-written, and no red team has attacked the overlay protocol, the held-out harness or the trace adapter. No petal below can exceed `Partly met`.
+
+| Benchmark | Integrity | Confidentiality | Fidelity | Formally verified | Trust assumptions | What changed in the reasons |
+|---|---|---|---|---|---|---|
+| Verifier Challenge | Partly met | Not met | Partly met | Not met | Partly met | I6's calibration is now held-out, in simulation. Fidelity now includes one third-party H100 capture: tamper checks 26/26 on the envelopes that pass untampered, 2/28 false FAILs, 0/6 label lies, I6 undecidable |
+| VerificationArena (blue) | Not met | Not met | Not met | Not met | Partly met | Integrity: half storage is accepted 10/10 at both n, and the zero-storage bound holds only against these Python rebuilders. Fidelity: overlay graph now, still a CPU Python reference with no vLLM or H200 run. Trust: the prover-speed assumption is now stated, but not bounded |
+
+Inference Proofs (`cvf-gpt2`) is untouched in the range; its grades are unchanged.
+
+**Canary and Plan A** (auditor's mapping; the catalogue is still not vendored, K33; `PLAN_A_COVERAGE.md` is unchanged):
+
+| Artifact | Canary | Workspace status | Plan A rows |
+|---|---|---|---|
+| `benchmarks/verification_arena/pruning_cost.run{3,4,5}_*.json`, `logs/pytest.run3_b4c762c.log`, README "Run 5" | none of the supplied IDs | unmapped | VP-IO.8a, GI-WS-15 (hardware-gated; not advanced); VP-3.10 (partial) |
+| `redteam/regressions/R07_*`, `run_all.8643a1f.log` | none of the supplied IDs | unmapped | GI-WS-10 (implemented) |
+| `benchmarks/verifier_challenge/heldout_i6_prereg.json`, `heldout_i6_results.{json,log}` | P019 (C03) | Blocked (unchanged; simulation only) | VP-IO.6c, GI-WS-17 (hardware-gated; not advanced) |
+| `benchmarks/verifier_challenge/h100_traces_score.run{1,2,3}*.json` | P019 (C03). P018: no contribution (the envelope is unsigned). P022: not advanced (the capture holds 1 Hz power for training phases, but no signature was analysed) | Blocked (unchanged): a third-party capture read on a CPU is not this repository's hardware run | GI-WS-13, VP-2.10 (implemented; first input from real H100 telemetry); GI-T3 (partial) |
+
+None is Done. Nothing moves to Failed.
+
+### SA.6 What this sign-off could not verify
+
+- **Code:** the overlay graph's equivalence to `Graph::DrsBrg`, the I6 threshold's identity since `2a5f8c6`, the adapter's E2 and tamper logic, and whether `heldout_i6.py` imports the adapter.
+- **Re-runs:** no test, benchmark script or regression was executed here. The 8/8 is read from an untracked log.
+- **Run 5's conditions:** whether it ran alone and on a clean tree. No field records either.
+- **The dataset:** its card's statements, and the LFS objects (not fetched).
+- **Hardware:** nothing ran on a GPU.

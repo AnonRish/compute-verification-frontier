@@ -90,7 +90,7 @@ Deadline: about 0.050 s, the verifier's own clock, 32 challenges per session. Me
 
 **What it shows:**
 - **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10, about 12x over the deadline for the faster rebuilder.
-  - Regression `evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` asserts it: FAIL at `77fbc4c`, PASS now (`R07_before_after.log`).
+  - Regression `evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` asserts it: FAIL at `77fbc4c` (`R07_before_after.log`). The PASS in that log ran on uncommitted changes; the commit-pinned PASS is `evidence/redteam/regressions/run_all.8643a1f.log` (corrected after audit K60).
 - **n = 2^14 is not enough.** At 16384 the FastRebuilder passes every session. Hence 2^16.
 - **Not a bound on every prover.** A native or GPU rebuilder with SHA extensions (well under 0.67 us per hash) could rebuild 196,607 hashes inside 0.05 s, and nothing here bounds that. The deadline is set by the verifier's *Python* label time, not by a lower bound on the fastest prover.
 - **Half storage still passes.** Keeping 1 label in 2 is accepted 10/10 at both sizes (about 170 recomputations). The protocol bounds storage only below about 1/2 to 1/4 of the labels, and only for this pruner.

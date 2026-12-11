@@ -7,7 +7,9 @@
 | Evidence graded | `evidence/benchmarks/{inference_proofs,verifier_challenge,verification_arena}/` and `evidence/redteam/phase6/` |
 | Auditor | The `epistemic-auditor` agent, Phase 6 pass. This is not a human review. It built, fixed and red-teamed nothing that it grades |
 | Companion | `evidence/AUDIT_REPORT.md`, section "Phase 6 audit (2026-12-10)": findings F91-F106, corrections K47-K54, gaps A13-A18. Every figure below is re-derived there from its log or JSON |
-| Hardware | **No GPU.** Nothing in `benchmarks/` has run on a GPU. No line added to the repository since `fd82bfc` carries a `[MEASURED_HW` reading (the only occurrences are templates and "not run" notes) |
+| Hardware | **No GPU.** Nothing in `benchmarks/` has run on a GPU. No line added to the repository since `fd82bfc` carries a `[MEASURED_HW` reading (the only occurrences are templates and "not run" notes). **Stage A update:** `evidence/benchmarks/verifier_challenge/README.md:70` now carries a `[MEASURED_HW` tag for a third-party H100 capture that this repository only read (AUDIT_REPORT K57). Still no GPU run by this repository |
+
+**Stage A update (2026-12-10, at `8643a1f`).** Sentences marked "Stage A update" were appended by the Stage A polish sign-off (`evidence/AUDIT_REPORT.md`, section "Stage A polish sign-off", F107-F110). Nothing was deleted, and no grade changed.
 
 ## How the grades were set
 
@@ -72,23 +74,24 @@
 **Petals.** Caps:
 - C-SHA: met (each JSON records its commit and a clean tree).
 - C-COLD: partly. Every run is reported, but run 3 re-scores the same deterministic corpus after a threshold change that runs 1-2 motivated. So I6's false-positive rate is shown in-sample only (K49), and with one golden draw per sd.
+  - **Stage A update (F109):** C-COLD is now met for I6, in simulation. A held-out run, preregistered at `fa6a1d6` and run on a clean tree at `79cda04`, gave 0/1000, 9/1000 and 10/1000 honest false positives at sd 0, 0.02 and 0.05 (5 golden draws each): PRIMARY PASS under the preregistered rule (FAIL at 16 or more) `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` over `[SIMULATED_ONLY]` data. K49 is superseded for the pooled rate. Conditional on one golden draw, the rate reached 9/200.
 - C-RT-T: the red team's "not broken" rows for `inspector.py`, the envelope and the triage have no log. The one-line `fullmatch` change at `49d3f93` was not re-attacked, and the eval was not re-run after it.
 
 | Petal | Grade | Reason |
 |---|---|---|
 | Integrity | **Partly met** | Binding checks I1-I5 refuse 15/15 attacks with 0/16 honest flagged, but only on CPU and mostly on simulated trials. Without `--pin-key`, a foreign re-sign passes (0/1), because new-trial keys are not pinned. I6 does not detect `mimic_overlap` once chips differ by 2% (at most 4/50). rl_masked passes the traffic triage (0/80) |
 | Confidentiality | **Not met** | Nothing is withheld from the inspector or the auditor, and nothing is claimed |
-| Fidelity | **Partly met** | I1-I5 ran on 6 real (historical, NVML-only) T4 bundles: 6/6 PASS_WITH_LIMITS, and the edited run 8 FAILs. I6, the whitelist and the traffic triage ran on synthetic data only. Device spreads are assumed, and no H100/H200 telemetry or real cluster ledger has been read |
+| Fidelity | **Partly met** | I1-I5 ran on 6 real (historical, NVML-only) T4 bundles: 6/6 PASS_WITH_LIMITS, and the edited run 8 FAILs. I6, the whitelist and the traffic triage ran on synthetic data only. Device spreads are assumed, and no H100/H200 telemetry or real cluster ledger has been read. **Stage A update (F110):** one third-party H100 capture (HF `jasminexli/verifier-challenge-traces` at `0f53155`; 2 hosts, 28 envelopes) has now been read by the envelope checks and the whitelist: 2/28 untampered envelopes FAIL E2 (false positives), I6 is UNDECIDABLE on 28/28, and 0 of its 6 label lies are detected `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. No real cluster ledger has been read. Grade unchanged |
 | Formally verified | **Not met** | No proof covers any of this code. `t_quantile` is checked against tables by tests only |
 | Trust assumptions | **Partly met** | TA-GOLDEN, meter independence and the unpinned key are stated (`benchmarks/verifier_challenge/README.md`, `PROTOCOL_BREAKS.md`). None is measured or pinned, and the envelope is unsigned (a whole-envelope replay is undetectable by construction) |
 
 **Readiness: draft only.** Blocking items:
 1. **The challenge's own track rules and submission format were not read** (`benchmarks/README.md:10`, `benchmarks/verifier_challenge/README.md:7`). Nothing is mapped to a track, an entry format or a scoring rule, so no entry can be prepared from this code yet.
-2. **Held-out evaluation.** Re-run the eval at the current commit with fresh seeds and several golden draws per sd, and report I6's false-positive rate against alpha 0.01 with intervals (K49). Run 3's 3/200 at sd 0.02 has a Wilson 95% upper bound of about 4.3% `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.
+2. **Held-out evaluation.** Re-run the eval at the current commit with fresh seeds and several golden draws per sd, and report I6's false-positive rate against alpha 0.01 with intervals (K49). Run 3's 3/200 at sd 0.02 has a Wilson 95% upper bound of about 4.3% `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`. **Stage A update:** done for I6 (F109; A15 closed). Parts A and C were not re-run.
 3. **Re-run the eval after `49d3f93`.** The README's argument that no corpus value has a trailing newline is plausible, but no run checks it.
 4. **Correct two lines of `PROTOCOL_BREAKS.md`** (K48, K49) before quoting them.
 5. **Disclose in any entry:** foreign re-sign without a pinned key; `mimic_overlap` and slope poisoning at 2% or more spread; rl_masked 0/80; the honest eval pass@k false flags (10/10); `busy_idle_floor: false` accepted by `closure verify` (K36; only I4 catches it).
-6. **Real data.** At least one non-simulated device fleet, or real cluster ledgers, for I6 and the whitelist.
+6. **Real data.** At least one non-simulated device fleet, or real cluster ledgers, for I6 and the whitelist. **Stage A update:** the whitelist has run on one third-party 2-host H100 capture (F110). I6 could not run on it (no verified-work units), so this stays open for I6.
 7. **A public repository at a pinned commit.**
 
 **Canary and Plan A.**
@@ -126,19 +129,19 @@
 
 | Petal | Grade | Reason |
 |---|---|---|
-| Integrity | **Not met** | The protocol's purpose is that an accepted answer implies the prover kept its labels. At n = 1024 a prover that keeps none is accepted 10/10, and a prover that keeps half the labels is accepted in every session at both sizes measured. At n = 4096 the zero-storage prover misses the deadline only by about 9%, in Python, against the verifier's own Python speed; a faster implementation is not measured. What does hold on CPU: signature, pinned key, session binding, the 64-hex and `busy_idle_floor` checks (RP6b fixed, tests) |
+| Integrity | **Not met** | The protocol's purpose is that an accepted answer implies the prover kept its labels. At n = 1024 a prover that keeps none is accepted 10/10, and a prover that keeps half the labels is accepted in every session at both sizes measured. At n = 4096 the zero-storage prover misses the deadline only by about 9%, in Python, against the verifier's own Python speed; a faster implementation is not measured. What does hold on CPU: signature, pinned key, session binding, the 64-hex and `busy_idle_floor` checks (RP6b fixed, tests). **Stage A update (F107):** at the new default n = 2^16 both zero-storage Python rebuilders are rejected 10/10, but a prover keeping half the labels is still accepted 10/10 at n = 16384 and 65536 `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`. Grade unchanged |
 | Confidentiality | **Not met** | Not a goal: labels and paths are revealed. Nothing is claimed |
-| Fidelity | **Not met** | A CPU Python reference, not the arena's GPU chase. It has never run in vLLM or on an H200. It uses the "replace" BRG variant (`benchmarks/verification_arena/README.md:31`), which this repository measured as *cheaper* for a space-saving prover than plain DRSample: 0.79x [0.70-0.87] at a 1/4 budget `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (AUDIT_REPORT F22). The choice is not explained |
+| Fidelity | **Not met** | A CPU Python reference, not the arena's GPU chase. It has never run in vLLM or on an H200. It uses the "replace" BRG variant (`benchmarks/verification_arena/README.md:31`), which this repository measured as *cheaper* for a space-saving prover than plain DRSample: 0.79x [0.70-0.87] at a 1/4 budget `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (AUDIT_REPORT F22). The choice is not explained. **Stage A update:** since `72cc12b` the protocol uses the overlay variant (second-half nodes keep both DRSample parents and add the bit-reversal parent), measured 1.81x in the Rust crate `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]`. The auditor did not check its equivalence to `Graph::DrsBrg`. Grade unchanged: still a CPU Python reference |
 | Formally verified | **Not met** | No proof covers the protocol |
-| Trust assumptions | **Partly met** | Stated: a fresh, secret nonce (the `_nonce` hook voids the deadline), a pinned key, and the verifier's clock. Not stated: the deadline only works against a prover no faster than the verifier's own label evaluation, and its parameters (0.05 s allowance, 64 labels) are not derived from n or from the hardware |
+| Trust assumptions | **Partly met** | Stated: a fresh, secret nonce (the `_nonce` hook voids the deadline), a pinned key, and the verifier's clock. Not stated: the deadline only works against a prover no faster than the verifier's own label evaluation, and its parameters (0.05 s allowance, 64 labels) are not derived from n or from the hardware. **Stage A update:** the prover-speed assumption is now stated (`evidence/benchmarks/verification_arena/README.md:95`). It is still not bounded |
 
 **Readiness: draft only.** Blocking items:
 1. **No H200 run.** The arena runs Qwen2.5-32B on a single H200, and `run_h200_arena.sh` has never run.
 2. **Blue is not an arena scheme.** The arena lists mini-arenas only under Future Work. Any submission must say it is a candidate challenge function, not a scheme.
-3. **F99.** Derive the deadline from n and from a lower bound on the fastest prover's label time, and show rejection of an amnesiac prover and of a half-storage prover at the n proposed. Or state the n below which the deadline enforces nothing.
-4. **RP6a has no discriminating reproducer.** Neither RP6a nor RP6b is in `run_all.py` (A13), and no red team has re-attacked `49d3f93`.
+3. **F99.** Derive the deadline from n and from a lower bound on the fastest prover's label time, and show rejection of an amnesiac prover and of a half-storage prover at the n proposed. Or state the n below which the deadline enforces nothing. **Stage A update (F107):** at n = 2^16 both zero-storage Python rebuilders are rejected 10/10 (medians 1.83 s and 0.597 s against about 0.050 s); at n = 2^14 the faster one is accepted 10/10 `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`. F99 is closed only for these two rebuilders, on this CPU. Still open: no lower bound on the fastest prover's label time (to pass at n = 2^16 a rebuilder needs under about 0.25 us per hash; arithmetic, not measured), and half storage passes.
+4. **RP6a has no discriminating reproducer.** Neither RP6a nor RP6b is in `run_all.py` (A13), and no red team has re-attacked `49d3f93`. **Stage A update (F108):** RP6b and R07 now run in `run_all.py` (8/8 PASS at `8643a1f`; the log is not yet committed), and RP6a is retired from it (A13 closed). R07 is builder-written, and no red team has attacked `49d3f93` or `72cc12b`.
 5. **No measurement** of the overhead (against the arena's 0.9x) or of the red workload (against 36x and 100x).
-6. **Explain or change the "replace" BRG variant** (Fidelity row).
+6. **Explain or change the "replace" BRG variant** (Fidelity row). **Stage A update:** changed to the overlay variant at `72cc12b`.
 7. **A public repository at a pinned commit**, and the SASH contact (not sent).
 
 **Canary and Plan A.** Memory and link exhaustion is not described by any of the supplied IDs (P018, P019 and P022 are C03 power and telemetry; C11 is verifiable computation; C10 is replay; C08 is roots of trust), so this benchmark is **unmapped**. Plan A:
