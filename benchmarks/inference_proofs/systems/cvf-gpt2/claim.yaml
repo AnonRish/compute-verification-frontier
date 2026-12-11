@@ -26,7 +26,7 @@ binding:
     - {edge: "weights to commitment", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3"}
     - {edge: "layer output to next layer input", state: "unbound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3"}
 residual: ["no GPT-2 circuit: no reply token is checked", "prove refuses (exit 3); verify returns no_verdict"]
-availability: "available"
+availability: "preview"     # not "available": the repository is not published and prove is not runnable
 sources:
   relation: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
   security.model: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"

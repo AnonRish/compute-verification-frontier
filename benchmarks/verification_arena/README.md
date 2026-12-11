@@ -31,6 +31,12 @@ GPU scheme, and it is not a drop-in replacement for the arena's chase.
 **Labelling.** DRSample+BRG labelling (the "replace" variant of `packages/zk-research/crates/pebbling`, written new
 from the same statement).
 
+**Open: the variant is the weaker one.** This repository's own `pebble_bench` measured the replace variant as
+*cheaper* for a cheating prover than plain DRSample (0.79x), and the overlay variant as costlier (1.81x)
+`[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (`evidence/AUDIT_REPORT.md`, B5). The overlay variant should
+replace it before this reference is used for anything. It has not been switched, so every number below is for the
+replace variant.
+
 **Message order.**
 1. The verifier sends a graph seed and a nonce commitment.
 2. The prover sends a signed commitment of (Merkle root, `state_sha256`, `busy_idle_floor`).
@@ -52,10 +58,19 @@ from the same statement).
 - **RP6a:** the deadline was checked against a `recompute_hashes` count that the prover reported about itself.
 - **RP6b:** the 64-hex check used `re.match` with `$`, which accepts a trailing newline.
 
-**On the RP6a fix and its limit.** A wall-clock deadline separates a pruner from an honest prover only when the
-pruner's recomputation is large next to the allowance and the timing noise. `pruning_cost.py` measures where that
-holds on this CPU. A verifier that fixes its own nonce (the `_nonce` test hook) lets answers be precomputed, which
-voids any deadline.
+**On the RP6a fix and its limit (Phase 6 audit, F99).** A wall-clock deadline separates a pruner from an honest
+prover only when the pruner's recomputation after the reveal takes longer than the deadline.
+- **Storing nothing at all.** A prover that keeps no labels and rebuilds all n after the reveal pays about n label
+  evaluations.
+  - At n = 1024 that is inside the default deadline (allowance 0.05 s + 64 x about 11 us): the audit measured it
+    accepted 10/10 (median 0.0186 s against 0.0507 s) `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`.
+  - At n = 4096 it missed the deadline by only about 9%.
+- **So, at the default settings on this CPU, the deadline bounds no storage at all at n = 1024.** It needs n x (time
+  per label) to exceed the deadline by a margin larger than the timing noise.
+- **The `pruning_cost.py` rows** (m = 4 and above rejected every time) are for a pruner that keeps every m-th label
+  and recomputes **per challenge**. That is one strategy. It is not a lower bound on what an adversary must pay.
+- **A fixed nonce voids any deadline.** A verifier that fixes its own nonce (the `_nonce` test hook) lets answers be
+  precomputed.
 
 Overhead against the arena's 0.9x is **not measured**: nothing here ran in vLLM or on a GPU.
 

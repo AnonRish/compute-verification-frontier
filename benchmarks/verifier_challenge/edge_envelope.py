@@ -62,12 +62,12 @@ JSON_SCHEMA = {
                 "t0_s": {"type": "number"},
                 "values": {"type": "array", "items": {"type": "number"}},
                 "file": {"type": "string"},
-                "sha256": {"type": "string", "pattern": HEX64.pattern}},
+                "sha256": {"type": "string", "pattern": HEX64.pattern, "minLength": 64, "maxLength": 64}},
             "oneOf": [{"required": ["values"]}, {"required": ["file"]}]}},
         "artifacts": {"type": "array", "items": {
             "type": "object", "required": ["name", "path", "sha256"], "additionalProperties": False,
             "properties": {"name": {"type": "string", "maxLength": 128}, "path": {"type": "string"},
-                           "sha256": {"type": "string", "pattern": HEX64.pattern}}}},
+                           "sha256": {"type": "string", "pattern": HEX64.pattern, "minLength": 64, "maxLength": 64}}}},
     },
     "description": ("Hash rules: an inline stream's sha256 is over the UTF-8 bytes of json.dumps(values, "
                     "separators=(',', ':')); a file stream's or artifact's is over the file's bytes. Paths are "

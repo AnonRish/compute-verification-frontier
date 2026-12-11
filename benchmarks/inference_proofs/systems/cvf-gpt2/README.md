@@ -49,6 +49,21 @@ Here `salt_i` is a fresh 32-byte `os.urandom` value, and `meta_i` is the canonic
 and shape. The root is a domain-separated SHA-256 Merkle tree over the leaves (the last node is duplicated on odd
 levels).
 
+**The root alone does not bind the number of leaves (the CVE-2012-2459 pattern; Phase 6 audit question).**
+- **The collision.** With the last node duplicated, the leaf lists [.., c] and [.., c, c] have the same root, if the
+  two copies of c also share a salt.
+- **What already prevents it here.** `commit` draws a fresh salt per leaf. A repeated tensor name across shards would
+  also show up in the layout.
+- **What binds the count.** The verifier file's `layout` lists every tensor, so the count is bound by the vk, not by
+  the root.
+- **What future openings must do.** Any opening check added later must check an index against that layout's length,
+  or the commitment must hash the leaf count into the root. Neither exists yet: there are no openings, because
+  `prove` is not implemented.
+
+**Repository and availability.** `upstream.repo` and `upstream.url` name the repository where this is meant to be
+published. It is **not published yet** (this checkout has no remote), so the claim card says
+`availability: "preview"`, not `"available"`.
+
 | Property | Rests on |
 |---|---|
 | Binding | SHA-256 collision resistance |

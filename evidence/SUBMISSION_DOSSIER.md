@@ -394,3 +394,55 @@ How to read 8.1-8.3 now:
 - That the kit was seen to exit 6 on a tampered file (K38).
 - That this audit re-ran the full pilot suite or `run_all.py`: their counts are read from logs whose pins were re-derived.
 - Any Canary status change. P018, P019 and P022 stay Blocked, and none is Done.
+
+## Phase 6 audit sign-off (2026-12-10)
+
+| Field | Value |
+|---|---|
+| Audited tree | `main` at `65199edb01939da4d292542e41c92bd098ae6e39`, working tree clean (this addendum and its companion sections are not committed) |
+| Read together with | `AUDIT_REPORT.md`, "Phase 6 audit (2026-12-10)": P6.1-P6.10 (F91-F106, K47-K54, A13-A18); `benchmarks/BENCHMARK_READINESS.md` |
+| Hardware used | The same CPU, and no GPU. Nothing in this sign-off is `[MEASURED_HW]`. **Zero GPU runs were made in Phase 6** |
+
+This signs off what the evidence shows at `65199ed`. It does not say that everything passes: one new finding is FAIL (F99), and eight are PARTIAL. Sections 1-9 stay as written. Where they conflict with this sign-off, read the sign-off.
+
+### 10.1 Status by item
+
+| Item | Status at `65199ed` | Where |
+|---|---|---|
+| F89: a null or malformed `raw_npz_sha256` accepted after re-signing | **CLOSED** in software.<br>- Fix `53740f2`. R06 FAIL -> PASS, and PASS at `65199ed` (run by this audit).<br>- `test_bundle_integrity.py`: 42 passed here.<br>- Eight further malformed values (trailing newline, list, `0x` prefix and others) refused here.<br>All `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`, `[SIMULATED_ONLY]` data | AUDIT_REPORT F91 |
+| PREREGISTRATION_v4 and `FREEZE_v4.json` | **Signed off.** 11 files frozen at `e14247c`. 66 of 66 hashes match (five commits plus the working tree), and no pinned file changed after `7797ad3` `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`. One wording correction (K47). Exit 6 still unobserved (K38) | F92-F94 |
+| Pilot tests at `46ae317` (logs) | - Windows run 1: FAIL (1 timing failure in `test_torch_cpu`, kept on record).<br>- Windows run 2: 513 passed, 24 skipped `[MEASURED_CPU:Intel64 Family 6 Model 186:46ae317]`.<br>- WSL: 537 passed `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:46ae317]`. The snapshot hash was re-derived here | F93 |
+| Regressions | - R01-R06: 6/6 PASS at `46ae317` and `49d3f93` (logs) `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]`; R03 `[SIMULATED_ONLY]`.<br>- R04-R06 re-run here: PASS.<br>- The arena reproducers are not in `run_all` (A13) | F96 |
+| Benchmarks | Inference Proofs `cvf-gpt2`: **not submittable**. Verifier Challenge: **draft only**. VerificationArena: **draft only** | `benchmarks/BENCHMARK_READINESS.md` |
+| Phase 6 red team (`8f0083f`) | **PARTIAL.** Two real breaks (RP6a, RP6b), both fixed at `49d3f93`.<br>- RP6b PASSes. RP6a's reproducer SKIPs, which is no evidence; its break is closed by tests and an auditor probe.<br>- The findings are a builder transcription with no red-team log; isolation is by instruction (A8); the commit is referenced by nothing (A14) | F100-F102 |
+| **F99 (new): arena deadline** | **FAIL.** At n = 1024 a prover keeping no labels between commit and reveal is accepted 10/10 `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`, and a half-storage prover is accepted in every session at n = 1024 and 4096 `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` | F99 |
+
+How to read 9.1-9.3 now:
+- **9.1, row F89:** superseded by 10.1 (CLOSED).
+- **9.1, row A7:** v4 (`FREEZE_v4.json` at `e14247c`) replaces v3.
+- **9.3, "That `raw_npz_sha256` is required":** now holds in software, for every non-legacy trial, relative to the key in the folder.
+
+### 10.2 Pinned SHAs verified by this sign-off
+
+| What | Value | How verified |
+|---|---|---|
+| Audited tree | `65199edb01939da4d292542e41c92bd098ae6e39` | resolved; clean at start and at end |
+| F89 fix / PREREGISTRATION_v4 and kit pointer / logs / FREEZE_v4 file / kit checks | `53740f261831fa4eaf873bd0b499f7bd3457870a` / `46ae31740f890bcc9a8eaff3922faa81c3a34ec8` / `e14247c67f75153e3d10e8a17163064afc14dc70` / `bcbf8edce573b352daff5bc0e5ca620dcaf77fbc` / `7797ad3d98fac7c34cf6c27cf0de6771d1636ce3` | resolved |
+| `FREEZE_v4.json` | SHA-256 `31320537e1183b7f39521fff73fa37765953c225feab1045ff3a28c8f0903410`; `frozen_at_commit` `e14247c` | its 11 hashes re-hashed at `e14247c`, `bcbf8ed`, `7797ad3`, `49d3f93`, HEAD and in the working tree |
+| WSL pytest snapshot (`git archive` of `46ae317`) | `7da1aeec0b739a0da3991070534d7dc6e5ab5215132a6f3c0ee4a86bcf144b9c` | re-derived; equal to the log |
+| `regressions/R06_f89_null_raw_npz_sha256.py` | `02ee09146f8be886567f22ae3892ae8852fe7400a1731a675c274b2e4141753e` | re-hashed; run here, exit 0 |
+| Benchmarks code / evidence | `8238cc165d713eb35422eb29f9ccaf080f4634f3`, `c813c7cdb0075fce83907a012d3260ba955b5c4c`, `2a5f8c68f4fcb10502a823eb03f08207bb698297` / `55b6f95c90d0f2e3c44e68a3953438254e95b607`, `ff32f79089cba5049c9a903b925c9f11077de819` | resolved; the eval JSONs record their commits and a clean tree |
+| Red-team reproducers / the fix | `8f0083fba27c53b4c8a9607060f0e744c0ed5e17` (no ref points at it) / `49d3f93cfd39cf72bced2f9df096b9eec1e6137b` | resolved; the reproducers' blobs are identical at both. RP6a `ee34494b...152b`, RP6b `8c080f2b...a0e5` (SHA-256) |
+| `packages/pilot` tree | `f4664d1c` from `53740f2` to `65199ed` | `git rev-parse` |
+| `cvf-lookup.exe` used by R01 | `18f43d609b664f44e0c4c45c2f118070c2a1d222469601857ed4f1589075047c` | re-hashed; last written 2026-12-05T08:11:23Z (K37) |
+
+### 10.3 What this sign-off does not claim
+
+- Any GPU result. Nothing in Phase 6 ran on an H100, an H200 or any other GPU, and TA-BUSY has never been measured on a GPU.
+- That `closure verify` authenticates a new trial's signer. New-trial signing keys are not pinned: a whole-chain re-sign with a foreign key, over a recomputed file hash, is accepted. This is the foreign re-sign residual; `inspector.py --pin-key` refuses it only when the key is known from elsewhere.
+- That the red team was isolated at OS level (A8), or that its "attacked and not broken" rows are evidence (K52).
+- That RP6a PASSes: it SKIPs (F100).
+- That the arena deadline enforces storage at n = 1024 (F99), or that the verifier-challenge I6 threshold is calibrated outside its own corpus (K49).
+- That any benchmark entry is ready to submit (`benchmarks/BENCHMARK_READINESS.md`).
+- That the `cvf-gpt2` card's repository is available (K51).
+- Any Canary status change. P018, P019 and P022 stay Blocked, Area C11 stays Started at Area level, and none is Done.

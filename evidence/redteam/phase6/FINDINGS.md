@@ -36,6 +36,8 @@ and `nonce_commitment`, so a replayed commitment is refused at commit time, not 
 
 ### Why RP6a SKIPs and does not PASS
 
+**A SKIP is no evidence either way.** The Phase 6 audit grades it that way, not as a PASS.
+
 RP6a builds its verifiers with a fixed nonce, through the verifier's private `_nonce` test hook. It computes the
 low-storage prover's answers once, before the reveal, and replays them. Under a wall-clock deadline those answers
 arrive instantly and are accepted, so RP6a's own sanity check cannot discriminate and it SKIPs.
@@ -50,7 +52,14 @@ RP6a asserts (no prover-supplied count can turn a rejection into an accept) is a
 **Limit.** A wall-clock deadline separates a pruner only when its recomputation is large next to the allowance and the
 timing noise. `evidence/benchmarks/verification_arena/` records where that holds on this CPU.
 
-## Attacked and not broken
+## Attacked and not broken (the red team's report: no logs kept)
+
+**These rows are claims, not evidence (Phase 6 audit, K52).** The red team ran these attacks from harnesses in the session's
+temporary scratchpad, outside the repository; none of those harnesses or their output is in evidence. This section records what it *reported*, condensed
+by the builder; the report was not kept verbatim (K53). In particular, the `strace` result for cvf-gpt2 is **not**
+evidence for the CLAUDE.md rule 5 requirement (zero weight files opened). The only logged check of that is the
+adapter's own `sys.addaudithook` test (`evidence/benchmarks/inference_proofs/logs/`), and it covers a `verify` that
+checks nothing.
 
 | Target | What was tried | Result |
 |---|---|---|

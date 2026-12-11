@@ -17,6 +17,10 @@ into a scratch folder that was not kept).
 | `logs/iproofs_validate_as_committed.run2.log` | as committed after the fix | **EXIT=1**: `'image' is a required property`, the only failure. No image has been built, and no digest is invented |
 | `logs/iproofs_validate_placeholder_image_scratch_only.run2.log` | after the fix, plus the placeholder image block in the scratch copy only | **EXIT=0**: "validate: 0 failures in 0 files" |
 | `logs/pytest_cvf_gpt2.run2.log` | adapter tests after the fix (a comment and a default constant changed) | **5 passed** |
+| `logs/pytest_cvf_gpt2.run3_49d3f93.log` | adapter tests at `49d3f93` | **5 passed** |
+| — | **Phase 6 audit (K51)**: `availability` changed from `"available"` to `"preview"`, because the repository is not published (no remote) and `prove` is not runnable | |
+| `logs/iproofs_validate_as_committed.run3.log` | after K51 | **EXIT=1**, still only `'image' is a required property` |
+| `logs/iproofs_validate_placeholder_image_scratch_only.run3.log` | after K51, plus the placeholder image in the scratch copy only | **EXIT=0** |
 
 All tags are `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]`. The run-2 logs were made on `8238cc1` plus the
 uncommitted pin, which is committed next.

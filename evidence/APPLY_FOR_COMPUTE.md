@@ -386,3 +386,65 @@ Only the status of this repository's work changes. Read the calibration-poisonin
 | AVO, SASH | not sent | As in the Phase 4 send log |
 | AISTOF | not sent | As in the Phase 4 send log. An OS-isolated red team (A8) and an attested TA-BUSY measurement are work items it could fund |
 | Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |
+
+## Phase 6 audit sign-off (2026-12-10)
+
+**None of these drafts has been sent.** This addendum updates the final sign-off above with the Phase 6 audit of `main` at `65199edb01939da4d292542e41c92bd098ae6e39` (`AUDIT_REPORT.md`, "Phase 6 audit (2026-12-10)"; `benchmarks/BENCHMARK_READINESS.md`). It signs off what the evidence shows. It does not say that everything passes. **No GPU figure exists, and zero GPU runs were made in Phase 6.**
+
+**Status of the blocking items:**
+1. **F89 is CLOSED in software.**
+   - A null or malformed signed file hash is refused on every scoring path.
+   - R06 PASSes `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]` (`[SIMULATED_ONLY]` data).
+2. **The freeze is v4.** PREREGISTRATION_v4 and `FREEZE_v4.json` were frozen at `e14247c67f75153e3d10e8a17163064afc14dc70`, and the file was committed in `bcbf8edce573b352daff5bc0e5ca620dcaf77fbc`. All 11 hashes match at `65199ed` `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`. In the Side Channel Cloud update, read the freeze as `FREEZE_v4.json` at `e14247c`. v1-v3 are superseded and unchanged. Exit 6 is still unobserved as a process exit (K38).
+3. **Still to disclose in every request:**
+   - new-trial signing keys are not pinned (a foreign re-sign of a recomputed file hash is accepted);
+   - red-team isolation is by instruction only (A8);
+   - TA-BUSY has never been measured on a GPU;
+   - nothing has run on a GPU.
+4. **Unchanged:** fill every placeholder, and link a public repository at a pinned commit. No git remote is configured.
+
+**Correction to the draft message (Side Channel Cloud, question 2).** Replace the final sign-off's wording with: "We fixed the floor in simulation for newly registered trials. Our verifier checks every trial folder against its signed chain before scoring it, including a whole-file hash that must be a real SHA-256 of the raw data. Six legacy runs are accepted only as their exact signed bundles. New-trial signing keys are not pinned, so the binding to a hardware session is out of band; our audit says so."
+
+**Benchmarks (new in Phase 6; update to sections 3 and 4).**
+
+| Target | What may be offered now | What must not be said | Blocking before any submission |
+|---|---|---|---|
+| AVO (`inference-proofs`) | The earlier offer (the `cvf-bf16` cards and the RFC-0008 controls) stands. `cvf-gpt2` may be mentioned only as a draft adapter whose `commit` works and whose `prove` refuses | That this repository has a GPT-2 prover, any proving cost, or a harness or control run for `cvf-gpt2`; that its card's repository is available (K51) | No GPT-2 circuit; no image; no harness run; no C1-C8 or P1-P2 controls; Level 1 is frozen (2026-11-11), so contact first (`BENCHMARK_READINESS.md` section 1) |
+| SASH (`verification-arena`) | A CPU reference challenge function and a covert-training workload in the cheater interface, both draft. Two red-team breaks were found and fixed (RP6a, RP6b) `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` | Any overhead or covert-training ratio (nothing ran on an H200); that the deadline enforces storage. At n = 1024 a prover that keeps no labels is accepted 10/10 `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`, and a half-storage prover passes at both sizes measured (F99) | F99; `run_h200_arena.sh` has never run; ask first which graph the arena uses. Our blue reference uses the "replace" BRG variant, which we measured as cheaper for a cheater than plain DRSample, 0.79x at a 1/4 budget `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` |
+| Verifier Challenge (no draft existed) | Nothing yet | Any TPR or FPR as a result on real data (all `[SIMULATED_ONLY]`, apart from 6 historical T4 bundles); that I6 is calibrated (K49) | The challenge's own rules and submission format were not read; a held-out eval; real data (`BENCHMARK_READINESS.md` section 2) |
+
+**Policy relevance (California SB 27).** The paragraph in the Phase 4 update is unchanged. It still rests on the same two secondary sources: the official text was not retrieved (HTTP 403), and the bill is not enacted. Its dates stay as stated there:
+- April 1, 2027: the cap on covered R&D compute, plus a deployment lag;
+- May 5, 2027: the monthly "frontier visibility reports" (compute-allocation reports);
+- October 1, 2028: independent verification.
+
+A 1-2 page discussion brief that uses these dates is in `SAIF_PILOT_BRIEF.md` (not sent). Only the status of this repository's work changes:
+- the raw-data binding gap for a null file hash (F89) is closed in software;
+- the slope-poisoning, `mimic_overlap` and TA-BUSY items are unchanged, and are simulation-only or unmeasured.
+
+**Pinned SHAs for any request:**
+- audited tree `65199edb01939da4d292542e41c92bd098ae6e39`;
+- F89 fix `53740f261831fa4eaf873bd0b499f7bd3457870a`;
+- FREEZE_v4 at `e14247c67f75153e3d10e8a17163064afc14dc70` (file committed in `bcbf8edce573b352daff5bc0e5ca620dcaf77fbc`, SHA-256 `31320537e1183b7f39521fff73fa37765953c225feab1045ff3a28c8f0903410`);
+- benchmarks at `49d3f93cfd39cf72bced2f9df096b9eec1e6137b` (red-team reproducers from `8f0083fba27c53b4c8a9607060f0e744c0ed5e17`, which needs a ref, A14).
+
+**What is NOT claimed:**
+- any GPU result, or that TA-BUSY holds on any GPU;
+- that a new trial's signer is authenticated (keys are not pinned);
+- that the red team was isolated at OS level (A8), or that the kit was seen to exit 6 (K38);
+- that any benchmark entry is ready (`benchmarks/BENCHMARK_READINESS.md`);
+- any Canary status change: P018, P019 and P022 stay Blocked;
+- any policy impact.
+
+### Send log (Phase 6 sign-off; the tables above are kept as the records at Phase 3, Phase 4, the re-audit and the final sign-off)
+
+| Target | Sent | Blocking before sending (Phase 6) |
+|---|---|---|
+| Side Channel Cloud | not sent | Placeholders; a public repo at a pinned commit; the disclosures in item 3. F89 no longer blocks |
+| Modal (academics) | not sent | As in the Phase 4 send log (excluded by the user) |
+| AVO | not sent | As before. Do not offer `cvf-gpt2` as a prover |
+| SASH | not sent | As before, plus F99 disclosed or fixed. Ask which graph the arena uses |
+| Verifier Challenge | no draft | Read the challenge's rules first |
+| AISTOF | not sent | As in the Phase 4 send log. An OS-isolated red team (A8), an attested TA-BUSY measurement and an H200 arena run are work items it could fund |
+| SAIF (pilot discussion) | not sent | `SAIF_PILOT_BRIEF.md` is a draft. Placeholders; a public repo |
+| Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |

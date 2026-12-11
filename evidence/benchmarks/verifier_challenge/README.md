@@ -24,8 +24,10 @@ Every run is kept. Native Windows, Python 3.12.10, no GPU.
 - no term for the uncertainty of the golden mean;
 - a device-spread estimate clipped at 0.
 
-`2a5f8c6` replaced the threshold with `t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n)`, chosen on
-principle. It was not tuned to these numbers. Runs 1 and 2 are kept as they are.
+`2a5f8c6` replaced the threshold with `t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n)`, the standard
+prediction interval for a new device. Its form has no free parameter that was fitted to these numbers. **But run 3
+re-scored the same deterministic corpus that exposed the defect, so the improvement is in-sample.** A held-out run
+(new seeds, fixed in advance) has not been done (Phase 6 audit, K49 / A15). Runs 1 and 2 are kept as they are.
 
 ## Run 3: results
 

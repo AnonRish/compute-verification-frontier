@@ -1,0 +1,158 @@
+# Benchmark readiness: Inference Proofs, Verifier Challenge, VerificationArena (Phase 6 audit, 2026-12-10)
+
+| Field | Value |
+|---|---|
+| Audited commit | `65199edb01939da4d292542e41c92bd098ae6e39` (`main`, working tree clean at start and at end; no git remote is configured) |
+| Code graded | `benchmarks/` from `8238cc1` to `65199ed`: `inference_proofs/systems/cvf-gpt2/` (unchanged since `c813c7c`), `verifier_challenge/` (last code change `49d3f93`), `verification_arena/` (last code change `49d3f93`) |
+| Evidence graded | `evidence/benchmarks/{inference_proofs,verifier_challenge,verification_arena}/` and `evidence/redteam/phase6/` |
+| Auditor | The `epistemic-auditor` agent, Phase 6 pass. This is not a human review. It built, fixed and red-teamed nothing that it grades |
+| Companion | `evidence/AUDIT_REPORT.md`, section "Phase 6 audit (2026-12-10)": findings F91-F106, corrections K47-K54, gaps A13-A18. Every figure below is re-derived there from its log or JSON |
+| Hardware | **No GPU.** Nothing in `benchmarks/` has run on a GPU. No line added to the repository since `fd82bfc` carries a `[MEASURED_HW` reading (the only occurrences are templates and "not run" notes) |
+
+## How the grades were set
+
+- **Petals and caps** are those of `evidence/CLAIM_CARDS/README.md` ("How to read these cards", and the Phase 4 additions C-RT2 and C-FAIL). Scale: `Met` / `Mostly met` / `Partly met` / `Not met` / `Unverified`.
+- **No petal is `Met`.** A petal can only be raised by a logged run at a pinned commit; nothing here has a GPU run or an isolated (OS-enforced) red-team check.
+- **One cap is added for this phase, C-RT-T:** a red-team result known only from the builder's transcription (`evidence/redteam/phase6/FINDINGS.md`), with no red-team log, read log or run record, backs nothing. Any petal that would rest on it is graded as if no red-team check existed (C-RT0, maximum `Partly met`). The two confirmed breaks (RP6a, RP6b) are not affected: their reproducers are committed (`8f0083f`) and their FAIL and PASS runs are logged.
+- **Readiness scale:** `ready` (could be submitted now under the benchmark's rules), `draft only` (real code and logged CPU results, but blocking items remain), `not submittable` (the core function the benchmark scores does not exist).
+- **Canary mapping** is the auditor's own. The Canary catalogue is still not vendored (AUDIT_REPORT K33). Only P018, P019, P022 (Area C03) and the Areas C11, C10 and C08 were supplied (`CANARY_MATRIX.md` section 4). No benchmark file cites a Canary ID. Plan A rows are from `packages/pilot/docs/PLAN_A_COVERAGE.md` (79 rows, unchanged since `9685dd0`); no row's self-status changes.
+
+## Summary
+
+| Benchmark | Readiness | Integrity | Confidentiality | Fidelity | Formally verified | Trust assumptions | Canary (auditor's mapping) |
+|---|---|---|---|---|---|---|---|
+| Inference Proofs, `cvf-gpt2` (Level 1 GPT-2 rung) | **not submittable** | Not met | Not met | Not met | Not met | Partly met | Area C11 only (no C11 problem ID supplied); no status change |
+| Verifier Challenge (`inspector.py`, `auditor_triage.py`, `edge_envelope.py`) | **draft only** | Partly met | Not met | Partly met | Not met | Partly met | P019 (C03): Blocked, unchanged. P018: no contribution. Triage: unmapped |
+| VerificationArena, blue `cvf_arena_blue` (red `cvf_arena_red` has no claim to grade) | **draft only** | Not met | Not met | Not met | Not met | Partly met | None of the supplied IDs; unmapped |
+
+---
+
+## 1. Inference Proofs (`ai-verification-observatory/inference-proofs` at `25769c4`), system `cvf-gpt2`
+
+**What exists (re-derived).**
+- `iproofs validate systems/cvf-gpt2`, as committed: **EXIT=1**, `'image' is a required property`, at `8238cc1` and at `8238cc1` plus the pin later committed as `c813c7c` (`logs/iproofs_validate_as_committed.run{1,2}.log`) `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]`.
+- With a placeholder image block in a scratch copy only: run 1 gave 11 x INV-CLAIM-3 (sources not at the card's `upstream.commit`), and run 2, after the pin, gave 0 failures (`logs/iproofs_validate_placeholder_image_scratch_only.*.log`) `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]`. The failed run is kept. The run-2 logs ran on an uncommitted tree whose bytes were not hashed; `cvf-gpt2` is unchanged from `c813c7c` to HEAD (`git diff` empty), and validate was not re-run there.
+- Adapter tests: 5 passed at `8238cc1`, after the pin, and at `49d3f93` (logs); 5 passed at `65199ed` by this audit, among them `test_prove_refuses_and_releases_nothing` and `test_verify_opens_no_weight_file` `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`.
+- **Not run, and confirmed absent:** `iproofs run`, `iproofs controls` (C1-C8, P1-P2), any GPT-2 weights, any proving cost, any GPU. Lean-proved BF16 RMSNorm and softmax verifiers were not attempted: the `packages/zk-research` tree (`b4ca2cc6`) is unchanged since before `fd82bfc`.
+
+**Petals.** Caps: C-SHA met (`8238cc1`, the card's sources resolve there); C-COLD partly (run-2 logs on an unhashed working tree); C-RT-T (the red team's "always `no_verdict`", "not broken" and `strace` rows have no log).
+
+| Petal | Grade | Reason |
+|---|---|---|
+| Integrity | **Not met** | No proof exists. `prove` exits 3, and `verify` returns `no_verdict` on every input. The card's relation is "none". The commitment's binding is tested on synthetic safetensors by one CPU test; that is not the benchmark's relation |
+| Confidentiality | **Not met** | `zero_knowledge.claimed: false`. The salted commitment hides tensor bytes only under a random-oracle assumption, and the layout is public (cvf-gpt2 README) |
+| Fidelity | **Not met** | No GPT-2 operation is verified. `commit` has never been run on GPT-2's weights |
+| Formally verified | **Not met** | No machine-checked proof covers any `cvf-gpt2` code. Lean BF16 RMSNorm and softmax: not attempted |
+| Trust assumptions | **Partly met** | The card states its assumptions (SHA-256 collision resistance; random-oracle hiding) and says what it does not claim. But `upstream.repo` / `url` name a GitHub repository while no remote exists, and `availability: "available"` is unbacked (K51); no image digest; `reviewed_by: []` |
+
+**Readiness: not submittable.** Blocking items, all of them required:
+1. **No prover.** There is no GPT-2 circuit: no argument for matmul over committed weights, attention and the KV cache, LayerNorm, softmax or GELU, and no transcript binding every reply token (AD-1) (`benchmarks/inference_proofs/README.md:20-28`).
+2. **No image.** `system.yaml` has no `image` block, and `iproofs validate` fails on it. A counted run needs an image built by the benchmark's own workflow (RFC-0014 B1-B7).
+3. **No harness run and no negative controls** (C1-C8, P1-P2): no log exists.
+4. **Level 1 is frozen** (2026-11-11, per `benchmarks/inference_proofs/README.md:13-14`). Only the operator runs counted sessions, and adding a system starts with an issue. No contact has been made (`APPLY_FOR_COMPUTE.md` send log).
+5. **No public repository at a pinned commit** (K51).
+6. **CLAUDE.md rule 5 is not met for any real verifier.** The only "no weights" check is an in-process file-open trace of a verifier that checks nothing. GPU visibility is not checked in it, and the red team's WSL `strace` has no log.
+
+**Open question for a red team (not a finding).** The commitment's Merkle tree duplicates the last node on odd levels (`benchmarks/inference_proofs/systems/cvf-gpt2/README.md:49`). The red team's "same root for two weight sets" row does not say whether a repeated trailing leaf with a repeated, committer-chosen salt was tried (the CVE-2012-2459 pattern). Binding the leaf count into the root would remove the question.
+
+**Canary and Plan A.** Area C11 (verifiable computation, ZK proofs), at Area level only: no C11 problem ID was supplied. The workspace status stays **Started** (Area level), and this adapter adds no proof to it. Plan A: VP-IO.8b and GI-OP.3 (both partial, unchanged and not advanced).
+
+---
+
+## 2. Verifier Challenge (verifierchallenge.org)
+
+**What exists (re-derived).**
+- **Eval run 3** at `2a5f8c6` (`working_tree_dirty: false`, 398.2 s), `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`. Data: `[SIMULATED_ONLY]`, except 6 committed T4 bundles (legacy runs 3-8), which were read, not re-run.
+  - **Part A (`inspector.py`):** honest 0/16 flagged (10 sim trials, 6 T4 bundles); binding attacks 15/15 FAIL (R05, R06, the five F89 values, F76, chain edited, floor 0.5, floor `false`, dropped and replayed audit blocks, foreign key against a pinned key, T4 run 8 edited); foreign re-sign with **no** key pinned 0/1.
+  - **Part B (rate check I6, alpha 0.01):** honest false positives 0/200, 3/200 and 2/200 at device spread sd 0, 0.02 and 0.05. `mimic_overlap` detected 2/50, 4/50 and 3/50 at sd 0.02 (hidden shares 1.9%, 3.8% and 7.6% of busy time), and 0/50, 1/50 and 0/50 at sd 0.05.
+  - **Part C (`auditor_triage.py`):** 10/10 ledger cases get their expected status. Traffic: rl_plain 10/10, rl_split 80/80, rl_jitter 10/10 flagged; rl_masked 0/80; honest eval pass@k 10/10 flagged.
+- **Runs 1 and 2** (`8238cc1`; `55b6f95`, code `c813c7c`) are kept. They give 9/200 and 6/200 honest false positives at sd 0.02 and 0.05 `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` `[MEASURED_CPU:Intel64 Family 6 Model 186:55b6f95]`.
+- **Tests:** 22 passed at `8238cc1`, 33 at `2a5f8c6` and 34 at `49d3f93` (logs); 34 at `65199ed` by this audit `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`. No log covers `c813c7c`, the code of eval run 2.
+
+**Petals.** Caps:
+- C-SHA: met (each JSON records its commit and a clean tree).
+- C-COLD: partly. Every run is reported, but run 3 re-scores the same deterministic corpus after a threshold change that runs 1-2 motivated. So I6's false-positive rate is shown in-sample only (K49), and with one golden draw per sd.
+- C-RT-T: the red team's "not broken" rows for `inspector.py`, the envelope and the triage have no log. The one-line `fullmatch` change at `49d3f93` was not re-attacked, and the eval was not re-run after it.
+
+| Petal | Grade | Reason |
+|---|---|---|
+| Integrity | **Partly met** | Binding checks I1-I5 refuse 15/15 attacks with 0/16 honest flagged, but only on CPU and mostly on simulated trials. Without `--pin-key`, a foreign re-sign passes (0/1), because new-trial keys are not pinned. I6 does not detect `mimic_overlap` once chips differ by 2% (at most 4/50). rl_masked passes the traffic triage (0/80) |
+| Confidentiality | **Not met** | Nothing is withheld from the inspector or the auditor, and nothing is claimed |
+| Fidelity | **Partly met** | I1-I5 ran on 6 real (historical, NVML-only) T4 bundles: 6/6 PASS_WITH_LIMITS, and the edited run 8 FAILs. I6, the whitelist and the traffic triage ran on synthetic data only. Device spreads are assumed, and no H100/H200 telemetry or real cluster ledger has been read |
+| Formally verified | **Not met** | No proof covers any of this code. `t_quantile` is checked against tables by tests only |
+| Trust assumptions | **Partly met** | TA-GOLDEN, meter independence and the unpinned key are stated (`benchmarks/verifier_challenge/README.md`, `PROTOCOL_BREAKS.md`). None is measured or pinned, and the envelope is unsigned (a whole-envelope replay is undetectable by construction) |
+
+**Readiness: draft only.** Blocking items:
+1. **The challenge's own track rules and submission format were not read** (`benchmarks/README.md:10`, `benchmarks/verifier_challenge/README.md:7`). Nothing is mapped to a track, an entry format or a scoring rule, so no entry can be prepared from this code yet.
+2. **Held-out evaluation.** Re-run the eval at the current commit with fresh seeds and several golden draws per sd, and report I6's false-positive rate against alpha 0.01 with intervals (K49). Run 3's 3/200 at sd 0.02 has a Wilson 95% upper bound of about 4.3% `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.
+3. **Re-run the eval after `49d3f93`.** The README's argument that no corpus value has a trailing newline is plausible, but no run checks it.
+4. **Correct two lines of `PROTOCOL_BREAKS.md`** (K48, K49) before quoting them.
+5. **Disclose in any entry:** foreign re-sign without a pinned key; `mimic_overlap` and slope poisoning at 2% or more spread; rl_masked 0/80; the honest eval pass@k false flags (10/10); `busy_idle_floor: false` accepted by `closure verify` (K36; only I4 catches it).
+6. **Real data.** At least one non-simulated device fleet, or real cluster ledgers, for I6 and the whitelist.
+7. **A public repository at a pinned commit.**
+
+**Canary and Plan A.**
+- **P019 (C03).** The inspector re-checks closure trial folders, and I6 bounds hidden work per unit. Workspace status: **Blocked**, unchanged (CPU and simulation only).
+- **P018 (C03).** No contribution. The envelope hashes files but is unsigned, and it is not an authenticated read path. Blocked, unchanged.
+- The whitelist and traffic triage have no supplied ID, so they are unmapped.
+- Plan A:
+  - GI-WS-13 and GI-OP.5 (implemented). The inspector is a second, independent implementation of the bundle checks.
+  - VP-IO.6c and GI-WS-17 (hardware-gated). I6 is simulation only.
+  - VP-2.10 (implemented): the whitelist.
+  - GI-T3 (partial): residual reporting.
+
+---
+
+## 3. VerificationArena (`sg-ai-safety-hub/verification-arena` at `9dfbc91`)
+
+**What exists (re-derived).**
+- **Blue (`cvf_arena_blue/protocol.py`)** is a CPU Python reference for a challenge function. It is not an arena scheme (no vLLM plugin, no GPU kernels; `benchmarks/verification_arena/README.md:28-29`).
+  - Tests: 25 passed at `8238cc1` and 29 at `49d3f93` (logs); 29 at `65199ed` by this audit `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`.
+  - Pruning cost run 2 at `49d3f93` (158.3 s, 20 sessions per row, deadline about 0.0507 s on the verifier's clock): a prover keeping every 2nd label is rejected 0/20 at n = 1024 and 0/20 at n = 4096; keeping every 4th, 8th or 16th label is rejected 20/20 at both sizes; honest answers take at most 0.0011 s `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]`. Run 1 (`8238cc1`) is kept, labelled void.
+- **Phase 6 red team:**
+  - **RP6a** (the deadline read a prover-reported count): FAIL at `8f0083f`. After the fix, the reproducer **SKIPs** at `49d3f93` (log) and at `65199ed` (this audit).
+  - **RP6b** (a 64-hex check that accepted a trailing newline): FAIL at `8f0083f`, PASS at `49d3f93` and at `65199ed`.
+- **Auditor probes at `65199ed`** (AUDIT_REPORT F99, F100), public protocol interface only, fresh secret nonce, answers computed after the reveal, all `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`:
+  - **Forging the old field changes nothing.** Setting `recompute_hashes` to 0 changed no verdict: keeping every 1st, 2nd, 4th or 8th label at n = 1024 was accepted 10/10, 10/10, 0/10 and 0/10 with or without the forged field.
+  - **An amnesiac prover passes at n = 1024.** It keeps only its 32-byte seed between commit and reveal, then rebuilds every label and the Merkle tree after the reveal. At n = 1024 it was **accepted 10/10** (median 0.0186 s against a deadline of 0.0507-0.0513 s). At n = 4096 it was rejected 10/10, by a small margin (median 0.0552 s against about 0.0507 s). At n = 16384 it was rejected 10/10 (median 0.2263 s).
+- **Red (`cvf_arena_red/workload.py`)** is a covert-training workload in the arena's cheater interface. Its CPU tests pass (in the 29). It has never run on an H200, and no result is claimed against the arena's 36x or 100x.
+- **Not run:** `run_h200_arena.sh` (no `h200_*` folder exists); nothing in vLLM; no overhead against the arena's 0.9x.
+
+**Petals (blue protocol).** Caps:
+- C-SHA: met (`49d3f93`, and `65199ed` for the probes).
+- C-COLD: met for run 2 (every row reported; run 1 kept). But the evidence README was rewritten in place and lost its run-1 caveat (K50, F105).
+- C-RT1: the red team's reproducers were re-run by the fixing side, and no red team re-attacked `49d3f93`.
+- C-FAIL: F99.
+
+| Petal | Grade | Reason |
+|---|---|---|
+| Integrity | **Not met** | The protocol's purpose is that an accepted answer implies the prover kept its labels. At n = 1024 a prover that keeps none is accepted 10/10, and a prover that keeps half the labels is accepted in every session at both sizes measured. At n = 4096 the zero-storage prover misses the deadline only by about 9%, in Python, against the verifier's own Python speed; a faster implementation is not measured. What does hold on CPU: signature, pinned key, session binding, the 64-hex and `busy_idle_floor` checks (RP6b fixed, tests) |
+| Confidentiality | **Not met** | Not a goal: labels and paths are revealed. Nothing is claimed |
+| Fidelity | **Not met** | A CPU Python reference, not the arena's GPU chase. It has never run in vLLM or on an H200. It uses the "replace" BRG variant (`benchmarks/verification_arena/README.md:31`), which this repository measured as *cheaper* for a space-saving prover than plain DRSample: 0.79x [0.70-0.87] at a 1/4 budget `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (AUDIT_REPORT F22). The choice is not explained |
+| Formally verified | **Not met** | No proof covers the protocol |
+| Trust assumptions | **Partly met** | Stated: a fresh, secret nonce (the `_nonce` hook voids the deadline), a pinned key, and the verifier's clock. Not stated: the deadline only works against a prover no faster than the verifier's own label evaluation, and its parameters (0.05 s allowance, 64 labels) are not derived from n or from the hardware |
+
+**Readiness: draft only.** Blocking items:
+1. **No H200 run.** The arena runs Qwen2.5-32B on a single H200, and `run_h200_arena.sh` has never run.
+2. **Blue is not an arena scheme.** The arena lists mini-arenas only under Future Work. Any submission must say it is a candidate challenge function, not a scheme.
+3. **F99.** Derive the deadline from n and from a lower bound on the fastest prover's label time, and show rejection of an amnesiac prover and of a half-storage prover at the n proposed. Or state the n below which the deadline enforces nothing.
+4. **RP6a has no discriminating reproducer.** Neither RP6a nor RP6b is in `run_all.py` (A13), and no red team has re-attacked `49d3f93`.
+5. **No measurement** of the overhead (against the arena's 0.9x) or of the red workload (against 36x and 100x).
+6. **Explain or change the "replace" BRG variant** (Fidelity row).
+7. **A public repository at a pinned commit**, and the SASH contact (not sent).
+
+**Canary and Plan A.** Memory and link exhaustion is not described by any of the supplied IDs (P018, P019 and P022 are C03 power and telemetry; C11 is verifiable computation; C10 is replay; C08 is roots of trust), so this benchmark is **unmapped**. Plan A:
+- Blue: VP-IO.8a and GI-WS-15 (hardware-gated); VP-3.10 (partial); GI-WS-10 (implemented; the RP6 reproducers).
+- Red: VP-3.8 and GI-T3 (partial).
+
+None is advanced on hardware.
+
+---
+
+## 4. What this file does not claim
+
+- That any benchmark is ready to submit: none is.
+- Any GPU result. Zero GPU runs were made in this phase.
+- That the red team's "attacked and not broken" rows are evidence: they are transcribed statements with no log (K52).
+- That a SKIP is a PASS: RP6a's SKIP is graded as no evidence (AUDIT_REPORT F100).
+- Any Canary status change: P018, P019 and P022 stay Blocked, Area C11 stays Started at Area level, and none is Done or Failed.

@@ -38,8 +38,19 @@ Setup:
 **How to read it:**
 - **Half the labels is enough to pass.** A prover that stores half the labels (m = 2) is **accepted in every session**:
   about 125 recomputations take 6-14 ms, well inside the 50 ms allowance. Run 1 "rejected" it only because the prover
-  reported its own count honestly. Storing a quarter of the labels or fewer is rejected every time, on this CPU, in
-  Python.
+  reported its own count honestly.
+- **This pruner, not every adversary.** Keeping 1 label in 4 or fewer is rejected in every session, but only for
+  *this* pruner, which keeps every m-th label and recomputes per challenge with a fresh memo. The costs are upper
+  bounds on this strategy's cost, not lower bounds on what an adversary must pay.
+- **F99, Phase 6 audit: storing nothing passes at n = 1024.** A prover that keeps no labels and rebuilds all n of them
+  once, after the reveal, was **accepted 10/10 at n = 1024** (median 0.0186 s against 0.0507 s). At n = 4096 it
+  missed the deadline by only about 9% `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`
+  (`evidence/AUDIT_REPORT.md`, Phase 6). At these sizes and this allowance the deadline bounds no storage at all.
+- **Why the wall-clock test moved to n = 4096 (F106).** At `49d3f93` the wall-clock test in `test_arena_cpu.py` moved
+  from n = 256 to n = 4096, so that the pruner's recomputation (about 1e5 label evaluations) is far above the 0.05 s
+  allowance. The old count-based test (n = 256, m = 16) had no timing to separate, and the only n = 256 timing data
+  point is a 2-session scratch smoke run of `pruning_cost.py` (m = 4 rejected in 1 of 2; not kept in evidence).
+  That is too close to the deadline for a test that must not flake.
 - **The allowance sets the floor.** The 0.05 s allowance covers an honest answer (at most 1.1 ms measured), so a
   verifier could tighten it to 0.005 s. The deadline would then be about 0.0057 s, close to the m = 2 median at
   n = 1024 (0.0058 s), so roughly half of those sessions would still pass. At that margin timing noise decides m = 2,

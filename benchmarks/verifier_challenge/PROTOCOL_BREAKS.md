@@ -46,10 +46,16 @@ Eval run 3 at `2a5f8c6` (clean tree). Full tables: `evidence/benchmarks/verifier
     - mimic_overlap is caught at most 4/50;
     - work_prop at a 3.6% share 26/50;
     - idle_gated at a 3.6% share 39/50;
-  - with a 5% spread, only hidden shares of 8.6% or more are caught reliably.
+  - with a 5% spread:
+    - only shares of 16% or more are caught every time (50/50);
+    - idle_gated at 8.6% is caught 35/50, and naive_constant at 9.7% 34/50;
+    - work_prop at 6.2% is caught 8/50, and mimic_overlap at most 1/50.
 
-  Honest false positives: 0/200, 3/200 and 2/200. Runs 1 and 2 had a miscalibrated threshold (9/200 at sd 0.02),
-  which was fixed in `2a5f8c6`.
+  Honest false positives: 0/200, 3/200 and 2/200.
+  - Runs 1 and 2 used a miscalibrated threshold (9/200 at sd 0.02). `2a5f8c6` replaced it with a Student-t
+    prediction interval.
+  - **The improvement is in-sample.** Run 3 scored the same deterministic corpus that showed the defect. A held-out
+    run (new seeds, chosen in advance) has not been done.
 - **90/10 residual: the whitelist check classifies 10/10 ledger cases correctly.** On a passing ledger it reports
   the residual, for example 10% of metered GPU-seconds, together with `residual_gpu_s x peak FLOP/s`. That figure is
   an upper bound on what the residual could have trained. The check cannot say what the residual did.
