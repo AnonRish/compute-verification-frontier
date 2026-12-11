@@ -1,0 +1,135 @@
+{
+ "schema": "cvf-arena-pruning/2",
+ "commit": "72cc12b926065d8c14acc5d3e5a40f25d21ccf13",
+ "seconds": 206.0,
+ "hash_costs": {
+  "verifier_hash_s": 2.23719998029992e-05,
+  "raw_sha256_call_s": 1.947452999884263e-06,
+  "note": "verifier_hash_s: the verifier's own Python label time, which sets the deadline. raw_sha256_call_s: one hashlib SHA-256 call on a label-sized input, best of 3 x 200000; a rebuilder with no Python graph overhead pays about this per label."
+ },
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "python": "3.12.10",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:72cc12b]",
+ "rows": [
+  {
+   "n": 16384,
+   "keep_every": 1,
+   "sessions": 10,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "elapsed_s_median": 0.0005240500322543085,
+   "elapsed_s_max": 0.0013227000599727035,
+   "deadline_s_last": 0.050292256027460104,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 16384,
+   "keep_every": 2,
+   "sessions": 10,
+   "mean": 176.4,
+   "min": 132,
+   "max": 217,
+   "elapsed_s_median": 0.012894449988380075,
+   "elapsed_s_max": 0.01436290005221963,
+   "deadline_s_last": 0.050287231989204886,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 16384,
+   "keep_every": 4,
+   "sessions": 10,
+   "mean": 102822.1,
+   "min": 89476,
+   "max": 128833,
+   "elapsed_s_median": 1.400262150040362,
+   "elapsed_s_max": 2.6501753999618813,
+   "deadline_s_last": 0.050380543991923335,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 16384,
+   "keep_every": 0,
+   "sessions": 10,
+   "mean": 49151,
+   "min": 49151,
+   "max": 49151,
+   "elapsed_s_median": 0.12627200002316386,
+   "elapsed_s_max": 0.3073520000325516,
+   "deadline_s_last": 0.05030649598687888,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 16384,
+   "keep_every": -1,
+   "sessions": 10,
+   "mean": 49151,
+   "min": 49151,
+   "max": 49151,
+   "elapsed_s_median": 0.0700959000387229,
+   "elapsed_s_max": 0.1267496000509709,
+   "deadline_s_last": 0.05080140799283982,
+   "rejected_on_time": 8
+  },
+  {
+   "n": 65536,
+   "keep_every": 1,
+   "sessions": 10,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "elapsed_s_median": 0.0008165499893948436,
+   "elapsed_s_max": 0.002858299994841218,
+   "deadline_s_last": 0.050293343998491766,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 65536,
+   "keep_every": 2,
+   "sessions": 10,
+   "mean": 163.5,
+   "min": 121,
+   "max": 235,
+   "elapsed_s_median": 0.18097420001868159,
+   "elapsed_s_max": 0.24045759998261929,
+   "deadline_s_last": 0.050296383984386926,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 65536,
+   "keep_every": 4,
+   "sessions": 10,
+   "mean": 429263.8,
+   "min": 369398,
+   "max": 571688,
+   "elapsed_s_median": 7.87962639995385,
+   "elapsed_s_max": 21.404653299949132,
+   "deadline_s_last": 0.05058169599622488,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 65536,
+   "keep_every": 0,
+   "sessions": 10,
+   "mean": 196607,
+   "min": 196607,
+   "max": 196607,
+   "elapsed_s_median": 0.8538836999796331,
+   "elapsed_s_max": 2.457315400009975,
+   "deadline_s_last": 0.05085635200142861,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 65536,
+   "keep_every": -1,
+   "sessions": 10,
+   "mean": 196607,
+   "min": 196607,
+   "max": 196607,
+   "elapsed_s_median": 0.4709037500433624,
+   "elapsed_s_max": 0.7360918000340462,
+   "deadline_s_last": 0.05144524801522494,
+   "rejected_on_time": 10
+  }
+ ]
+}

@@ -300,23 +300,28 @@ class SpacePruner(HonestProver):
         self.labels = None
 
     def get_label(self, v: int) -> tuple:
-        memo, cost = dict(self.keep), [0]
+        # A fresh per-call memo layered over the kept labels; the kept dict is NOT copied (copying it on every call
+        # cost more than the hashing at n = 65536 and inflated this cheater's time: pruning_cost run 4).
+        keep, memo, cost = self.keep, {}, [0]
+
+        def get(u):
+            return keep[u] if u in keep else memo.get(u)
 
         def rec(u):
-            if u in memo:
-                return memo[u]
+            if get(u) is not None:
+                return get(u)
             stack = [u]
             while stack:
                 x = stack[-1]
-                missing = [p for p in parents(self.seed, self.n, x) if p not in memo]
+                missing = [p for p in parents(self.seed, self.n, x) if get(p) is None]
                 if missing:
                     stack.extend(missing)
                     continue
                 stack.pop()
-                if x not in memo:
-                    memo[x] = label(self.seed, x, [memo[p] for p in parents(self.seed, self.n, x)])
+                if get(x) is None:
+                    memo[x] = label(self.seed, x, [get(p) for p in parents(self.seed, self.n, x)])
                     cost[0] += 1
-            return memo[u]
+            return get(u)
         return rec(v), cost[0]
 
 
