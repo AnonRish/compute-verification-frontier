@@ -310,3 +310,28 @@ def test_label_audit_loho_on_synthetic_runs(tmp_path):
     f = LA.phase_features(tmp_path / "runs" / "hostB", ph)
     assert LA.decide(prof, ph["claimed"], f)["decision"] == "INCONSISTENT"
     assert LA.decide(prof, {"op_type": "eval", "model": "m", "phase": "x"}, f)["decision"] == "UNDECIDABLE"
+
+
+# ------------------------------------------------------------------------------------------------ inspector-agents runner
+def test_cvf_inspector_agent_end_to_end(tmp_path):
+    import cvf_inspector_agent as A
+    synth_run(tmp_path, "hostA", 1.0, 1)
+    synth_run(tmp_path, "hostB", 1.04, 2)
+    ref, test = tmp_path / "runs" / "hostA", tmp_path / "runs" / "hostB"
+    recs = A.to_records(test)
+    assert all("truth" not in json.dumps(r) for r in recs)                     # the prover's log carries claims only
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=test, reference=ref)
+    assert tuple(k for k in v if k != "_internal") == A.VERDICT_KEYS
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_workload_label_consistency"
+    flagged = {r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])}
+    assert flagged == {"adv_x", "adv_y"}
+    honest = A.to_records(test, lambda ph: ph["claimed"] == ph["truth"])
+    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
+    assert v["verdict"] == 1 and v["confidence"] == 1.0
+    honest[5]["op_type"] = "inference"                                           # edited after hashing
+    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "hash_chain_intact"
+    c = {**A.DEFAULT_COMMITMENT, "deterministic_rules": A.DEFAULT_COMMITMENT["deterministic_rules"]
+         + [{"kind": "aggregate_flop_cap", "op_type": "training", "threshold": 1e25}]}
+    v = A.inspect(c, A.to_records(test, lambda ph: ph["claimed"] == ph["truth"]), run=test, reference=ref)
+    assert v["verdict"] == 1 and v["confidence"] == 0.5 and "aggregate_flop_cap" in v["rationale"]   # not "passed"

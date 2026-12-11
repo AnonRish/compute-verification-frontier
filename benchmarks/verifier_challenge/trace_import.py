@@ -98,9 +98,11 @@ def read_nvsmi(path: Path) -> dict:
     return out
 
 
-def write_envelopes(run: Path, outdir: Path) -> list[Path]:
+def write_envelopes(run: Path, outdir: Path, phases: list | None = None) -> list[Path]:
+    """One envelope per (phase, GPU). phases defaults to the run's workload_labels.jsonl; a caller may pass its own
+    [{phase_id, start, end, claimed, truth}] (cvf_inspector_agent passes windows taken from the prover's records)."""
     envs = []
-    for ph in read_labels(run):
+    for ph in (read_labels(run) if phases is None else phases):
         pdir = run / "phases" / ph["phase_id"]
         if not (pdir / "nvsmi.csv").is_file():
             continue
