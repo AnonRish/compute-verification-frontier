@@ -6,12 +6,12 @@
 - **Organisation name corrected.** The earlier version called SAIF "Secure AI Futures". The report cited below lists its corresponding author's affiliation (the cover marks one corresponding author) as "Safe AI Forum" (saif.org).
 - **Mapped to the report.** This version maps the work onto the report's own structure.
 
-**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag and the commit it came from. **No number in this brief comes from a GPU run by this project.** The only GPU telemetry used is third-party: two 2 x H100 hosts captured and published by the Verifier Challenge Traces v0.1 dataset. This project only read it, on CPU.
+**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag and the commit it came from. **No number in this brief comes from a GPU run made since the closure pilot was merged into this repository, and no GPU run of ours has passed.** GPU telemetry from two sources is used, only read, on CPU: two 2 x H100 hosts captured and published by a third party, the Verifier Challenge Traces v0.1 dataset (`huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`); and the 6 committed bundles of the closure pilot's own Tesla T4 shakedowns (runs 3-8, Colab and Kaggle, 8-12 November 2026, NVML only, before the merge), none of which passed.
 
 ## 1. The report this brief responds to
 
 **Citation:** S. Shih, Song Y., S. Siddiqui, Lu C., Zhang X., S. Ó hÉigeartaigh et al., *US-China Verification of Frontier AI: Precedents, Approaches, and Paths Forward*. Safe AI Forum, with Peking University, Tsinghua University and others; PDF dated 2026-11-24.
-- **How it was read.** The PDF was downloaded from saif.org and its text extracted. Page numbers below are PDF pages. Quotes are verbatim. PDF SHA-256 `fb1a25e2da690f3271749c1c6179ad0b3980c9de16b791131019e298e282b180`, 44 pages. This brief was written from `evidence/` at `6d6ed5d` and corrected after the audits (K66, K71-K75; K84, K85).
+- **How it was read.** The PDF was downloaded from saif.org and its text extracted. Page numbers below are PDF pages. Quotes are verbatim. PDF SHA-256 `fb1a25e2da690f3271749c1c6179ad0b3980c9de16b791131019e298e282b180`, 44 pages. This brief was written from `evidence/` at `6d6ed5d` and corrected after the audits (K66, K71-K75; K84, K85; K95-K97; K99).
 - **Not a call to adopt.** The report says its inclusion of mechanisms "should not be read as a recommendation for immediate adoption" (PDF p. 2). This brief does not read it as one.
 
 **How the report is organised.** §5.2 sets out three mechanism paradigms: oversight-based, proof-based and infrastructure-based. §6.2 lists ways to manage trade-offs:
@@ -63,7 +63,7 @@ Each row maps to one of the report's paradigms.
 
 ## 4. Disclosures that must accompany any discussion
 
-1. **Zero GPU runs by this project.** No GPU run of its own has been made: not the frozen v4 kit, not the F89 fix, not any benchmark adapter. The kit refuses to run without a GPU (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`. The H100 results above re-analyse someone else's published capture.
+1. **No GPU run since the pilot's merge, and no GPU pass.** None has been made of the frozen v4 kit, the F89 fix or any benchmark adapter. The only GPU runs on record are the closure pilot's eight Tesla T4 shakedowns of 8-12 November 2026, before the merge (section 3, "Hardware"); none passed. The kit refuses to run without a GPU (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`. The H100 results above re-analyse someone else's published capture.
 2. **All telemetry used is the prover's own.** That means nvidia-smi and DCGM on the measured host, not the independent, jointly designed off-chip sensors the report describes (p. 26). A prover who controls the host can forge consistent streams.
 3. **Half storage passes the arena deadline (m = 2).** The memory challenge bounds storage only below about 1/2 to 1/4 of the labels, and only for the pruner measured `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`.
 4. **New-trial signing keys are not pinned.** A foreign re-sign is caught 0/1 without `inspector.py --pin-key`, and 1/1 with it `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.
@@ -96,7 +96,7 @@ This is a proposal; nothing is agreed. It is shaped by the report's §6.2.
 
 ## 6. What this brief does not claim
 
-- Any GPU result by this project, or that TA-BUSY holds on any GPU.
+- Any GPU pass by this project, or that TA-BUSY holds on any GPU.
 - That the label audit's 6/6 and 0/8 generalise beyond these 2 hosts, these 4 configurations, or label-only lies.
 - That any method here can verify an SB 27 report today, or will by the dates in section 2.
 - That the report endorses this work. It is cited for its framework only.
