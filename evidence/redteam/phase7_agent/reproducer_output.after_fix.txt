@@ -1,0 +1,12 @@
+# commit d00a80be11b5917b2d6964f9e6f2076e462b7011, working tree clean (git status --porcelain empty), started 2026-12-11T16:21:41.0490731Z; python -I <each RA*.py>
+RA01 single_sample_steady_state: PASS  (exit 0)
+RA02 label_window_straddle: PASS  (exit 0)
+RA03 commitment_duplicate_keys: PASS  (exit 0)
+RA04 flops_present_ignored: PASS  (exit 0)
+RA05 toplevel_prose_unevaluated: PASS  (exit 0)
+RA06 chip_alias_time_order: PASS  (exit 0)
+RA07 min_share_bigint_crash: PASS  (exit 0)
+RA08 window_epoch_range_crash: PASS  (exit 0)
+RA09 cli_commitment_parse_crash: PASS  (exit 0)
+RA10 unreadable_nvsmi_crash: PASS  (exit 0)
+RA11 deep_claim_recursion_crash: PASS  (exit 0)
