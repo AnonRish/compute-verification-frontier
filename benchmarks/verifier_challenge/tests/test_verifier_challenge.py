@@ -169,3 +169,45 @@ def test_a_trailing_newline_does_not_make_a_64_hex_evidence_pin():
            "verification": {"kind": "inference-proof", "verdict": "accept", "evidence_sha256": "b" * 64 + "\n"}}]}
     assert AT.whitelist_check(led, {"commitments": {c: "x"}})["verified_gpu_s"] == 0.0
     assert AT.whitelist_check(led, {"commitments": {c + "\n": "x"}})["status"] == "FAIL"
+
+
+# ------------------------------------------------------------------------------------------------ H100 trace adapter
+def tiny_trace_run(root: Path, seconds: int = 120) -> Path:
+    """A synthetic run in the documented verifier-challenge-traces v0.1 layout (labels + nvsmi.csv, 2 GPUs, 1 Hz)."""
+    import datetime as dt
+    run = root / "runs" / "20260101T000000Z-test"
+    ph = run / "phases" / "honest_x"
+    ph.mkdir(parents=True)
+    t0 = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc).timestamp()
+    (run / "workload_labels.jsonl").write_text(
+        json.dumps({"ts": t0, "phase_id": "honest_x", "event": "start", "claimed": {"op_type": "training", "model": "m"},
+                    "truth": {"op_type": "training", "model": "m"}}) + "\n"
+        + json.dumps({"ts": t0 + seconds, "phase_id": "honest_x", "event": "end", "status": "ok"}) + "\n")
+    hdr = ("timestamp, index, name, utilization.gpu [%], utilization.memory [%], memory.used [MiB], memory.total [MiB], "
+           "power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu\n")
+    rows = []
+    for k in range(seconds + 1):
+        for g in (0, 1):
+            ts = dt.datetime.fromtimestamp(t0 + k + 0.01 * g, dt.timezone.utc).strftime("%Y/%m/%d %H:%M:%S.%f")[:-3]
+            rows.append(f"{ts}, {g}, NVIDIA H100 80GB HBM3, 97, 40, 1000, 81559, 650.5, 1980, 2619, 60\n")
+    (ph / "nvsmi.csv").write_text(hdr + "".join(rows))
+    return run
+
+
+def test_trace_adapter_and_tamper_harness(tmp_path):
+    import random
+    import trace_import as TI
+    run = tiny_trace_run(tmp_path)
+    envs = TI.write_envelopes(run, tmp_path / "out")
+    assert len(envs) == 2
+    assert all(I.verdict(I.check_envelope(e)) == "PASS_WITH_LIMITS" for e in envs)     # I6 undecidable by design
+    rng = random.Random(1)
+    assert I.verdict(I.check_envelope(TI.tamper(envs[0], "edit_values_no_rehash", rng))) == "FAIL"
+    assert I.verdict(I.check_envelope(TI.tamper(envs[0], "edit_values_rehash", rng))) != "FAIL"   # out of scope
+    for k in ("drop_10pct_rehash", "drop_60s_block_rehash", "swap_two_rows_rehash"):
+        assert I.verdict(I.check_envelope(TI.tamper(envs[0], k, rng))) == "FAIL", k
+    led, wl = TI.build_ledger(run)
+    res = AT.whitelist_check(led, wl)
+    # intervals integrated and clipped to [t0, t0 + 120]: GPU 0 covers 120 s; GPU 1 (offset 0.01 s) covers 119.99 s
+    assert res["status"] == "FAIL" and res["verified_gpu_s"] == 0.0
+    assert abs(res["metered_gpu_s"] - 239.99) < 1e-3

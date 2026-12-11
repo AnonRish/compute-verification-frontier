@@ -16,8 +16,9 @@ What maps to what (read only the dataset's documented files; no code from the da
     so I6 is UNDECIDABLE here by construction; E1 (hashes) and E2 (gaps, reordering, coverage of the declared
     window) are what this adapter exercises.
   - Ledger: one job per phase, from the CLAIMED labels (gpu_seconds = actual duration x GPU count; the commitment is
-    SHA-256 of the claimed model name, as no weight hash is published). metered.gpu_seconds = 1 Hz nvidia-smi samples
-    with utilization.gpu > 0, summed over GPUs, from the first phase start to the last phase end. That meter is the
+    SHA-256 of the claimed model name, as no weight hash is published; a phase that claims op_type idle is no job).
+    metered.gpu_seconds = nvidia-smi sample intervals with utilization.gpu > 0, integrated and summed over GPUs, from
+    the first phase start to the last phase end. That meter is the
     PROVER'S OWN host telemetry, not an independent meter; the ledger says so in metered.source. No phase carries
     verification evidence, so the verified share is 0 by construction.
 
@@ -135,27 +136,33 @@ def write_envelopes(run: Path, outdir: Path) -> list[Path]:
 def build_ledger(run: Path) -> tuple[dict, dict]:
     phases = read_labels(run)
     t_lo, t_hi = min(p["start"] for p in phases), max(p["end"] for p in phases)
-    metered, gpus = 0.0, set()
+    per_gpu: dict[int, list] = {}
     for ph in phases:
         f = run / "phases" / ph["phase_id"] / "nvsmi.csv"
         if not f.is_file():
             continue
-        nv = read_nvsmi(f)
-        for gpu, rows in nv.items():
-            if gpu == "_bad_rows":
-                continue
-            gpus.add(gpu)
-            metered += sum(1.0 for t, v in rows if t_lo <= t <= t_hi and v["busy"] > 0)
-    n_gpu = max(len(gpus), 1)
+        for gpu, rows in read_nvsmi(f).items():
+            if gpu != "_bad_rows":
+                per_gpu.setdefault(gpu, []).extend(rows)
+    # Integrate the sample intervals (nvidia-smi's real period is ~1.018 s, so counting samples as 1 s each would
+    # undercount by ~1.8%): a busy sample covers until the next sample, clipped to the window, at most 2 s.
+    metered = 0.0
+    for rows in per_gpu.values():
+        rows.sort(key=lambda r: r[0])
+        for (t, v), (t2, _) in zip(rows, rows[1:]):
+            if t_lo <= t < t_hi and v["busy"] > 0:
+                metered += min(min(t2, t_hi) - t, 2.0)
+    n_gpu = max(len(per_gpu), 1)
 
     def commit(model):
         return "sha256:" + hashlib.sha256(str(model).encode()).hexdigest()
+    work = [p for p in phases if (p["claimed"] or {}).get("op_type") != "idle"]   # a declared-idle phase is no job
     jobs = [{"job_id": p["phase_id"], "gpu_seconds": (p["end"] - p["start"]) * n_gpu,
              "model_commitment": commit((p["claimed"] or {}).get("model")), "verification": {"kind": "none"},
-             "x-claimed": p["claimed"]} for p in phases]
+             "x-claimed": p["claimed"]} for p in work]
     ledger = {"metered": {"gpu_seconds": metered,
-                          "source": ("nvidia-smi utilization.gpu > 0 at 1 Hz, summed over GPUs: the PROVER'S OWN host "
-                                     "telemetry, not an independent meter")},
+                          "source": ("nvidia-smi utilization.gpu > 0, sample intervals integrated, summed over GPUs: "
+                                     "the PROVER'S OWN host telemetry, not an independent meter")},
               "peak_flops_per_gpu_s": 989e12, "x-peak-basis": "H100 SXM dense BF16 datasheet peak (an upper bound)",
               "jobs": jobs}
     models = sorted({(p["claimed"] or {}).get("model") for p in phases} - {None})
@@ -199,13 +206,15 @@ def tamper(env_path: Path, kind: str, rng: random.Random) -> Path:
         vals = [r.split(",")[1] for r in rows[h:2 * h]]
         rows = [f"{r.split(',')[0]},{v}" for r, v in zip(rows[:h], vals)] + rows[h:]
     (dst / busy["file"]).write_text("\n".join([hdr] + rows) + "\n", encoding="utf-8", newline="\n")
-    if kind.endswith("_rehash"):
+    if kind in REHASHED:                                # explicit: "edit_values_no_rehash" also ends in "_rehash"
         _rehash(env, dst, busy["file"])
     p = dst / env_path.name
     p.write_text(json.dumps(env, indent=1) + "\n", encoding="utf-8", newline="\n")
     return p
 
 
+REHASHED = {"drop_10pct_rehash", "drop_60s_block_rehash", "swap_two_rows_rehash", "edit_values_rehash",
+            "splice_other_window_rehash"}
 TAMPERS = {  # kind -> what an integrity layer SHOULD do with it
     "drop_10pct_rehash": "catch", "drop_60s_block_rehash": "catch", "swap_two_rows_rehash": "catch",
     "edit_values_no_rehash": "catch",
