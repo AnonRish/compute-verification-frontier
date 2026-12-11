@@ -306,9 +306,38 @@ def cmd_score(a) -> int:
     return 0
 
 
+def cadence_stats(ds: Path) -> list[dict]:
+    """Per (run, phase, GPU) nvidia-smi timing inside the declared window: the numbers the nvidia_smi_1hz profile
+    in inspector.py cites (audit K64)."""
+    rows = []
+    for run in sorted((ds / "runs").iterdir()):
+        if not (run / "workload_labels.jsonl").is_file():
+            continue
+        for ph in read_labels(run):
+            f = run / "phases" / ph["phase_id"] / "nvsmi.csv"
+            if not f.is_file():
+                continue
+            nv = read_nvsmi(f)
+            for g in sorted(k for k in nv if k != "_bad_rows"):
+                t = [x for x, _ in nv[g] if ph["start"] <= x <= ph["end"]]
+                d = [b - a for a, b in zip(t, t[1:])]
+                sd = sorted(d)
+                dur = ph["end"] - ph["start"]
+                rows.append({"run": run.name, "phase": ph["phase_id"], "gpu": g, "n": len(t),
+                             "count_ratio": round(len(t) / round(dur), 4), "min_s": round(sd[0], 4),
+                             "median_s": round(sd[len(sd) // 2], 4), "max_s": round(sd[-1], 4),
+                             "min_two_adjacent_s": round(min(a + b for a, b in zip(d, d[1:])), 4),
+                             "n_over_1_1s": sum(x > 1.1 for x in d), "head_s": round(t[0] - ph["start"], 3),
+                             "tail_s": round(ph["end"] - t[-1], 3)})
+    return rows
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("cadence")
+    c.add_argument("--dataset", required=True)
+    c.add_argument("--out", required=True)
     e = sub.add_parser("envelopes")
     e.add_argument("--run", required=True)
     e.add_argument("--out", required=True)
@@ -321,6 +350,27 @@ def main() -> int:
     s.add_argument("--seed", type=int, default=20261211)
     s.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.cmd == "cadence":
+        ds = Path(a.dataset).resolve()
+        rows = cadence_stats(ds)
+        commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+        dsc = subprocess.run(["git", "-C", str(ds), "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+        dirty = bool(subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"], capture_output=True,
+                                    text=True).stdout.strip())
+        agg = {"streams": len(rows), "min_interval_s": min(r["min_s"] for r in rows),
+               "median_interval_s": sorted(r["median_s"] for r in rows)[len(rows) // 2],
+               "max_interval_s": max(r["max_s"] for r in rows),
+               "min_two_adjacent_s": min(r["min_two_adjacent_s"] for r in rows),
+               "min_count_ratio": min(r["count_ratio"] for r in rows), "max_head_s": max(r["head_s"] for r in rows),
+               "max_tail_s": max(r["tail_s"] for r in rows)}
+        out = {"schema": "cvf-cadence-stats/1", "commit": commit.strip(), "working_tree_dirty": dirty,
+               "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "dataset_commit": dsc.strip(),
+               "tag": (f"[MEASURED_CPU:{platform.processor()}:{commit.strip()[:7]}] over captured H100 logs "
+                       f"([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@{dsc.strip()[:7]}])"), "aggregate": agg,
+               "rows": rows}
+        Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(agg, indent=1))
+        return 0
     if a.cmd == "envelopes":
         for p in write_envelopes(Path(a.run).resolve(), Path(a.out).resolve()):
             print(p)

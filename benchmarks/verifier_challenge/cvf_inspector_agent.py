@@ -10,11 +10,15 @@ returning a Verdict whose `verdict` bit is the only public output), backed by th
   4. auditor_triage.py whitelist triage (rule kind cvf_verified_share, min_share).
 
 Compatibility, stated exactly: the public dict has the keys of inspector-agents `Verdict.to_dict()` at commit 3828b76
-(commitment_id, verdict, confidence, triggered_rule_id, flagged_record_ids, rationale, trigger, llm_cost_usd), and
-records follow its logs/schema.md (one record per chip x 60 s window). Their code was read, never imported or run
-(it is untrusted here), so compatibility is checked against those files' text, not by executing their pipeline.
-Fields the H100 traces cannot fill (flops, tokens_processed, batch_size, dataset_fingerprint, ...) are omitted, so
-their FLOP-based rules (aggregate_flop_cap, max_flop_per_token, ...) are reported as unchecked here, never as passed.
+(commitment_id, verdict, confidence, triggered_rule_id, flagged_record_ids, rationale, trigger, llm_cost_usd).
+Records carry the identity, window, op_type and model_hash_prefix fields of its logs/schema.md (model_hash_prefix
+hashes the CLAIMED model name; no weight hash exists) and follow its hash-chain rule. They omit flops,
+tokens_processed, batch_size, sequence_length, dataset_fingerprint, upstream_refs, data_source_tags, code_commit and
+config_hash, so inspector-agents' OWN inspect() would reject every record set here (its always-run FLOP check reads
+r["flops"]). Their code was read, never imported or run (it is untrusted here).
+Fail closed: a rule named in the commitment that cannot be evaluated here (aggregate_flop_cap, max_flop_per_token,
+...) gives verdict 0 (rule "unchecked_committed_rule"), because the verdict bit is the only public output. Upstream's
+implicit FLOP check cannot run either; it is always listed as not run, and confidence never exceeds 0.5.
 
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R> --out-dir D
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces> --out J
@@ -177,6 +181,12 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
         need = float(kinds["cvf_verified_share"].get("min_share", 0.9))
         if (tri.get("verified_share") or 0.0) < need:
             viol.append(("cvf_verified_share", [], f"verified share {tri.get('verified_share')} < {need}"))
+    # Fail closed (audit F116/K68): the public bit is the only output, so a COMMITTED rule this inspector cannot
+    # evaluate must not leave as "compliant". Upstream's implicit FLOP check (check_flop_physically_possible) is not a
+    # commitment rule; it cannot run either (the records carry no flops), so it is always listed as not checked.
+    for u in internal["unchecked_rules"]:
+        viol.append(("unchecked_committed_rule", [], f"committed rule not checkable here: {u}"))
+    internal["implicit_checks_not_run"] = ["flop_physically_possible (records carry no flops)"]
     internal["violations"] = [{"rule_id": r, "record_ids": ids[:5] + (["..."] if len(ids) > 5 else []), "message": m}
                               for r, ids, m in viol]
     if viol:
@@ -187,10 +197,10 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
                "rationale": first[2] + (f" (+{len(viol) - 1} more)" if len(viol) > 1 else ""),
                "trigger": "deterministic", "llm_cost_usd": 0.0}
     else:
-        un = internal["unchecked_rules"]
-        pub = {"commitment_id": commitment.get("id", "unknown"), "verdict": 1, "confidence": 0.5 if un else 1.0,
+        pub = {"commitment_id": commitment.get("id", "unknown"), "verdict": 1, "confidence": 0.5,
                "triggered_rule_id": "none", "flagged_record_ids": [],
-               "rationale": "every checked rule passed" + (f"; NOT checked: {un}" if un else ""),
+               "rationale": ("every committed rule was checked and passed; NOT run: upstream implicit "
+                             "flop_physically_possible (records carry no flops)"),
                "trigger": "deterministic", "llm_cost_usd": 0.0}
     assert tuple(pub) == VERDICT_KEYS
     return {**pub, "_internal": internal}

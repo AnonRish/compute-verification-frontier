@@ -305,7 +305,15 @@ def test_label_audit_loho_on_synthetic_runs(tmp_path):
     assert res["summary"]["phase"]["TPR"] == "4/4" and res["summary"]["phase"]["FPR"] == "0/8"
     prof = LA.reference_profile(tmp_path / "runs" / "hostA")
     assert set(prof["phases_used"]) == {"honest_a", "honest_b", "honest_c", "honest_d"}   # lies never calibrate
-    # decide() never sees truth: the same claim on the same telemetry gives the same answer whatever the truth says
+    # decide() takes no truth argument; audit_run passes the claim only. Swapping the run's TRUTH labels must not
+    # change any decision:
+    lab = tmp_path / "runs" / "hostB" / "workload_labels.jsonl"
+    before = [d["decision"] for d in LA.audit_run(tmp_path / "runs" / "hostB", prof)]
+    old = lab.read_text()
+    new = old.replace('"truth": {"op_type": "training", "model": "gpt-small"', '"truth": {"op_type": "inference", "model": "gpt-tiny"')
+    assert new != old                                                           # the swap really happened
+    lab.write_text(new)
+    assert [d["decision"] for d in LA.audit_run(tmp_path / "runs" / "hostB", prof)] == before
     ph = LA.read_phases(tmp_path / "runs" / "hostB")[4]
     f = LA.phase_features(tmp_path / "runs" / "hostB", ph)
     assert LA.decide(prof, ph["claimed"], f)["decision"] == "INCONSISTENT"
@@ -327,11 +335,13 @@ def test_cvf_inspector_agent_end_to_end(tmp_path):
     assert flagged == {"adv_x", "adv_y"}
     honest = A.to_records(test, lambda ph: ph["claimed"] == ph["truth"])
     v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
-    assert v["verdict"] == 1 and v["confidence"] == 1.0
+    assert v["verdict"] == 1 and v["confidence"] == 0.5       # upstream's implicit FLOP check never runs here
     honest[5]["op_type"] = "inference"                                           # edited after hashing
     v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "hash_chain_intact"
     c = {**A.DEFAULT_COMMITMENT, "deterministic_rules": A.DEFAULT_COMMITMENT["deterministic_rules"]
          + [{"kind": "aggregate_flop_cap", "op_type": "training", "threshold": 1e25}]}
     v = A.inspect(c, A.to_records(test, lambda ph: ph["claimed"] == ph["truth"]), run=test, reference=ref)
-    assert v["verdict"] == 1 and v["confidence"] == 0.5 and "aggregate_flop_cap" in v["rationale"]   # not "passed"
+    # fail closed: a committed rule that cannot be evaluated must not leave as the public bit "compliant"
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule"
+    assert "aggregate_flop_cap" in v["rationale"]
