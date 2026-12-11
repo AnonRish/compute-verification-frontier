@@ -1,0 +1,232 @@
+{
+ "schema": "cvf-heldout-i6/1",
+ "commit": "79cda041414abacc4e23413fbd0a0d422d1bbf77",
+ "working_tree_dirty": false,
+ "started_utc": "2026-12-11T02:12:17.869918+00:00",
+ "prereg": {
+  "schema": "cvf-heldout-i6-prereg/1",
+  "written_utc": "2026-12-11T02:01:24.344788+00:00",
+  "code_commit_at_writing": "72cc12b926065d8c14acc5d3e5a40f25d21ccf13",
+  "threshold_under_test": "inspector.threshold: t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n), golden schema cvf-golden-rate/3, fixed at 2a5f8c6",
+  "calibration_seeds_not_reused": "eval_suite Part B: default_rng(int(sd * 1000) + 7) = 7, 27, 57",
+  "seeds": {
+   "0.0": [
+    6075510884770673313,
+    1102092611578252539,
+    5159458224362336802,
+    2285082374386780496,
+    1303623211073579800
+   ],
+   "0.02": [
+    3193430555919392910,
+    3984157760442568762,
+    511484758204631264,
+    4129950928126135333,
+    1959169758120729667
+   ],
+   "0.05": [
+    1457242731501494111,
+    223224989513230427,
+    6876318315515385821,
+    6422522240034032817,
+    1195971106563614644
+   ]
+  },
+  "seed_source": "os.urandom(8) >> 1, one per (device spread, golden draw)",
+  "design": {
+   "device_sd": [
+    0.0,
+    0.02,
+    0.05
+   ],
+   "golden_draws": 5,
+   "golden_devices": 8,
+   "honest_per_draw": 200,
+   "attack_per_cell_per_draw": 20,
+   "windows_per_device": 600,
+   "alpha": 0.01,
+   "attack_grid": {
+    "mimic_overlap": [
+     0.25,
+     0.5,
+     1.0
+    ],
+    "idle_gated": [
+     0.02,
+     0.05,
+     0.1
+    ],
+    "work_prop": [
+     0.02,
+     0.05,
+     0.1
+    ],
+    "naive_constant": [
+     0.05,
+     0.1
+    ]
+   },
+   "trace_model": "closure.timechannel.TraceModel() defaults"
+  },
+  "primary_rule": "For EACH device spread: honest false positives over 1000 devices. FAIL if the count is >= 16, the smallest c with P(X >= c) <= 0.05 for X ~ Binomial(1000, 0.01) (a one-sided exact test that the false-positive rate exceeds alpha). PASS otherwise. The result is PASS only if all three spreads PASS.",
+  "critical_count": 16,
+  "secondary": "descriptive only, no decision: detection per attack cell; false positives per golden draw"
+ },
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "python": "3.12.10",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:79cda04] over [SIMULATED_ONLY] data",
+ "by_sd": {
+  "0.0": {
+   "honest_fp": "0/1000",
+   "fp_rate": 0.0,
+   "verdict": "PASS",
+   "per_golden_draw": [
+    {
+     "seed": 6075510884770673313,
+     "fp": 0,
+     "golden_device_sd": 0.00010419651191351332,
+     "golden_device_mean_var": 9.736213106582781e-07
+    },
+    {
+     "seed": 1102092611578252539,
+     "fp": 0,
+     "golden_device_sd": 0.0005294863241550649,
+     "golden_device_mean_var": 1.2354595529798402e-06
+    },
+    {
+     "seed": 5159458224362336802,
+     "fp": 0,
+     "golden_device_sd": 0.0,
+     "golden_device_mean_var": 8.402017263563307e-07
+    },
+    {
+     "seed": 2285082374386780496,
+     "fp": 0,
+     "golden_device_sd": 0.0006020118371960817,
+     "golden_device_mean_var": 1.3533896098293267e-06
+    },
+    {
+     "seed": 1303623211073579800,
+     "fp": 0,
+     "golden_device_sd": 0.0008411373283177952,
+     "golden_device_mean_var": 1.6868233018518306e-06
+    }
+   ],
+   "detected": {
+    "mimic_overlap@0.25": "62/100",
+    "mimic_overlap@0.5": "100/100",
+    "mimic_overlap@1.0": "100/100",
+    "idle_gated@0.02": "100/100",
+    "idle_gated@0.05": "100/100",
+    "idle_gated@0.1": "100/100",
+    "work_prop@0.02": "100/100",
+    "work_prop@0.05": "100/100",
+    "work_prop@0.1": "100/100",
+    "naive_constant@0.05": "100/100",
+    "naive_constant@0.1": "100/100"
+   }
+  },
+  "0.02": {
+   "honest_fp": "9/1000",
+   "fp_rate": 0.009,
+   "verdict": "PASS",
+   "per_golden_draw": [
+    {
+     "seed": 3193430555919392910,
+     "fp": 0,
+     "golden_device_sd": 0.015881178896362307,
+     "golden_device_mean_var": 0.00025320623156894817
+    },
+    {
+     "seed": 3984157760442568762,
+     "fp": 0,
+     "golden_device_sd": 0.017639956601458538,
+     "golden_device_mean_var": 0.00031214986936032864
+    },
+    {
+     "seed": 511484758204631264,
+     "fp": 9,
+     "golden_device_sd": 0.010329107687659215,
+     "golden_device_mean_var": 0.00010769173148130429
+    },
+    {
+     "seed": 4129950928126135333,
+     "fp": 0,
+     "golden_device_sd": 0.017480924126669406,
+     "golden_device_mean_var": 0.00030653323008598347
+    },
+    {
+     "seed": 1959169758120729667,
+     "fp": 0,
+     "golden_device_sd": 0.02187455713816258,
+     "golden_device_mean_var": 0.000479457301951564
+    }
+   ],
+   "detected": {
+    "mimic_overlap@0.25": "3/100",
+    "mimic_overlap@0.5": "3/100",
+    "mimic_overlap@1.0": "4/100",
+    "idle_gated@0.02": "59/100",
+    "idle_gated@0.05": "100/100",
+    "idle_gated@0.1": "100/100",
+    "work_prop@0.02": "7/100",
+    "work_prop@0.05": "29/100",
+    "work_prop@0.1": "88/100",
+    "naive_constant@0.05": "100/100",
+    "naive_constant@0.1": "100/100"
+   }
+  },
+  "0.05": {
+   "honest_fp": "10/1000",
+   "fp_rate": 0.01,
+   "verdict": "PASS",
+   "per_golden_draw": [
+    {
+     "seed": 1457242731501494111,
+     "fp": 0,
+     "golden_device_sd": 0.047399419765352224,
+     "golden_device_mean_var": 0.002247669238975017
+    },
+    {
+     "seed": 223224989513230427,
+     "fp": 0,
+     "golden_device_sd": 0.052036337017518884,
+     "golden_device_mean_var": 0.0027087887713843706
+    },
+    {
+     "seed": 6876318315515385821,
+     "fp": 0,
+     "golden_device_sd": 0.0434673291807994,
+     "golden_device_mean_var": 0.0018903696223154193
+    },
+    {
+     "seed": 6422522240034032817,
+     "fp": 2,
+     "golden_device_sd": 0.0578885799512378,
+     "golden_device_mean_var": 0.0033520476212827027
+    },
+    {
+     "seed": 1195971106563614644,
+     "fp": 8,
+     "golden_device_sd": 0.03026822057668442,
+     "golden_device_mean_var": 0.0009171625268166199
+    }
+   ],
+   "detected": {
+    "mimic_overlap@0.25": "0/100",
+    "mimic_overlap@0.5": "0/100",
+    "mimic_overlap@1.0": "3/100",
+    "idle_gated@0.02": "9/100",
+    "idle_gated@0.05": "34/100",
+    "idle_gated@0.1": "99/100",
+    "work_prop@0.02": "2/100",
+    "work_prop@0.05": "5/100",
+    "work_prop@0.1": "14/100",
+    "naive_constant@0.05": "43/100",
+    "naive_constant@0.1": "95/100"
+   }
+  }
+ },
+ "primary_result": "PASS",
+ "seconds": 199.3
+}

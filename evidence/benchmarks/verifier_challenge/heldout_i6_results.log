@@ -1,0 +1,20 @@
+# commit 79cda041414abacc4e23413fbd0a0d422d1bbf77 dirty=False utc 2026-12-11T02:12:17.869918+00:00 prereg heldout_i6_prereg.json
+sd=0.0 seed=6075510884770673313: honest FP 0/200 (golden device_sd 0.0001)
+sd=0.0 seed=1102092611578252539: honest FP 0/200 (golden device_sd 0.0005)
+sd=0.0 seed=5159458224362336802: honest FP 0/200 (golden device_sd 0.0000)
+sd=0.0 seed=2285082374386780496: honest FP 0/200 (golden device_sd 0.0006)
+sd=0.0 seed=1303623211073579800: honest FP 0/200 (golden device_sd 0.0008)
+sd=0.0: honest FP 0/1000 (critical 16) -> PASS; detected mimic_overlap@0.25 62/100, mimic_overlap@0.5 100/100, mimic_overlap@1.0 100/100, idle_gated@0.02 100/100, idle_gated@0.05 100/100, idle_gated@0.1 100/100, work_prop@0.02 100/100, work_prop@0.05 100/100, work_prop@0.1 100/100, naive_constant@0.05 100/100, naive_constant@0.1 100/100
+sd=0.02 seed=3193430555919392910: honest FP 0/200 (golden device_sd 0.0159)
+sd=0.02 seed=3984157760442568762: honest FP 0/200 (golden device_sd 0.0176)
+sd=0.02 seed=511484758204631264: honest FP 9/200 (golden device_sd 0.0103)
+sd=0.02 seed=4129950928126135333: honest FP 0/200 (golden device_sd 0.0175)
+sd=0.02 seed=1959169758120729667: honest FP 0/200 (golden device_sd 0.0219)
+sd=0.02: honest FP 9/1000 (critical 16) -> PASS; detected mimic_overlap@0.25 3/100, mimic_overlap@0.5 3/100, mimic_overlap@1.0 4/100, idle_gated@0.02 59/100, idle_gated@0.05 100/100, idle_gated@0.1 100/100, work_prop@0.02 7/100, work_prop@0.05 29/100, work_prop@0.1 88/100, naive_constant@0.05 100/100, naive_constant@0.1 100/100
+sd=0.05 seed=1457242731501494111: honest FP 0/200 (golden device_sd 0.0474)
+sd=0.05 seed=223224989513230427: honest FP 0/200 (golden device_sd 0.0520)
+sd=0.05 seed=6876318315515385821: honest FP 0/200 (golden device_sd 0.0435)
+sd=0.05 seed=6422522240034032817: honest FP 2/200 (golden device_sd 0.0579)
+sd=0.05 seed=1195971106563614644: honest FP 8/200 (golden device_sd 0.0303)
+sd=0.05: honest FP 10/1000 (critical 16) -> PASS; detected mimic_overlap@0.25 0/100, mimic_overlap@0.5 0/100, mimic_overlap@1.0 3/100, idle_gated@0.02 9/100, idle_gated@0.05 34/100, idle_gated@0.1 99/100, work_prop@0.02 2/100, work_prop@0.05 5/100, work_prop@0.1 14/100, naive_constant@0.05 43/100, naive_constant@0.1 95/100
+PRIMARY: PASS (199.3 s)
