@@ -10,6 +10,10 @@ Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU. 
 | `pruning_cost.json` | run 1 at `8238cc1`: the deadline was a **prover-reported** hash count, the design the Phase 6 red team broke (RP6a). Kept as a record. Its "rejected" column is void as a security result | `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` |
 | `logs/pytest.run2_49d3f93.log` | 29 passed at `49d3f93`, after the RP6a / RP6b fixes | `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` |
 | `pruning_cost.run2_49d3f93.json` | run 2: the deadline is the verifier's own clock, 20 sessions per row, 158.3 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:49d3f93]` |
+| `pruning_cost.run3_72cc12b.CONTAMINATED_concurrent_load.json` | run 3 at `72cc12b` (overlay graph, n = 2^14 and 2^16). **Not evidence**: it ran while the builder ran other CPU work | `[MEASURED_CPU:Intel64 Family 6 Model 186:72cc12b]`, contaminated |
+| `pruning_cost.run4_fa6a1d6.PRUNER_DICT_COPY_ARTIFACT.json` | run 4. **Not evidence for m = 2 and m = 4**: the SpacePruner copied its kept-label dict on every lookup, which inflated its time (fixed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:fa6a1d6]`, artifact |
+| `pruning_cost.run5_79a4184.json` | **run 5, current**: overlay graph, fixed pruner, 10 sessions per row, run alone, 336 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` |
+| `logs/pytest.run3_b4c762c.log` | 31 passed (arena code last changed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:b4c762c]` |
 
 Phase 6 red-team results and the reproducer logs from before and after the fix are in `evidence/redteam/phase6/`.
 
@@ -58,3 +62,35 @@ Setup:
 - **No GPU result.** Whether any of this separates provers on an H200, against the arena's own chase, is not measured.
   `run_h200_arena.sh` has not been run, so no overhead (against the arena's 0.9x) and no covert-training ratio
   (against its 36x and 100x) is claimed.
+
+## Run 5: overlay graph and n = 2^16 (F99)
+
+**What changed** (`72cc12b`, `79cda04`):
+- **Graph.** The labelling graph is now the **overlay** DRSample+BRG variant: second-half nodes keep both DRSample parents and add the bit-reversal parent. It matches `Graph::DrsBrg` in `packages/zk-research/crates/pebbling`.
+  - The "replace" variant was dropped. It measured 0.79x the cost of plain DRSample for a space-saving prover; overlay measured 1.81x `[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (AUDIT_REPORT F22).
+- **Size.** The default graph size is n = 2^16 = 65536.
+- **Rebuilders.** Two zero-storage provers were added: `Rebuilder` (Python, through the protocol's own functions) and `FastRebuilder` (bare `hashlib` over a stored parent table).
+
+Deadline: about 0.050 s, the verifier's own clock, 32 challenges per session. Measured costs: verifier label time 4.8 us; one raw SHA-256 call 0.67 us.
+
+| n | Prover | recomputed: mean (min-max) | answer time: median / max | rejected on time |
+|---|---|---|---|---|
+| 16384 | honest | 0 | 0.0015 / 0.0086 s | 0/10 |
+| 16384 | keep 1 in 2 | 174 (105-216) | 0.0104 / 0.0135 s | **0/10** |
+| 16384 | keep 1 in 4 | 100,601 (78,501-132,539) | 4.34 / 6.49 s | 10/10 |
+| 16384 | zero labels, Rebuilder | 49,151 | 0.122 / 0.135 s | 10/10 |
+| 16384 | zero labels, FastRebuilder | 49,151 | 0.043 / 0.046 s | **0/10** |
+| 65536 | honest | 0 | 0.0008 / 0.0015 s | 0/10 |
+| 65536 | keep 1 in 2 | 163 (127-197) | 0.0034 / 0.0051 s | **0/10** |
+| 65536 | keep 1 in 4 | 421,277 (199,461-571,174) | 19.3 / 30.9 s | 10/10 |
+| 65536 | zero labels, Rebuilder | 196,607 | 1.83 / 2.06 s | **10/10** |
+| 65536 | zero labels, FastRebuilder | 196,607 | 0.597 / 0.651 s | **10/10** |
+
+(196,607 = 65,536 labels + 131,071 Merkle nodes.)
+
+**What it shows:**
+- **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10, about 12x over the deadline for the faster rebuilder.
+  - Regression `evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` asserts it: FAIL at `77fbc4c`, PASS now (`R07_before_after.log`).
+- **n = 2^14 is not enough.** At 16384 the FastRebuilder passes every session. Hence 2^16.
+- **Not a bound on every prover.** A native or GPU rebuilder with SHA extensions (well under 0.67 us per hash) could rebuild 196,607 hashes inside 0.05 s, and nothing here bounds that. The deadline is set by the verifier's *Python* label time, not by a lower bound on the fastest prover.
+- **Half storage still passes.** Keeping 1 label in 2 is accepted 10/10 at both sizes (about 170 recomputations). The protocol bounds storage only below about 1/2 to 1/4 of the labels, and only for this pruner.
