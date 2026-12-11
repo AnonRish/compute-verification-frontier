@@ -526,3 +526,94 @@ def test_agent_refuses_an_empty_log_and_disagreeing_claim_fields(agent_runs):
     recs[3]["op_type"] = "inference" if recs[3]["op_type"] != "inference" else "training"   # public field only
     v = A.inspect(EMPTY, _rechain(recs), run=run, reference=ref)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "claim_fields_consistent" and v["confidence"] == 1.0
+
+
+# ------------------------------------------------------------------------------------------------ red team A27 (RA01-RA11)
+def _job_window(recs, job, start=None, end=None):
+    import cvf_inspector_agent as A
+    for r in recs:
+        if r["job_id"] == job:
+            if start is not None:
+                r["window_start"] = A._iso(start)
+            if end is not None:
+                r["window_end"] = A._iso(end)
+    return recs
+
+
+def test_agent_refuses_a_window_that_does_not_cover_its_phase(agent_runs):
+    import cvf_inspector_agent as A
+    import label_audit as LA
+    run, ref = agent_runs[1], agent_runs[0]
+    ph = next(p for p in LA.read_phases(run) if p["phase_id"] == "honest_a")
+    for start, end in ((ph["start"] + 100, ph["start"] + 221), (ph["start"] - 60, ph["end"] - 60),   # RA01, RA02
+                       (ph["start"] + 2, ph["end"]), (ph["start"], ph["end"] - 3)):
+        recs = [r for r in _honest(run) if r["job_id"] == "honest_a"]
+        for i, r in enumerate(recs):                    # one record per GPU over the declared window
+            r["window_start"], r["window_end"] = A._iso(start), A._iso(end)
+        recs = [r for r in recs if r["window_start"] == A._iso(start)]
+        recs = _rechain([dict(r) for r in {r["chip_id"]: r for r in recs}.values()])
+        v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref)
+        assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_window_matches_telemetry", (start, end)
+
+
+def test_agent_refuses_prose_and_odd_numbers_in_a_commitment(agent_runs):
+    import cvf_inspector_agent as A
+    run = agent_runs[1]
+    for c in ({**EMPTY, "title": "No training jobs on these GPUs"}, {**EMPTY, "rationale": "any training is a violation"},
+              {**EMPTY, "deterministic_rules": [{"kind": "cvf_verified_share", "min_share": 10 ** 400}]},     # RA07
+              {**EMPTY, "deterministic_rules": [{"kind": "cvf_verified_share", "min_share": -10 ** 400}]}):
+        v = A.inspect(c, _honest(run), run=run)
+        assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule", c
+    v = A.inspect({**EMPTY, "id": float("nan")}, _honest(run), run=run)
+    assert v["commitment_id"] == "unknown"                                       # NaN would make verdict.json invalid
+
+
+def test_agent_cli_commitment_file_is_read_exactly_as_written(tmp_path):
+    import cvf_inspector_agent as A
+    f = tmp_path / "c.json"
+    for text in ('{"id": "c", "deterministic_rules": [{"kind": "cvf_verified_share", "min_share": 0.9}], '
+                 '"deterministic_rules": []}', '{"id": "c", "deterministic_rules": [{"kind": "cvf_verified_share", '
+                 '"min_share": 0.9, "min_share": 0}]}', '{"id": "c", "deterministic_rules": [', '{"id": NaN}'):
+        f.write_text(text, encoding="utf-8")
+        assert isinstance(A.load_commitment(f), str), text                    # refused: inspect gives verdict 0
+    f.write_bytes(b"\xef\xbb\xbf" + json.dumps(EMPTY).encode())               # a UTF-8 BOM is not content
+    assert A.load_commitment(f) == EMPTY
+
+
+def test_agent_refuses_aliases_flops_odd_windows_and_nested_claims(agent_runs):
+    import cvf_inspector_agent as A
+    run, ref = agent_runs[1], agent_runs[0]
+    recs = _honest(run)
+    for r in recs:
+        if r["chip_id"].endswith("/gpu0") and r["job_id"] == "honest_a":
+            r["chip_id"] = r["chip_id"][:-1] + "00"                              # RA06: gpu00 is not gpu0
+    v = A.inspect(EMPTY, _rechain(recs), run=run)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
+    recs = _honest(run)
+    recs[0]["flops"] = 1e30                                                       # RA04
+    v = A.inspect(EMPTY, _rechain(recs), run=run)
+    assert v["verdict"] == 0 and "flop_physically_possible" in v["rationale"]
+    for field, value in (("window_start", "1900-01-01T00:00:00Z"), ("window_end", "9999-12-31T00:00:00Z")):   # RA08
+        recs = _honest(run)
+        recs[0][field] = value
+        v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=run, reference=ref)
+        assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format"
+    recs = _honest(run)
+    deep = "m"
+    for _ in range(1500):
+        deep = {"m": deep}
+    for r in recs:
+        if r["job_id"] == "honest_a":
+            r["x_cvf_claim"] = {**r["x_cvf_claim"], "model": deep}               # RA11
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format"
+
+
+@pytest.mark.parametrize("content", [b"", b"timestamp, index\n\xff\xfe\n"])
+def test_agent_refuses_unreadable_verifier_telemetry_without_raising(agent_runs, tmp_path, content):
+    import cvf_inspector_agent as A
+    run = _fresh_test_run(agent_runs, tmp_path)
+    recs = _honest(run)
+    (run / "phases" / "honest_a" / "nvsmi.csv").write_bytes(content)              # RA10
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=agent_runs[0])
+    assert v["verdict"] == 0

@@ -1,0 +1,11 @@
+﻿RA01 single_sample_steady_state: FAIL (break present) | exit=1 | 24.7 s
+RA02 label_window_straddle: FAIL (break present) | exit=1 | 22.5 s
+RA03 commitment_duplicate_keys: FAIL (break present) | exit=1 | 2.7 s
+RA04 flops_present_ignored: FAIL (break present) | exit=1 | 1 s
+RA05 toplevel_prose_unevaluated: FAIL (break present) | exit=1 | 1.2 s
+RA06 chip_alias_time_order: FAIL (break present) | exit=1 | 1.4 s
+RA07 min_share_bigint_crash: FAIL (break present) | exit=1 | 0.8 s
+RA08 window_epoch_range_crash: FAIL (break present) | exit=1 | 1.2 s
+RA09 cli_commitment_parse_crash: FAIL (break present) | exit=1 | 1.6 s
+RA10 unreadable_nvsmi_crash: FAIL (break present) | exit=1 | 0.7 s
+RA11 deep_claim_recursion_crash: FAIL (break present) | exit=1 | 1.2 s
