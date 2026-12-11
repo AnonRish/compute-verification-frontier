@@ -1,6 +1,6 @@
 # Pilot discussion brief for the Safe AI Forum (SAIF): checking declared compute use against measurements
 
-**Status: ready to send once `<name>`, `<contact>` and `<public repo URL>` are filled in. Not sent as of the commit that holds this file.**
+**Status: ready to send. Not sent as of the commit that holds this file.**
 
 **What this version changes.** It supersedes the version at `7f2ce6e`, which is kept in git history.
 - **Organisation name corrected.** The earlier version called SAIF "Secure AI Futures". The report cited below lists its corresponding author's affiliation (the cover marks one corresponding author) as "Safe AI Forum" (saif.org).
@@ -71,7 +71,7 @@ Each row maps to one of the report's paradigms.
 6. **TA-BUSY is unmeasured on any GPU.** It assumes the busy counter reads 0 with no kernel running, and that this reading can be attested.
 7. **Locked clocks.** With clocks locked, co-running evades the busy-time bound: pooled coverage 109/146 = 74.7% against the 95% required `[SIMULATED_ONLY]` (code at `ec2cddb`; `track4_timechannel/README.md:69`).
 8. **Slope poisoning** of the busy-time bound is open `[SIMULATED_ONLY]`.
-9. **Public repository:** `<public repo URL>`. Every result above is pinned to the commit in its tag.
+9. **Public repository:** https://github.com/AnonRish/compute-verification-frontier. Every result above is pinned to the commit in its tag.
 10. **The Phase 6 red team's results exist only as the builder's transcription.** Its "not broken" rows are statements, not evidence.
 11. **Status.** The Canary problems this work targets (P018, P019, P022) remain **Blocked** on hardware.
 
@@ -79,7 +79,7 @@ Each row maps to one of the report's paradigms.
 
 This is a proposal; nothing is agreed. It is shaped by the report's §6.2.
 
-1. **Simulation first** ("simulated or virtualised data centre environments", p. 29). The declared-workload audit, the telemetry-integrity checks and the triage run on CPU, and are public at `<public repo URL>` (no licence file yet). A partner can re-run the first two rows of section 3 from the public dataset in minutes (the trace scoring took 87.8 s `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]`); the other rows re-run from this repository's simulations and committed bundles.
+1. **Simulation first** ("simulated or virtualised data centre environments", p. 29). The declared-workload audit, the telemetry-integrity checks and the triage run on CPU, and are open source (Apache-2.0) at https://github.com/AnonRish/compute-verification-frontier. A partner can re-run the first two rows of section 3 from the public dataset in minutes (the trace scoring took 87.8 s `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]`); the other rows re-run from this repository's simulations and committed bundles.
 2. **Red teaming** (p. 30: "whether analogue sensors can be spoofed"). We would invite the partner, or a team it nominates, to defeat the label audit with **workload shaping**: training throttled or spread to look like inference (footnote 39). This is the attack the current evidence does not cover.
 3. **A small hardware pilot with an independent meter.** Run the frozen v4 kit on an H100 and an H200, bare metal, with a DC-coupled power meter that is independent of the GPU. This is the first step from prover-side telemetry toward the independent sensors the report describes. Register the kit's signing key with the partner before any data exist. Publish every result, failures included.
 4. **Report triage on partner data.** Take an anonymised ledger excerpt and an independent meter export for the same period, and compare the verified share and the unverified residual with the self-reported allocation.
@@ -102,4 +102,4 @@ This is a proposal; nothing is agreed. It is shaped by the report's §6.2.
 - That the report endorses this work. It is cited for its framework only.
 - Any policy impact.
 
-Contact: `<name>`, `<contact>`. Code: `<public repo URL>`; every result above is pinned to the commit in its tag.
+Contact: AnonRish, https://github.com/AnonRish/compute-verification-frontier/issues. Code: https://github.com/AnonRish/compute-verification-frontier; every result above is pinned to the commit in its tag.

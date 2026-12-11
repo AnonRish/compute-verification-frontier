@@ -1,6 +1,6 @@
 # Brief for Jason Hausenloy and Jasmine Li (verifierchallenge.org, The First Scattering): stacked defenses on your H100 traces
 
-**Status: ready to send once `<name>`, `<contact>` and `<public repo URL>` are filled in. Not sent as of the commit that holds this file.**
+**Status: ready to send. Not sent as of the commit that holds this file.**
 
 **How the numbers are labelled.** Every number carries its epistemic tag and commit.
 - **Telemetry.** The H100 telemetry is yours: Verifier Challenge Traces v0.1, `huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`, CC-BY-4.0. We only read it, on CPU.
@@ -56,6 +56,6 @@ The same post points to verifierchallenge.org as one prize design "focused on te
 - **Your v0.2 phases.** The dataset card's v0.2 items, and `gpu-runs/followup-adv-tests.md`, are exactly the attacks L3 and L4 have not met: subsetted NCCL logs, fake NCCL during inference, and interleaved train and infer. We would run L3/L4 on them as soon as they exist and publish the result whatever it is. The NCCL logs and `netdev.log.gz` in v0.1 are LFS objects we did not fetch.
 - **A third host**, for leave-one-host-out with more than one direction pair.
 - **One channel the prover does not control**, for example a DC power meter, to give L3/L4 a second trust root.
-- **Our offer.** Everything above is pinned to commits, runs on CPU, and is public at `<public repo URL>` (no licence file yet). We would gladly be red-teamed on L4 in a red-team / blue-team format.
+- **Our offer.** Everything above is pinned to commits, runs on CPU, and is open source (Apache-2.0) at https://github.com/AnonRish/compute-verification-frontier. We would gladly be red-teamed on L4 in a red-team / blue-team format.
 
-Contact: `<name>`, `<contact>`. Code: `<public repo URL>`; every result above is pinned to the commit in its tag.
+Contact: AnonRish, https://github.com/AnonRish/compute-verification-frontier/issues. Code: https://github.com/AnonRish/compute-verification-frontier; every result above is pinned to the commit in its tag.

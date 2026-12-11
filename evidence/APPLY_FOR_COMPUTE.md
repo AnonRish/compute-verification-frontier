@@ -43,7 +43,7 @@ Every figure here is copied from `SUBMISSION_DOSSIER.md` with its tag. Do not ad
 >
 > Hello <name / Side Channel Cloud team>,
 >
-> We maintain an open-source, preregistered pilot that checks whether a GPU's energy and busy-time can be fully accounted for by the work it declares (`plan-a-closure`, federated into <public repo URL> at <commit>). The question it was built for, whether hidden work below 5% of a GPU's capacity can be detected, is about H100-class GPUs. It is decided only against an independent, absolute power meter. So far we have run it only on Tesla T4s, reading the GPU's own NVML counters. None of those eight runs passed: three were underpowered, and three runs plus one campaign failed. We publish them all `[MEASURED_HW:Tesla T4 (NVML only, spoofable):8735b11]`.
+> We maintain an open-source, preregistered pilot that checks whether a GPU's energy and busy-time can be fully accounted for by the work it declares (`plan-a-closure`, federated into https://github.com/AnonRish/compute-verification-frontier (`main`)). The question it was built for, whether hidden work below 5% of a GPU's capacity can be detected, is about H100-class GPUs. It is decided only against an independent, absolute power meter. So far we have run it only on Tesla T4s, reading the GPU's own NVML counters. None of those eight runs passed: three were underpowered, and three runs plus one campaign failed. We publish them all `[MEASURED_HW:Tesla T4 (NVML only, spoofable):8735b11]`.
 >
 > We are asking for:
 > 1. **One H100 and one H200, bare metal with root**, for about 6 hours of exclusive time each (a 2 h 20 min smoke pilot plus a 5 h 40 min medium pilot), and later about <N> hours for the adversarial test in item 3.
@@ -54,7 +54,7 @@ Every figure here is copied from `SUBMISSION_DOSSIER.md` with its tag. Do not ad
 >
 > Our audit, which lists what is and is not established, is at <link to evidence/AUDIT_REPORT.md at pinned commit>.
 >
-> <name>, <affiliation or "independent">, <contact>
+> AnonRish, Independent, https://github.com/AnonRish/compute-verification-frontier/issues
 
 ---
 
@@ -77,7 +77,7 @@ modal volume get plan-a-closure-runs <run> runs/modal/         # fetch the bundl
 
 Stop after `--check` if NVML energy cannot be read. Record the failure in `evidence/` rather than retrying. Modal also lists up to $10,000 in credits for academics and researchers (modal.com/academics). If you qualify, the short request is:
 
-> We run an open-source, preregistered GPU energy- and busy-time-closure pilot. It has run only on Tesla T4s, with no pass among eight runs, all published `[MEASURED_HW:Tesla T4 (NVML only, spoofable):8735b11]`. We are asking for <amount> in credits for <N> smoke and medium pilots on H100, H200 and B200. That would give the first measurements of efficiency slack and the energy floor on those architectures, as replications anyone can repeat from `scripts/modal_tier0.py`. Results are published within 30 days whatever they show. Repository: <URL at commit>.
+> We run an open-source, preregistered GPU energy- and busy-time-closure pilot. It has run only on Tesla T4s, with no pass among eight runs, all published `[MEASURED_HW:Tesla T4 (NVML only, spoofable):8735b11]`. We are asking for <amount> in credits for <N> smoke and medium pilots on H100, H200 and B200. That would give the first measurements of efficiency slack and the energy floor on those architectures, as replications anyone can repeat from `scripts/modal_tier0.py`. Results are published within 30 days whatever they show. Repository: https://github.com/AnonRish/compute-verification-frontier (`main`).
 
 ---
 
@@ -94,7 +94,7 @@ Stop after `--check` if NVML energy cannot be read. Record the failure in `evide
 
 > **Subject:** Claim Card, RFC-0008 controls and a cp_verify audit for inference-proofs; a BRG pebbling note for poc-memory-exhaustion
 >
-> Hello <name>,
+> Hello [Recipient Name],
 >
 > We have been building against `inference-proofs` at `25769c4` and `poc-memory-exhaustion` at `ad5a14a`, and would like to contribute results back and ask for a review.
 >
@@ -104,9 +104,9 @@ Stop after `--check` if NVML energy cannot be read. Record the failure in `evide
 >
 > **The ask:** a review of the Claim Cards and of the controls run. If you can, we would also like to run our DRSample variants on the same H100 setup as your 1 GiB and 10 GiB timing experiments, as a preregistered, jointly published run.
 >
-> Repository and audit: <URL at commit>.
+> Repository and audit: https://github.com/AnonRish/compute-verification-frontier (`main`).
 >
-> <name>, <contact>
+> AnonRish, https://github.com/AnonRish/compute-verification-frontier/issues
 
 ---
 
@@ -116,7 +116,7 @@ Stop after `--check` if NVML energy cannot be read. Record the failure in `evide
 
 > **Subject:** Memory-exhaustion graph choice for VerificationArena: a CPU result and a request to test it on the H200 setup
 >
-> Hello <name>,
+> Hello [Recipient Name],
 >
 > We have a CPU-only result that may matter to VerificationArena's memory-exhaustion Blue Team, and we would like to test it on the Arena's hardware.
 >
@@ -128,9 +128,9 @@ Stop after `--check` if NVML energy cannot be read. Record the failure in `evide
 >
 > We also have a Red-Team method (isolated breaker, regression tests that FAIL while a bypass exists) and would be glad to submit as an Arena Red Team.
 >
-> Repository and audit: <URL at commit>.
+> Repository and audit: https://github.com/AnonRish/compute-verification-frontier (`main`).
 >
-> <name>, <contact>
+> AnonRish, https://github.com/AnonRish/compute-verification-frontier/issues
 
 ---
 
@@ -172,7 +172,7 @@ These are **two separate funders**. A web search on 2026-12-04 found nothing lin
 >
 > Each milestone is preregistered and reported as PASS, FAIL or UNDERPOWERED.
 >
-> <name>, <affiliation>, <contact>; repository <URL at commit>
+> AnonRish, Independent, https://github.com/AnonRish/compute-verification-frontier/issues; repository https://github.com/AnonRish/compute-verification-frontier (`main`)
 
 ---
 
@@ -228,7 +228,7 @@ Estimated time per GPU (estimates from `PREREGISTRATION.md` section 3, not measu
 >
 > Hello <name / Side Channel Cloud team>,
 >
-> We have a one-command test kit, preregistered and frozen by hash: `bash scripts/run_sidechannel_cloud.sh`, in <public repo URL> at <commit>. We would like to run it on one H100 and one H200, bare metal with root, with a DC-coupled, absolute power channel on the same GPU's supply conductors (`timestamp_s,power_w`). The kit refuses to run without an NVIDIA GPU. Everything it records, including failures, is published within 30 days.
+> We have a one-command test kit, preregistered and frozen by hash: `bash scripts/run_sidechannel_cloud.sh`, in https://github.com/AnonRish/compute-verification-frontier (`main`). We would like to run it on one H100 and one H200, bare metal with root, with a DC-coupled, absolute power channel on the same GPU's supply conductors (`timestamp_s,power_w`). The kit refuses to run without an NVIDIA GPU. Everything it records, including failures, is published within 30 days.
 >
 > It asks four questions:
 > 1. Can a GPU's energy and busy time be accounted for by its declared work, when checked against your independent meter? Our only hardware runs so far are eight Tesla T4 shakedowns read from the GPU's own counters, and none passed (our audit lists them).
@@ -238,7 +238,7 @@ Estimated time per GPU (estimates from `PREREGISTRATION.md` section 3, not measu
 >
 > We estimate about 5 h 40 min per GPU for the closure trial and about 3.4 h for the adaptive-load trial. If only an AC-coupled channel exists, we would run without it and record H1.5 as not decided. Our audit, which lists what is and is not established, is at <link to evidence/AUDIT_REPORT.md at pinned commit>.
 >
-> <name>, <affiliation or "independent">, <contact>
+> AnonRish, Independent, https://github.com/AnonRish/compute-verification-frontier/issues
 
 ### AVO, SASH and AISTOF: what each would fund or host (update to sections 3-5)
 
