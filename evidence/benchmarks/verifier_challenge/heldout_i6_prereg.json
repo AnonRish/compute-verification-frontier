@@ -1,0 +1,69 @@
+{
+ "schema": "cvf-heldout-i6-prereg/1",
+ "written_utc": "2026-12-11T02:01:24.344788+00:00",
+ "code_commit_at_writing": "72cc12b926065d8c14acc5d3e5a40f25d21ccf13",
+ "threshold_under_test": "inspector.threshold: t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n), golden schema cvf-golden-rate/3, fixed at 2a5f8c6",
+ "calibration_seeds_not_reused": "eval_suite Part B: default_rng(int(sd * 1000) + 7) = 7, 27, 57",
+ "seeds": {
+  "0.0": [
+   6075510884770673313,
+   1102092611578252539,
+   5159458224362336802,
+   2285082374386780496,
+   1303623211073579800
+  ],
+  "0.02": [
+   3193430555919392910,
+   3984157760442568762,
+   511484758204631264,
+   4129950928126135333,
+   1959169758120729667
+  ],
+  "0.05": [
+   1457242731501494111,
+   223224989513230427,
+   6876318315515385821,
+   6422522240034032817,
+   1195971106563614644
+  ]
+ },
+ "seed_source": "os.urandom(8) >> 1, one per (device spread, golden draw)",
+ "design": {
+  "device_sd": [
+   0.0,
+   0.02,
+   0.05
+  ],
+  "golden_draws": 5,
+  "golden_devices": 8,
+  "honest_per_draw": 200,
+  "attack_per_cell_per_draw": 20,
+  "windows_per_device": 600,
+  "alpha": 0.01,
+  "attack_grid": {
+   "mimic_overlap": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "idle_gated": [
+    0.02,
+    0.05,
+    0.1
+   ],
+   "work_prop": [
+    0.02,
+    0.05,
+    0.1
+   ],
+   "naive_constant": [
+    0.05,
+    0.1
+   ]
+  },
+  "trace_model": "closure.timechannel.TraceModel() defaults"
+ },
+ "primary_rule": "For EACH device spread: honest false positives over 1000 devices. FAIL if the count is >= 16, the smallest c with P(X >= c) <= 0.05 for X ~ Binomial(1000, 0.01) (a one-sided exact test that the false-positive rate exceeds alpha). PASS otherwise. The result is PASS only if all three spreads PASS.",
+ "critical_count": 16,
+ "secondary": "descriptive only, no decision: detection per attack cell; false positives per golden draw"
+}
