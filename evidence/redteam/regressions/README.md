@@ -66,3 +66,15 @@ builder, FAILs before the fix).** The B1 fix (`092398d`) required the whole-file
 scored by `reanalyze` and `pool` (AUDIT_REPORT F89). R06 asserts that `verify`, `reanalyze`, `pool` and
 `dcbus-analyze` refuse it, and that `verify` refuses 0, "", upper case, short hex and another file's hash. FAIL at
 `fd82bfc`, PASS with the F89 fix: `../phase4/f89_fix/r06_before_after.log` `[MEASURED_CPU:Intel64 Family 6 Model 186]`.
+
+**F99 zero-storage deadline, and the Phase 6 reproducers (Stage A polish pass): `R07_f99_zero_storage_deadline.py`.**
+R07 was written by the builder, not by a red team. It drives only the public interface of
+`benchmarks/verification_arena/cvf_arena_blue/protocol.py`.
+- **What it asserts.** With the verifier's default settings and a fresh nonce every session, a prover that stores no
+  labels between commit and reveal misses the deadline in 10 of 10 sessions: the plain rebuild, and `FastRebuilder`
+  when the protocol has it.
+- **Before and after.** It FAILs on the protocol at `77fbc4c` (default n = 2^10: rejected 0/10) and PASSes after the
+  overlay / n = 2^16 change (10/10 for both). Log: `R07_before_after.log` `[MEASURED_CPU:Intel64 Family 6 Model 186]`.
+- **RP6b.** `run_all.py` also runs `../phase6/RP6b_arena_hex64_newline.py`.
+- **RP6a is not run.** It fixes the verifier's nonce through a test hook and replays precomputed answers, so against a
+  wall-clock deadline it SKIPs, which is no evidence. R07 asserts its property with fresh nonces.

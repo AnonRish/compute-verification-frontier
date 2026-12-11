@@ -28,14 +28,12 @@ must not be knowable before the prover commits, is already built in there.
 The arena's README lists mini-arenas under Future Work. `protocol.py` is a candidate challenge function. It is not a
 GPU scheme, and it is not a drop-in replacement for the arena's chase.
 
-**Labelling.** DRSample+BRG labelling (the "replace" variant of `packages/zk-research/crates/pebbling`, written new
-from the same statement).
-
-**Open: the variant is the weaker one.** This repository's own `pebble_bench` measured the replace variant as
-*cheaper* for a cheating prover than plain DRSample (0.79x), and the overlay variant as costlier (1.81x)
-`[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (`evidence/AUDIT_REPORT.md`, B5). The overlay variant should
-replace it before this reference is used for anything. It has not been switched, so every number below is for the
-replace variant.
+**Labelling.** DRSample+BRG labelling, **overlay variant** (`Graph::DrsBrg` of `packages/zk-research/crates/pebbling`,
+written new from the same statement): second-half nodes keep both DRSample parents and gain the bit-reversal parent.
+Until the Stage A polish pass it used the replace variant. This repository's own `pebble_bench` measured replace as
+*cheaper* for a cheating prover than plain DRSample (0.79x), and overlay as costlier (1.81x)
+`[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1]` (`evidence/AUDIT_REPORT.md`, B5). Arena numbers from before the
+switch are for the replace variant.
 
 **Message order.**
 1. The verifier sends a graph seed and a nonce commitment.
@@ -58,19 +56,29 @@ replace variant.
 - **RP6a:** the deadline was checked against a `recompute_hashes` count that the prover reported about itself.
 - **RP6b:** the 64-hex check used `re.match` with `$`, which accepts a trailing newline.
 
-**On the RP6a fix and its limit (Phase 6 audit, F99).** A wall-clock deadline separates a pruner from an honest
-prover only when the pruner's recomputation after the reveal takes longer than the deadline.
-- **Storing nothing at all.** A prover that keeps no labels and rebuilds all n after the reveal pays about n label
-  evaluations.
-  - At n = 1024 that is inside the default deadline (allowance 0.05 s + 64 x about 11 us): the audit measured it
-    accepted 10/10 (median 0.0186 s against 0.0507 s) `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`.
-  - At n = 4096 it missed the deadline by only about 9%.
-- **So, at the default settings on this CPU, the deadline bounds no storage at all at n = 1024.** It needs n x (time
-  per label) to exceed the deadline by a margin larger than the timing noise.
-- **The `pruning_cost.py` rows** (m = 4 and above rejected every time) are for a pruner that keeps every m-th label
-  and recomputes **per challenge**. That is one strategy. It is not a lower bound on what an adversary must pay.
-- **A fixed nonce voids any deadline.** A verifier that fixes its own nonce (the `_nonce` test hook) lets answers be
-  precomputed.
+**F99 and the deadline's limit.** The Phase 6 audit found (F99) that a prover keeping **no labels** between commit
+and reveal, and rebuilding them all after it, passed the deadline at the old default n = 1024. The default is now
+**n = 2^16 = 65536** (`k_log2 = 16`), chosen from `pruning_cost.py`:
+
+| Zero-label rebuilder | n = 16384 | n = 65536 (default) |
+|---|---|---|
+| `Rebuilder`: Python rebuild | rejected | rejected |
+| `FastRebuilder`: keeps the public parent table, bare hashlib calls | **passed**, 0.044 s against a 0.050 s deadline | rejected, with a margin of about 3.6x |
+
+At n = 65536 both are rejected 10/10 (`R07_f99_zero_storage_deadline.py`, run by `run_all.py`). Figures:
+`evidence/benchmarks/verification_arena/`.
+
+**The limit, stated plainly.**
+- **The deadline is calibrated on the verifier's own Python label time.** A rebuilder in native code (SHA extensions,
+  several cores) or on a GPU hashes far faster.
+- **Nothing here bounds such a prover.** Neither n = 65536 nor any CPU-reference setting does, and no such rebuilder
+  was measured.
+- **So F99 is closed only against the two rebuilders measured, on this CPU.** A deployed challenge must set n and the
+  deadline from the fastest hardware an adversary could use.
+
+The pruner rows (keep every m-th label, recompute per challenge) are one strategy, not a lower bound on what an
+adversary must pay. A verifier that fixes its own nonce (the `_nonce` test hook) lets answers be precomputed, which
+voids any deadline.
 
 Overhead against the arena's 0.9x is **not measured**: nothing here ran in vLLM or on a GPU.
 
@@ -112,6 +120,6 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 29 CPU tests
+    python -m pytest -q benchmarks/verification_arena/tests            # 31 CPU tests
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only

@@ -14,10 +14,14 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# Phase 6 red-team reproducers that still discriminate. RP6a is NOT listed: it fixes the verifier's nonce through a
+# test hook and replays precomputed answers, so against a wall-clock deadline it SKIPs ("cannot discriminate"), which
+# is no evidence either way. Its property is asserted, with fresh nonces, by R07_f99_zero_storage_deadline.py.
+PHASE6 = [HERE.parent / "phase6" / "RP6b_arena_hex64_newline.py"]
 
 
 def main() -> int:
-    tests = sorted(p for p in HERE.glob("R[0-9][0-9]_*.py"))
+    tests = sorted(p for p in HERE.glob("R[0-9][0-9]_*.py")) + [p for p in PHASE6 if p.is_file()]
     rows = []
     any_fail = False
     for t in tests:

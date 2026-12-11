@@ -1,0 +1,10 @@
+# utc: 2026-12-11T01:59:11.0632631Z
+# host: native Windows, Python 3.12.10, no GPU
+## old protocol: git show 77fbc4c:benchmarks/verification_arena/cvf_arena_blue/protocol.py, copied to a scratch folder
+## python -B -I evidence/redteam/regressions/R07_f99_zero_storage_deadline.py <scratch>
+R07 f99-zero-storage-deadline: FAIL (bypass present: a prover storing no labels passed the deadline) default n = 2^10; honest accepted 3/3; zero-label provers rejected on time: plain 0/10 [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=1
+## new protocol (working tree on 77fbc4c918b1a870a3bb935b6112c8d70678b286 plus the uncommitted overlay / n = 2^16 change)
+## python -B -I evidence/redteam/regressions/R07_f99_zero_storage_deadline.py
+R07 f99-zero-storage-deadline: PASS (a prover storing no labels misses the deadline in every session) default n = 2^16; honest accepted 3/3; zero-label provers rejected on time: plain 10/10, fast 10/10 [MEASURED_CPU:Intel64 Family 6 Model 186]
+exit=0

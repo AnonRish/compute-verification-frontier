@@ -19,8 +19,11 @@ Order (the lesson of this repository's R02 / T3-CLAIRVOYANT, fixed at c36ebe1):
 Graph: n = 2^k nodes. Node v >= 1 has parent v - 1; node v >= 2 also has a DRSample long edge (Alwen, Blocki,
 Harsha, ePrint 2017/443, Algorithm 1: bucket g' uniform in [1, floor(log2 v) + 1], g = min(v, 2^g'), distance r
 uniform in [max(g // 2, 2), g], parent v - r), drawn from a SHA-256 stream of the graph seed. In the second half the
-long edge is REPLACED by the bit-reversal edge: node n/2 + j gets parent bitrev_(k-1)(j) (the "replace" variant of
-packages/zk-research/crates/pebbling; written new here from the same statement, no code shared).
+bit-reversal edge is ADDED: node n/2 + j keeps both DRSample parents and also gets bitrev_(k-1)(j), indegree 3 (the
+"overlay" variant, `Graph::DrsBrg` of packages/zk-research/crates/pebbling; written new here from the same statement,
+no code shared). The "replace" variant was used until the Stage A polish pass: this repository measured it as cheaper
+for a cheating prover than plain DRSample (0.79x) and the overlay as costlier (1.81x)
+[MEASURED_CPU:Intel64 Family 6 Model 186:c36ebe1].
 """
 from __future__ import annotations
 
@@ -55,19 +58,21 @@ def bitrev(x: int, bits: int) -> int:
 
 
 def parents(seed: bytes, n: int, v: int) -> tuple:
+    """DRSample parents (v - 1 and a long edge); in the second half the bit-reversal parent is ADDED (overlay variant,
+    indegree 3), as in packages/zk-research/crates/pebbling `Graph::DrsBrg`."""
     if v == 0:
         return ()
     if v == 1:
         return (0,)
-    k = n.bit_length() - 1
-    if v >= n // 2 and n >= 4:
-        return (v - 1, bitrev(v - n // 2, k - 1))
     top = int(math.floor(math.log2(v))) + 1
     gp = 1 + _u64(seed, DOM_EDGE, v, 0) % top
     g = min(v, 1 << gp)
     lo = max(g // 2, 2)
     r = lo + _u64(seed, DOM_EDGE, v, 1) % (g - lo + 1) if g >= lo else 1
-    return (v - 1, v - min(r, v))
+    ps = (v - 1, v - min(r, v))
+    if v >= n // 2 and n >= 4:
+        ps += (bitrev(v - n // 2, n.bit_length() - 2),)
+    return ps
 
 
 def label(seed: bytes, v: int, parent_labels) -> bytes:
@@ -137,7 +142,7 @@ class Verifier:
     pays for it in time. No field of the answers is trusted for this (Phase 6 RP6a). The deadline only separates
     provers whose recomputation is large next to allowance_s and to the timing noise: see pruning_cost.py.
     _nonce is the verifier's own secret; fixing it (a test hook) lets answers be precomputed and voids the deadline."""
-    k_log2: int = 10
+    k_log2: int = 16                         # n = 65536: a zero-label rebuild misses the deadline (F99; pruning_cost)
     n_challenges: int = 32
     deadline_hashes: int = 64                # recomputation budget, in units of the verifier's own hash time
     allowance_s: float = 0.05                # time for an honest answer (lookups and paths), seconds
@@ -249,13 +254,14 @@ class HonestProver:
         self.n = 1 << int(start["k_log2"])
         self.labels = all_labels(self.seed, self.n)
         self.tree = Merkle(self.labels)
+        self.root_hex = self.tree.root.hex()
         self.state_bytes = state_bytes
         self._sk = seed32 or os.urandom(32)
         self.session = {"graph_seed": start["graph_seed"], "nonce_commitment": start["nonce_commitment"]}
         self.hashes = 0          # the prover's own count of label recomputations: a measurement, never sent
 
     def body(self) -> dict:
-        return {"root": self.tree.root.hex(), "state_sha256": hashlib.sha256(self.state_bytes).hexdigest(),
+        return {"root": self.root_hex, "state_sha256": hashlib.sha256(self.state_bytes).hexdigest(),
                 "busy_idle_floor": 0.0, **self.session}
 
     def commit(self, body: dict | None = None) -> dict:
@@ -312,3 +318,50 @@ class SpacePruner(HonestProver):
                     cost[0] += 1
             return memo[u]
         return rec(v), cost[0]
+
+
+class Rebuilder(HonestProver):
+    """Stores NO labels between commit and reveal (the Phase 6 audit's F99 prover): it keeps only its root, and after
+    the reveal rebuilds every label and the Merkle tree before answering. `self.hashes` counts that work (n label
+    evaluations + the tree's hashes) for measurement only; the verifier never reads it."""
+
+    def __init__(self, start: dict, **kw):
+        super().__init__(start, **kw)
+        self.labels = self.tree = None
+
+    def answer(self, reveal: dict) -> list:
+        self.labels = all_labels(self.seed, self.n)
+        self.tree = Merkle(self.labels)
+        self.hashes += self.n + sum(len(level) for level in self.tree.levels)
+        try:
+            return super().answer(reveal)
+        finally:
+            self.labels = self.tree = None
+
+class FastRebuilder(Rebuilder):
+    """The cheaper zero-label cheater: it keeps the PUBLIC parent table (indices, derivable from the graph seed; no
+    label) and after the reveal rebuilds every label and the tree with bare hashlib calls, so it pays about one raw
+    SHA-256 call per hash instead of the verifier's Python label time. Labels and tree are byte-identical to Merkle."""
+
+    def __init__(self, start: dict, **kw):
+        super().__init__(start, **kw)
+        self.ptab = [parents(self.seed, self.n, v) for v in range(self.n)]
+
+    def answer(self, reveal: dict) -> list:
+        sha, pre, n = hashlib.sha256, DOM_LABEL + self.seed, self.n
+        L = [b""] * n
+        for v in range(n):
+            L[v] = sha(pre + v.to_bytes(8, "big") + b"".join([L[p] for p in self.ptab[v]])).digest()
+        lvl = [sha(DOM_NODE + b"\x00" + x).digest() for x in L]
+        levels = [lvl]
+        while len(lvl) > 1:
+            lvl = [sha(DOM_NODE + b"\x01" + lvl[i] + lvl[i + 1]).digest() for i in range(0, len(lvl), 2)]
+            levels.append(lvl)
+        tree = Merkle.__new__(Merkle)
+        tree.levels = levels
+        self.hashes += n + sum(len(x) for x in levels)
+        self.labels, self.tree = L, tree
+        try:
+            return HonestProver.answer(self, reveal)
+        finally:
+            self.labels = self.tree = None
