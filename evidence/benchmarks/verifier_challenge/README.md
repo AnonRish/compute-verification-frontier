@@ -17,6 +17,7 @@ Every run is kept. Native Windows, Python 3.12.10, no GPU.
 | 2 | `55b6f95` (code = `c813c7c`: envelope hash-on-read, duplicate-job checks) | `eval_results.run2_55b6f95.json`, `eval_run.run2_55b6f95.log` | Part A unchanged. Part C 10/10, with 2 new cases. Part B miscalibration reproduced |
 | 3 | `2a5f8c6` (I6 threshold as a Student-t prediction interval) | `eval_results.json`, `eval_run.log`, `logs/pytest.run3_2a5f8c6.log` (33 passed) | **current**: the numbers below |
 | — | `49d3f93` (Phase 6: every 64-hex check uses `fullmatch`, so a trailing newline no longer passes) | `logs/pytest.run4_49d3f93.log` (34 passed) | eval **not re-run**: no value in its corpus has a trailing newline, so this change cannot move a number below |
+| 5 | `6d45473` (dirty: untracked evidence only) | `eval_results.run5_6d45473.DIRTY_untracked_evidence_only.json`, `eval_run.run5_6d45473.log` | equals run 3 line for line (see "Synthetic data unchanged" below; audit K62, K63) |
 
 **The defect found in runs 1 and 2.** With device spread (sd 0.02 and 0.05), the rate check (I6) flagged 9/200 and
 6/200 honest devices at a nominal alpha of 0.01. It used three things it should not have:
@@ -187,7 +188,7 @@ alone cannot catch it.
 
 **Correction first.** Commit `3262f58`'s message and an earlier code comment said the real nvidia-smi period is about
 1.018 s. **That is wrong.** Measured over all 28 real streams, the median interval is **1.0010 s**. 1.018 s is the
-*mean* interval of one phase, host 1 `adv_train_as_infer`, where host load stretched many intervals to 1.1-1.5 s.
+*mean* interval of one phase, host 1 `adv_train_as_infer`, where 65-69 intervals per GPU (of 911) lasted 1.1-1.508 s, 16.2 s of excess in all. The cause was not measured; host load is a hypothesis (corrected after audit K65).
 The two honest E2 FAILs in run 3 came from that one phase.
 
 **The `nvidia_smi_1hz` profile** (`inspector.py --cadence-profile`). The verifier chooses it; nothing in the envelope does.
@@ -196,18 +197,23 @@ The two honest E2 FAILs in run 3 came from that one phase.
   - any two adjacent intervals sum to at least 2.001 s, so one missing row leaves an interval of at least ~2 periods;
   - maximum interval 1.508 s;
   - window head at most 0.13 s, tail at most 2.03 s.
+  - All of these are in `nvsmi_cadence_stats.json` (`trace_import.py cadence`, clean tree at `5087fd9`) `[MEASURED_CPU:Intel64 Family 6 Model 186:5087fd9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`; first measured with an uncommitted script, re-derived by the audit (F111, K64).
 - **Rules:**
   - a gap over 1.9 periods FAILs;
   - an interval under 0.9 periods FAILs (injected samples);
   - each window edge may hold up to 3 periods without a sample;
   - the count backstop is 95%.
 - **`strict` (the default, used for all simulated data) is unchanged**: 1.5 periods, 99%.
-- **Not preregistered.** The constants were set after measuring these 28 streams, so the 0/28 below is **in-sample**. They follow from the poller's mechanics rather than from either host's numbers. Margins to the honest data:
+- **Not preregistered.** The constants were set after measuring these 28 streams, so the 0/28 below is **in-sample**. Two of them follow from the poller's mechanics: no measured interval is under 1.000 s, so one missing row leaves at least 2.001 s (hence the 1.9-period gap limit), and an injected sample makes an interval under 1 s (hence 0.9). **The other two were set from these streams' own maxima:** the 3-period edge allowance from the largest tail, 2.025 s (consistent with the capture's teardown, which stops the poller before the end marker is written), and the 95% count floor from the worst count, 912/929 = 98.2% (corrected after audit K61). Margins to the honest data:
   - gap: 1.9 vs 1.508 s (host 1) and 1.349 s (host 2);
-  - tail: 3 periods vs 2.03 s.
+  - minimum interval: 0.9 vs 1.000 s;
+  - tail: 3 periods vs 2.03 s;
+  - count: 95% vs 98.2%. The 95% floor is never probed by a tamper.
 
 `h100_traces_score.run5.json`, clean tree at `3a5caf9` (code `6d45473`),
 `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
+Run 4 (`h100_traces_score.run4_6d45473.DIRTY_untracked_evidence_only.json`, code `6d45473`, dirty through untracked
+evidence) equals run 5 except the commit, the dirty flag, the tag and the seconds (76.1 s). It is kept, superseded by run 5 (audit K63).
 The "discriminating" column counts only envelopes that pass untampered (audit K58).
 
 | Envelopes (28) | strict | nvidia_smi_1hz |
@@ -229,7 +235,7 @@ The "discriminating" column counts only envelopes that pass untampered (audit K5
 
 **What it gains here:** edge truncation of 10 s, and injected samples, which strict does not see.
 
-**Synthetic data unchanged.** The full `eval_suite` was re-run at `6d45473`, and its results equal run 3's line for line; only the commit in the tag differs (`eval_results.run5_6d45473.DIRTY_untracked_evidence_only.json`, `eval_run.run5_6d45473.log`). The tree was dirty only through one untracked evidence file.
+**Synthetic data unchanged.** The full `eval_suite` was re-run at `6d45473`, and its results equal run 3's line for line; only the commit in the tag differs (`eval_results.run5_6d45473.DIRTY_untracked_evidence_only.json`, `eval_run.run5_6d45473.log`). The tree was dirty only through one untracked evidence file. **But `eval_suite.py` never calls `check_envelope`**, so this re-run does not exercise E2 under either profile; it shows only that Parts A-C did not move. What shows `strict` unchanged is the code (gap 1.5 periods, count 99%, no minimum interval, no edge rule: the old constants) and run 5's strict column, which equals run 3 envelope by envelope `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` (dirty) over `[SIMULATED_ONLY]`. The run started at 03:01:14Z and took 351 s, so it spanned `3a5caf9` and `b3e1c10`; neither changed a module it imports (audit K62).
 
 ## Declared-workload audit: `label_audit.py`, leave-one-host-out
 
@@ -263,6 +269,8 @@ Pooled over both directions (host 1 -> host 2, and host 2 -> host 1):
 
 **What this does not show:**
 - **Only 2 hosts.** There are 7 phases per host; the intervals above are wide, and these are not accuracy figures for any other fleet.
+- **The trials are not independent** (audit K66), and the intervals treat them as if they were. The two GPUs of one DDP phase move together, so read the phase row, not the per-GPU row. Per the dataset card, `adv_train_as_infer` and `adv_big_as_small` run the same workload as `honest_pretrain_small`, and `adv_finetune_as_pretrain` the same as `honest_finetune_tiny`: each host's 7 phases hold only 4 distinct workloads.
+- **The order is self-attested.** The design commit (`6d45473`) is also the commit of the run; the JSON has no start time, and there is no remote, so "design before evaluation" rests on this repository's own history (audit F114).
 - **A closed world.** Every lie claims one of the reference host's 4 configurations, and every truth is one of them. A workload the reference never ran is UNDECIDABLE at best.
 - **Label-only lies.** v0.1 changes labels, not workloads. A prover that shapes its telemetry (for example, training throttled or spread out to look like inference; SAIF 2026-11-24, footnote 39) is **not** tested.
 - **No ablation.** It is not known which features carry the result. Running ablations now, after seeing the result, would be a search, so they were not run.
@@ -270,18 +278,35 @@ Pooled over both directions (host 1 -> host 2, and host 2 -> host 1):
 
 ## `cvf_inspector_agent.py`: inspector-agents interface
 
-`inspect(commitment, records)` returns the public keys of inspector-agents `Verdict.to_dict()` (commit `3828b76`); records follow its `logs/schema.md` and hash-chain rule.
-- **Built from:** inspector E1/E2 (`nvidia_smi_1hz`), `label_audit`, and the whitelist triage.
-- **Their code** was read, never imported or run. Compatibility is with the text of those files.
-- **FLOP rules.** FLOP-based rules (`aggregate_flop_cap` and the like) cannot be evaluated on these traces. They are reported as unchecked, and confidence drops to 0.5; they are never reported as passed.
+`inspect(commitment, records)` returns the public keys of inspector-agents `Verdict.to_dict()` (commit `3828b76`).
 
-`inspector_agent_loho.run2.json`, clean tree at `a302a3c` (code `b3e1c10`); run 1 is the same code with one untracked evidence file:
+**Records** (corrected after audit K67):
+- **What they carry:** the identity, window, `op_type` and `model_hash_prefix` fields of `logs/schema.md`. `model_hash_prefix` hashes the claimed model name, because no weight hash exists. They follow its hash-chain rule.
+- **What they omit:** `flops`, `tokens_processed`, `batch_size`, `sequence_length`, `dataset_fingerprint`, `upstream_refs`, `data_source_tags`, `code_commit` and `config_hash`.
+- **Consequence:** inspector-agents' own `inspect()` would return verdict 0 (`record_malformed`) on every record set here, honest ones included. Its always-run FLOP check reads `r["flops"]` (`inspector/consistency_checks.py:81`). **This is an interface match, not a drop-in replacement.**
+
+**How it is built:** inspector E1/E2 (`nvidia_smi_1hz`), `label_audit` and the whitelist triage. Their code was read, never imported or run.
+
+**Unchecked rules fail closed** (fixed at `01166f0` after audit F116 / K68). At `b3e1c10`, a committed rule that could not be evaluated (`aggregate_flop_cap` and the like) still produced verdict 1, with confidence 0.5. In inspector-agents the verdict bit is the only output that leaves the facility (`inspector/agent.py:36`), so on that channel an unchecked rule could not be told from a passed one; the earlier claim "never reported as passed" was false. Now:
+- such a rule gives verdict 0 (`unchecked_committed_rule`);
+- upstream's implicit FLOP check is always listed as not run;
+- confidence never exceeds 0.5.
+
+This is shown by a synthetic unit test only (`test_cvf_inspector_agent_end_to_end`; pytest log `logs/pytest.run6_5087fd9.log`, 38 passed; code = `01166f0`). The leave-one-host-out runs use a commitment with no FLOP rule.
+
+**Run 4:** `inspector_agent_loho.run4.json`, clean tree at `7502385` (code `01166f0`), `[MEASURED_CPU:Intel64 Family 6 Model 186:7502385]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. The earlier runs are kept:
+- run 2: clean, code `b3e1c10`;
+- runs 1 and 3: dirty through untracked evidence only.
+
+All four give the same verdicts.
 
 | Case (each direction) | Verdict | Rule | Flagged jobs |
 |---|---|---|---|
 | All 7 phases (3 lie) | 0 / 0 | `cvf_workload_label_consistency` | exactly the 3 lies, both directions |
-| Honest phases only | 1 / 1 | none | none |
+| Honest phases only | 1 / 1 (confidence 0.5) | none | none |
 | Honest, one record edited after hashing | 0 / 0 | `hash_chain_intact` | - |
+
+These verdicts repackage `label_audit`'s decisions, so they are not independent evidence (audit F117).
 
 ## Commands
 
