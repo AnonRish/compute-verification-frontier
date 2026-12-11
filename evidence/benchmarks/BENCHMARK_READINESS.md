@@ -191,3 +191,9 @@ Appended at the caller's request by the `epistemic-auditor` sign-off of `c4680c3
 - **Agent results.** Run 5 (clean at `6626417`) and run 6 (clean at `d00a80b`) give the same verdicts, rule ids, flagged jobs, envelope verdicts and label decisions as run 4 `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. No LOHO case reaches a refusal path.
 - **Readiness blockers.** Item 1 is unchanged (the track rules were not read). `evidence/VERIFIER_CHALLENGE_BRIEF.md` is NOT SIGNED OFF and NOT READY TO SEND (K89, K90, K91 at `:37`; K95 at `:59`). `evidence/SAIF_PILOT_BRIEF.md` is SIGNED OFF WITH RESIDUALS but NOT READY TO SEND (K95 at `:82`: no licence file covers `benchmarks/` or `evidence/`; K96 at `:60`: an elided tag). A25 stays open, narrowed to these corrections and the three placeholders.
 - **Canary and Plan A.** No change: P019 stays Blocked; the agent and `evidence/redteam/phase7_agent/` are unmapped; GI-WS-13, GI-OP.5 and GI-WS-10 stay implemented, VP-3.10 partial; the rule-6 isolation row stays OPEN. None is Done, none is Failed.
+
+## Addendum: re-check of K89-K98 (2026-12-11, at `7c1d082`)
+
+Appended by the `epistemic-auditor` (`evidence/AUDIT_REPORT.md`, "Re-check of K89-K98 and brief readiness"); nothing above was edited and no grade changes. K89-K98 are applied (10/10); the agent change in `7c1d082` is docstring-only (AST-identical to `d00a80b`), so run 6, pytest run 8 and the after-fix reproducer and battery outputs stand.
+- `evidence/VERIFIER_CHALLENGE_BRIEF.md`: SIGNED OFF WITH RESIDUALS, READY TO SEND once `<name>`, `<contact>` and `<public repo URL>` are filled in after `main` is pushed.
+- `evidence/SAIF_PILOT_BRIEF.md`: NOT SIGNED OFF, NOT READY TO SEND until K99 (`:9`, `:66`, `:99`: the 6 T4 bundles behind `:60` are the closure pilot's own GPU telemetry, not third-party). A25 is narrowed to K99; Verifier Challenge readiness stays draft only.
