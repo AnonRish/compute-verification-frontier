@@ -445,7 +445,28 @@ def _iso(s: str):
         return None
 
 
-def check_envelope(path: Path, golden: dict | None = None) -> list[Finding]:
+# E2 cadence profiles. The VERIFIER picks one for the instrument it knows produced a stream (CLI --cadence-profile);
+# nothing in the prover's envelope selects it.
+#   strict: deterministic / simulated streams. A gap over 1.5 periods, or fewer than 99% of the samples the window
+#     implies, is a drop.
+#   nvidia_smi_1hz: `nvidia-smi --query-gpu ... -lms 1000`, a poller that SLEEPS between queries, so an interval can
+#     stretch under host load but never shrink. Measured on all 28 streams of verifier-challenge-traces v0.1 (2 hosts,
+#     2 x H100): minimum interval 1.000 s, median 1.0010 s, maximum 1.508 s; any two adjacent intervals sum to
+#     >= 2.001 s, so ONE missing row always leaves an interval of at least ~2 periods. Hence:
+#       - a gap over 1.9 periods is a drop (still catches every single missing row);
+#       - an interval under 0.9 periods is faster than this poller can sample (injected samples);
+#       - each window edge may hold up to 3 periods without a sample (the capture's start/end markers are written
+#         around process spawn and teardown; measured head <= 0.13 s, tail <= 2.03 s);
+#       - a 95% count backstop (sustained stretch over ~5%; worst measured 1.8%).
+#     Cost against strict: up to 3 s may be truncated at each edge, and a stream may under-sample by up to 5%, unseen.
+CADENCE_PROFILES = {
+    "strict": {"max_gap": 1.5, "min_gap": None, "count_floor": 0.99, "edge_periods": None},
+    "nvidia_smi_1hz": {"max_gap": 1.9, "min_gap": 0.9, "count_floor": 0.95, "edge_periods": 3.0},
+}
+
+
+def check_envelope(path: Path, golden: dict | None = None, cadence_profile: str = "strict") -> list[Finding]:
+    prof = CADENCE_PROFILES[cadence_profile]
     F: list[Finding] = []
     try:
         env = json.loads(path.read_text(encoding="utf-8"))
@@ -473,21 +494,31 @@ def check_envelope(path: Path, golden: dict | None = None) -> list[Finding]:
         if s["kind"] == "other":
             continue
         per = float(s["period_s"])
-        gaps = sum(1 for a, b in zip(t, t[1:]) if b - a > 1.5 * per)
+        gaps = sum(1 for a, b in zip(t, t[1:]) if b - a > prof["max_gap"] * per)
         back = sum(1 for a, b in zip(t, t[1:]) if b <= a)
         if back:
             drop.append(f"{s['name']}: {back} non-increasing timestamps (replayed or reordered)")
         if gaps:
-            drop.append(f"{s['name']}: {gaps} gaps longer than 1.5 periods")
+            drop.append(f"{s['name']}: {gaps} gaps longer than {prof['max_gap']} periods")
+        if prof["min_gap"] is not None:
+            fast = sum(1 for a, b in zip(t, t[1:]) if 0 < b - a < prof["min_gap"] * per)
+            if fast:
+                drop.append(f"{s['name']}: {fast} intervals shorter than {prof['min_gap']} periods (faster than the "
+                            f"{cadence_profile} poller samples: injected samples?)")
         if dur and dur > 0:
             expect = int(round(dur / per))
-            if len(v) < 0.99 * expect:
+            if len(v) < prof["count_floor"] * expect:
                 drop.append(f"{s['name']}: {len(v)} samples, the window and period imply {expect}")
+            if prof["edge_periods"] is not None and t:
+                if t[0] > prof["edge_periods"] * per or dur - t[-1] > prof["edge_periods"] * per:
+                    drop.append(f"{s['name']}: no sample within {prof['edge_periods']} periods of a window edge "
+                                f"(head {t[0]:.3f} s, tail {dur - t[-1]:.3f} s)")
     if drop:
-        F.append(Finding("E2 dropped", FAIL, "; ".join(drop), ["dropped telemetry"]))
+        F.append(Finding("E2 dropped", FAIL, f"[cadence {cadence_profile}] " + "; ".join(drop), ["dropped telemetry"]))
     else:
         F.append(Finding("E2 dropped", PASS if dur else WARN,
-                         "no gaps or reorderings" + ("" if dur else "; window times unparseable, counts unchecked")))
+                         f"[cadence {cadence_profile}] no gaps or reorderings"
+                         + ("" if dur else "; window times unparseable, counts unchecked")))
     by_kind: dict = {}
     for name, (s, t, v) in loaded.items():
         by_kind.setdefault(s["kind"], []).append((name, t, v))
@@ -541,6 +572,8 @@ def main(argv=None) -> int:
     ap.add_argument("--pin-key")
     ap.add_argument("--no-closure", action="store_true", help="skip the black-box `closure verify` (I3)")
     ap.add_argument("--json")
+    ap.add_argument("--cadence-profile", choices=sorted(CADENCE_PROFILES), default="strict",
+                    help="E2 sampling model for envelope streams, chosen by the verifier (default strict)")
     a = ap.parse_args(argv)
     if bool(a.trial) == bool(a.envelope):
         ap.error("give exactly one of --trial and --envelope")
@@ -548,7 +581,7 @@ def main(argv=None) -> int:
     if a.trial:
         rep = report(a.trial, check_trial(Path(a.trial), a.pin_key, golden, not a.no_closure))
     else:
-        rep = report(a.envelope, check_envelope(Path(a.envelope).resolve(), golden))
+        rep = report(a.envelope, check_envelope(Path(a.envelope).resolve(), golden, a.cadence_profile))
     text = json.dumps(rep, indent=1)
     if a.json:
         Path(a.json).write_text(text + "\n", encoding="utf-8")

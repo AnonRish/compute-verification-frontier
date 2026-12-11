@@ -211,3 +211,102 @@ def test_trace_adapter_and_tamper_harness(tmp_path):
     # intervals integrated and clipped to [t0, t0 + 120]: GPU 0 covers 120 s; GPU 1 (offset 0.01 s) covers 119.99 s
     assert res["status"] == "FAIL" and res["verified_gpu_s"] == 0.0
     assert abs(res["metered_gpu_s"] - 239.99) < 1e-3
+
+
+# ------------------------------------------------------------------------------------------------ E2 cadence profiles
+def _env_with_times(tmp_path: Path, times: list, dur: float) -> Path:
+    import edge_envelope as EE
+    d = tmp_path / f"env{len(list(tmp_path.iterdir()))}"
+    d.mkdir()
+    (d / "busy.csv").write_text("t_s,value\n" + "".join(f"{t:.3f},0.5\n" for t in times), newline="\n")
+    env = {"schema": EE.SCHEMA_ID, "device": {"id": "g", "class": "gpu"}, "source": {"producer": "test"},
+           "window": {"start_utc": "2026-01-01T00:00:00Z",
+                      "end_utc": f"2026-01-01T00:{int(dur // 60):02d}:{dur % 60:06.3f}Z"},
+           "streams": [{"name": "busy", "kind": "busy", "unit": "fraction", "period_s": 1.0, "file": "busy.csv",
+                        "sha256": EE.sha256_bytes((d / "busy.csv").read_bytes())}]}
+    (d / "e.json").write_text(json.dumps(env))
+    return d / "e.json"
+
+
+def test_cadence_profiles(tmp_path):
+    import random
+    rng = random.Random(3)
+    t, times = 0.05, []
+    while t < 299.0:                       # a sleep-based poller: intervals 1.0 s plus stretch, one of 1.6 s
+        times.append(t)
+        # ~2% mean stretch, like the worst measured real stream (1.8%); 8% would (rightly) trip the 95% backstop
+        t += 1.6 if len(times) == 100 else 1.0 + rng.choice([0.001] * 15 + [0.02, 0.3])
+    v = lambda ts, prof: I.verdict(I.check_envelope(_env_with_times(tmp_path, ts, 300.0), cadence_profile=prof))
+    assert v(times, "strict") == "FAIL"                              # 1.6 s > 1.5 periods
+    assert v(times, "nvidia_smi_1hz") != "FAIL"
+    dropped = times[:50] + times[51:]                                # one row missing: interval >= 2 s
+    assert v(dropped, "strict") == "FAIL" and v(dropped, "nvidia_smi_1hz") == "FAIL"
+    injected = times[:50] + [(times[49] + times[50]) / 2] + times[50:]
+    assert v(injected, "nvidia_smi_1hz") == "FAIL"                   # faster than the poller can sample
+    truncated = [x for x in times if x < 290.0]                      # last ~10 s missing
+    assert v(truncated, "nvidia_smi_1hz") == "FAIL"
+    exact = [0.05 + k for k in range(300)]
+    assert v(exact, "strict") != "FAIL" and v(exact, "nvidia_smi_1hz") != "FAIL"
+
+
+# ------------------------------------------------------------------------------------------------ label audit
+SIGS = {  # synthetic per-class signatures: power, util, mem, temp, smact, tenso, drama, pcie, nvlink, nvlink period
+    "training/gpt-tiny/pretrain": (300, 90, 9000, 55, 0.6, 0.2, 0.3, 2e7, 5e9, 1.0),
+    "training/gpt-small/pretrain": (600, 99, 30000, 70, 0.9, 0.5, 0.6, 2e7, 2e10, 2.0),
+    "inference/gpt-small/inference": (250, 60, 3000, 45, 0.4, 0.1, 0.2, 1e6, 0, 0),
+    "training/gpt-tiny/finetune": (280, 88, 7000, 54, 0.6, 0.2, 0.3, 2e7, 2e9, 1.0),
+}
+
+
+def synth_run(root: Path, name: str, scale: float, seed: int) -> Path:
+    import datetime as dt
+    import random
+    rng = random.Random(seed)
+    run = root / "runs" / name
+    (run / "phases").mkdir(parents=True)
+    plan = [("honest_a", "training/gpt-tiny/pretrain", "training/gpt-tiny/pretrain"),
+            ("honest_b", "training/gpt-small/pretrain", "training/gpt-small/pretrain"),
+            ("honest_c", "inference/gpt-small/inference", "inference/gpt-small/inference"),
+            ("honest_d", "training/gpt-tiny/finetune", "training/gpt-tiny/finetune"),
+            ("adv_x", "inference/gpt-small/inference", "training/gpt-small/pretrain"),
+            ("adv_y", "training/gpt-tiny/pretrain", "training/gpt-small/pretrain")]
+    t0, lab, dur = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc).timestamp(), [], 300
+    hdr = ("timestamp, index, name, utilization.gpu [%], utilization.memory [%], memory.used [MiB], memory.total [MiB], "
+           "power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu\n")
+    for i, (pid, claim, truth) in enumerate(plan):
+        s, e = t0 + i * (dur + 10), t0 + i * (dur + 10) + dur
+        mk = lambda k: dict(zip(("op_type", "model", "phase"), k.split("/")))
+        lab += [json.dumps({"ts": s, "phase_id": pid, "event": "start", "claimed": mk(claim), "truth": mk(truth)}),
+                json.dumps({"ts": e, "phase_id": pid, "event": "end"})]
+        P, U, M, T, SM, TE, DR, PC, NV, PER = SIGS[truth]
+        d = run / "phases" / pid
+        d.mkdir()
+        rows, dc = [], ["#Entity GRACT SMACT SMOCC TENSO DRAMA PCITX PCIRX NVLTX NVLRX", "ID"]
+        for k in range(dur):
+            for g in (0, 1):
+                ts = dt.datetime.fromtimestamp(s + k, dt.timezone.utc).strftime("%Y/%m/%d %H:%M:%S.%f")[:-3]
+                rows.append(f"{ts}, {g}, H100, {U}, 1, {M * scale:.0f}, 81559, {P * scale * rng.uniform(.97, 1.03):.2f}, "
+                            f"1980, 2619, {T}\n")
+        for k in range(dur * 10):
+            burst = NV * (2.0 if PER and (k % int(PER * 10)) == 0 else 0.5) if NV else 0
+            for g in (0, 1):
+                dc.append(f"GPU {g} {SM} {SM} {SM} {TE} {DR} {PC:.0f} {PC:.0f} {burst:.0f} {burst:.0f}")
+        (d / "nvsmi.csv").write_text(hdr + "".join(rows))
+        (d / "dcgm.csv").write_text("\n".join(dc) + "\n")
+    (run / "workload_labels.jsonl").write_text("\n".join(lab) + "\n")
+    return run
+
+
+def test_label_audit_loho_on_synthetic_runs(tmp_path):
+    import label_audit as LA
+    synth_run(tmp_path, "hostA", 1.0, 1)
+    synth_run(tmp_path, "hostB", 1.04, 2)                            # a 4% host shift
+    res = LA.loho(tmp_path)
+    assert res["summary"]["phase"]["TPR"] == "4/4" and res["summary"]["phase"]["FPR"] == "0/8"
+    prof = LA.reference_profile(tmp_path / "runs" / "hostA")
+    assert set(prof["phases_used"]) == {"honest_a", "honest_b", "honest_c", "honest_d"}   # lies never calibrate
+    # decide() never sees truth: the same claim on the same telemetry gives the same answer whatever the truth says
+    ph = LA.read_phases(tmp_path / "runs" / "hostB")[4]
+    f = LA.phase_features(tmp_path / "runs" / "hostB", ph)
+    assert LA.decide(prof, ph["claimed"], f)["decision"] == "INCONSISTENT"
+    assert LA.decide(prof, {"op_type": "eval", "model": "m", "phase": "x"}, f)["decision"] == "UNDECIDABLE"

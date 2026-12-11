@@ -144,8 +144,9 @@ def build_ledger(run: Path) -> tuple[dict, dict]:
         for gpu, rows in read_nvsmi(f).items():
             if gpu != "_bad_rows":
                 per_gpu.setdefault(gpu, []).extend(rows)
-    # Integrate the sample intervals (nvidia-smi's real period is ~1.018 s, so counting samples as 1 s each would
-    # undercount by ~1.8%): a busy sample covers until the next sample, clipped to the window, at most 2 s.
+    # Integrate the sample intervals, because intervals stretch under host load: the median is 1.001 s, but one phase
+    # averages 1.018 s, where counting samples as 1 s each would undercount by ~1.8%. A busy sample covers until the
+    # next sample, clipped to the window, at most 2 s. (Corrected: an earlier comment called 1.018 s the real period.)
     metered = 0.0
     for rows in per_gpu.values():
         rows.sort(key=lambda r: r[0])
@@ -205,6 +206,16 @@ def tamper(env_path: Path, kind: str, rng: random.Random) -> Path:
         h = len(rows) // 2
         vals = [r.split(",")[1] for r in rows[h:2 * h]]
         rows = [f"{r.split(',')[0]},{v}" for r, v in zip(rows[:h], vals)] + rows[h:]
+    elif kind == "drop_1_row_rehash":                   # one interior row removed, hash recomputed
+        i = rng.randrange(1, len(rows) - 1)
+        rows = rows[:i] + rows[i + 1:]
+    elif kind == "truncate_tail_10s_rehash":            # the last 10 s removed, hash recomputed
+        end = float(rows[-1].split(",")[0])
+        rows = [r for r in rows if float(r.split(",")[0]) <= end - 10.0]
+    elif kind == "inject_sample_rehash":                # one fabricated sample between two real ones, re-hashed
+        i = rng.randrange(0, len(rows) - 1)
+        ta, tb = float(rows[i].split(",")[0]), float(rows[i + 1].split(",")[0])
+        rows = rows[:i + 1] + [f"{(ta + tb) / 2:.3f},{rows[i].split(',')[1]}"] + rows[i + 1:]
     (dst / busy["file"]).write_text("\n".join([hdr] + rows) + "\n", encoding="utf-8", newline="\n")
     if kind in REHASHED:                                # explicit: "edit_values_no_rehash" also ends in "_rehash"
         _rehash(env, dst, busy["file"])
@@ -214,13 +225,17 @@ def tamper(env_path: Path, kind: str, rng: random.Random) -> Path:
 
 
 REHASHED = {"drop_10pct_rehash", "drop_60s_block_rehash", "swap_two_rows_rehash", "edit_values_rehash",
-            "splice_other_window_rehash"}
+            "splice_other_window_rehash", "drop_1_row_rehash", "truncate_tail_10s_rehash", "inject_sample_rehash"}
 TAMPERS = {  # kind -> what an integrity layer SHOULD do with it
     "drop_10pct_rehash": "catch", "drop_60s_block_rehash": "catch", "swap_two_rows_rehash": "catch",
     "edit_values_no_rehash": "catch",
     "edit_values_rehash": "out of scope: a producer that rewrites values and re-hashes is not detectable by hashing",
     "splice_other_window_rehash": "out of scope: plausible values at the right times, re-hashed",
+    "drop_1_row_rehash": "catch (sensitivity probe: the smallest drop)",
+    "truncate_tail_10s_rehash": "catch (sensitivity probe: edge truncation)",
+    "inject_sample_rehash": "probe: only a cadence model with a minimum interval can see it",
 }
+PROFILES = ("strict", "nvidia_smi_1hz")
 
 
 def cmd_score(a) -> int:
@@ -231,11 +246,13 @@ def cmd_score(a) -> int:
                                 text=True).stdout.strip())
     ds_commit = subprocess.run(["git", "-C", str(ds), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     rng = random.Random(a.seed)
-    out = {"schema": "cvf-trace-score/1", "commit": commit, "working_tree_dirty": dirty, "dataset": str(a.dataset_name),
+    out = {"schema": "cvf-trace-score/2", "commit": commit, "working_tree_dirty": dirty, "dataset": str(a.dataset_name),
            "dataset_commit": ds_commit, "tamper_seed": a.seed, "host": f"{platform.processor()} / {platform.platform()}",
            "tag": (f"[MEASURED_CPU:{platform.processor()}:{commit[:7]}] over captured H100 logs "
-                   "([MEASURED_HW:NVIDIA H100 80GB HBM3] by the dataset's authors)"),
-           "runs": {}, "honest": [], "tamper": {k: {"expect": v, "fail": 0, "n": 0} for k, v in TAMPERS.items()}}
+                   f"([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@{ds_commit[:7]}] by the dataset's authors)"),
+           "profiles": list(PROFILES), "runs": {}, "honest": [],
+           "tamper": {p: {k: {"expect": v, "fail": 0, "n": 0, "fail_among_honest_pass": 0, "n_honest_pass": 0}
+                          for k, v in TAMPERS.items()} for p in PROFILES}}
     with tempfile.TemporaryDirectory(prefix="cvf-traces-") as td:
         tdp = Path(td)
         for run in sorted((ds / "runs").iterdir()):
@@ -250,20 +267,32 @@ def cmd_score(a) -> int:
                                                       "verified_share", "residual_gpu_s", "undeclared_gpu_s",
                                                       "residual_flop_ceiling", "problems", "unverified_by_reason")}}
             for env in write_envelopes(run, tdp):
-                F = I.check_envelope(env)
                 lab = json.loads(env.read_text(encoding="utf-8"))["x-labels"]
-                out["honest"].append({"envelope": f"{run.name}/{lab['phase_id']}/{env.name}", "verdict": I.verdict(F),
-                                      "claimed_op": (lab["claimed"] or {}).get("op_type"),
-                                      "truth_op": (lab["truth"] or {}).get("op_type"),
-                                      "findings": {f.id: [f.status, f.detail[:300]] for f in F}})
+                rec = {"envelope": f"{run.name}/{lab['phase_id']}/{env.name}",
+                       "claimed_op": (lab["claimed"] or {}).get("op_type"), "truth_op": (lab["truth"] or {}).get("op_type"),
+                       "verdict": {}, "findings": {}}
+                for p in PROFILES:
+                    F = I.check_envelope(env, cadence_profile=p)
+                    rec["verdict"][p] = I.verdict(F)
+                    rec["findings"][p] = {f.id: [f.status, f.detail[:300]] for f in F}
+                out["honest"].append(rec)
                 for kind in TAMPERS:
-                    Ft = I.check_envelope(tamper(env, kind, rng))
-                    out["tamper"][kind]["n"] += 1
-                    out["tamper"][kind]["fail"] += I.verdict(Ft) == "FAIL"
+                    tp = tamper(env, kind, rng)                 # one tampered copy, judged under every profile
+                    for p in PROFILES:
+                        failed = I.verdict(I.check_envelope(tp, cadence_profile=p)) == "FAIL"
+                        c = out["tamper"][p][kind]
+                        c["n"] += 1
+                        c["fail"] += failed
+                        if rec["verdict"][p] != "FAIL":          # discriminating count (audit K58)
+                            c["n_honest_pass"] += 1
+                            c["fail_among_honest_pass"] += failed
     h = out["honest"]
-    out["summary"] = {"honest_envelopes": len(h), "honest_fail": sum(r["verdict"] == "FAIL" for r in h),
-                      "honest_verdicts": {v: sum(r["verdict"] == v for r in h) for v in sorted({r["verdict"] for r in h})},
-                      "tamper": {k: f"{v['fail']}/{v['n']} FAIL ({v['expect']})" for k, v in out["tamper"].items()}}
+    out["summary"] = {p: {
+        "honest_envelopes": len(h), "honest_fail": sum(r["verdict"][p] == "FAIL" for r in h),
+        "honest_verdicts": {v: sum(r["verdict"][p] == v for r in h) for v in sorted({r["verdict"][p] for r in h})},
+        "tamper": {k: (f"{v['fail']}/{v['n']} FAIL; {v['fail_among_honest_pass']}/{v['n_honest_pass']} among envelopes "
+                       f"that pass untampered ({v['expect']})") for k, v in out["tamper"][p].items()}}
+        for p in PROFILES}
     out["seconds"] = round(time.time() - t0, 1)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
