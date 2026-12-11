@@ -3,13 +3,15 @@
 | Field | Value |
 |---|---|
 | Audited commit | `65199edb01939da4d292542e41c92bd098ae6e39` (`main`, working tree clean at start and at end; no git remote is configured) |
-| Code graded | `benchmarks/` from `8238cc1` to `65199ed`: `inference_proofs/systems/cvf-gpt2/` (unchanged since `c813c7c`), `verifier_challenge/` (last code change `49d3f93`), `verification_arena/` (last code change `49d3f93`) |
+| Code graded | `benchmarks/` from `8238cc1` to `65199ed`: `inference_proofs/systems/cvf-gpt2/` (unchanged since `c813c7c`), `verifier_challenge/` (last code change `49d3f93`), `verification_arena/` (last code change `49d3f93`). **VC/SAIF update:** `verifier_challenge/` code last changed at `b3e1c10` (`inspector.py` and `label_audit.py` at `6d45473`; `trace_import.py` and `cvf_inspector_agent.py` at `b3e1c10`) |
 | Evidence graded | `evidence/benchmarks/{inference_proofs,verifier_challenge,verification_arena}/` and `evidence/redteam/phase6/` |
 | Auditor | The `epistemic-auditor` agent, Phase 6 pass. This is not a human review. It built, fixed and red-teamed nothing that it grades |
 | Companion | `evidence/AUDIT_REPORT.md`, section "Phase 6 audit (2026-12-10)": findings F91-F106, corrections K47-K54, gaps A13-A18. Every figure below is re-derived there from its log or JSON |
 | Hardware | **No GPU.** Nothing in `benchmarks/` has run on a GPU. No line added to the repository since `fd82bfc` carries a `[MEASURED_HW` reading (the only occurrences are templates and "not run" notes). **Stage A update:** `evidence/benchmarks/verifier_challenge/README.md:70` now carries a `[MEASURED_HW` tag for a third-party H100 capture that this repository only read (AUDIT_REPORT K57). Still no GPU run by this repository |
 
 **Stage A update (2026-12-10, at `8643a1f`).** Sentences marked "Stage A update" were appended by the Stage A polish sign-off (`evidence/AUDIT_REPORT.md`, section "Stage A polish sign-off", F107-F110). Nothing was deleted, and no grade changed.
+
+**VC/SAIF update (2026-12-10, at `6d6ed5d`).** Sentences marked "VC/SAIF update" were appended by the audit of `7f2ce6e..6d6ed5d` (`evidence/AUDIT_REPORT.md`, section "Verifier Challenge / SAIF customization audit", F111-F121, K61-K76). The Verifier Challenge entry now also covers `label_audit.py` and `cvf_inspector_agent.py`. Nothing was deleted, and no grade changed.
 
 ## How the grades were set
 
@@ -69,40 +71,43 @@
   - **Part B (rate check I6, alpha 0.01):** honest false positives 0/200, 3/200 and 2/200 at device spread sd 0, 0.02 and 0.05. `mimic_overlap` detected 2/50, 4/50 and 3/50 at sd 0.02 (hidden shares 1.9%, 3.8% and 7.6% of busy time), and 0/50, 1/50 and 0/50 at sd 0.05.
   - **Part C (`auditor_triage.py`):** 10/10 ledger cases get their expected status. Traffic: rl_plain 10/10, rl_split 80/80, rl_jitter 10/10 flagged; rl_masked 0/80; honest eval pass@k 10/10 flagged.
 - **Runs 1 and 2** (`8238cc1`; `55b6f95`, code `c813c7c`) are kept. They give 9/200 and 6/200 honest false positives at sd 0.02 and 0.05 `[MEASURED_CPU:Intel64 Family 6 Model 186:8238cc1]` `[MEASURED_CPU:Intel64 Family 6 Model 186:55b6f95]`.
-- **Tests:** 22 passed at `8238cc1`, 33 at `2a5f8c6` and 34 at `49d3f93` (logs); 34 at `65199ed` by this audit `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`. No log covers `c813c7c`, the code of eval run 2.
+- **Tests:** 22 passed at `8238cc1`, 33 at `2a5f8c6` and 34 at `49d3f93` (logs); 34 at `65199ed` by this audit `[MEASURED_CPU:Intel64 Family 6 Model 186:65199ed]`. No log covers `c813c7c`, the code of eval run 2. **VC/SAIF update:** `logs/pytest.run5_8643a1f.log` has 35 passed at `8643a1f`. The three tests added at `6d45473` and `b3e1c10` (cadence profiles, label audit, agent; synthetic fixtures) have no log (AUDIT_REPORT A22).
 
 **Petals.** Caps:
 - C-SHA: met (each JSON records its commit and a clean tree).
 - C-COLD: partly. Every run is reported, but run 3 re-scores the same deterministic corpus after a threshold change that runs 1-2 motivated. So I6's false-positive rate is shown in-sample only (K49), and with one golden draw per sd.
   - **Stage A update (F109):** C-COLD is now met for I6, in simulation. A held-out run, preregistered at `fa6a1d6` and run on a clean tree at `79cda04`, gave 0/1000, 9/1000 and 10/1000 honest false positives at sd 0, 0.02 and 0.05 (5 golden draws each): PRIMARY PASS under the preregistered rule (FAIL at 16 or more) `[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` over `[SIMULATED_ONLY]` data. K49 is superseded for the pooled rate. Conditional on one golden draw, the rate reached 9/200.
-- C-RT-T: the red team's "not broken" rows for `inspector.py`, the envelope and the triage have no log. The one-line `fullmatch` change at `49d3f93` was not re-attacked, and the eval was not re-run after it.
+  - **VC/SAIF update:** C-COLD is not met for the `nvidia_smi_1hz` cadence profile: its constants were set after measuring the same 28 H100 streams it is scored on (0/28 honest FAIL, in-sample; A20 open). For `label_audit.py` it is partly met: the design commit `6d45473` is the commit of its only logged run (clean tree), but the order is self-attested (no start time, no remote).
+- C-RT-T: the red team's "not broken" rows for `inspector.py`, the envelope and the triage have no log. The one-line `fullmatch` change at `49d3f93` was not re-attacked, and the eval was not re-run after it. **VC/SAIF update:** no red team has attacked the cadence profile, `label_audit.py` or `cvf_inspector_agent.py` (C-RT0).
 
 | Petal | Grade | Reason |
 |---|---|---|
-| Integrity | **Partly met** | Binding checks I1-I5 refuse 15/15 attacks with 0/16 honest flagged, but only on CPU and mostly on simulated trials. Without `--pin-key`, a foreign re-sign passes (0/1), because new-trial keys are not pinned. I6 does not detect `mimic_overlap` once chips differ by 2% (at most 4/50). rl_masked passes the traffic triage (0/80) |
+| Integrity | **Partly met** | Binding checks I1-I5 refuse 15/15 attacks with 0/16 honest flagged, but only on CPU and mostly on simulated trials. Without `--pin-key`, a foreign re-sign passes (0/1), because new-trial keys are not pinned. I6 does not detect `mimic_overlap` once chips differ by 2% (at most 4/50). rl_masked passes the traffic triage (0/80). **VC/SAIF update:** on the H100 capture the `nvidia_smi_1hz` profile catches a one-row drop, a 10 s tail cut and an injected sample 28/28, in-sample; by design it lets up to 3 s without a sample at each window edge, and a 5% sample shortfall, pass. Grade unchanged |
 | Confidentiality | **Not met** | Nothing is withheld from the inspector or the auditor, and nothing is claimed |
-| Fidelity | **Partly met** | I1-I5 ran on 6 real (historical, NVML-only) T4 bundles: 6/6 PASS_WITH_LIMITS, and the edited run 8 FAILs. I6, the whitelist and the traffic triage ran on synthetic data only. Device spreads are assumed, and no H100/H200 telemetry or real cluster ledger has been read. **Stage A update (F110):** one third-party H100 capture (HF `jasminexli/verifier-challenge-traces` at `0f53155`; 2 hosts, 28 envelopes) has now been read by the envelope checks and the whitelist: 2/28 untampered envelopes FAIL E2 (false positives), I6 is UNDECIDABLE on 28/28, and 0 of its 6 label lies are detected `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. No real cluster ledger has been read. Grade unchanged |
+| Fidelity | **Partly met** | I1-I5 ran on 6 real (historical, NVML-only) T4 bundles: 6/6 PASS_WITH_LIMITS, and the edited run 8 FAILs. I6, the whitelist and the traffic triage ran on synthetic data only. Device spreads are assumed, and no H100/H200 telemetry or real cluster ledger has been read. **Stage A update (F110):** one third-party H100 capture (HF `jasminexli/verifier-challenge-traces` at `0f53155`; 2 hosts, 28 envelopes) has now been read by the envelope checks and the whitelist: 2/28 untampered envelopes FAIL E2 (false positives), I6 is UNDECIDABLE on 28/28, and 0 of its 6 label lies are detected `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. No real cluster ledger has been read. Grade unchanged. **VC/SAIF update (F111-F117):** on the same capture, E2 under the verifier-chosen `nvidia_smi_1hz` profile gives 0/28 honest FAILs (in-sample; strict still 2/28) `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]`, and `label_audit.py`, leave-one-host-out, flags 6/6 label lies and 0/8 honest phases (Wilson 95% 61-100% and 0-32%; 2 hosts, closed world, label-only lies, trials not independent) `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]`, both over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. This supersedes "0 of its 6 label lies are detected" for label-only lies. Workload shaping is untested. Grade unchanged |
 | Formally verified | **Not met** | No proof covers any of this code. `t_quantile` is checked against tables by tests only |
-| Trust assumptions | **Partly met** | TA-GOLDEN, meter independence and the unpinned key are stated (`benchmarks/verifier_challenge/README.md`, `PROTOCOL_BREAKS.md`). None is measured or pinned, and the envelope is unsigned (a whole-envelope replay is undetectable by construction) |
+| Trust assumptions | **Partly met** | TA-GOLDEN, meter independence and the unpinned key are stated (`benchmarks/verifier_challenge/README.md`, `PROTOCOL_BREAKS.md`). None is measured or pinned, and the envelope is unsigned (a whole-envelope replay is undetectable by construction). **VC/SAIF update:** the cadence profile is chosen by the verifier, not by the envelope. E2 and the label audit share one trust root, the prover's own nvidia-smi and DCGM. `cvf_inspector_agent.py` returns verdict 1 when a committed rule is unchecked (AUDIT_REPORT K68, A23), and inspector-agents' own pipeline would reject its records as `record_malformed` (K67). Grade unchanged |
 
 **Readiness: draft only.** Blocking items:
-1. **The challenge's own track rules and submission format were not read** (`benchmarks/README.md:10`, `benchmarks/verifier_challenge/README.md:7`). Nothing is mapped to a track, an entry format or a scoring rule, so no entry can be prepared from this code yet.
+1. **The challenge's own track rules and submission format were not read** (`benchmarks/README.md:10`, `benchmarks/verifier_challenge/README.md:7`). Nothing is mapped to a track, an entry format or a scoring rule, so no entry can be prepared from this code yet. **VC/SAIF update:** still not read (`evidence/VERIFIER_CHALLENGE_BRIEF.md:8`). `cvf_inspector_agent.py` matches the output keys and hash-chain rule of `inspector-agents` at `3828b76`, not any track rule (K67).
 2. **Held-out evaluation.** Re-run the eval at the current commit with fresh seeds and several golden draws per sd, and report I6's false-positive rate against alpha 0.01 with intervals (K49). Run 3's 3/200 at sd 0.02 has a Wilson 95% upper bound of about 4.3% `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`. **Stage A update:** done for I6 (F109; A15 closed). Parts A and C were not re-run.
-3. **Re-run the eval after `49d3f93`.** The README's argument that no corpus value has a trailing newline is plausible, but no run checks it.
+3. **Re-run the eval after `49d3f93`.** The README's argument that no corpus value has a trailing newline is plausible, but no run checks it. **VC/SAIF update:** eval run 5 at `6d45473` (dirty through untracked evidence only) equals run 3 line for line `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[SIMULATED_ONLY]`. The eval does not call `check_envelope` (AUDIT_REPORT K62).
 4. **Correct two lines of `PROTOCOL_BREAKS.md`** (K48, K49) before quoting them.
 5. **Disclose in any entry:** foreign re-sign without a pinned key; `mimic_overlap` and slope poisoning at 2% or more spread; rl_masked 0/80; the honest eval pass@k false flags (10/10); `busy_idle_floor: false` accepted by `closure verify` (K36; only I4 catches it).
-6. **Real data.** At least one non-simulated device fleet, or real cluster ledgers, for I6 and the whitelist. **Stage A update:** the whitelist has run on one third-party 2-host H100 capture (F110). I6 could not run on it (no verified-work units), so this stays open for I6.
+6. **Real data.** At least one non-simulated device fleet, or real cluster ledgers, for I6 and the whitelist. **Stage A update:** the whitelist has run on one third-party 2-host H100 capture (F110). I6 could not run on it (no verified-work units), so this stays open for I6. **VC/SAIF update:** the cadence profile and `label_audit.py` also ran on it (F112-F114); it is still one capture of 2 hosts.
 7. **A public repository at a pinned commit.**
 
 **Canary and Plan A.**
 - **P019 (C03).** The inspector re-checks closure trial folders, and I6 bounds hidden work per unit. Workspace status: **Blocked**, unchanged (CPU and simulation only).
 - **P018 (C03).** No contribution. The envelope hashes files but is unsigned, and it is not an authenticated read path. Blocked, unchanged.
 - The whitelist and traffic triage have no supplied ID, so they are unmapped.
+- **VC/SAIF update:** `label_audit.py` relates to P022 (C03) but does not advance it: it uses an NVLink all-reduce period and nvidia-smi power medians from a third-party capture, not a power-trace period or harmonics from this repository's hardware (Blocked, unchanged). `cvf_inspector_agent.py` has no supplied ID (unmapped).
 - Plan A:
   - GI-WS-13 and GI-OP.5 (implemented). The inspector is a second, independent implementation of the bundle checks.
   - VP-IO.6c and GI-WS-17 (hardware-gated). I6 is simulation only.
   - VP-2.10 (implemented): the whitelist.
   - GI-T3 (partial): residual reporting.
+  - **VC/SAIF update:** GI-T4 (partial) and VP-2.10 (implemented): `label_audit.py`. GI-WS-13 (implemented): the cadence profile. GI-OP.5 (implemented): `cvf_inspector_agent.py`. No row's status changes.
 
 ---
 
@@ -159,3 +164,4 @@ None is advanced on hardware.
 - That the red team's "attacked and not broken" rows are evidence: they are transcribed statements with no log (K52).
 - That a SKIP is a PASS: RP6a's SKIP is graded as no evidence (AUDIT_REPORT F100).
 - Any Canary status change: P018, P019 and P022 stay Blocked, Area C11 stays Started at Area level, and none is Done or Failed.
+- **VC/SAIF update:** that `label_audit.py`'s 6/6 and 0/8 hold beyond these 2 hosts, these 4 workloads or label-only lies, or that the `nvidia_smi_1hz` profile's 0/28 holds out of sample.
