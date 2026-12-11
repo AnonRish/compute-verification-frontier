@@ -165,3 +165,16 @@ None is advanced on hardware.
 - That a SKIP is a PASS: RP6a's SKIP is graded as no evidence (AUDIT_REPORT F100).
 - Any Canary status change: P018, P019 and P022 stay Blocked, Area C11 stays Started at Area level, and none is Done or Failed.
 - **VC/SAIF update:** that `label_audit.py`'s 6/6 and 0/8 hold beyond these 2 hosts, these 4 workloads or label-only lies, or that the `nvidia_smi_1hz` profile's 0/28 holds out of sample.
+
+## Addendum: Verifier Challenge fix sign-off (2026-12-11, at `ffb7dd4`)
+
+Appended at the caller's request by the `epistemic-auditor` sign-off of `6d6ed5d..ffb7dd4` (`evidence/AUDIT_REPORT.md`, section "Verifier Challenge / SAIF fix sign-off (2026-12-11)": F122-F131, K77-K88, A26-A27). Nothing above was edited. **Result: SIGNED OFF WITH RESIDUALS. No grade changes; Verifier Challenge readiness stays draft only.**
+
+- **Code.** `verifier_challenge/` code last changed at `01166f0` (`cvf_inspector_agent.py`, `trace_import.py`, tests).
+- **Tests.** `logs/pytest.run6_5087fd9.log`: 38 passed at `5087fd9` (code `01166f0`), including the three tests the VC/SAIF update listed as unlogged `[SIMULATED_ONLY]`. The log records no tree state (dirty through untracked evidence, inferred from file times; AUDIT_REPORT K86).
+- **Trust assumptions row.** The VC/SAIF sentence "`cvf_inspector_agent.py` returns verdict 1 when a committed rule is unchecked" is superseded in part. Since `01166f0`, an unknown rule kind or semantic rule, a missing reference and an UNDECIDABLE label decision give verdict 0 (a synthetic test covers the first). By code reading, two rules of one kind and a declared job without telemetry still leave unevaluated as verdict 1 (F123, A26). Not red-teamed (C-RT0, A27). Grade unchanged: Partly met.
+- **Integrity row.** Unchanged in substance. Grade unchanged: Partly met.
+- **Fidelity row.** The cadence statistics behind `nvidia_smi_1hz` are now committed code and output (`nvsmi_cadence_stats.json`, clean tree at `5087fd9`), and they re-derive exactly (28/28 streams) `[MEASURED_CPU:Intel64 Family 6 Model 186:5087fd9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. The profile's 0/28 is still in-sample (A20). Grade unchanged: Partly met.
+- **Agent results.** Run 3 (dirty) and run 4 (clean at `7502385`, code `01166f0`) give the same verdicts as runs 1-2 `[MEASURED_CPU:Intel64 Family 6 Model 186:7502385]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. No run exercises the fail-closed path.
+- **Readiness blockers.** Item 1 is unchanged (the track rules were not read). Added: `evidence/VERIFIER_CHALLENGE_BRIEF.md` is not signed (truncated tags at `:37`, `:48`, `:49`; `:48` lost a tag it had; AUDIT_REPORT K83), and the SAIF brief needs K84-K85 before either brief is sent (A25).
+- **Canary and Plan A.** No change: P019 stays Blocked; the agent is unmapped; GI-WS-13 and GI-OP.5 stay implemented. None is Done, none is Failed.
