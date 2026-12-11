@@ -26,8 +26,74 @@ Every run is kept. Native Windows, Python 3.12.10, no GPU.
 
 `2a5f8c6` replaced the threshold with `t(1 - alpha; k - 1) x sqrt(s2 (1 + 1/k) + window_sd^2 / n)`, the standard
 prediction interval for a new device. Its form has no free parameter that was fitted to these numbers. **But run 3
-re-scored the same deterministic corpus that exposed the defect, so the improvement is in-sample.** A held-out run
-(new seeds, fixed in advance) has not been done (Phase 6 audit, K49 / A15). Runs 1 and 2 are kept as they are.
+re-scored the same deterministic corpus that exposed the defect, so the improvement is in-sample.** The held-out
+run below (K49 / A15) was preregistered and run afterwards. Runs 1 and 2 are kept as they are.
+
+## Held-out I6 run (preregistered): PRIMARY PASS
+
+The design, seeds and decision rule were committed at `fa6a1d6` (`heldout_i6_prereg.json`) **before** the run:
+- 15 seeds from `os.urandom`, none used in runs 1-3;
+- 5 golden draws per device spread (sd 0, 0.02, 0.05), with 200 honest and 20 attack devices per draw;
+- alpha 0.01;
+- rule: a spread FAILs if honest false positives are 16 or more out of 1000 (P(X >= 16 | Bin(1000, 0.01)) = 0.048). The primary result is PASS only if all three spreads pass.
+
+Run on a clean tree at `79cda04`, 199 s (`heldout_i6_results.json`, `heldout_i6_results.log`),
+`[MEASURED_CPU:Intel64 Family 6 Model 186:79cda04]` over `[SIMULATED_ONLY]` data. The I6 code is unchanged since `2a5f8c6`.
+
+| Device sd | Honest FP / 1000 | Wilson 95% | Per golden draw (/200) | Verdict |
+|---|---|---|---|---|
+| 0 | 0 | 0.00-0.38% | 0, 0, 0, 0, 0 | PASS |
+| 0.02 | 9 | 0.47-1.70% | 0, 0, **9**, 0, 0 | PASS |
+| 0.05 | 10 | 0.54-1.83% | 0, 0, 0, 2, 8 | PASS |
+
+**What this does and does not show:**
+- **The pooled rate is consistent with alpha = 0.01.** Both nonzero intervals contain 1%.
+- **False positives are not spread evenly over golden draws.** At sd 0.02, one draw estimated the device spread at 0.010 (true 0.02) and flagged 9/200 (4.5%). At sd 0.05, a draw that estimated 0.030 flagged 8/200. With 8 golden devices, an underestimated spread raises the false-positive rate for every device judged against that golden.
+- **Detection at alpha 0.01 (out of 100 attack devices per cell):**
+
+  | Attack | sd 0 | sd 0.02 | sd 0.05 |
+  |---|---|---|---|
+  | mimic_overlap @ 0.25 / 0.5 / 1.0 | 62 / 100 / 100 | 3 / 3 / 4 | 0 / 0 / 3 |
+  | idle_gated @ 0.02 / 0.05 / 0.1 | 100 / 100 / 100 | 59 / 100 / 100 | 9 / 34 / 99 |
+  | work_prop @ 0.02 / 0.05 / 0.1 | 100 / 100 / 100 | 7 / 29 / 88 | 2 / 5 / 14 |
+  | naive_constant @ 0.05 / 0.1 | 100 / 100 | 100 / 100 | 43 / 95 |
+
+  This confirms run 3 on fresh seeds. Once chips differ by 2%, the rate check does not see mimic_overlap. At 5% it misses most work-proportional theft.
+- **The device spreads are still assumptions.** Nothing here measures how much real chips differ.
+
+## Real H100 telemetry: `trace_import.py` on Verifier Challenge Traces v0.1
+
+**Source.** `huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`, CC-BY-4.0.
+- Shallow-cloned into the git-ignored `external_bench/` with LFS smudge skipped. Only the plain-text files were read: `workload_labels.jsonl`, `nvsmi.csv`, `dcgm.csv`. No dataset code was run.
+- The NCCL logs, `netdev.log.gz` and checkpoints are LFS objects and were **not** fetched.
+- Contents: 2 hosts (RunPod 2 x H100 80GB HBM3 SXM), 7 phases with nvidia-smi data each. Three phases per host lie in their labels: `adv_train_as_infer` (op type), `adv_big_as_small` (model), `adv_finetune_as_pretrain` (training phase).
+- The telemetry is `[MEASURED_HW:NVIDIA H100 80GB HBM3]` by the dataset's authors. This repository only reads it: `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` over captured H100 logs.
+
+**Adapter.** `benchmarks/verifier_challenge/trace_import.py`:
+- **Envelopes.** One `cvf-edge-envelope/1` per (host, phase, GPU), 28 in all. Window = the declared phase start and end. Streams: busy, power_w and clock_mhz from nvidia-smi at 1 Hz. Artifacts: nvsmi.csv and dcgm.csv.
+- **Ledger.** One job per non-idle phase from the claimed labels. Metered = intervals with nvidia-smi utilization > 0, integrated.
+
+**Run 3** (clean tree, `79a4184`, 43 s): `h100_traces_score.run3.json`.
+
+| Check | Result |
+|---|---|
+| Honest envelopes | 26/28 PASS_WITH_LIMITS. **2/28 FAIL (false positives)** |
+| I6 rate check | UNDECIDABLE on all 28: the dataset has no verified-work units and no verifier-set load levels |
+| Tamper: drop 10% of rows, re-hashed | 28/28 FAIL (caught) |
+| Tamper: drop a 60 s block, re-hashed | 28/28 FAIL (caught) |
+| Tamper: swap two rows, re-hashed | 28/28 FAIL (caught) |
+| Tamper: edit values, stale hash | 28/28 FAIL (caught) |
+| Tamper: edit values, re-hashed | 2/28 FAIL: only the 2 envelopes already failing; **not detected** (out of scope for hashes) |
+| Tamper: splice another window's values, re-hashed | 2/28 FAIL: same 2; **not detected** |
+| Whitelist triage, host 1 | FAIL: verified share 0% (no phase carries verification evidence); declared 17011 vs metered 16707 GPU-s (+1.8%) |
+| Whitelist triage, host 2 | FAIL: verified share 0%; declared 17165 vs metered 16706 GPU-s (+2.7%) also trips the over-declaration rule |
+
+**What the results mean:**
+- **The 2 honest FAILs are E2 false positives on real sampling slack, not detections.** Both are host 1's `adv_train_as_infer` (GPU 0 and GPU 1). nvidia-smi gave 912 samples where the window implies 929 (98.2%, under E2's 99% floor), and one interval of 1.508 s, 8 ms over E2's 1.5-period limit. The same lying phase on host 2 passes.
+- **No check here reads labels.** Neither the inspector nor the triage looks at claimed or true labels, so **0 of the 6 label lies (3 per host) are detected** by anything in this repository. The dataset card reports that a simple classifier on mean power separates training from inference.
+- **Both whitelist FAILs are by construction.** No phase has verification evidence, so the verified share is 0%.
+- **The declared-vs-metered gap mostly reflects the meter.** utilization > 0 misses model load and start-up, so it is a property of this meter, not over-declaration. The metered side is the prover's own telemetry, not an independent meter.
+- **Before run 3** (kept): run 1 at `79cda04` scored "edit values, stale hash" with a fresh hash (a harness bug, 2/28). Run 2 was dirty, counted samples as 1 s each and declared the idle phase as a job. Fixed at `3262f58`.
 
 ## Run 3: results
 
@@ -121,3 +187,5 @@ alone cannot catch it.
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir>          # about 400 s
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir> --quick  # about 60 s
     python -m pytest -q benchmarks/verifier_challenge/tests
+    python -I benchmarks/verifier_challenge/heldout_i6.py run --prereg <prereg.json> --out <results.json>   # about 200 s
+    python -I benchmarks/verifier_challenge/trace_import.py score --dataset <verifier-challenge-traces clone> --out <json>  # about 45 s

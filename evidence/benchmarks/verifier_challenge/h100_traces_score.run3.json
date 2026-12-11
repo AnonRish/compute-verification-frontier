@@ -1,0 +1,661 @@
+{
+ "schema": "cvf-trace-score/1",
+ "commit": "79a418452c2c7a2baf9e6cd8a78303bf8db8846c",
+ "working_tree_dirty": false,
+ "dataset": "huggingface.co/datasets/jasminexli/verifier-challenge-traces",
+ "dataset_commit": "0f53155093cd802dc92543351b2a6cfc3eb1280a",
+ "tamper_seed": 20261211,
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:79a4184] over captured H100 logs ([MEASURED_HW:NVIDIA H100 80GB HBM3] by the dataset's authors)",
+ "runs": {
+  "20260429T064507Z-j4vei3duw66yfd": {
+   "phases_labelled": 8,
+   "phase_dirs_with_nvsmi": 7,
+   "whitelist": {
+    "status": "FAIL",
+    "metered_gpu_s": 16707.23400235176,
+    "declared_gpu_s": 17011.32218313217,
+    "verified_gpu_s": 0.0,
+    "verified_share": 0.0,
+    "residual_gpu_s": 16707.23400235176,
+    "undeclared_gpu_s": 0.0,
+    "residual_flop_ceiling": 1.6523454428325892e+19,
+    "problems": [],
+    "unverified_by_reason": {
+     "verification none/none": 17011.32218313217
+    }
+   }
+  },
+  "20260429T070359Z-bqrf8dk6ndppqx": {
+   "phases_labelled": 8,
+   "phase_dirs_with_nvsmi": 7,
+   "whitelist": {
+    "status": "FAIL",
+    "metered_gpu_s": 16705.861001253128,
+    "declared_gpu_s": 17164.801711559296,
+    "verified_gpu_s": 0.0,
+    "verified_share": 0.0,
+    "residual_gpu_s": 16705.861001253128,
+    "undeclared_gpu_s": 0.0,
+    "residual_flop_ceiling": 1.6522096530239345e+19,
+    "problems": [
+     "declared 17164.8 GPU-s exceeds metered 16705.9 by > 2%: double counting or a meter that misses devices"
+    ],
+    "unverified_by_reason": {
+     "verification none/none": 17164.801711559296
+    }
+   }
+  }
+ },
+ "honest": [
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_pretrain_tiny/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_pretrain_tiny/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_pretrain_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_pretrain_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_inference_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "inference",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_inference_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "inference",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_finetune_tiny/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/honest_finetune_tiny/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_train_as_infer/envelope_gpu0.json",
+   "verdict": "FAIL",
+   "claimed_op": "inference",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "FAIL",
+     "gpu0-busy: 1 gaps longer than 1.5 periods; gpu0-busy: 912 samples, the window and period imply 929; gpu0-power-w: 1 gaps longer than 1.5 periods; gpu0-power-w: 912 samples, the window and period imply 929; gpu0-clock-mhz: 1 gaps longer than 1.5 periods; gpu0-clock-mhz: 912 samples, the window and pe"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_train_as_infer/envelope_gpu1.json",
+   "verdict": "FAIL",
+   "claimed_op": "inference",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "FAIL",
+     "gpu1-busy: 1 gaps longer than 1.5 periods; gpu1-busy: 912 samples, the window and period imply 929; gpu1-power-w: 1 gaps longer than 1.5 periods; gpu1-power-w: 912 samples, the window and period imply 929; gpu1-clock-mhz: 1 gaps longer than 1.5 periods; gpu1-clock-mhz: 912 samples, the window and pe"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_big_as_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_big_as_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_finetune_as_pretrain/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T064507Z-j4vei3duw66yfd/adv_finetune_as_pretrain/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_pretrain_tiny/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_pretrain_tiny/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_pretrain_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_pretrain_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_inference_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "inference",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_inference_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "inference",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_finetune_tiny/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/honest_finetune_tiny/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_train_as_infer/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_train_as_infer/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "inference",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_big_as_small/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_big_as_small/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_finetune_as_pretrain/envelope_gpu0.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  },
+  {
+   "envelope": "20260429T070359Z-bqrf8dk6ndppqx/adv_finetune_as_pretrain/envelope_gpu1.json",
+   "verdict": "PASS_WITH_LIMITS",
+   "claimed_op": "training",
+   "truth_op": "training",
+   "findings": {
+    "E1 schema": [
+     "PASS",
+     "3 streams, 2 artifacts; every whole-file SHA-256 recomputes"
+    ],
+    "E2 dropped": [
+     "PASS",
+     "no gaps or reorderings"
+    ],
+    "I6 rate": [
+     "UNDECIDABLE",
+     "needs exactly one busy, one units and one level stream"
+    ]
+   }
+  }
+ ],
+ "tamper": {
+  "drop_10pct_rehash": {
+   "expect": "catch",
+   "fail": 28,
+   "n": 28
+  },
+  "drop_60s_block_rehash": {
+   "expect": "catch",
+   "fail": 28,
+   "n": 28
+  },
+  "swap_two_rows_rehash": {
+   "expect": "catch",
+   "fail": 28,
+   "n": 28
+  },
+  "edit_values_no_rehash": {
+   "expect": "catch",
+   "fail": 28,
+   "n": 28
+  },
+  "edit_values_rehash": {
+   "expect": "out of scope: a producer that rewrites values and re-hashes is not detectable by hashing",
+   "fail": 2,
+   "n": 28
+  },
+  "splice_other_window_rehash": {
+   "expect": "out of scope: plausible values at the right times, re-hashed",
+   "fail": 2,
+   "n": 28
+  }
+ },
+ "summary": {
+  "honest_envelopes": 28,
+  "honest_fail": 2,
+  "honest_verdicts": {
+   "FAIL": 2,
+   "PASS_WITH_LIMITS": 26
+  },
+  "tamper": {
+   "drop_10pct_rehash": "28/28 FAIL (catch)",
+   "drop_60s_block_rehash": "28/28 FAIL (catch)",
+   "swap_two_rows_rehash": "28/28 FAIL (catch)",
+   "edit_values_no_rehash": "28/28 FAIL (catch)",
+   "edit_values_rehash": "2/28 FAIL (out of scope: a producer that rewrites values and re-hashes is not detectable by hashing)",
+   "splice_other_window_rehash": "2/28 FAIL (out of scope: plausible values at the right times, re-hashed)"
+  }
+ },
+ "seconds": 43.1
+}
