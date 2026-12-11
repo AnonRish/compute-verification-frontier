@@ -8,7 +8,8 @@ transcription of the agent's final message**, unedited except for headings. The 
 `battery_output.txt` and `reproducer_output.txt` are the agent's own files, copied from its worktree. Builder edits to
 them, all disclosed: (1) RA01 and RA02 took a default dataset path under the user's home folder; it is now
 `<repo>/external_bench/verifier-challenge-traces` (same folder on the host; `CVF_TRACES` still overrides);
-(2) `battery_output.txt` had six temp paths under the user's home folder, replaced by `<home>`; (3) after the fix,
+(2) `battery_output.txt` had six temp paths under the user's home folder, replaced by `<home>`; the same six paths in
+`battery_output.after_fix.txt` were replaced in the same way (`eb6a342`; audit K93); (3) after the fix,
 RA08 and RA11 asserted, as a precondition, that their attack input passes `record_format`; the fix refuses it there,
 so that precondition is now logged instead of asserted. Their SECURE assertion (verdict 0, no exception) is unchanged.
 
@@ -102,7 +103,7 @@ Fixed in the agent, with unit tests in `tests/test_verifier_challenge.py` and ev
 - RA01, RA02, residual 7: a declared job's window must cover its phase folder's whole telemetry (start within 3 s
   before / 1 s after the first nvidia-smi row; end within 1 s before / 3 s after the last), rule
   `declared_window_matches_telemetry`. On all 28 v0.1 streams the first row is 0.05-0.13 s after the declared start
-  and the last row 1.0-2.03 s before the declared end (builder's one-off read at `e44ebd6` with uncommitted doc
+  and the last row 1.07-2.03 s before the declared end (builder's one-off read at `e44ebd6` with uncommitted doc
   edits, output not saved) `[MEASURED_CPU:Intel64 Family 6 Model 186:e44ebd6]` (dirty) over
   `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`; agent LOHO run 6 at `d00a80b` gives the same verdicts as
   run 5, so no real phase window trips the check.

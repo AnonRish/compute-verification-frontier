@@ -40,7 +40,7 @@ out of a declared job's records is not reported (its telemetry is still judged i
 the prover's own.
 Confidence: verdict 1 always carries 0.5 (upstream's implicit FLOP check cannot run: the records carry no flops; it
 is always listed as not run). Verdict 0 carries 1.0 when a violation was observed, and 0.5 when the only causes are
-refusals (a committed rule or declared telemetry that could not be checked).
+refusals (a committed rule or declared telemetry that could not be checked) or an empty record list.
 
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R> --out-dir D
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces> --out J
