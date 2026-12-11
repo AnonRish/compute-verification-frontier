@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Compute Verification Frontier"
+abstract: >-
+  Research code for checking that AI compute is used only as declared:
+  Lean-proved lookup verifiers, a telemetry audit run on published H100
+  traces, energy and busy-time accounting with a preregistered H100/H200 kit,
+  memory challenges, and hardware-governance reference designs. Every result
+  is tagged with how it was established. Nothing has run on an H100 or H200
+  yet.
+authors:
+  - alias: AnonRish
+repository-code: "https://github.com/AnonRish/compute-verification-frontier"
+url: "https://github.com/AnonRish/compute-verification-frontier"
+license: Apache-2.0
+keywords:
+  - AI compute verification
+  - compute governance
+  - formal verification
+  - Lean 4
+  - hardware security
+  - AI safety

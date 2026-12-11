@@ -1,0 +1,64 @@
+# `packages/zk-research`: Lean-proved verifiers and memory challenges
+
+Two lookup verifiers whose decision functions are proved sound in Lean 4, a bridge for testing FlashProve's C++ verifier against the same check, and a Rust crate for memory-hard challenges. Everything here runs on a CPU.
+
+| Part | What it is |
+|---|---|
+| [`lean/`](lean/) | The core Lean package `ZkResearch` and the two executables: `cvf-bf16` (true SiLU on bf16) and `cvf-lookup` (hard-SiLU, the earlier verifier). Core Lean 4.36.0 only: no Mathlib and no network needed to build |
+| [`real/`](real/) | The real-analysis half of the bf16 theorem, against Mathlib's `Real.exp`. A separate package that imports the core one; nothing in the core imports it |
+| [`crates/pebbling/`](crates/pebbling/) | `cvf-pebbling`: DRSample and DRSample with bit-reversal edges (overlay and replace), honest and space-saving provers, fresh CSPRNG challenges, and the `pebble_bench` CLI. No dependencies |
+| [`harness/`](harness/) | Python drivers for the prover, the negative controls, tamper sweeps and differential tests |
+| [`bridge/`](bridge/) | The `cp_verify` bridge: a C++ reference on FlashProve's own field arithmetic, run in WSL2 from a pinned FlashProve checkout |
+| [`scripts/`](scripts/) | The axiom audits: every listed theorem must depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound` |
+
+## How `cvf-bf16` works
+
+- **The "model" is an activation table**: one file of 65,536 bf16 entries. Its commitment is the SHA-256 of the file.
+- **The prover** reads the table and answers a request (a list of bf16 inputs) with the claimed outputs and a lookup proof.
+- **The verifier never reads the table.** It rebuilds the rows it needs from the Lean definition `ZkResearch.Bf16.siluTable` and checks the commitment against the pinned one.
+- **The verdict is a proved function**, `ZkResearch.decideBytes`, of the four input files' raw bytes.
+
+## What is proved
+
+| Statement | Tag |
+|---|---|
+| For every finite bf16 code, the table is within 2^-8 · \|silu(x)\| + 2^-120 of silu(x) = x / (1 + e^-x) over the reals; NaN and ±Inf map to fixed outputs (`ZkReal.siluTable_correct`). The largest error is 0.996103 to 0.996104 of the bound (`siluTable_tight`, `siluTable_attained`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+| On raw bytes, a claim that is not the table's output is accepted on at most a 2^-128 fraction of challenge triples (`decideBytes_sound`, `ZkReal.decideBytes_true_silu`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+| The u32 decoders round-trip, rows must be strictly increasing with positive multiplicities, and accepted proofs are unique at the byte level with high probability (`decideBytes_unique_whp`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+| `cvf-lookup`: soundness for hard-SiLU, rejection of zero-multiplicity entries (the R01 fix), and uniqueness of accepted canonical proofs | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+
+The axiom audit covers 184 core, 1 `main` and 558 `real/` declarations. Figures, logs and the CPU test battery are in [`evidence/track4_bf16/`](../../evidence/track4_bf16/README.md) and [`evidence/track2_zk/`](../../evidence/track2_zk/README.md).
+
+## What is not proved
+
+- The proofs cover the pure decision function. File I/O, the command-line wiring, the operating system's random source and the Lean compiler are read, not proved.
+- The verifier reads inputs and outputs in the clear: it is not zero-knowledge and not succinct, and it covers one operation, not a model.
+- `cvf-lookup` proves hard-SiLU (h-swish, Q8.8), not true SiLU; cite `cvf-bf16` for true SiLU.
+- Nothing about `cp_verify`'s C++ is proved; the bridge tests it.
+
+## Build and check
+
+Needs [elan](https://github.com/leanprover/elan), which installs the Lean version in [`lean-toolchain`](lean-toolchain), and Rust for the crate.
+
+```bash
+cd packages/zk-research
+lake build                                        # ZkResearch, cvf-lookup and cvf-bf16
+lake env lean scripts/AxiomAudit.lean             # every line lists at most propext, Classical.choice, Quot.sound
+lake env lean scripts/AxiomAuditMainBf16.lean     # the same for cvf-bf16's main
+cargo test                                        # the pebbling crate
+```
+
+The real-analysis package downloads prebuilt Mathlib files instead of building Mathlib:
+
+```bash
+cd packages/zk-research/real
+lake exe cache get
+lake build
+lake env lean scripts/AxiomAudit.lean
+```
+
+Regression R01 (`evidence/redteam/regressions/`) builds `cvf-lookup` from this checkout and checks the R01 fix. The commands used for the logged test battery are in [`evidence/track4_bf16/README.md`](../../evidence/track4_bf16/README.md).
+
+## Provenance
+
+What was taken from FlashProve, poc-memory-exhaustion and inference-proofs, and how, is in [`PROVENANCE.md`](PROVENANCE.md) and [`crates/pebbling/PROVENANCE.md`](crates/pebbling/PROVENANCE.md). The code here is Apache-2.0.

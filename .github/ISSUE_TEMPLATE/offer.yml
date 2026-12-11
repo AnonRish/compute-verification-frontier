@@ -1,0 +1,27 @@
+name: Offer hardware, data or a review
+description: GPU time, a power meter, telemetry data, or a human review or red team.
+title: "[offer] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The README's "Help wanted" section lists what would move this work forward. Results are published whatever they show.
+
+        This issue is public. If you prefer to continue privately, say so here and leave out contact details.
+  - type: checkboxes
+    id: offer
+    attributes:
+      label: What you can offer
+      options:
+        - label: Bare-metal H100 or H200 time
+        - label: A DC-coupled power meter on a GPU's supply
+        - label: Telemetry data (another host, or new workloads)
+        - label: A human review or red team
+        - label: Something else
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What, when, and under which conditions.
+    validations:
+      required: true

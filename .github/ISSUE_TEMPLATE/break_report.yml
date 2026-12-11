@@ -1,0 +1,52 @@
+name: Report a break
+description: A check accepts something it should refuse, or a stated result does not hold.
+title: "[break] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Breaks are the most useful reports this project can get. Each confirmed break gets a standalone regression test in `evidence/redteam/regressions/` that fails while the break exists.
+
+        This issue is public. Please leave out credentials and private data.
+  - type: dropdown
+    id: component
+    attributes:
+      label: What did you break?
+      options:
+        - Lean verifiers (cvf-bf16, cvf-lookup)
+        - Telemetry audit or inspector agent (benchmarks/verifier_challenge)
+        - Closure pilot or signed trial folders (packages/pilot)
+        - Memory challenges (pebbling crate, verification_arena)
+        - Chip designs (packages/silicon)
+        - A claim in the README, a brief or the audit
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit tested
+      description: The output of `git rev-parse HEAD`.
+    validations:
+      required: true
+  - type: textarea
+    id: attack
+    attributes:
+      label: What happens
+      description: What should have been refused or should not hold, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands or a script. Ideal is a standalone script that exits non-zero while the break exists.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Your environment, a suggested fix, and whether you would like to be credited, and under what name.

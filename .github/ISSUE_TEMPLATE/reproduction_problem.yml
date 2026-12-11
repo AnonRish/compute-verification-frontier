@@ -1,0 +1,41 @@
+name: A documented command does not work
+description: A command from "Run the checks yourself", or another documented command, failed or gave a different result.
+title: "[reproduce] "
+labels: ["bug"]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: python evidence/redteam/regressions/run_all.py
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected, and what you got
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - WSL2
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Python version and commit
+      description: The output of `python --version` and `git rev-parse HEAD`.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full output
+      render: text

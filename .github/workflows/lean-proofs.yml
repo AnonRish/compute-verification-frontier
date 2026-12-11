@@ -1,0 +1,68 @@
+# Builds the core Lean package (packages/zk-research: ZkResearch, cvf-lookup, cvf-bf16; no Mathlib),
+# checks that every audited theorem uses only propext, Classical.choice and Quot.sound,
+# and runs all 8 regressions, including R01 against this build.
+# Not covered here: packages/zk-research/real (needs Mathlib) and the silicon package's Lean contracts.
+name: Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lean:
+    name: Core Lean build, axiom audit and regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install elan (installs the Lean version named in lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        working-directory: packages/zk-research
+        run: lake build
+
+      - name: Axiom audit
+        working-directory: packages/zk-research
+        run: |
+          lake env lean scripts/AxiomAudit.lean | tee axiom_audit.txt
+          lake env lean scripts/AxiomAuditMainBf16.lean | tee -a axiom_audit.txt
+          python - <<'EOF'
+          import re, sys
+          text = open("axiom_audit.txt", encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          uses = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          none = re.findall(r"'([^']+)' does not depend on any axioms", text)
+          bad = [(name, axioms) for name, axioms in uses
+                 if not {a.strip() for a in axioms.split(",") if a.strip()} <= allowed]
+          for name, axioms in bad:
+              print(f"NOT ALLOWED: {name} depends on [{axioms}]")
+          total = len(uses) + len(none)
+          print(f"{total} declarations audited; {len(bad)} use an axiom outside {sorted(allowed)}")
+          sys.exit(1 if bad or total == 0 else 0)
+          EOF
+
+      - name: All regressions, including R01 against this build
+        run: |
+          python -m pip install numpy cryptography
+          python -B evidence/redteam/regressions/run_all.py | tee run_all.txt
+          grep -q "0 FAIL, 8 PASS, 0 SKIP" run_all.txt

@@ -1,0 +1,66 @@
+# Re-runs, on GitHub's servers, the checks a reviewer can run on a laptop (README: "Run the checks yourself").
+# No GPU is involved. The Lean build and regression R01 run in lean-proofs.yml.
+name: CPU checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  cpu-checks:
+    name: Freeze hashes, tests and regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python -m pip install numpy cryptography pytest jsonschema pyyaml
+
+      - name: Frozen files match evidence/track4_hw/FREEZE_v4.json
+        run: |
+          python - <<'EOF'
+          import hashlib, json, pathlib, sys
+          freeze = json.loads(pathlib.Path("evidence/track4_hw/FREEZE_v4.json").read_text(encoding="utf-8"))
+          bad = 0
+          for path, want in freeze["files"].items():
+              got = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+              print(("OK    " if got == want else "DIFF  ") + path)
+              bad += got != want
+          print(f"{len(freeze['files']) - bad}/{len(freeze['files'])} frozen files match")
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - name: Contracts tests (packages/contracts)
+        run: python -m pytest -q -p no:cacheprovider packages/contracts/tests
+
+      - name: Closure pilot tests (packages/pilot; tests that need torch are skipped)
+        run: python -m pytest -q -p no:cacheprovider packages/pilot/tests
+
+      - name: Verifier Challenge tests (benchmarks/verifier_challenge)
+        run: python -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
+
+      - name: Inference Proofs adapter tests (benchmarks/inference_proofs)
+        run: python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+
+      - name: Red-team regressions (R01 needs Lean and runs in lean-proofs.yml)
+        run: python -B evidence/redteam/regressions/run_all.py
+
+      - name: Repository gate (.claude/hooks/verify_oracle.py)
+        run: echo "{}" | python .claude/hooks/verify_oracle.py
