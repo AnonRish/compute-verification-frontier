@@ -11,6 +11,7 @@ license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = [
     "cryptography>=42",
+    "jsonschema>=4",          # imported at module level by hwgov.audit and hwgov.vcad.disclosure
     "numpy>=1.26",
 ]
 
