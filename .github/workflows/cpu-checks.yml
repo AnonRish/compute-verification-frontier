@@ -1,5 +1,5 @@
 # Re-runs, on GitHub's servers, the checks a reviewer can run on a laptop (README: "Run the checks yourself").
-# No GPU is involved. The Lean build and regression R01 run in lean-proofs.yml.
+# No GPU is involved. The Lean builds and regression R01 run in lean-proofs.yml; packages/silicon in silicon-formal.yml.
 name: CPU checks
 
 on:
@@ -58,6 +58,16 @@ jobs:
 
       - name: Inference Proofs adapter tests (benchmarks/inference_proofs)
         run: python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+
+      - name: VerificationArena tests (benchmarks/verification_arena; CPU torch; GPU tests deselected)
+        env:
+          ARENA_PIN: 9dfbc91469c4c4e388fab4827f72da4813d04164
+          CHEATER: schemes/memory_link_exhaustion/attacks/zero_weight_cheater/cheater.py
+        run: |
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          curl -fsSL -o "$RUNNER_TEMP/cheater.py" \
+            "https://raw.githubusercontent.com/sg-ai-safety-hub/verification-arena/$ARENA_PIN/$CHEATER"
+          CVF_ARENA_CHEATER="$RUNNER_TEMP/cheater.py" python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests
 
       - name: Red-team regressions (R01 needs Lean and runs in lean-proofs.yml)
         run: python -B evidence/redteam/regressions/run_all.py

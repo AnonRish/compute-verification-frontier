@@ -1,0 +1,139 @@
+# Runs packages/silicon's own gates on Ubuntu with a pinned oss-cad-suite build (Yosys, SBY, iverilog, Z3):
+#   gate1: RTL lint (slang), synthesis (Yosys generic and Xilinx), ruff, mypy, cargo build/clippy/fmt
+#          (FlexHEG firmware, also no_std; gatesim; zk_vcad), the C build, OpenSCAD renders and KiCad ERC
+#   gate2: every SymbiYosys task, the Lean and SMT contracts, RTL-vs-netlist equivalence, pytest (treaty, VCAD
+#          and annex compilers among it), cargo test of the firmware and tools, the native tb_core self-test,
+#          power calibration and the 34-item adversarial map. `tools/verify.py` exits 1 if any check fails
+#   ebpf:  compiles netgw/pod_limiter.bpf.c with clang -target bpf -Werror and loads it through the runner
+#          kernel's BPF verifier (bpftool, as root on the disposable runner)
+# Results are tool-run checks of the RTL and code as written; nothing here is physical silicon.
+name: Silicon formal
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # The build used for the 36/36 SBY run in WSL (evidence/track4_silicon_posix): Yosys 0.71+205, SBY v0.71-7.
+  OSS_CAD_SUITE_URL: https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-04/oss-cad-suite-linux-x64-20261204.tgz
+  OSS_CAD_SUITE_SHA256: 264161fdcdbefe7b6d8decb1152d89803fc4d5219ca766b839954f8823564c69
+  RUST_TOOLCHAIN: "1.100.0"
+
+jobs:
+  gate:
+    name: Silicon gate ${{ matrix.gate }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [1, 2]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        id: py
+        with:
+          python-version: "3.12"
+
+      - name: Restore the oss-cad-suite tarball
+        id: cad-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/oss-cad-suite.tgz
+          key: oss-cad-suite-${{ env.OSS_CAD_SUITE_SHA256 }}
+
+      - name: Download oss-cad-suite (pinned by SHA-256)
+        if: steps.cad-cache.outputs.cache-hit != 'true'
+        run: curl -fsSL --retry 3 -o ~/oss-cad-suite.tgz "$OSS_CAD_SUITE_URL"
+
+      - name: Verify and unpack oss-cad-suite
+        run: |
+          echo "$OSS_CAD_SUITE_SHA256  $HOME/oss-cad-suite.tgz" | sha256sum -c -
+          tar -xzf ~/oss-cad-suite.tgz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"
+
+      - name: OpenSCAD and KiCad (KiCad 9 from the KiCad project's PPA; the schematics use the KiCad 8 format)
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends openscad kicad
+
+      - name: Rust ${{ env.RUST_TOOLCHAIN }}
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          rustup default "$RUST_TOOLCHAIN"
+
+      - name: elan (installs Lean 4.33.1 from formal/contracts/lean-toolchain on first use)
+        if: matrix.gate == 2
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Python dependencies (the package's pins; native Yosys replaces the yowasp wheel)
+        run: |
+          "${{ steps.py.outputs.python-path }}" -m pip install -q -e packages/silicon \
+            "pyslang==12.1.0" "z3-solver==5.3.2.0" "pytest>=8" "mypy>=1.10" "ruff>=0.5" "networkx>=3"
+
+      - name: cargo fetch (the gates build --offline)
+        working-directory: packages/silicon
+        run: for c in firmware/flexheg tools/gatesim tools/zk_vcad; do (cd "$c" && cargo fetch); done
+
+      - name: Tool versions
+        run: |
+          yosys -V; sby --version; z3 --version; iverilog -V 2>&1 | head -1
+          openscad --version 2>&1 | head -1; kicad-cli version; cargo --version; gcc --version | head -1
+          command -v lake && lake --version || true
+
+      - name: python tools/verify.py --gate ${{ matrix.gate }}
+        working-directory: packages/silicon
+        run: '"${{ steps.py.outputs.python-path }}" tools/verify.py --gate ${{ matrix.gate }}'
+
+      - name: Keep the gate reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: silicon-gate${{ matrix.gate }}-reports
+          path: packages/silicon/reports/
+          if-no-files-found: warn
+
+  ebpf:
+    name: eBPF compile and kernel verifier load
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: clang, libbpf and bpftool
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q clang llvm libbpf-dev
+          sudo apt-get install -y -q bpftool || sudo apt-get install -y -q "linux-tools-$(uname -r)" linux-tools-common
+          clang --version | head -1; bpftool version | head -1; uname -r
+
+      - name: clang -O2 -g -target bpf -Wall -Werror
+        working-directory: packages/silicon/netgw
+        run: |
+          clang -O2 -g -target bpf -Wall -Werror "-I/usr/include/$(uname -m)-linux-gnu" \
+            -c pod_limiter.bpf.c -o "$RUNNER_TEMP/pod_limiter.bpf.o"
+          llvm-objdump -h "$RUNNER_TEMP/pod_limiter.bpf.o"
+          sha256sum "$RUNNER_TEMP/pod_limiter.bpf.o"
+
+      - name: Load through the kernel BPF verifier, then unload
+        run: |
+          sudo mount -t bpf bpf /sys/fs/bpf 2>/dev/null || true
+          sudo bpftool prog load "$RUNNER_TEMP/pod_limiter.bpf.o" /sys/fs/bpf/cvf_pod_limiter
+          sudo bpftool prog show pinned /sys/fs/bpf/cvf_pod_limiter
+          sudo rm -f /sys/fs/bpf/cvf_pod_limiter

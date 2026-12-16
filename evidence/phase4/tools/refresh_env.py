@@ -1,7 +1,11 @@
-"""STEP 4.0 environment refresh. Appends a `phase4_refresh` section to evidence/ENVIRONMENT.json.
+"""STEP 4.0 environment refresh. Appends a section (default `phase4_refresh`) to evidence/ENVIRONMENT.json.
 
 The Phase 1 capture is left unchanged (evidence is append-only). Usage:
-    python refresh_env.py <repo_root> <wsl_probe_script_wsl_path>
+    python refresh_env.py <repo_root> <wsl_probe_script_wsl_path> [<section_name>]
+
+Since 2026-12-16 every string of the new section is passed through cvf_contracts.redact before it is written: the
+repository root becomes <REPO_ROOT>, home folders <HOME>, the host <HOST>, the user <USER> (OPSEC_NOTES.md). Sections
+already in the file are not rewritten.
 """
 import datetime
 import json
@@ -13,6 +17,9 @@ import sys
 
 repo = pathlib.Path(sys.argv[1])
 wsl_script = sys.argv[2]
+section = sys.argv[3] if len(sys.argv) > 3 else "phase4_refresh"
+sys.path.insert(0, str(repo / "packages" / "contracts"))
+from cvf_contracts.redact import redact_obj  # noqa: E402
 
 
 def run(cmd, timeout=120):
@@ -78,11 +85,11 @@ refresh = {
 
 env_path = repo / "evidence" / "ENVIRONMENT.json"
 env = json.loads(env_path.read_text(encoding="utf-8"))
-if "phase4_refresh" in env:
-    raise SystemExit("phase4_refresh already present; refusing to overwrite (append-only)")
-env["phase4_refresh"] = refresh
+if section in env:
+    raise SystemExit(f"{section} already present; refusing to overwrite (append-only)")
+env[section] = redact_obj(refresh, repo)
 env_path.write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\r\n")
-print(json.dumps({"windows": {k: v.get("version_line", "MISSING" if not v["on_path"] else "")
-                              for k, v in win_tools.items()},
-                  "wsl_found": sorted(wsl["found"]), "wsl_missing": wsl["missing"],
-                  "wsl_info": wsl["info"], "torch": torch_out}, indent=1))
+print(json.dumps(redact_obj({"windows": {k: v.get("version_line", "MISSING" if not v["on_path"] else "")
+                                         for k, v in win_tools.items()},
+                             "wsl_found": sorted(wsl["found"]), "wsl_missing": wsl["missing"],
+                             "wsl_info": wsl["info"], "torch": torch_out}, repo), indent=1))

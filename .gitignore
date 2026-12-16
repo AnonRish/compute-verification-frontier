@@ -11,3 +11,13 @@ target/
 
 .redteam_blackbox/
 
+
+# Downloaded datasets, upstream clones, archives and raw traces: never committed (WORK_PLAN.md, OPSEC_NOTES.md).
+# Committed evidence bundles that predate this rule stay tracked.
+data_cache/
+*.tar
+*.tar.*
+*.tgz
+*.parquet
+*.safetensors
+*.npz.part

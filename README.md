@@ -6,6 +6,8 @@
 
 [![CPU checks status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/cpu-checks.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/cpu-checks.yml)
 [![Lean proofs status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml)
+[![Silicon formal status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/silicon-formal.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/silicon-formal.yml)
+[![Repository hygiene status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 [What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
@@ -297,7 +299,7 @@ The working rules behind them:
 - **The audits** in `evidence/` are written by an AI auditor agent, not by a human reviewer. They re-derive figures from logs at pinned commits and correct earlier text without deleting it.
 - **The red teams** are AI agents isolated from the builders by instruction only, not at the operating-system level.
 - **Federated history.** `packages/pilot` and `packages/silicon` were merged in from the author's earlier repositories `plan-a-closure` and `ai-hardware-governance`; the pilot's pre-merge history is mapped in [`COMMIT_HISTORY.md`](packages/pilot/docs/COMMIT_HISTORY.md).
-- **CI.** GitHub Actions re-runs the freeze check, the CPU test suites, the regressions and the core Lean build with its axiom audit on every push ([workflows](.github/workflows/)).
+- **CI.** GitHub Actions re-runs on every push ([workflows](.github/workflows/)): the freeze check, the CPU test suites and the regressions (`cpu-checks.yml`); both Lean packages, including the Mathlib half in `real/`, with their axiom audits, and the pebbling crate's fmt, clippy and tests (`lean-proofs.yml`); the silicon package's gates 1 and 2 with SymbiYosys, and an eBPF compile and kernel-verifier load (`silicon-formal.yml`); links, workflow lint, schemas, the citation file and a leak scan (`repo-hygiene.yml`).
 
 Independent human review is one of the things this project is asking for.
 
@@ -345,4 +347,4 @@ Contact: [open an issue](https://github.com/AnonRish/compute-verification-fronti
 
 To cite this work, use GitHub's **Cite this repository** button, which reads [`CITATION.cff`](CITATION.cff).
 
-The code is licensed under the [Apache License 2.0](LICENSE). Third-party material keeps its own licence: the source documents in [`packages/silicon/docs/`](packages/silicon/docs/), the repositories vendored under [`packages/pilot/external/`](packages/pilot/external/), and the specification texts listed in [`packages/contracts/checks/PROVENANCE.json`](packages/contracts/checks/PROVENANCE.json) and [`packages/zk-research/PROVENANCE.md`](packages/zk-research/PROVENANCE.md).
+The code is licensed under the [Apache License 2.0](LICENSE). Third-party material keeps its own licence: the repositories vendored under [`packages/pilot/external/`](packages/pilot/external/) and the specification texts listed in [`packages/contracts/checks/PROVENANCE.json`](packages/contracts/checks/PROVENANCE.json) and [`packages/zk-research/PROVENANCE.md`](packages/zk-research/PROVENANCE.md). [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists each one with its licence status (two vendored packages have no licence file). The policy papers the designs cite are not redistributed; [`packages/silicon/docs/SOURCES.md`](packages/silicon/docs/SOURCES.md) gives their citations and SHA-256 digests.

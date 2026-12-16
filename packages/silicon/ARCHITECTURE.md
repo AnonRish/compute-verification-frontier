@@ -28,7 +28,7 @@ declared workloads* (baseline signatures + anomaly detection), as in MIRI 2024 p
 | **AIF** | Larsen & Dean, AI Futures Project linkpost, 18 Nov 2026, https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation |
 
 Page numbers below are the printed page numbers (identical to PDF page indices for A40, A27, MIRI).
-`docs/bill.pdf` (a ControlAI US "ASI bill" discussion draft) is not one of the seven sources and is not used.
+`docs/bill.pdf` (a ControlAI US "ASI bill" discussion draft) is not one of the seven sources and is not used. (The local PDFs were removed from the tree on 2026-12-16; citations and SHA-256 digests are in [`docs/SOURCES.md`](docs/SOURCES.md).)
 Fetched-source provenance (URLs, timestamps, HTTP status, byte counts, SHA-256) and every unresolved item
 (`[REQUIRES_SOURCE_INSPECTION]`) are in `docs/fetched/README.md`.
 

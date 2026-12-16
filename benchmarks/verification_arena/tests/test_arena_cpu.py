@@ -220,11 +220,24 @@ def test_optimizer_offload_is_lossless_on_cpu():
 
 
 # ------------------------------------------------------------------------------------------------ registration
+# SHA-256 of the git blob (LF line endings) of
+# schemes/memory_link_exhaustion/attacks/zero_weight_cheater/cheater.py at register_on_box.PIN.
+CHEATER_SHA256 = "9359163fb368b99366bfd112dbaf6fb2b166e5d981cce0ffee4ee5cbfc91a009"
+
+
 def test_registration_anchors_match_the_pinned_arena_exactly_once():
+    """Reads the upstream file from $CVF_ARENA_CHEATER (CI fetches it from the pinned commit) or from an
+    external_bench/ checkout (CRLF from a Windows checkout is normalised to LF), and refuses any copy whose bytes
+    are not the pinned blob's."""
+    import os
+
     import register_on_box as R
-    src = REPO / "external_bench" / "verification-arena" / R.CHEATER
-    if not src.is_file():
-        pytest.skip("external_bench/verification-arena is not checked out here")
-    text = src.read_text(encoding="utf-8")
+    cands = [os.environ.get("CVF_ARENA_CHEATER"), REPO / "external_bench" / "verification-arena" / R.CHEATER]
+    src = next((Path(c) for c in cands if c and Path(c).is_file()), None)
+    if src is None:
+        pytest.skip("set CVF_ARENA_CHEATER, or check out external_bench/verification-arena at register_on_box.PIN")
+    data = src.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(data).hexdigest() == CHEATER_SHA256, f"{src} is not the file at {R.PIN}"
+    text = data.decode("utf-8")
     for old, _ in R.EDITS:
         assert text.count(old) == 1, old

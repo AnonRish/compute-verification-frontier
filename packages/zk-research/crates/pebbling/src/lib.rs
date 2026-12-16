@@ -49,7 +49,14 @@ impl WordStream {
 
     pub fn new(purpose: &'static [u8], seed: &Hash, index: u64) -> Self {
         assert!(purpose.len() <= u8::MAX as usize);
-        WordStream { purpose, seed: *seed, index, block: 0, buf: [0; 32], pos: 4 }
+        WordStream {
+            purpose,
+            seed: *seed,
+            index,
+            block: 0,
+            buf: [0; 32],
+            pos: 4,
+        }
     }
 
     pub fn next_word(&mut self) -> u64 {
@@ -158,10 +165,16 @@ impl Parents {
 pub fn drs_parents(seed: &Hash, node: usize) -> Parents {
     match node {
         0 => Parents { p: [0; 3], len: 0 },
-        1 => Parents { p: [0, 0, 0], len: 1 },
+        1 => Parents {
+            p: [0, 0, 0],
+            len: 1,
+        },
         _ => {
             let r = drs_long_edge(seed, node).r as usize;
-            Parents { p: [node - 1, node - r, 0], len: 2 }
+            Parents {
+                p: [node - 1, node - r, 0],
+                len: 2,
+            }
         }
     }
 }
@@ -185,7 +198,12 @@ pub fn parents(g: Graph, seed: &Hash, n: usize, node: usize) -> Parents {
                 ps.p[ps.len] = b;
                 ps.len += 1;
             }
-            Graph::DrsBrgReplace => ps = Parents { p: [node - 1, b, 0], len: 2 },
+            Graph::DrsBrgReplace => {
+                ps = Parents {
+                    p: [node - 1, b, 0],
+                    len: 2,
+                }
+            }
             Graph::Drs => unreachable!(),
         }
     }
@@ -235,7 +253,10 @@ pub struct Kept {
 
 impl Kept {
     pub fn get(&self, i: usize) -> Option<&Hash> {
-        self.idx.binary_search(&(i as u32)).ok().map(|k| &self.labels[k])
+        self.idx
+            .binary_search(&(i as u32))
+            .ok()
+            .map(|k| &self.labels[k])
     }
     pub fn len(&self) -> usize {
         self.idx.len()
@@ -379,11 +400,20 @@ pub fn os_random() -> std::io::Result<Hash> {
     let mut out = [0u8; 32];
     // SAFETY: a null algorithm handle is allowed with BCRYPT_USE_SYSTEM_PREFERRED_RNG; the buffer
     // is valid for 32 writable bytes.
-    let status = unsafe { BCryptGenRandom(core::ptr::null_mut(), out.as_mut_ptr(), 32, BCRYPT_USE_SYSTEM_PREFERRED_RNG) };
+    let status = unsafe {
+        BCryptGenRandom(
+            core::ptr::null_mut(),
+            out.as_mut_ptr(),
+            32,
+            BCRYPT_USE_SYSTEM_PREFERRED_RNG,
+        )
+    };
     if status == 0 {
         Ok(out)
     } else {
-        Err(std::io::Error::other(format!("BCryptGenRandom failed, NTSTATUS {status:#x}")))
+        Err(std::io::Error::other(format!(
+            "BCryptGenRandom failed, NTSTATUS {status:#x}"
+        )))
     }
 }
 

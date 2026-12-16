@@ -36,6 +36,9 @@ installed on this host and was not used.
 
 ## Local PDFs (`docs/`) vs the task statement
 
+The PDFs named in the second column were removed from the tree on 2026-12-16 (third-party copyright). Their
+citations, official locations and SHA-256 digests are in [`../SOURCES.md`](../SOURCES.md).
+
 | Task statement path | Actually present | Used as |
 |---|---|---|
 | `docs/The-Feasibility-of-a-Hardwired-Pause.pdf` | `docs/hardwired-pause.pdf` | `HP` (unchanged, Modules 1–4) |

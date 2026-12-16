@@ -14,6 +14,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "packages" / "contracts"))
+try:  # printed lines name binaries and checkouts: home folders, host and user become placeholders (OPSEC_NOTES.md)
+    from cvf_contracts.redact import redact
+except ImportError:  # pragma: no cover - packages/contracts is part of this checkout
+    def redact(text, *_a, **_k):
+        return text
 # Phase 6 red-team reproducers that still discriminate. RP6a is NOT listed: it fixes the verifier's nonce through a
 # test hook and replays precomputed answers, so against a wall-clock deadline it SKIPs ("cannot discriminate"), which
 # is no evidence either way. Its property is asserted, with fresh nonces, by R07_f99_zero_storage_deadline.py.
@@ -41,7 +48,7 @@ def main() -> int:
     print(f"{'regression':<{w}}  status  detail")
     print("-" * 80)
     for name, status, line, _ in rows:
-        print(f"{name:<{w}}  {status:<6}  {line}")
+        print(f"{name:<{w}}  {status:<6}  {redact(line, REPO)}")
     print("=" * 80)
     n_fail = sum(1 for _, s, *_ in rows if s in ("FAIL", "TIMEOUT"))
     n_pass = sum(1 for _, s, *_ in rows if s == "PASS")

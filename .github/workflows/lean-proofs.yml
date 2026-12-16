@@ -1,7 +1,10 @@
-# Builds the core Lean package (packages/zk-research: ZkResearch, cvf-lookup, cvf-bf16; no Mathlib),
-# checks that every audited theorem uses only propext, Classical.choice and Quot.sound,
-# and runs all 8 regressions, including R01 against this build.
-# Not covered here: packages/zk-research/real (needs Mathlib) and the silicon package's Lean contracts.
+# Builds both Lean packages of packages/zk-research and audits their axioms, runs the Rust pebbling crate's
+# format, lint and test checks, and runs all regressions, including R01, against this build.
+#   core: ZkResearch, cvf-lookup and cvf-bf16 (core Lean 4.36.0, no Mathlib)
+#   real: ZkReal, the real-analysis half of the bf16 SiLU theorem (Mathlib v4.36.0, prebuilt .olean cache)
+# Every declaration listed in an audit script must answer, and none may use an axiom outside
+# propext, Classical.choice and Quot.sound (.github/scripts/axiom_check.py).
+# Not covered here: the silicon package's Lean contracts (silicon-formal.yml).
 name: Lean proofs
 
 on:
@@ -21,7 +24,7 @@ defaults:
     shell: bash
 
 jobs:
-  lean:
+  core:
     name: Core Lean build, axiom audit and regressions
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -32,37 +35,71 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install elan (installs the Lean version named in lean-toolchain)
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: lake build (packages/zk-research)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: packages/zk-research
+          auto-config: false
+          build: true
+          use-mathlib-cache: false
 
-      - name: lake build
-        working-directory: packages/zk-research
-        run: lake build
-
-      - name: Axiom audit
+      - name: Axiom audit (core and cvf-bf16 main)
         working-directory: packages/zk-research
         run: |
-          lake env lean scripts/AxiomAudit.lean | tee axiom_audit.txt
-          lake env lean scripts/AxiomAuditMainBf16.lean | tee -a axiom_audit.txt
-          python - <<'EOF'
-          import re, sys
-          text = open("axiom_audit.txt", encoding="utf-8").read()
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          uses = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
-          none = re.findall(r"'([^']+)' does not depend on any axioms", text)
-          bad = [(name, axioms) for name, axioms in uses
-                 if not {a.strip() for a in axioms.split(",") if a.strip()} <= allowed]
-          for name, axioms in bad:
-              print(f"NOT ALLOWED: {name} depends on [{axioms}]")
-          total = len(uses) + len(none)
-          print(f"{total} declarations audited; {len(bad)} use an axiom outside {sorted(allowed)}")
-          sys.exit(1 if bad or total == 0 else 0)
-          EOF
+          { lake env lean scripts/AxiomAudit.lean; lake env lean scripts/AxiomAuditMainBf16.lean; } 2>&1 | tee axiom_audit.txt
+          python ../../.github/scripts/axiom_check.py axiom_audit.txt scripts/AxiomAudit.lean scripts/AxiomAuditMainBf16.lean
 
       - name: All regressions, including R01 against this build
         run: |
           python -m pip install numpy cryptography
           python -B evidence/redteam/regressions/run_all.py | tee run_all.txt
-          grep -q "0 FAIL, 8 PASS, 0 SKIP" run_all.txt
+          grep -qE "^[0-9]+ regressions: 0 FAIL, [0-9]+ PASS, 0 SKIP$" run_all.txt
+
+  real:
+    name: Mathlib build of real/ and its axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: lake exe cache get, lake build (packages/zk-research/real)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: packages/zk-research/real
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+
+      - name: Axiom audit (real/)
+        working-directory: packages/zk-research/real
+        run: |
+          lake env lean scripts/AxiomAudit.lean 2>&1 | tee axiom_audit_real.txt
+          python ../../../.github/scripts/axiom_check.py axiom_audit_real.txt scripts/AxiomAudit.lean
+
+  pebbling:
+    name: Rust pebbling crate (fmt, clippy, release tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rust 1.100.0 with rustfmt and clippy (the version the repository was built with)
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy
+          rustup default 1.100.0
+
+      - name: cargo fmt --check
+        working-directory: packages/zk-research
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy -D warnings
+        working-directory: packages/zk-research
+        run: cargo clippy --release --all-targets -- -D warnings
+
+      - name: cargo test --release
+        working-directory: packages/zk-research
+        run: cargo test --release

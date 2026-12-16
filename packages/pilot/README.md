@@ -33,7 +33,7 @@ background: what the kit checks, what the runs so far showed, and the agreements
 
 > **Status: v0.12.0. The software is tested; the physical claim is not yet demonstrated.** Eight shakedown runs on
 > Tesla T4s in Colab and Kaggle sessions (8 to 12 November 2026, the GPU's own NVML counters as the only meter) are
-> published whatever they showed: [results/README.md](results/README.md) is the table, generated from the bundles, and
+> published whatever they showed: [evidence/runs_t4/README.md](../../evidence/runs_t4/README.md) is the table, generated from the bundles, and
 > [docs/DEVIATIONS.md](docs/DEVIATIONS.md) is the account.
 >
 > - **Runs 1 to 5** found what was wrong: a unit of work sized for an H100, calibration drift, and, on the first
@@ -50,7 +50,7 @@ background: what the kit checks, what the runs so far showed, and the agreements
 > - **On every T4 the pre-registered outcome is FAIL**, and was predicted to be. The probe measured an efficiency slack
 >   of 8 to 14% on these GPUs (the same verified work can cost that much less energy on another allowed setting), which
 >   at the trials' load adds 6 to 8% of capacity to the gap by itself; the outcome rule allows 5% in all.
-> - **Where that slack comes from**, read from the same bundles rule by rule ([results/SLACK_LEFT.md](results/SLACK_LEFT.md);
+> - **Where that slack comes from**, read from the same bundles rule by rule ([evidence/runs_t4/SLACK_LEFT.md](../../evidence/runs_t4/SLACK_LEFT.md);
 >   descriptive, it decides nothing). Two savings are measured, not just bounded: all-zero activations on the
 >   reference stack save 4.9 to 7.2% at half load on every GPU, and a low clock lock 6.0 to 10.0% where clocks could
 >   be locked. Pinning the whole software stack leaves the data saving; predicting energy from the data leaves the

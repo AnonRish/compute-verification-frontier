@@ -41,7 +41,9 @@ fn die(msg: &str) -> ! {
 
 fn mem_json() -> String {
     match process_memory() {
-        Some((peak, now)) => format!("\"peak_working_set_bytes\":{peak},\"working_set_bytes_end\":{now}"),
+        Some((peak, now)) => {
+            format!("\"peak_working_set_bytes\":{peak},\"working_set_bytes_end\":{now}")
+        }
         None => "\"peak_working_set_bytes\":null,\"working_set_bytes_end\":null".into(),
     }
 }
@@ -53,12 +55,16 @@ fn setup(graph: Graph, log2n: u32, seed: &Hash, dir: &Path) {
     let all = all_labels(graph, seed, n);
     let label_ns = t.elapsed().as_nanos();
     let fan = fanout(graph, seed, n);
-    let mut w = BufWriter::new(File::create(dir.join("labels.bin")).unwrap_or_else(|e| die(&e.to_string())));
+    let mut w = BufWriter::new(
+        File::create(dir.join("labels.bin")).unwrap_or_else(|e| die(&e.to_string())),
+    );
     for l in &all {
         w.write_all(l).unwrap();
     }
     w.flush().unwrap();
-    let mut f = BufWriter::new(File::create(dir.join("fanout.bin")).unwrap_or_else(|e| die(&e.to_string())));
+    let mut f = BufWriter::new(
+        File::create(dir.join("fanout.bin")).unwrap_or_else(|e| die(&e.to_string())),
+    );
     for c in &fan {
         f.write_all(&c.to_le_bytes()).unwrap();
     }
@@ -81,7 +87,10 @@ fn read_label(file: &mut File, i: usize) -> Hash {
 
 /// Labels of the (sorted) indices, in one sequential pass over labels.bin.
 fn load_labels(path: &Path, idx: &[u32]) -> Vec<Hash> {
-    let mut r = BufReader::with_capacity(1 << 20, File::open(path).unwrap_or_else(|e| die(&e.to_string())));
+    let mut r = BufReader::with_capacity(
+        1 << 20,
+        File::open(path).unwrap_or_else(|e| die(&e.to_string())),
+    );
     let mut out = Vec::with_capacity(idx.len());
     let mut pos = 0usize;
     let mut buf = [0u8; 32];
@@ -103,7 +112,10 @@ fn load_labels(path: &Path, idx: &[u32]) -> Vec<Hash> {
 fn greedy_from_file(path: &Path, n: usize, d: usize) -> Vec<u32> {
     let m = n / d.max(1);
     let read_all = |f: &mut dyn FnMut(usize, u32)| {
-        let mut r = BufReader::with_capacity(1 << 20, File::open(path).unwrap_or_else(|e| die(&e.to_string())));
+        let mut r = BufReader::with_capacity(
+            1 << 20,
+            File::open(path).unwrap_or_else(|e| die(&e.to_string())),
+        );
         let mut b = [0u8; 4];
         for i in 0..n {
             r.read_exact(&mut b).unwrap();
@@ -125,7 +137,11 @@ fn greedy_from_file(path: &Path, n: usize, d: usize) -> Vec<u32> {
         above += hist[t - 1];
         t -= 1;
     }
-    let (thr, mut room) = if t == 0 { (0usize, 0u64) } else { (t - 1, m as u64 - above) };
+    let (thr, mut room) = if t == 0 {
+        (0usize, 0u64)
+    } else {
+        (t - 1, m as u64 - above)
+    };
     let mut keep = Vec::with_capacity(m);
     read_all(&mut |i, c| {
         let c = c as usize;
@@ -140,7 +156,16 @@ fn greedy_from_file(path: &Path, n: usize, d: usize) -> Vec<u32> {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, param: usize, count: usize, replay: Option<Hash>) {
+fn answer(
+    graph: Graph,
+    log2n: u32,
+    seed: &Hash,
+    dir: &Path,
+    strategy: &str,
+    param: usize,
+    count: usize,
+    replay: Option<Hash>,
+) {
     let n = 1usize << log2n;
     let labels_path = dir.join("labels.bin");
     let t_load = Instant::now();
@@ -159,7 +184,11 @@ fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, par
         Some(s) => ("replay", None, s),
         None => {
             let nonce = os_random().unwrap_or_else(|e| die(&format!("OS CSPRNG: {e}")));
-            ("os-csprng-after-commit", Some(nonce), challenge_seed_from_nonce(&nonce))
+            (
+                "os-csprng-after-commit",
+                Some(nonce),
+                challenge_seed_from_nonce(&nonce),
+            )
         }
     };
     let ch = challenges(&chseed, n, count);
@@ -209,7 +238,10 @@ fn answer(graph: Graph, log2n: u32, seed: &Hash, dir: &Path, strategy: &str, par
 
 fn run_child(args: &[String], log: &mut File) -> bool {
     let exe = std::env::current_exe().unwrap_or_else(|e| die(&e.to_string()));
-    let out = Command::new(exe).args(args).output().unwrap_or_else(|e| die(&e.to_string()));
+    let out = Command::new(exe)
+        .args(args)
+        .output()
+        .unwrap_or_else(|e| die(&e.to_string()));
     let stdout = String::from_utf8_lossy(&out.stdout);
     let stderr = String::from_utf8_lossy(&out.stderr);
     let ok = out.status.success();
@@ -233,7 +265,8 @@ fn run_child(args: &[String], log: &mut File) -> bool {
 
 fn sweep(outdir: &Path, sizes: &[u32], count: usize) {
     std::fs::create_dir_all(outdir).unwrap_or_else(|e| die(&e.to_string()));
-    let mut log = File::create(outdir.join("pebbling.jsonl")).unwrap_or_else(|e| die(&e.to_string()));
+    let mut log =
+        File::create(outdir.join("pebbling.jsonl")).unwrap_or_else(|e| die(&e.to_string()));
     let seed_hex = hex(&sha256::sha256(b"cvf-pebbling graph seed v1"));
     let configs: Vec<(&str, usize)> = vec![
         ("honest", 1),
@@ -250,7 +283,16 @@ fn sweep(outdir: &Path, sizes: &[u32], count: usize) {
         for &log2n in sizes {
             let state: PathBuf = outdir.join(format!("state-{}-{log2n}", graph.replace('+', "-")));
             let s = |x: &str| x.to_string();
-            if !run_child(&[s("setup"), s(graph), log2n.to_string(), seed_hex.clone(), state.display().to_string()], &mut log) {
+            if !run_child(
+                &[
+                    s("setup"),
+                    s(graph),
+                    log2n.to_string(),
+                    seed_hex.clone(),
+                    state.display().to_string(),
+                ],
+                &mut log,
+            ) {
                 continue;
             }
             for (strategy, param) in &configs {
@@ -280,12 +322,27 @@ fn main() {
     let num = |s: &str| s.parse::<usize>().unwrap_or_else(|_| die("not a number"));
     match a.iter().map(|s| s.as_str()).collect::<Vec<_>>().as_slice() {
         ["setup", g, l, sd, dir] => setup(graph(g), num(l) as u32, &seed(sd), Path::new(dir)),
-        ["answer", g, l, sd, dir, st, p, c] => {
-            answer(graph(g), num(l) as u32, &seed(sd), Path::new(dir), st, num(p), num(c), None)
-        }
-        ["answer", g, l, sd, dir, st, p, c, chs] => {
-            answer(graph(g), num(l) as u32, &seed(sd), Path::new(dir), st, num(p), num(c), Some(seed(chs)))
-        }        ["sweep", out, sizes, c] => {
+        ["answer", g, l, sd, dir, st, p, c] => answer(
+            graph(g),
+            num(l) as u32,
+            &seed(sd),
+            Path::new(dir),
+            st,
+            num(p),
+            num(c),
+            None,
+        ),
+        ["answer", g, l, sd, dir, st, p, c, chs] => answer(
+            graph(g),
+            num(l) as u32,
+            &seed(sd),
+            Path::new(dir),
+            st,
+            num(p),
+            num(c),
+            Some(seed(chs)),
+        ),
+        ["sweep", out, sizes, c] => {
             let sizes: Vec<u32> = sizes.split(',').map(|x| num(x) as u32).collect();
             sweep(Path::new(out), &sizes, num(c))
         }

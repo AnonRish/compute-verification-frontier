@@ -206,3 +206,18 @@ and `frontier-verify`.
   `3f2bc4c`, zk-inference-prover `eb95bfa`, inspector-agents `3828b76` and the H100 traces `0f53155`. They are used
   read-only from there instead of being cloned a second time into `data_cache/upstream/`.
 - Baseline gates: see the table above.
+
+### Phase 1: hygiene, licences, CI, OPSEC
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| `lean-proofs.yml` | Rewritten on `leanprover/lean-action` v1.7.1 (pinned by commit SHA): job `core` (build, axiom audit, regressions), job `real` (Mathlib cache, build of `real/`, axiom audit of its 558 declarations), job `pebbling` (Rust 1.100.0: `cargo fmt --check`, `clippy -D warnings`, `cargo test --release`). The audit check (`.github/scripts/axiom_check.py`) also fails when a listed declaration gives no answer | locally: core audit 185/185 answered, none outside the three axioms `[MEASURED_CPU:9283e0d]`; the logged `real/` audit 558/558 |
+| Pebbling crate | `cargo fmt` applied (formatting only); clippy clean; 16/16 tests pass | `[MEASURED_CPU:9283e0d]` |
+| `silicon-formal.yml` (new) | oss-cad-suite 2026-12-04 (the WSL build behind 36/36 SBY), pinned by the release asset's SHA-256; `tools/verify.py --gate 1` and `--gate 2` with OpenSCAD and KiCad 9 installed; eBPF compile and a load through the runner kernel's BPF verifier | GitHub run (see below) |
+| `repo-hygiene.yml` (new) | Markdown relative links, actionlint 1.7.12 with shellcheck, `check-jsonschema` (14 schemas, workflows, issue forms), `cffconvert --validate`, leak scan of added lines | all pass locally |
+| `cpu-checks.yml` | Adds the VerificationArena suite (CPU torch), with the upstream file of the anchor test fetched at the pinned commit and checked by SHA-256 | |
+| PDFs | The 5 third-party PDFs (17.5 MB) removed; [`packages/silicon/docs/SOURCES.md`](packages/silicon/docs/SOURCES.md) cites each with its SHA-256. The SAIN Plan is cited there, not committed: its PDF (27 pp.) has note 7 on "exhaustive attestation" on p. 6 | |
+| `THIRD_PARTY_NOTICES.md` (new) | All 13 vendored packages and every adapted upstream. `aisecurity-rfds` and `cuda-guard` have no licence: `OWNER_DECISION`. `fides`: copyright holder differs from the GitHub copy: `OWNER_DECISION` | |
+| OPSEC | `cvf_contracts.redact` (21 tests); `run_all.py` and `refresh_env.py` redact what they write; [`OPSEC_NOTES.md`](OPSEC_NOTES.md) records the history trade-off (873 files with a home path, 8 run-folder names with a machine name, one non-noreply author e-mail on all commits; history not rewritten) | |
+| Arena suite | The skip is gone: 55 passed, 1 deselected (the `gpu`-marked live CUDA test, deselected unless `CVF_RUN_GPU=1`). New torch-free file `test_arena_protocol_cpu.py`: fresh randomness per session, challenge binding and uniformity, the state machine, the wire format, the exact answer-size formula and the capacity figures at the defaults (2 MiB of labels, at most 69,632 answer bytes per session: the CPU reference does not fill HBM) | `[MEASURED_CPU:9283e0d]` |
+| Found while doing it | The local upstream checkout of `cheater.py` has CRLF line endings; the anchor test now pins the LF blob's SHA-256 (`9359163f...`) and normalises CRLF | |

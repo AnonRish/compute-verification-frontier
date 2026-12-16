@@ -27,7 +27,10 @@ fn drsample_parent_rule() {
             let p = drs_parents(&seed, i);
             assert_eq!(p.len, 2);
             assert_eq!(p.p[0], i - 1);
-            assert!(p.p[1] < i - 1, "long edge of {i} must skip at least one node");
+            assert!(
+                p.p[1] < i - 1,
+                "long edge of {i} must skip at least one node"
+            );
             // r in [2, g] and g <= v - 1 = i
             let r = i - p.p[1];
             assert!((2..=i).contains(&r));
@@ -98,7 +101,10 @@ fn drsample_long_edge_follows_the_spec() {
     }
     // r is uniform within its range, so its relative position averages 1/2.
     let mean = pos_sum / pos_n as f64;
-    assert!(pos_n > 10_000 && (0.48..=0.52).contains(&mean), "mean {mean} over {pos_n}");
+    assert!(
+        pos_n > 10_000 && (0.48..=0.52).contains(&mean),
+        "mean {mean} over {pos_n}"
+    );
 }
 
 #[test]
@@ -140,7 +146,10 @@ fn brg_overlay() {
             assert!(q < i);
         }
     }
-    assert!(seen.iter().all(|&x| x), "bit reversal is a permutation of the first half");
+    assert!(
+        seen.iter().all(|&x| x),
+        "bit reversal is a permutation of the first half"
+    );
 }
 
 #[test]
@@ -155,7 +164,11 @@ fn brg_replace_variant() {
         if i < half {
             assert_eq!(p, drs_parents(&seed, i), "first half is plain DRSample");
         } else {
-            assert_eq!(p.as_slice(), &[i - 1, bitrev(i - half, 9)], "second half: i - 1 and the BRG parent only");
+            assert_eq!(
+                p.as_slice(),
+                &[i - 1, bitrev(i - half, 9)],
+                "second half: i - 1 and the BRG parent only"
+            );
             seen[p.p[1]] = true;
         }
         assert!(p.len <= 2);
@@ -163,8 +176,14 @@ fn brg_replace_variant() {
             assert!(q < i);
         }
     }
-    assert!(seen.iter().all(|&x| x), "bit reversal is a permutation of the first half");
-    assert_eq!(Graph::parse("drsample+brg-replace"), Some(Graph::DrsBrgReplace));
+    assert!(
+        seen.iter().all(|&x| x),
+        "bit reversal is a permutation of the first half"
+    );
+    assert_eq!(
+        Graph::parse("drsample+brg-replace"),
+        Some(Graph::DrsBrgReplace)
+    );
 }
 
 #[test]
@@ -183,8 +202,15 @@ fn commitment_binds_kept_set() {
     let all = all_labels(Graph::DrsBrg, &seed, n);
     let k = kept_from(&all, spaced_indices(n, 4));
     let c = commit_kept(Graph::DrsBrg, n, &k);
-    assert_eq!(c, commit_kept(Graph::DrsBrg, n, &kept_from(&all, spaced_indices(n, 4))));
-    assert_ne!(c, commit_kept(Graph::DrsBrgReplace, n, &k), "graph is bound");
+    assert_eq!(
+        c,
+        commit_kept(Graph::DrsBrg, n, &kept_from(&all, spaced_indices(n, 4)))
+    );
+    assert_ne!(
+        c,
+        commit_kept(Graph::DrsBrgReplace, n, &k),
+        "graph is bound"
+    );
     let mut k2 = kept_from(&all, spaced_indices(n, 4));
     k2.labels[7][0] ^= 1;
     assert_ne!(c, commit_kept(Graph::DrsBrg, n, &k2), "labels are bound");
@@ -204,12 +230,18 @@ fn precomputed_challenges_do_not_survive_fresh_draw() {
     let n = 1usize << 12;
     for g in [Graph::Drs, Graph::DrsBrg, Graph::DrsBrgReplace] {
         let all = all_labels(g, &seed, n);
-        let mut idx: Vec<u32> = challenges(&old_public, n, 100).into_iter().map(|c| c as u32).collect();
+        let mut idx: Vec<u32> = challenges(&old_public, n, 100)
+            .into_iter()
+            .map(|c| c as u32)
+            .collect();
         idx.sort_unstable();
         idx.dedup();
         let kept = kept_from(&all, idx);
         // under the old public seed the clairvoyant prover recomputes nothing
-        let pre: u64 = challenges(&old_public, n, 100).into_iter().map(|c| recompute(g, &seed, n, &kept, c).1).sum();
+        let pre: u64 = challenges(&old_public, n, 100)
+            .into_iter()
+            .map(|c| recompute(g, &seed, n, &kept, c).1)
+            .sum();
         assert_eq!(pre, 0);
         // the commitment is made, THEN the nonce is drawn
         let _commitment = commit_kept(g, n, &kept);
@@ -222,8 +254,14 @@ fn precomputed_challenges_do_not_survive_fresh_draw() {
             total += h;
         }
         // kept <= 100 of 4096 nodes: expected hits about 2.4; P(hits >= 25) is far below 1e-15.
-        assert!(hits < 25, "{g:?}: {hits} of 100 fresh challenges were pre-kept");
-        assert!(total >= 100 * 50, "{g:?}: fresh challenges cost only {total} recomputed labels");
+        assert!(
+            hits < 25,
+            "{g:?}: {hits} of 100 fresh challenges were pre-kept"
+        );
+        assert!(
+            total >= 100 * 50,
+            "{g:?}: fresh challenges cost only {total} recomputed labels"
+        );
         eprintln!("{g:?}: pre-known seed 0 labels; fresh seed {hits}/100 pre-kept, {total} labels recomputed");
     }
 }
@@ -237,7 +275,10 @@ fn labels_deterministic_and_seeded() {
         assert_eq!(a, b);
         assert!(a.iter().zip(&c).all(|(x, y)| x != y));
     }
-    assert_ne!(all_labels(Graph::Drs, &[1; 32], 256)[255], all_labels(Graph::DrsBrg, &[1; 32], 256)[255]);
+    assert_ne!(
+        all_labels(Graph::Drs, &[1; 32], 256)[255],
+        all_labels(Graph::DrsBrg, &[1; 32], 256)[255]
+    );
 }
 
 #[test]
@@ -278,7 +319,10 @@ fn space_saving_answers_verify_but_recompute() {
                 }
                 total += h;
             }
-            assert!(total > 0, "keeping a fraction costs recomputation that the honest prover does not pay");
+            assert!(
+                total > 0,
+                "keeping a fraction costs recomputation that the honest prover does not pay"
+            );
         }
     }
 }
