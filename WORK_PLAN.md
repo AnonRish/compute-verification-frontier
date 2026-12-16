@@ -1,0 +1,208 @@
+# WORK_PLAN: every target, its status, and the phase that works on it
+
+Written at the start of the Phase 0-7 upgrade, on `main` at `c5a8256`. The status columns record what the repository
+has evidence for today. Nothing here upgrades a claim: every status comes from a file named in its row. The
+machine-generated inventory behind the counts is [`evidence/work_plan/inventory.json`](evidence/work_plan/inventory.json)
+(`python -B evidence/work_plan/inventory.py`). Each phase appends its outcome to the [phase log](#phase-log) at the end.
+
+## Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Done, with a test, proof or log in the tree that shows it |
+| `PARTIAL` | Some of it is shown; the row says what is missing |
+| `OPEN_BREAK` | A confirmed or registered break with no fix yet |
+| `CPU_FIXABLE` | Open, and can be fixed or tested on a CPU in this repository |
+| `GPU_REQUIRED` | Open, and needs an H100/H200 (or other GPU) run, which this machine cannot do |
+| `NOT_IN_REPO` | The source the target comes from (catalogue, paper, dataset) is not in the tree, so a mapping cannot be checked. Kept apart so that it is never counted as covered |
+| `OWNER_DECISION` | Needs a decision by the repository owner (a licence, a publication), not code |
+| `PHYSICAL` / `POLICY` | Outside software: fabrication, inspections, diplomacy. Never counted as covered |
+
+## Baseline gates at `c5a8256` (run at the start of Phase 0)
+
+| Gate | Result | Tag |
+|---|---|---|
+| `python .claude/hooks/verify_oracle.py` | exit 0 | `[MEASURED_CPU:c5a8256]` |
+| `evidence/track4_hw/FREEZE_v4.json` | 11/11 files match, on disk and in the `HEAD` blob | `[MEASURED_CPU:c5a8256]` |
+| `python evidence/redteam/regressions/run_all.py` | 8 regressions: 0 FAIL, 8 PASS, 0 SKIP (native Lean and Rust builds) | `[MEASURED_CPU:c5a8256]` |
+| GitHub Actions `cpu-checks.yml`, `lean-proofs.yml` | both `success` on `c5a8256` (runs of 2026-12-11) | GitHub |
+
+Tools present on this machine (checked in Phase 0): Windows has Lean 4.36.0 via elan, `cargo`, `uv`, `gh` and Python
+3.12. WSL `Ubuntu` has `sby`, `yosys`, `iverilog`, `verilator` and `z3` (oss-cad-suite), `clang`, `g++`, `cargo` and a
+Python venv with pytest. Neither side has an NVIDIA GPU, `nvidia-smi` or `nvcc`.
+
+## Inventory (from `inventory.json` at `c5a8256`)
+
+| Item | Count |
+|---|---|
+| Tracked files | 4,298 |
+| Python test suites / test functions | 66 / 3,045 (`def test_` count; parametrised cases are not expanded) |
+| Rust `#[test]` functions | 103 in 7 crates |
+| Lean packages | 3 (`packages/zk-research`, `packages/zk-research/real`, `packages/silicon/formal/contracts`) |
+| SymbiYosys `.sby` files | 18 |
+| Python files with skip markers | 19 |
+| Patch files | 1 (`packages/contracts/checks/controls.upstream.diff`, an applied, recorded vendoring diff) |
+| Tracked third-party PDFs | 5, all in `packages/silicon/docs/` |
+| Tracked files over 1 MB | 5 (4 of the PDFs and `evidence/redteam/phase4/runs.jsonl`) |
+| Tracked files that contain a home-folder path | 873 (605 under `evidence/redteam/`). History is not rewritten; see Phase 1 |
+| Audit findings F0-F148 | 147 with a verdict row (F89 and F99 are named in text only). Latest verdicts: VERIFIED 63, PARTIAL 30, CONFIRMED_WITH_CORRECTION 14, CONFIRMED 12, other 38 |
+| Corrections K1-K100 | 100. K99 and K100 are applied (`117ff0b`) |
+| Gaps A1-A28 | 28; table below |
+
+## Gates the plan adds (all phases)
+
+Every phase ends with: the oracle exit 0; FREEZE_v4 11/11; `run_all.py` 0 FAIL; the tests of every component the phase
+changed; a commit on a phase branch; a merge into `main`; `git push`. No force-push. Phase 1 and Phase 7 also wait for
+the GitHub Actions runs to finish green.
+
+## Targets
+
+### Audit gaps A1-A28 (`evidence/AUDIT_REPORT.md`, latest row of each)
+
+| ID | Latest audit status | Plan status | Phase | Note |
+|---|---|---|---|---|
+| A1, A8 | NARROWED / OPEN | `PARTIAL` | 3 | Red-team isolation is by instruction only. A read log for new red-team work is CPU-doable; OS-level isolation is not |
+| A2 | OPEN | `CPU_FIXABLE` | 1 | The oracle does not gate on `run_all.py` or the benchmark tests. CI does; the oracle can call `run_all.py` |
+| A3 | OPEN | `PARTIAL` | - | Windows relinks differ in 2 timestamp bytes (F51); Linux builds reproduce. Not planned |
+| A4 | RUN; PARTIAL | `CPU_FIXABLE` | 4 | Verify-without-weights trace has no executable hash |
+| A5, A6, A7, A9-A11, A13, A15, A23, A26 | CLOSED | `PASS` | - | |
+| A12 | OPEN (low) | `PARTIAL` | - | Frozen `cli.py`; cannot change without a new FREEZE |
+| A14 | OPEN | `PASS` | - | `8f0083f` is kept by the tag `redteam-phase6-8f0083f`, which is on `origin` (`git ls-remote --tags origin`, Phase 0). Not re-audited |
+| A16 | OPEN (narrowed) | `PARTIAL` | 5 | R07's PASS leg ran on an uncommitted tree (F107/F108) |
+| A17 | OPEN | `CPU_FIXABLE` | 4 | `cvf-gpt2` Claim Card fields (repository, availability, `reviewed_by`) |
+| A18 | OPEN (low) | `CPU_FIXABLE` | 2 | Envelope JSON-Schema 64-hex pattern (F101) |
+| A19 | OPEN | `CPU_FIXABLE` | 2 | Commit `run_all` logs with a header (commit, tree state, UTC, command) |
+| A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample; needs new telemetry (published traces may help) |
+| A21, A22 | MOSTLY CLOSED | `PARTIAL` | 3 | No start time in the label-audit and trace-score JSONs; arena part not re-checked |
+| A24 | OPEN | `NOT_IN_REPO` | 3 | No v0.2 phases and no third host |
+| A25 | OPEN (narrowed to SAIF K99) | `PARTIAL` | 7 | K99 applied at `117ff0b`; not re-audited |
+| A27 | CLOSED WITH RESIDUALS | `PARTIAL` | 3 | Record omission and an undeclared busy GPU pass (design decision) |
+| A28 | OPEN | `PARTIAL` | 3 | Second red team on the agent fixes, from public interfaces |
+
+### Red-team residuals (`evidence/redteam/RESIDUALS.md`)
+
+| ID | Status in the register | Plan status | Phase |
+|---|---|---|---|
+| R01, R02, R03, F70, F76, R04-R07, RP6b | CLOSED in software | `PASS` (8/8 regressions PASS) | gate |
+| TC-POISON-SLOPE (the "R04 slope poisoning" of the upgrade request) | OPEN: needs a trusted per-unit cost | `OPEN_BREAK` / `CPU_FIXABLE` in part | 2 |
+| TC-POISON-ENERGY | OPEN (reported-only bound) | `GPU_REQUIRED` (needs a sealed idle-power figure) | - |
+| TA-BUSY | OPEN trust dependency | `GPU_REQUIRED` | - |
+| T4-POWERCAP | OPEN_UNTESTED_ON_GPU | `GPU_REQUIRED` | 5 (kit only) |
+| T4-OPERAND | OPEN by design | `GPU_REQUIRED` | - |
+| T2-SILU | OPEN spec gap for `cvf-lookup`; closed for `cvf-bf16` | `PARTIAL` | 4 |
+| BRG fidelity | OPEN (narrowed) | `PARTIAL` | 5 |
+| packages/silicon RTL, eBPF | "OPEN_NO_TOOLS" in Phase 2C; since then 36/36 SBY tasks ran in WSL (`68e1c8d`) | `PARTIAL` (eBPF never loaded) | 1, 6 |
+| T5-FW quorum | OPEN (static) | `CPU_FIXABLE` (fuzz the signature-list checks) | 6 |
+| GPU/HBM pebbling, T3 parallel recompute | OPEN_UNTESTED_ON_GPU / NOT_RUN | `GPU_REQUIRED` (parallel CPU latency is `CPU_FIXABLE`) | 5 |
+
+**Naming.** The upgrade request asks for `R04_time_channel_slope_poison.py`. `R04` is already
+`R04_f70_busy_floor_allowlist_omit.py`, and IDs are never reused, so the slope-poisoning regression is **`R08`**.
+**Frozen code.** `closure/timechannel.py`, `link.py` and `criteria.py` are pinned by FREEZE_v4 and are not edited.
+Any slope defence is a separate, versioned post-audit validator. It is not part of the frozen v4 criterion H1.4 and is
+never reported as if it were.
+
+### Canary Open Problems (`evidence/CANARY_MATRIX.md`)
+
+| ID | Supplied title (not in repo, K33) | Plan status | Note |
+|---|---|---|---|
+| P018 (Area C03) | Telemetry read-path integrity | `GPU_REQUIRED` | No authenticated read path has run on hardware |
+| P019 (Area C03) | Bounding compute from power and analog measurement | `GPU_REQUIRED` | Simulation and a frozen kit only |
+| P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | Published H200 traces may give a CPU-over-public-HW measurement (Phase 3); still no own run |
+| Area C11 (5 problems, IDs not supplied) | Verifiable computation, ZK | `PARTIAL` | `cvf-bf16` Lean-proved; not ZK, one operation |
+| Area C08, C10 | Roots of trust; replay | `PARTIAL` / `GPU_REQUIRED` | RTL proofs; GEMM determinism kit not run |
+| P001-P017, P020, P021, P023-P127 (124 IDs) | none | `NOT_IN_REPO` | The catalogue is not vendored. No title or mapping is invented. Each is listed as unmapped in the Phase 6 scorecard |
+
+### AI Security Forum RFDs (`packages/pilot/external/aisecurity-rfds/docs/STATUS.md`)
+
+| Item | Plan status | Note |
+|---|---|---|
+| RFDs 001, 002, 031, 032, 033, 034, 035, 037 (8 packages) | `PASS` (recorded upstream run: 1,443 passed, 68 skipped, Linux, 2026-11-07) | Re-run in Phase 2 |
+| The other 34 RFDs | `CPU_FIXABLE` in part / `PHYSICAL` in part | Phase 6 maps which other packages in this repository already address each (for example RFD 014 and the pebbling crate, RFD 016 and `cvf-bf16`). No new RFD package is claimed without tests |
+| Missing `LICENSE` upstream | `OWNER_DECISION` | Both `aisecurity-rfds` and `cuda-guard` are the owner's own repositories with no licence file |
+
+### Policy sources
+
+| Source | In repo | Coverage today | Plan status | Phase |
+|---|---|---|---|---|
+| AI 2040 *Plan A* (79 requirements) | `packages/pilot/docs/PLAN_A_COVERAGE.md` (generated) | implemented 27, hardware-gated 22, partial 11, physical 12, policy 7 | `PARTIAL` (hardware-gated rows are `GPU_REQUIRED`) | 2 (traceability test), 6 |
+| *Hardwired Pause* | `HARDWIRED_PAUSE_COVERAGE.md` (75 requirements) and `closure pause claims` (114 printed numbers: 111 OK, 3 WORDING) | implemented 40, hardware-gated 7, partial 11, physical 3, policy 14 | `PARTIAL` | 2, 6 |
+| MIRI ASI Agreement and FLI Draft Articles | `AGREEMENTS_COVERAGE.md` (99 rows) | software rows 61: implemented 49, hardware-gated 8, partial 4 | `PARTIAL` | 6 |
+| RAND mechanisms, AI 2027, VCAD / *Pacing AI* | `TREATY_COVERAGE.md`, `packages/silicon` (`hwgov.vcad`), `packages/contracts` (`vcad_hw_telemetry`) | code and tests per row | `PARTIAL` | 6 |
+| Draft bill (`bill.pdf`, a ControlAI discussion draft) | PDF only; "not one of the seven sources and is not used" (`packages/silicon/ARCHITECTURE.md:31`) | none | `NOT_IN_REPO` after the PDF is removed (cited in `SOURCES.md`) | 1, 6 |
+| *The SAIN Plan* (sain-plan.ai) | not in the tree | none | `NOT_IN_REPO`. Its text must be read before any schema cites it, and is cited, not committed | 1 (citation), 6 |
+
+### Vendored packages (`packages/pilot/external/`, all from the owner's own GitHub account)
+
+| Package | Licence file | Recorded tests (MANIFEST, Linux, 2026-11-07) | Plan status |
+|---|---|---|---|
+| ai-2040-plan-a-toolkit | Apache-2.0 | 282 passed | `PASS`; re-run in Phase 2 |
+| ai-2040-verification | Apache-2.0 | 4 passed | `PASS`; re-run |
+| aisecurity-rfds | **none** | 1,443 passed, 68 skipped | `OWNER_DECISION` (licence); re-run |
+| assurance-curves, compute-ledger, continental-load-registry, covert-timing-warden, fides, frontier-verify, packet-forge, tap-logger-rtl, weight-diode | yes | recorded in MANIFEST | `PASS`; re-run in Phase 2 |
+| cuda-guard | **none** | recorded in MANIFEST | `OWNER_DECISION` (licence); re-run |
+
+There are 13 packages; the upgrade request's list of 10 names omits `ai-2040-plan-a-toolkit`, `ai-2040-verification`
+and `frontier-verify`.
+
+### Silicon stack (`packages/silicon/`)
+
+| Part | Status today | Plan status | Phase |
+|---|---|---|---|
+| SymbiYosys | 36/36 tasks `[SBY_PROVED]` at `68e1c8d` (WSL) | `PASS`; not in CI | 1 (CI), 6 (re-run) |
+| RTL simulation, gatesim, zk_vcad, FlexHEG firmware | pytest 657 passed, 6 failed (CAD tools absent); Rust 34 + 5 + 21 passed at `68e1c8d` | `PARTIAL` | 6 |
+| `netgw` eBPF | compiles under `clang -Werror`; never loaded into a kernel | `PARTIAL` (loading needs root and a kernel with BPF) | 1 (CI compile), 6 |
+| OpenSCAD / KiCad drafts | not rendered or rule-checked | `PARTIAL` | 6 |
+| Lean contracts (`formal/contracts`) | 20 theorems, Lean 4.33.1 | `PASS` | 1 (CI) |
+
+### External benchmarks and partners
+
+| Target | Where | Status today | Plan status | Phase |
+|---|---|---|---|---|
+| The Verifier Challenge | `benchmarks/verifier_challenge/` | label audit 6/6 lies flagged, 0/8 honest; rewritten values pass | `PARTIAL` | 3 |
+| Published H100 traces (`jasminexli/verifier-challenge-traces`) | `external_bench/` (ignored) at `0f53155` | used | `PASS` as input | 3 |
+| Published H200 corpora (Kimpson on Zenodo; Gargiulo and Kulp on Hugging Face) | not in the tree | none | `NOT_IN_REPO`; download size and checksums to check first | 3 |
+| AVO `workload-detectors` | not cloned | none | `NOT_IN_REPO`; check it exists | 3 |
+| Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | `commit` real, `prove` not implemented | `CPU_FIXABLE` in part; full model `GPU_REQUIRED` | 4 |
+| FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU bound and byte-level soundness Lean-proved | `PASS` for SiLU; `exp`, `sigmoid`, `cos`, `sin` not started | 4 |
+| VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | zero-storage prover rejected 10/10; half storage passes | `OPEN_BREAK` (half storage) / `GPU_REQUIRED` (HBM) | 5 |
+| Apart AI Verification Grand Challenge, tracks 1-4 | spread over the above | no track-specific suite | `CPU_FIXABLE` (tracks 2 and 4 fuzzers and inspector red team) | 3, 4 |
+| SAIF, Side Channel Cloud, AISTOF | `evidence/*_BRIEF.md`, `APPLY_FOR_COMPUTE.md`, `scripts/` | briefs signed off with residuals; kit frozen, not run | `GPU_REQUIRED` | 7 |
+| Evitable / SAIN | none | none | `NOT_IN_REPO` | 6, 7 |
+
+### Hygiene, legal and operational security
+
+| Item | Status today | Plan status | Phase |
+|---|---|---|---|
+| Five third-party PDFs in `packages/silicon/docs/` | tracked (17.5 MB in all); no code reads them | `CPU_FIXABLE`: `git rm`, cite them in `SOURCES.md` with SHA-256 | 1 |
+| `THIRD_PARTY_NOTICES.md` | absent | `CPU_FIXABLE` | 1 |
+| Home-folder paths in tracked files | 873 files | new files: `CPU_FIXABLE` (redact on write, leak scan in CI). Existing files and history: `OWNER_DECISION` (rewriting history needs a force-push, which this plan never does) | 1 |
+| `.gitignore` for `data_cache/`, archives, parquet, raw traces | absent | `CPU_FIXABLE` | 1 |
+| Arena test `test_registration_anchors_match_the_pinned_arena_exactly_once` | skips without `external_bench/verification-arena`; the arena suite is not in CI | `CPU_FIXABLE` | 1 |
+| `silicon-formal.yml`, link, `actionlint`, schema, `CITATION.cff` checks | absent | `CPU_FIXABLE` | 1 |
+| `packages/zk-research/real/` (Mathlib) in CI | not in CI | `CPU_FIXABLE` (Mathlib cache download) | 1 |
+
+## Scope rules for this plan
+
+- **No GPU result is claimed.** A target that needs an H100/H200 stays `GPU_REQUIRED` however much CPU work goes in.
+- **No source is invented.** A catalogue, paper or dataset that is not in the tree, and has not been fetched and
+  checksummed, is `NOT_IN_REPO`. No title, number or claim is attributed to it.
+- **Time-boxed proofs.** A Lean theorem that is not finished is recorded with the lemmas that are proved and the
+  exact open statement. No `sorry`, no weakened statement.
+- **Frozen files are never edited.** FREEZE_v4 is checked before every commit.
+
+## Phase log
+
+### Phase 0 (this commit)
+
+- Read `README.md`, `CLAUDE.md`, `.claude/` (settings, five agents, the oracle), both workflows, `CITATION.cff`,
+  `evidence/BLOCKER.md`, `redteam/RESIDUALS.md`, `redteam/regressions/README.md`, the latest sections of
+  `AUDIT_REPORT.md` (FS, RK, the A-gap rows), `CANARY_MATRIX.md` sections 1, 4 and 5, the coverage-matrix headers, the
+  RFD status page and the vendored-package manifest. The 1 MB of other audit and design text was read by
+  scripted extraction, not in full.
+- Subagent definitions: all five pin `claude-opus-5-5`, at effort `high` (merge-architect, pilot-physicist) or
+  `xhigh`/`max` (epistemic-auditor, zk-lean-prover, red-team-breaker). None pins an older model or a low effort.
+- Upstream clones: `external_bench/` (ignored) already holds FlashProve `9e2bdd8`, inference-proofs `25769c4` (empty
+  working tree, sparse checkout), verification-arena `9dfbc91`, poc-memory-exhaustion `ad5a14a`, FlashProve-Next
+  `3f2bc4c`, zk-inference-prover `eb95bfa`, inspector-agents `3828b76` and the H100 traces `0f53155`. They are used
+  read-only from there instead of being cloned a second time into `data_cache/upstream/`.
+- Baseline gates: see the table above.

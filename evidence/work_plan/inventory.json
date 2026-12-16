@@ -1,0 +1,838 @@
+{
+ "tracked_files": 4298,
+ "head": "c5a8256",
+ "python_test_suites": {
+  "benchmarks/inference_proofs/systems/cvf-gpt2": {
+   "test_functions": 5,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "benchmarks/verification_arena": {
+   "test_functions": 19,
+   "files": 1,
+   "skip_markers": 2
+  },
+  "benchmarks/verifier_challenge": {
+   "test_functions": 37,
+   "files": 1,
+   "skip_markers": 1
+  },
+  "packages/contracts": {
+   "test_functions": 53,
+   "files": 7,
+   "skip_markers": 0
+  },
+  "packages/pilot": {
+   "test_functions": 492,
+   "files": 59,
+   "skip_markers": 7
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit": {
+   "test_functions": 4,
+   "files": 3,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/adversary": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/assurance": {
+   "test_functions": 13,
+   "files": 3,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/bandwidth_auction": {
+   "test_functions": 11,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/benchmarks": {
+   "test_functions": 3,
+   "files": 3,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/capture_benchmark": {
+   "test_functions": 4,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/challenge_scheduler": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/channel_budget": {
+   "test_functions": 1,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/company_audit": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/compute_accounting": {
+   "test_functions": 19,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/compute_meter": {
+   "test_functions": 4,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/crypto": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/deployment": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/distillation_redteam": {
+   "test_functions": 10,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/embedded_audit": {
+   "test_functions": 7,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/evidence_graph": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/exfil_detector": {
+   "test_functions": 14,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/formal": {
+   "test_functions": 4,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/frame_processor": {
+   "test_functions": 6,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/gateway": {
+   "test_functions": 5,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/governance": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/handoff_calculator": {
+   "test_functions": 8,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/hardware": {
+   "test_functions": 7,
+   "files": 5,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/hostile_prover": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/identity": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/input_warden": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/location": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/model_registry": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/passport": {
+   "test_functions": 4,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/physical": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/plan_a_protocol": {
+   "test_functions": 8,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/provenance": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/receipt_schema": {
+   "test_functions": 11,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/redaction_pipeline": {
+   "test_functions": 12,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/redteam": {
+   "test_functions": 2,
+   "files": 2,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/replication": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/rhetoric_highlighter": {
+   "test_functions": 16,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/storage": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/supply_chain": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/telemetry": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/track3": {
+   "test_functions": 10,
+   "files": 3,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/trust_composition": {
+   "test_functions": 9,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/verification_lab": {
+   "test_functions": 18,
+   "files": 4,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/workload_discriminator": {
+   "test_functions": 12,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/workload_execution": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-plan-a-toolkit/workload_policy": {
+   "test_functions": 3,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/ai-2040-verification": {
+   "test_functions": 4,
+   "files": 1,
+   "skip_markers": 1
+  },
+  "packages/pilot/external/aisecurity-rfds": {
+   "test_functions": 1022,
+   "files": 50,
+   "skip_markers": 1
+  },
+  "packages/pilot/external/assurance-curves": {
+   "test_functions": 54,
+   "files": 5,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/compute-ledger": {
+   "test_functions": 55,
+   "files": 5,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/continental-load-registry": {
+   "test_functions": 52,
+   "files": 5,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/continental-load-registry/track3": {
+   "test_functions": 2,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/covert-timing-warden": {
+   "test_functions": 69,
+   "files": 5,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/cuda-guard": {
+   "test_functions": 41,
+   "files": 6,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/fides": {
+   "test_functions": 112,
+   "files": 17,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/frontier-verify": {
+   "test_functions": 128,
+   "files": 28,
+   "skip_markers": 4
+  },
+  "packages/pilot/external/frontier-verify/examples/integration/generic_python_service": {
+   "test_functions": 5,
+   "files": 1,
+   "skip_markers": 0
+  },
+  "packages/pilot/external/packet-forge": {
+   "test_functions": 65,
+   "files": 7,
+   "skip_markers": 1
+  },
+  "packages/pilot/external/tap-logger-rtl": {
+   "test_functions": 34,
+   "files": 3,
+   "skip_markers": 2
+  },
+  "packages/pilot/external/weight-diode": {
+   "test_functions": 75,
+   "files": 8,
+   "skip_markers": 1
+  },
+  "packages/silicon": {
+   "test_functions": 450,
+   "files": 57,
+   "skip_markers": 0
+  }
+ },
+ "rust_test_attributes_by_crate": {
+  "evidence/redteam/poc/t3_pebbling": 6,
+  "packages/pilot/external/ai-2040-verification/tap_reader": 17,
+  "packages/pilot/external/packet-forge/adapters/tap_reader": 4,
+  "packages/silicon/firmware/flexheg": 34,
+  "packages/silicon/tools/gatesim": 5,
+  "packages/silicon/tools/zk_vcad": 21,
+  "packages/zk-research/crates/pebbling": 16
+ },
+ "lean_packages": [
+  "packages/silicon/formal/contracts/lakefile.toml",
+  "packages/zk-research/lakefile.toml",
+  "packages/zk-research/real/lakefile.toml"
+ ],
+ "sby_tasks_files": 18,
+ "files_with_skip_markers": {
+  "benchmarks/verification_arena/tests/test_arena_cpu.py": 2,
+  "benchmarks/verifier_challenge/tests/test_verifier_challenge.py": 1,
+  "packages/pilot/external/ai-2040-verification/tests/test_headline_invariants.py": 1,
+  "packages/pilot/external/aisecurity-rfds/tests/test_repo_integrity.py": 1,
+  "packages/pilot/external/frontier-verify/tests/conformance/test_cross_language_verifier_agrees.py": 1,
+  "packages/pilot/external/frontier-verify/tests/hardware/nvidia/test_real_attestation.py": 3,
+  "packages/pilot/external/packet-forge/tests/conftest.py": 2,
+  "packages/pilot/external/packet-forge/tests/test_tap_reader.py": 1,
+  "packages/pilot/external/tap-logger-rtl/tests/conftest.py": 2,
+  "packages/pilot/external/tap-logger-rtl/tests/test_rtl.py": 2,
+  "packages/pilot/external/weight-diode/tests/test_merkle.py": 1,
+  "packages/pilot/tests/conftest.py": 1,
+  "packages/pilot/tests/test_external_manifest.py": 1,
+  "packages/pilot/tests/test_hw_rehearsal.py": 1,
+  "packages/pilot/tests/test_probe.py": 1,
+  "packages/pilot/tests/test_run_anywhere.py": 1,
+  "packages/pilot/tests/test_timechannel.py": 1,
+  "packages/pilot/tests/test_torch_cpu.py": 1,
+  "packages/pilot/tests/test_treaty_torch.py": 1
+ },
+ "patch_files": [
+  "packages/contracts/checks/controls.upstream.diff"
+ ],
+ "tracked_pdfs": [
+  "packages/silicon/docs/FLI_Draft-Articles-on-the-Safe-Development-and-Diffusion-of-Artificial-Intelligence_Web_v2_18Jun2026.pdf",
+  "packages/silicon/docs/Mechanisms-to-Verify-International-Agreements-About-AI-Development-27-Nov-24.pdf",
+  "packages/silicon/docs/ai-2027.pdf",
+  "packages/silicon/docs/bill.pdf",
+  "packages/silicon/docs/hardwired-pause.pdf"
+ ],
+ "tracked_files_over_1MB": [
+  {
+   "path": "packages/silicon/docs/ai-2027.pdf",
+   "bytes": 8863479
+  },
+  {
+   "path": "packages/silicon/docs/Mechanisms-to-Verify-International-Agreements-About-AI-Development-27-Nov-24.pdf",
+   "bytes": 5171224
+  },
+  {
+   "path": "packages/silicon/docs/hardwired-pause.pdf",
+   "bytes": 1813979
+  },
+  {
+   "path": "evidence/redteam/phase4/runs.jsonl",
+   "bytes": 1369696
+  },
+  {
+   "path": "packages/silicon/docs/FLI_Draft-Articles-on-the-Safe-Development-and-Diffusion-of-Artificial-Intelligence_Web_v2_18Jun2026.pdf",
+   "bytes": 1353841
+  }
+ ],
+ "home_path_files_by_top_folder": {
+  "evidence/redteam": 605,
+  "evidence/track4_silicon_posix": 93,
+  "evidence/track4_bf16": 90,
+  "packages/silicon": 55,
+  "evidence/track4_hw": 18,
+  "evidence/track4_timechannel": 6,
+  "evidence/phase1_logs": 2,
+  "evidence/ENVIRONMENT.json": 1,
+  "evidence/phase4": 1,
+  "evidence/track2_zk": 1,
+  "packages/pilot": 1
+ },
+ "home_path_files_total": 873,
+ "external_packages": {
+  "ai-2040-plan-a-toolkit": {
+   "source": "https://github.com/AnonRish/ai-2040-plan-a-toolkit",
+   "commit": "4b18af09b0a1ba6a2ae262212933e5c81901a6cd",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/ai-2040-plan-a-toolkit/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 282,
+    "skipped": 0
+   }
+  },
+  "ai-2040-verification": {
+   "source": "https://github.com/AnonRish/ai-2040-verification",
+   "commit": "0199a4bd0411d682a3d02286148bdbf0e44d1e1d",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/ai-2040-verification/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 4,
+    "skipped": 0
+   }
+  },
+  "aisecurity-rfds": {
+   "source": "https://github.com/AnonRish/aisecurity-rfds",
+   "commit": "00d44ecc509560620e0d34802771d18ff5211507",
+   "manifest_license": "none",
+   "license_file": null,
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 1443,
+    "skipped": 68
+   }
+  },
+  "assurance-curves": {
+   "source": "https://github.com/AnonRish/assurance-curves",
+   "commit": "17cf95003a99e172f1f49d13620c07dc499204ae",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/assurance-curves/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 112,
+    "skipped": 0
+   }
+  },
+  "compute-ledger": {
+   "source": "https://github.com/AnonRish/compute-ledger",
+   "commit": "2e962e09b5d9c63553c386a4ecf0c578d7264cd7",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/compute-ledger/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 87,
+    "skipped": 0
+   }
+  },
+  "continental-load-registry": {
+   "source": "https://github.com/AnonRish/continental-load-registry",
+   "commit": "ad3292b47a764d081e79b59597e90a25c1c5fe4a",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/continental-load-registry/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 84,
+    "skipped": 0
+   }
+  },
+  "covert-timing-warden": {
+   "source": "https://github.com/AnonRish/covert-timing-warden",
+   "commit": "b27c17c317ccc0d4133539354cd55f2b14a1cec7",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/covert-timing-warden/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 115,
+    "skipped": 0
+   }
+  },
+  "cuda-guard": {
+   "source": "https://github.com/AnonRish/cuda-guard",
+   "commit": "c16cba4bebba6f91a4c8accbfb009d47e704ef17",
+   "manifest_license": "none",
+   "license_file": null,
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 41,
+    "skipped": 0
+   }
+  },
+  "fides": {
+   "source": "https://github.com/AnonRish/fides",
+   "commit": "076cd765eaca889decc4a7db014a754dd53f1b8f",
+   "manifest_license": "MIT",
+   "license_file": "packages/pilot/external/fides/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 121,
+    "skipped": 0
+   }
+  },
+  "frontier-verify": {
+   "source": "https://github.com/AnonRish/frontier-verify",
+   "commit": "3e6e0dbcb9b7f2b8bcc1df6567dfa8df779f7550",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/frontier-verify/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 131,
+    "skipped": 4
+   }
+  },
+  "packet-forge": {
+   "source": "https://github.com/AnonRish/packet-forge",
+   "commit": "3d41d9a4bc16a847038074270c910bc22b30faf0",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/packet-forge/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 86,
+    "skipped": 0
+   }
+  },
+  "tap-logger-rtl": {
+   "source": "https://github.com/AnonRish/tap-logger-rtl",
+   "commit": "b04264d183ecba6fa07a92257946f81c744d6afa",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/tap-logger-rtl/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 44,
+    "skipped": 0
+   }
+  },
+  "weight-diode": {
+   "source": "https://github.com/AnonRish/weight-diode",
+   "commit": "f305a745e606c09f7cc850787937c39a389c87c2",
+   "manifest_license": "Apache-2.0",
+   "license_file": "packages/pilot/external/weight-diode/LICENSE",
+   "recorded_tests": {
+    "status": "pass",
+    "passed": 158,
+    "skipped": 0
+   }
+  }
+ },
+ "audit": {
+  "F_count": 147,
+  "F_latest_verdicts": {
+   "VERIFIED": 63,
+   "PARTIAL": 30,
+   "CONFIRMED_WITH_CORRECTION": 14,
+   "CONFIRMED": 12,
+   "OTHER": 10,
+   "DOWNGRADED": 3,
+   "UNBACKED": 3,
+   "SUPERSEDED": 3,
+   "REFUTED": 3,
+   "VERIFIED WITH ERRORS": 3,
+   "FAIL": 2,
+   "NOTE": 1
+  },
+  "F_by_id": {
+   "F0": "OTHER",
+   "F1": "OTHER",
+   "F2": "OTHER",
+   "F3": "OTHER",
+   "F4": "OTHER",
+   "F5": "OTHER",
+   "F6": "OTHER",
+   "F7": "OTHER",
+   "F8": "DOWNGRADED",
+   "F9": "UNBACKED",
+   "F10": "SUPERSEDED",
+   "F11": "CONFIRMED_WITH_CORRECTION",
+   "F12": "CONFIRMED",
+   "F13": "CONFIRMED_WITH_CORRECTION",
+   "F14": "CONFIRMED",
+   "F15": "CONFIRMED_WITH_CORRECTION",
+   "F16": "CONFIRMED",
+   "F17": "DOWNGRADED",
+   "F18": "CONFIRMED_WITH_CORRECTION",
+   "F19": "CONFIRMED_WITH_CORRECTION",
+   "F20": "CONFIRMED_WITH_CORRECTION",
+   "F21": "CONFIRMED_WITH_CORRECTION",
+   "F22": "CONFIRMED_WITH_CORRECTION",
+   "F23": "CONFIRMED",
+   "F24": "CONFIRMED",
+   "F25": "CONFIRMED",
+   "F26": "SUPERSEDED",
+   "F27": "SUPERSEDED",
+   "F28": "CONFIRMED",
+   "F29": "CONFIRMED_WITH_CORRECTION",
+   "F30": "CONFIRMED",
+   "F31": "CONFIRMED_WITH_CORRECTION",
+   "F32": "CONFIRMED_WITH_CORRECTION",
+   "F33": "DOWNGRADED",
+   "F34": "CONFIRMED",
+   "F35": "CONFIRMED_WITH_CORRECTION",
+   "F36": "UNBACKED",
+   "F37": "CONFIRMED",
+   "F38": "CONFIRMED",
+   "F39": "CONFIRMED_WITH_CORRECTION",
+   "F40": "CONFIRMED",
+   "F41": "UNBACKED",
+   "F42": "CONFIRMED_WITH_CORRECTION",
+   "F43": "VERIFIED",
+   "F44": "PARTIAL",
+   "F45": "VERIFIED",
+   "F46": "VERIFIED",
+   "F47": "VERIFIED",
+   "F48": "VERIFIED",
+   "F49": "VERIFIED",
+   "F50": "VERIFIED",
+   "F51": "VERIFIED",
+   "F52": "PARTIAL",
+   "F53": "VERIFIED",
+   "F54": "PARTIAL",
+   "F55": "VERIFIED",
+   "F56": "VERIFIED",
+   "F57": "VERIFIED",
+   "F58": "VERIFIED",
+   "F59": "VERIFIED",
+   "F60": "VERIFIED",
+   "F61": "VERIFIED",
+   "F62": "VERIFIED",
+   "F63": "PARTIAL",
+   "F64": "VERIFIED",
+   "F65": "PARTIAL",
+   "F66": "PARTIAL",
+   "F67": "VERIFIED",
+   "F68": "VERIFIED",
+   "F69": "VERIFIED",
+   "F70": "FAIL",
+   "F71": "VERIFIED",
+   "F72": "PARTIAL",
+   "F73": "VERIFIED",
+   "F74": "PARTIAL",
+   "F75": "PARTIAL",
+   "F76": "OTHER",
+   "F77": "PARTIAL",
+   "F78": "VERIFIED",
+   "F79": "PARTIAL",
+   "F80": "PARTIAL",
+   "F81": "PARTIAL",
+   "F82": "PARTIAL",
+   "F83": "PARTIAL",
+   "F84": "PARTIAL",
+   "F85": "VERIFIED",
+   "F86": "PARTIAL",
+   "F87": "PARTIAL",
+   "F88": "VERIFIED",
+   "F90": "PARTIAL",
+   "F91": "VERIFIED",
+   "F92": "PARTIAL",
+   "F93": "VERIFIED",
+   "F94": "VERIFIED",
+   "F95": "VERIFIED",
+   "F96": "VERIFIED",
+   "F97": "PARTIAL",
+   "F98": "PARTIAL",
+   "F100": "PARTIAL",
+   "F101": "VERIFIED",
+   "F102": "PARTIAL",
+   "F103": "PARTIAL",
+   "F104": "VERIFIED",
+   "F105": "PARTIAL",
+   "F106": "PARTIAL",
+   "F107": "VERIFIED",
+   "F108": "PARTIAL",
+   "F109": "VERIFIED",
+   "F110": "VERIFIED",
+   "F111": "VERIFIED",
+   "F112": "VERIFIED",
+   "F113": "VERIFIED",
+   "F114": "VERIFIED",
+   "F115": "VERIFIED",
+   "F116": "PARTIAL",
+   "F117": "VERIFIED",
+   "F118": "VERIFIED",
+   "F119": "VERIFIED",
+   "F120": "VERIFIED",
+   "F121": "VERIFIED",
+   "F122": "VERIFIED",
+   "F123": "OTHER",
+   "F124": "REFUTED",
+   "F125": "VERIFIED",
+   "F126": "VERIFIED",
+   "F127": "VERIFIED",
+   "F128": "VERIFIED WITH ERRORS",
+   "F129": "VERIFIED WITH ERRORS",
+   "F130": "FAIL",
+   "F131": "VERIFIED",
+   "F132": "VERIFIED",
+   "F133": "VERIFIED",
+   "F134": "VERIFIED",
+   "F135": "PARTIAL",
+   "F136": "VERIFIED",
+   "F137": "VERIFIED",
+   "F138": "VERIFIED",
+   "F139": "VERIFIED",
+   "F140": "VERIFIED",
+   "F141": "VERIFIED WITH ERRORS",
+   "F142": "REFUTED",
+   "F143": "VERIFIED",
+   "F144": "VERIFIED",
+   "F145": "VERIFIED",
+   "F146": "VERIFIED",
+   "F147": "REFUTED",
+   "F148": "NOTE"
+  },
+  "A_latest_status": {
+   "A1": "NARROWED, see A8",
+   "A2": "OPEN",
+   "A3": "OPEN",
+   "A4": "RUN; PARTIAL",
+   "A5": "CLOSED",
+   "A6": "CLOSED",
+   "A7": "CLOSED for v4",
+   "A8": "OPEN, and weaker in Phase 6",
+   "A9": "CLOSED",
+   "A10": "CLOSED by tests",
+   "A11": "CLOSED",
+   "A12": "OPEN (low; code reading only)",
+   "A13": "CLOSED",
+   "A14": "OPEN",
+   "A15": "CLOSED",
+   "A16": "OPEN (narrowed)",
+   "A17": "OPEN",
+   "A18": "OPEN (low)",
+   "A19": "OPEN",
+   "A20": "OPEN (extended)",
+   "A21": "Verifier Challenge part CLOSED (unchanged)",
+   "A22": "MOSTLY CLOSED",
+   "A23": "CLOSED",
+   "A24": "OPEN (unchanged)",
+   "A25": "OPEN (narrowed; blocks sending)",
+   "A26": "CLOSED",
+   "A27": "CLOSED WITH RESIDUALS",
+   "A28": "OPEN"
+  },
+  "K_max": 100
+ },
+ "residual_register_rows": [
+  {
+   "id": "R01 / T1a-MALLEABILITY",
+   "status": "CLOSED (see the R01 run on main in phase2c/README.md)"
+  },
+  {
+   "id": "R02 / T3-CLAIRVOYANT",
+   "status": "CLOSED (see the R02 run on main in phase2c/README.md)"
+  },
+  {
+   "id": "BRG fidelity (Phase 2A B5)",
+   "status": "OPEN (narrowed)"
+  },
+  {
+   "id": "T4-POWERCAP",
+   "status": "OPEN_UNTESTED_ON_GPU"
+  },
+  {
+   "id": "T4-OPERAND",
+   "status": "OPEN (detection-floor capacity, by design)"
+  },
+  {
+   "id": "T2-SILU",
+   "status": "OPEN (spec gap)"
+  },
+  {
+   "id": "T1d",
+   "status": "CLOSED as a false positive (runtime-verified on the sampled inputs)"
+  },
+  {
+   "id": "packages/silicon RTL",
+   "status": "OPEN_NO_TOOLS"
+  },
+  {
+   "id": "packages/silicon eBPF",
+   "status": "OPEN_NO_TOOLS"
+  },
+  {
+   "id": "T5-FW quorum",
+   "status": "OPEN (CANDIDATE, static)"
+  },
+  {
+   "id": "GPU/HBM pebbling",
+   "status": "OPEN_UNTESTED_ON_GPU"
+  },
+  {
+   "id": "T3 parallel-recompute latency",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "R03 / TC-POISON-C0",
+   "status": "CLOSED on the Step 4.4 branch, in simulation only, under trust assumption TA-BUSY (next ro"
+  },
+  {
+   "id": "TA-BUSY",
+   "status": "OPEN (trust dependency)"
+  },
+  {
+   "id": "TC-POISON-SLOPE (new)",
+   "status": "OPEN (needs a trusted per-unit cost; not closable in software)"
+  },
+  {
+   "id": "TC-POISON-ENERGY",
+   "status": "OPEN (reported-only bound; needs a trusted idle-power figure)"
+  },
+  {
+   "id": "F70 / A6",
+   "status": "CLOSED in software on main @ 6db93f9; pending independent re-audit"
+  },
+  {
+   "id": "F70 / A6 (update)",
+   "status": "Builder update (2026-12-10), not an audit verdict. The status above was wrong: the Step 5 "
+  },
+  {
+   "id": "F76",
+   "status": "Builder update (2026-12-10), not an audit verdict. Fixed in software, pending the final au"
+  }
+ ]
+}
