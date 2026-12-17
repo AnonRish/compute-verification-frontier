@@ -1,5 +1,8 @@
 # evidence/benchmarks/inference_proofs
 
+> **Superseded from f88f08e.** These runs are of the draft adapter at 8238cc1. `cvf-gpt2` is now a
+> prover and verifier; its evidence is in `evidence/phase4_cvfgpt2/`. This record is kept as it was.
+
 The adapter is `benchmarks/inference_proofs/systems/cvf-gpt2/`, a **draft that is not submittable**: `prove` is not
 implemented. Code commit: `8238cc165d713eb35422eb29f9ccaf080f4634f3`. The commit after it pins `upstream.commit` and
 every claim-card source to `8238cc1`. Runs were on native Windows with Python 3.12.10 and no GPU, against the

@@ -19,29 +19,29 @@ The benchmark was read at `25769c4a10ae4e14681c886da0f64ef64e1d4db6`, from git o
 
 | Needed for a GPT-2 prover | In this repository | Status |
 |---|---|---|
-| A weight commitment | `systems/cvf-gpt2/entrypoint` `commit`: a salted SHA-256 Merkle tree | **Done** (CPU tests) |
-| A matmul argument over committed weights (sumcheck or similar) | none | missing |
-| Attention, causal mask, KV cache | none | missing |
-| LayerNorm / RMSNorm, softmax, GELU | `cvf-bf16`: a Lean-checked lookup verifier for one unary BF16 function (SiLU-type), with its real-analysis bound in `packages/zk-research/real/` | one unary table; no reductions |
-| Lookup argument soundness | `ZkResearch.decideBytes` (Lean, `cvf-bf16`) | for that table only |
-| ZK masking | none | missing |
-| A transcript binding every reply token to the prompt and the committed weights | none | missing |
+| A weight commitment | `systems/cvf-gpt2/cvfgpt2/pcs.py`: each int8 matrix's rows Reed–Solomon encoded over BabyBear (rate 1/4), a SHA-256 Merkle root over its columns; deterministic, no salts | **Done** (GPT-2, CPU) |
+| A matmul argument over committed weights | five Freivalds checks per weight product, each a linear query answered by the commitment (`cvfgpt2/proof.py`) | **Done**; soundness analytic, not machine-checked |
+| Attention, causal mask, KV cache | recomputed by the verifier from the proof's activations, in fixed point (`cvfgpt2/model.py`) | **Done**, in the clear |
+| LayerNorm, softmax, GELU | recomputed by the verifier, with the deterministic `exp_det` (`cvfgpt2/model.py`) | **Done**, in the clear |
+| Lean-checked BF16 tables | SiLU, exp, sigmoid, cos and sin over all 65,536 codes (`packages/zk-research/`); `cvf-bf16`'s byte verifier for SiLU, exp and sigmoid | proved; **not used by cvf-gpt2** |
+| ZK masking | none | missing: `zero_knowledge: {claimed: false}` |
+| A transcript binding every reply token to the prompt and the committed weights | Fiat–Shamir over the commitment id, `vk.json`, the prompt, the reply and `acts.bin`, then over the commitment's answers | **Done** |
 
 ## Delivered here
 
-- **`systems/cvf-gpt2/`, a DRAFT adapter.** `info`, `setup` and `commit` follow the contract. `prove` refuses
-  (exit 3). `verify` returns `no_verdict` and never `accept`. The claim card claims no inference relation. Results
-  are in `evidence/benchmarks/inference_proofs/`:
-  - `iproofs validate` against the benchmark's own harness gives exactly one failure, `'image' is a required
-    property`, because no image was built and no digest is invented;
-  - with a placeholder image block added in a scratch copy only, it gives 0 failures;
-  - the adapter's 5 CPU tests pass. One of them traces every file `verify` opens (`sys.addaudithook`) and finds no
-    weight file.
+- **`systems/cvf-gpt2/`, a transparent prover and verifier for the GPT-2 rung** (from f88f08e). It is **not
+  zero-knowledge**: a proof reveals every activation, and a few proofs reveal the weights. The proved model is the
+  quantized cvf-gpt2-q, not FP32 GPT-2. Its README has the statement and the soundness argument.
+- **Measured** (`evidence/phase4_cvfgpt2/`):
+  - on the real GPT-2 at 512 + 512 tokens, both proofs accepted and C1 and C6 rejected, with costs and
+    fidelity against an FP32 reference `[MEASURED_CPU:f88f08e]`;
+  - the benchmark's own `validate`, `run --in-process`, `controls` and a traced verify-without-weights on a tiny
+    test twin, in WSL2 (`harness_ci/`, run 3 at 36e04ef: 0 failing steps);
+  - forged proofs with positive controls (`track2_fuzz/`).
 - **Not run:**
-  - **An end-to-end harness run** (`iproofs run`, `iproofs controls`). With `prove` refusing, a run can only record
-    an adapter failure at `prove`.
-  - **The negative controls C1-C8 and P1-P2.** They need proofs to mutate.
-  - **A measurement of GPT-2 proving cost.** There is no prover to measure.
+  - **The level's fidelity check.** It runs in the benchmark's GPU job: `[GPU_REQUIRED_UNRUN]`.
+  - **Building the image** (RFC-0014 B7). So `iproofs validate` of the committed system fails only its `image` rule.
+  - **Counted sessions.** Only the benchmark operator runs them.
 
 ## Not attempted in this phase: Lean-proved BF16 RMSNorm and softmax verifiers
 

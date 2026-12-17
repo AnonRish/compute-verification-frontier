@@ -1,10 +1,10 @@
 # Claim card (RFC-0002) for cvf-gpt2. Every value is stated in README.md (and the code it names) at the pinned commit.
-# The sources are pinned to the commit that adds cvfgpt2/ by the next commit (zeros until then).
+# The sources are pinned to 0acfc72, the last commit that changes a file the image copies (cvfgpt2/ is f88f08e's).
 schema: "claim/1"
 system: "cvf-gpt2"
 configuration: "transparent-int8"
 card_version: 2
-upstream: {repo: "AnonRish/compute-verification-frontier", commit: "0000000000000000000000000000000000000000"}
+upstream: {repo: "AnonRish/compute-verification-frontier", commit: "0acfc724570edda79a14cbda460e6d0cacc99e91"}
 claim_class: "greedy-continuation/exact-match/committed-weights"
 relation: >-
   For the committed weights W (GPT-2's 50 weight matrices quantized to int8 by commit), the prompt x and the claimed
@@ -45,30 +45,30 @@ coverage:
   policy: {kind: "exact_match", detail: "each reply token equals the argmax of cvf-gpt2-q's logits at its position (lowest index on ties)"}
 binding:
   edges:
-    - {edge: "weights to commitment", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/pcs.py@0000000000000000000000000000000000000000"}
-    - {edge: "commitment to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
-    - {edge: "prompt to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
-    - {edge: "weight product to committed matrix", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
-    - {edge: "layer output to next layer input", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/model.py@0000000000000000000000000000000000000000"}
-    - {edge: "logits to reply token", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
+    - {edge: "weights to commitment", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/pcs.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
+    - {edge: "commitment to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
+    - {edge: "prompt to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
+    - {edge: "weight product to committed matrix", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
+    - {edge: "layer output to next layer input", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/model.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
+    - {edge: "logits to reply token", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0acfc724570edda79a14cbda460e6d0cacc99e91"}
 residual:
   - "Not zero-knowledge: a proof reveals the activations, and a few proofs reveal the weights"
-  - "The proved model is cvf-gpt2-q (int8 weights, 12-bit activations, fixed-point attention), not FP32 GPT-2: its replies can differ from FP32 GPT-2's (README.md §Fidelity measures how much)"
+  - "The proved model is cvf-gpt2-q (int8 weights, 12-bit activations, fixed-point attention), not FP32 GPT-2: its replies can differ from FP32 GPT-2's (evidence/phase4_cvfgpt2/README.md measures how much)"
   - "The soundness level is analytic; no proof assistant checks the verifier (it is Python and numpy)"
   - "A proof is about 0.5 GB per request at 512 + 512 tokens"
 availability: "research"
 sources:
-  relation: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  security.notion: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  security.level: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  security.model: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  security.setup: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  zero_knowledge: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  assumptions: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  coverage: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  binding: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  residual: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  availability: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
-  forbidden_flags: "benchmarks/inference_proofs/systems/cvf-gpt2/system.yaml@0000000000000000000000000000000000000000"
+  relation: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  security.notion: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  security.level: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  security.model: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  security.setup: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  zero_knowledge: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  assumptions: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  coverage: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  binding: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  residual: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  availability: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0acfc724570edda79a14cbda460e6d0cacc99e91"
+  forbidden_flags: "benchmarks/inference_proofs/systems/cvf-gpt2/system.yaml@0acfc724570edda79a14cbda460e6d0cacc99e91"
 reviewed_by: []
 forbidden_flags: ["--unsound-skip-"]

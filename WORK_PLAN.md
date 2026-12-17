@@ -64,12 +64,12 @@ the GitHub Actions runs to finish green.
 | A1, A8 | NARROWED / OPEN | `PARTIAL` | 3 | Red-team isolation is by instruction only. A read log for new red-team work is CPU-doable; OS-level isolation is not |
 | A2 | OPEN | `CPU_FIXABLE` | 1 | The oracle does not gate on `run_all.py` or the benchmark tests. CI does; the oracle can call `run_all.py` |
 | A3 | OPEN | `PARTIAL` | - | Windows relinks differ in 2 timestamp bytes (F51); Linux builds reproduce. Not planned |
-| A4 | RUN; PARTIAL | `CPU_FIXABLE` | 4 | Verify-without-weights trace has no executable hash |
+| A4 | RUN; PARTIAL | `PARTIAL` | 4 | `cvf-bf16`: the exp and sigmoid traces carry `exe_sha256`, the reproducible build's `45a93265...`, in two clean runs at `620aa79`. `cvf-lookup` was not re-traced. Not re-audited |
 | A5, A6, A7, A9-A11, A13, A15, A23, A26 | CLOSED | `PASS` | - | |
 | A12 | OPEN (low) | `PARTIAL` | - | Frozen `cli.py`; cannot change without a new FREEZE |
 | A14 | OPEN | `PASS` | - | `8f0083f` is kept by the tag `redteam-phase6-8f0083f`, which is on `origin` (`git ls-remote --tags origin`, Phase 0). Not re-audited |
 | A16 | OPEN (narrowed) | `PARTIAL` | 5 | R07's PASS leg ran on an uncommitted tree (F107/F108) |
-| A17 | OPEN | `CPU_FIXABLE` | 4 | `cvf-gpt2` Claim Card fields (repository, availability, `reviewed_by`) |
+| A17 | OPEN | `PASS` | 4 | `availability: research` (since `f88f08e`); `upstream.commit` and every source pinned to `0acfc72`, on the public `origin` once Phase 4 is pushed; `reviewed_by: []`, because nobody has reviewed it. Not re-audited |
 | A18 | OPEN (low) | `CPU_FIXABLE` | 2 | Envelope JSON-Schema 64-hex pattern (F101) |
 | A19 | OPEN | `CPU_FIXABLE` | 2 | Commit `run_all` logs with a header (commit, tree state, UTC, command) |
 | A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample; needs new telemetry (published traces may help) |
@@ -162,8 +162,8 @@ and `frontier-verify`.
 | Published H100 traces (`jasminexli/verifier-challenge-traces`) | `external_bench/` (ignored) at `0f53155` | used | `PASS` as input | 3 |
 | Published H200 corpora (Kimpson on Zenodo; Gargiulo and Kulp on Hugging Face) | not in the tree | none | `NOT_IN_REPO`; download size and checksums to check first | 3 |
 | AVO `workload-detectors` | not cloned | none | `NOT_IN_REPO`; check it exists | 3 |
-| Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | `commit` real, `prove` not implemented | `CPU_FIXABLE` in part; full model `GPU_REQUIRED` | 4 |
-| FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU bound and byte-level soundness Lean-proved | `PASS` for SiLU; `exp`, `sigmoid`, `cos`, `sin` not started | 4 |
+| Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | A transparent prover and verifier, not zero-knowledge. On GPT-2 at 512 + 512, both proofs accepted and C1/C6 rejected `[MEASURED_CPU:f88f08e]`. The benchmark's own checks on the tiny twin: 0 failing steps (run 3) | `PASS` on CPU. The level's fidelity check is `GPU_REQUIRED` (not run). No image is built (B7) | 4 |
+| FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU, exp, sigmoid, cos and sin tables Lean-proved over all 65,536 codes; byte-level soundness for SiLU, exp and sigmoid | `PASS` for the five tables. cos and sin have no byte verifier. FlashProve's committer binding and scale-file block zeroing (Priority B (ii)): `OPEN`, not attempted (Phase 4 log) | 4 |
 | VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | zero-storage prover rejected 10/10; half storage passes | `OPEN_BREAK` (half storage) / `GPU_REQUIRED` (HBM) | 5 |
 | Apart AI Verification Grand Challenge, tracks 1-4 | spread over the above | no track-specific suite | `CPU_FIXABLE` (tracks 2 and 4 fuzzers and inspector red team) | 3, 4 |
 | SAIF, Side Channel Cloud, AISTOF | `evidence/*_BRIEF.md`, `APPLY_FOR_COMPUTE.md`, `scripts/` | briefs signed off with residuals; kit frozen, not run | `GPU_REQUIRED` | 7 |

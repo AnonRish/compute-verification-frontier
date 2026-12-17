@@ -9,7 +9,7 @@ contract: "adapter/1"
 upstream:
   repo: "AnonRish/compute-verification-frontier"
   url: "https://github.com/AnonRish/compute-verification-frontier"
-  commit: "0000000000000000000000000000000000000000"  # pinned to the commit that adds cvfgpt2/ by the next commit
+  commit: "0acfc724570edda79a14cbda460e6d0cacc99e91"  # the last commit that changes a file the image copies
 workloads: ["l1-gpt2-p512-o512"]
 # The prover and verifier run on CPU (README.md §Costs); the id is the one systems/deepprove proposes for this rung.
 profile: "prover-cpu-hosted"
@@ -24,5 +24,5 @@ proofs:
 forbidden_flags: ["--unsound-skip-"]  # the adapter refuses every control flag: cvf-gpt2 has no weakening switch
 p1_refusals:
   stops: ["weights-not-committed"]
-  source: "https://github.com/AnonRish/compute-verification-frontier/blob/0000000000000000000000000000000000000000/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
+  source: "https://github.com/AnonRish/compute-verification-frontier/blob/0acfc724570edda79a14cbda460e6d0cacc99e91/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
 timeouts_s: {commit: 3600, prove: 14400, verify: 3600}
