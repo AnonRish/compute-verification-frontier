@@ -164,7 +164,7 @@ and `frontier-verify`.
 | AVO `workload-detectors` | not cloned | none | `NOT_IN_REPO`; check it exists | 3 |
 | Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | A transparent prover and verifier, not zero-knowledge. On GPT-2 at 512 + 512, both proofs accepted and C1/C6 rejected `[MEASURED_CPU:f88f08e]`. The benchmark's own checks on the tiny twin: 0 failing steps (run 3) | `PASS` on CPU. The level's fidelity check is `GPU_REQUIRED` (not run). No image is built (B7) | 4 |
 | FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU, exp, sigmoid, cos and sin tables Lean-proved over all 65,536 codes; byte-level soundness for SiLU, exp and sigmoid | `PASS` for the five tables. cos and sin have no byte verifier. FlashProve's committer binding and scale-file block zeroing (Priority B (ii)): `OPEN`, not attempted (Phase 4 log) | 4 |
-| VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | zero-storage prover rejected 10/10; half storage passes | `OPEN_BREAK` (half storage) / `GPU_REQUIRED` (HBM) | 5 |
+| VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | Phase 5: kernels, chained challenges, bounds B1-B7, an exhaustive-attestation profile and a red team. The defaults stop 2 of 9 evasions; the derived counter-configuration stops 9 of 9 `[SIMULATED_ONLY]` | Half storage: closed in simulation only. B7 (scattered reclaim with a cheap label) is refused, not solved. CUDA `[UNCOMPILED_NO_NVCC]`; timings and HBM `GPU_REQUIRED` | 5 |
 | Apart AI Verification Grand Challenge, tracks 1-4 | spread over the above | no track-specific suite | `CPU_FIXABLE` (tracks 2 and 4 fuzzers and inspector red team) | 3, 4 |
 | SAIF, Side Channel Cloud, AISTOF | `evidence/*_BRIEF.md`, `APPLY_FOR_COMPUTE.md`, `scripts/` | briefs signed off with residuals; kit frozen, not run | `GPU_REQUIRED` | 7 |
 | Evitable / SAIN | none | none | `NOT_IN_REPO` | 6, 7 |
@@ -305,3 +305,21 @@ deleted after `cmp` showed it byte-identical to its six Zenodo parts; the unpack
 | `cross` (NVML against the probe, second by second) | **FAIL as a check**: threshold -0.195 (the lowest honest correlation in development and calibration); 6/19 honest test runs flagged (the episode runs), 1/19 replays and 0/19 swaps caught | `kimpson_cross.json` |
 | AVO cards | `cvf-envelope-logreg` gains the monitoring, episode, mixture, padding and replay rows, each with its false alarm rate; the other two cards regenerate unchanged | `evidence/benchmarks/avo_workload_detectors/` |
 | `label_audit.py` RuntimeWarnings | A reference with no honest phase no longer takes a NumPy mean of an empty array; `mu` and `sd` stay undefined as before, and every verdict is unchanged (`UNDECIDABLE`); one new test, which fails before the change | `1c876f1` |
+
+### Phase 5: VerificationArena kernels, capacity bounds, exhaustive attestation, red team (2026-12-17)
+
+Code at `5bf2c6a`; no `nvcc` on this machine (Windows or WSL Ubuntu). Details: `benchmarks/verification_arena/README.md`
+and `evidence/benchmarks/verification_arena/README.md`.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| `kernels/cvf_arena_core.h` (host and device) | byte-exact against `protocol.py` and `exhaustive.py`: parents, labels, Merkle roots, instance roots, challenges, chained challenges, noise. Built with g++ 15.2 `-Werror` and MSVC `/W4 /WX` | `logs/pytest_wsl.run1_5bf2c6a.log`, `logs/pytest_native_msvc_core.run1_5bf2c6a.log` `[MEASURED_CPU:5bf2c6a]` |
+| PyTorch C++ extension (CPU path) | built with MSVC and checked against Python (16/16 native tests). Not built in WSL (no `Python.h`); CI's ubuntu-latest builds it | `logs/pytest_native_msvc.run1_5bf2c6a.log` |
+| `kernels/cvf_arena_cuda.cu` (fill, Merkle, gather, link saturation, attestation stream, chase) | **never compiled or run** | `[UNCOMPILED_NO_NVCC]` |
+| Chained challenges (`Verifier(chained=True)`, off by default) | each challenge depends on the previous label; unchained sessions unchanged | arena tests |
+| `capacity.py`, bounds B1-B7 | the arena's 0.83 ms answer room and 2,000 GB/s butterfly regeneration allow borrowing 1.66 GB, close to its reported 1.9 GiB unverified. B6 is consistent with Box X (0.43 GB/s implied, inside 0.3-0.6) | `capacity.json` `[SIMULATED_ONLY]` |
+| Exhaustive attestation (SAIN note 7) | memory, link and compute exhaustion for one GPU, CPU reference only | `cvf_arena_blue/exhaustive.py` `[GPU_REQUIRED_UNRUN]` |
+| Red team E1-E7 | the defaults reject 2 of 9 evasions; the counter-configuration (k = 17, 22,181 chained challenges) rejects 9 of 9 and accepts the honest prover 5/5. The first counter-configuration was wrong, and its own tests found that out | `redteam_cpu.json` `[SIMULATED_ONLY]` |
+| B7, found by the red team | with a label of a few lookups, a scattered reclaim of a few per cent is invisible to timing. `counter_config` refuses such a device (24 of 45 sweep points) | as above |
+| Label time on this CPU | 0.84-1.14 us per label with a kept parent table; 2.0-2.6 us with parents computed (two runs, one core) | `logs/core_selftest_bench.run1_5bf2c6a.log` `[MEASURED_CPU:5bf2c6a]` |
+| H200 runner (`redteam/run_h200_redteam.sh`) | one command: build, GPU tests, measure the device, red team at the measured timings, serving with and without attestation | not run `[GPU_REQUIRED_UNRUN]` |

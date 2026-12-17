@@ -1,0 +1,12 @@
+# core_selftest bench, WSL Ubuntu, g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 16 logical CPUs, run alone
+# commit 5bf2c6ab5c0d5731eaf6f4339f81247d0ece3e5f (kernels unchanged since)
+# g++ -std=c++17 -O2 -Wall -Wextra -Werror; for k in 14 16 18: core_selftest bench $k 7 (best of 7)
+# run A: the same build and command a few minutes earlier, printed to the terminal only; copied here verbatim
+{"k": 14, "reps": 7, "seconds_per_label_with_parents": 2.571063e-06, "seconds_per_label_table": 1.073860e-06, "sink": 46}
+{"k": 16, "reps": 7, "seconds_per_label_with_parents": 2.579585e-06, "seconds_per_label_table": 1.101999e-06, "sink": 91}
+{"k": 18, "reps": 7, "seconds_per_label_with_parents": 2.646426e-06, "seconds_per_label_table": 1.138212e-06, "sink": 189}
+# run B: written to this file by the run itself
+{"k": 14, "reps": 7, "seconds_per_label_with_parents": 2.031730e-06, "seconds_per_label_table": 8.440405e-07, "sink": 46}
+{"k": 16, "reps": 7, "seconds_per_label_with_parents": 2.085518e-06, "seconds_per_label_table": 8.749670e-07, "sink": 91}
+{"k": 18, "reps": 7, "seconds_per_label_with_parents": 2.124369e-06, "seconds_per_label_table": 9.141677e-07, "sink": 189}
+exit=0

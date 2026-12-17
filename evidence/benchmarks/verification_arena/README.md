@@ -14,6 +14,13 @@ Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU. 
 | `pruning_cost.run4_fa6a1d6.PRUNER_DICT_COPY_ARTIFACT.json` | run 4. **Not evidence for m = 2 and m = 4**: the SpacePruner copied its kept-label dict on every lookup, which inflated its time (fixed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:fa6a1d6]`, artifact |
 | `pruning_cost.run5_79a4184.json` | **run 5, current**: overlay graph, fixed pruner, 10 sessions per row, run alone, 336 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` |
 | `logs/pytest.run3_b4c762c.log` | 31 passed (arena code last changed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:b4c762c]` |
+| `capacity.json` | Phase 5 capacity bounds at `5bf2c6a`: the arena's reported numbers with file:line, exact graph depths (n = 4096), and the B1-B7 sweeps | `exact`: `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]`; `model`: `[SIMULATED_ONLY]` |
+| `redteam_cpu.json`, `logs/redteam_cpu.log` | E1-E7 against the defaults and the counter-configuration, 5 sessions each, 6 min 27 s, exit 0. `working_tree_dirty` is true because the evidence files being written and the README were uncommitted; no code file differed from `5bf2c6a` | `[SIMULATED_ONLY]` (real verifier, simulated time, a test-input Device) |
+| `logs/core_selftest_bench.run1_5bf2c6a.log` | label time of the portable C++ core, WSL g++ 15.2, one core, two runs (they differ by about 25%) | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
+| `logs/pytest.run4_5bf2c6a.log` | Windows, no compiler: 85 passed, 16 skipped (native), 2 deselected (GPU) | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
+| `logs/pytest_native_msvc_core.run1_5bf2c6a.log` | MSVC 14.44, `/W4 /WX`, nothing suppressed: the 13 `core_selftest` tests passed | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
+| `logs/pytest_native_msvc.run1_5bf2c6a.log` | MSVC with torch's own flags passed through `CL`, which also suppresses some header warnings: 16 native tests passed, the PyTorch extension's CPU path included | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
+| `logs/pytest_wsl.run1_5bf2c6a.log` | WSL Ubuntu, g++ 15.2 `-Werror`: 98 passed; 3 extension tests skipped (no `Python.h` there) | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
 
 Phase 6 red-team results and the reproducer logs from before and after the fix are in `evidence/redteam/phase6/`.
 

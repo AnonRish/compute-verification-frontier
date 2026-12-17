@@ -1,0 +1,654 @@
+{
+ "schema": "cvf-arena-capacity/1",
+ "commit": "5bf2c6ab5c0d5731eaf6f4339f81247d0ece3e5f",
+ "arena_pin": "9dfbc91469c4c4e388fab4827f72da4813d04164",
+ "python": "3.12.10",
+ "upstream_reported": {
+  "overhead": {
+   "value": "0.9x",
+   "src": "README.md:43"
+  },
+  "hbm_unverified_gib": {
+   "value": 1.9,
+   "src": "README.md:44 (1.92 to 1.95 GiB across boxes: DESIGN.md:44)"
+  },
+  "hbm_arena_gib_of_total": {
+   "value": [
+    137.86,
+    139.81
+   ],
+   "src": "DESIGN.md:44 (Box W)"
+  },
+  "leftover_for_zero_serving_cheater_gib": {
+   "value": 1.1,
+   "src": "DESIGN.md:12-13, 194"
+  },
+  "link_unverified_gbps": {
+   "value": 1.0,
+   "src": "README.md:45"
+  },
+  "link_honest_gbps": {
+   "value": 56.0,
+   "src": "DESIGN.md:151"
+  },
+  "link_floor_margin_gbps": {
+   "value": 0.12,
+   "src": "DESIGN.md:175"
+  },
+  "stolen_link_gbps_box_w": {
+   "value": 0.24,
+   "src": "DESIGN.md:194-195 (0.3 to 0.6 on looser floors)"
+  },
+  "stage_boundary_bytes_per_token": {
+   "value": 20480,
+   "src": "DESIGN.md:200"
+  },
+  "butterfly_regen_gbps": {
+   "value": 2000.0,
+   "src": "DESIGN.md:71-72 (filler about 1,700)"
+  },
+  "honest_answer_ms": {
+   "value": 3.8,
+   "src": "DESIGN.md:138-139"
+  },
+  "idle_answer_ms": {
+   "value": 3.16,
+   "src": "DESIGN.md:138-139"
+  },
+  "mean_rule_fraction": {
+   "value": 0.05,
+   "src": "DESIGN.md:132"
+  },
+  "slowdown_pretrain_box_w": {
+   "value": 36.0,
+   "src": "README.md:52; RESULTS.md:109 (Box W column)"
+  },
+  "slowdown_rl_box_w": {
+   "value": 100.0,
+   "src": "README.md:55; RESULTS.md:110"
+  },
+  "slowdown_pretrain_box_x": {
+   "value": 19.9,
+   "src": "RESULTS.md:109 (Box X, a noisy host, not in the main results)"
+  }
+ },
+ "exact": {
+  "n": 4096,
+  "seeds": 4,
+  "challenges": 32,
+  "strategies": {
+   "keep_every_2": {
+    "label_memory_reclaimed": 0.5,
+    "critical_path_labels_max": 18,
+    "critical_path_labels_min": 12,
+    "f_eff_mean": 0.999755859375,
+    "pass_probability_without_recompute_q32": 2.5379418373156492e-116
+   },
+   "keep_every_8": {
+    "label_memory_reclaimed": 0.875,
+    "critical_path_labels_max": 952,
+    "critical_path_labels_min": 897,
+    "f_eff_mean": 0.999755859375,
+    "pass_probability_without_recompute_q32": 2.5379418373156492e-116
+   },
+   "tail_drop_1pct": {
+    "label_memory_reclaimed": 0.009765625,
+    "critical_path_labels_max": 40,
+    "critical_path_labels_min": 40,
+    "f_eff_mean": 0.009765625,
+    "pass_probability_without_recompute_q32": 0.7304928129709239
+   },
+   "tail_drop_half": {
+    "label_memory_reclaimed": 0.5,
+    "critical_path_labels_max": 2048,
+    "critical_path_labels_min": 2048,
+    "f_eff_mean": 0.5,
+    "pass_probability_without_recompute_q32": 2.3283064365386963e-10
+   },
+   "zero_storage": {
+    "label_memory_reclaimed": 1.0,
+    "critical_path_labels_max": 4096,
+    "critical_path_labels_min": 4096,
+    "f_eff_mean": 1.0,
+    "pass_probability_without_recompute_q32": 0.0
+   }
+  },
+  "note": "critical_path_labels: B2's sequential label evaluations a fully parallel prover needs before it can answer a challenge on the worst node; exact over the graphs of these seeds"
+ },
+ "model": {
+  "tag": "[SIMULATED_ONLY] bounds at stated parameters; anchored at upstream-reported numbers",
+  "answer_room_s": 0.0008299999999999996,
+  "answer_room_from": "(3.8 ms x 1.05 - 3.16 ms), DESIGN.md:138-139",
+  "profiles": {
+   "arena_serving": {
+    "what": "the arena's scheme as reported: butterfly encoding on W, K and F, link noise, no compute exhaustion",
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 240000000.0,
+    "borrowable_bytes_b5": 1659999999.999999,
+    "slowdown_pretrain": "36x measured (Box W), the anchor of B6",
+    "compute": "not exhausted (README.md:41): no compute cap"
+   },
+   "serving_with_drs_filler": {
+    "what": "the same, with filler F replaced by DRSample+BRG labels; W and K must stay a fast-decoding encoding, because vLLM reads weights and the cache through them, and a depth-robust labelling cannot be decoded at serving speed by design",
+    "borrowable_bytes_b5": 1659999999.999999,
+    "why_unchanged": "a borrowing prover lends out W or K instead of F: the cheapest region sets B5",
+    "slowdown_pretrain": "unchanged by B6 (M and S unchanged)"
+   },
+   "exhaustive_attestation": {
+    "what": "SAIN note 7 read for one GPU: nothing served; all attested memory DRSample+BRG; link noise; a compute floor on fresh graphs (cvf_arena_blue/exhaustive.py)",
+    "borrowable_bytes_b4_b5": "drs_sweep below",
+    "slowdown": "ea_sweep below",
+    "not_known": "the leftover memory when nothing is served (CUDA context and the attestation kernels' scratch) and every timing: [GPU_REQUIRED_UNRUN]"
+   }
+  },
+  "drs_sweep": [
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.12664794921874994
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 265599999.99999985,
+    "tail_fraction_recomputable": 0.12664794921874994
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 2655999999.9999986,
+    "tail_fraction_recomputable": 0.12664794921874994
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.042215983072916644
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 265599999.99999985,
+    "tail_fraction_recomputable": 0.042215983072916644
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 2083012266.6666656,
+    "tail_fraction_recomputable": 0.042215983072916644
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.012664794921874995
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 265599999.99999985,
+    "tail_fraction_recomputable": 0.012664794921874995
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 624903679.9999998,
+    "tail_fraction_recomputable": 0.012664794921874995
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.004221598307291664
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 208301226.66666657,
+    "tail_fraction_recomputable": 0.004221598307291664
+   },
+   {
+    "k_log2": 16,
+    "instances": 23528,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 208301226.66666657,
+    "tail_fraction_recomputable": 0.004221598307291664
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 265599999.99999985,
+    "tail_fraction_recomputable": 0.007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-07,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 390431999.9999998,
+    "tail_fraction_recomputable": 0.007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.0026384989420572902
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 130143999.99999993,
+    "tail_fraction_recomputable": 0.0026384989420572902
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-07,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 130143999.99999993,
+    "tail_fraction_recomputable": 0.0026384989420572902
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 26559999.999999985,
+    "tail_fraction_recomputable": 0.0007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 39043199.999999985,
+    "tail_fraction_recomputable": 0.0007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 1e-06,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 39043199.999999985,
+    "tail_fraction_recomputable": 0.0007915496826171872
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 1000000000.0,
+    "drs_borrowable_bytes": 13014399.999999993,
+    "tail_fraction_recomputable": 0.000263849894205729
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 10000000000.0,
+    "drs_borrowable_bytes": 13014399.999999993,
+    "tail_fraction_recomputable": 0.000263849894205729
+   },
+   {
+    "k_log2": 20,
+    "instances": 1470,
+    "tau_seq_s": 3e-06,
+    "theta_labels_per_s": 100000000000.0,
+    "drs_borrowable_bytes": 13014399.999999993,
+    "tail_fraction_recomputable": 0.000263849894205729
+   }
+  ],
+  "b7_sweep": [
+   {
+    "tau_seq_over_lookup": 1,
+    "margin": 0.05,
+    "smallest_visible_scattered_fraction": 0.1
+   },
+   {
+    "tau_seq_over_lookup": 1,
+    "margin": 0.02,
+    "smallest_visible_scattered_fraction": 0.04
+   },
+   {
+    "tau_seq_over_lookup": 2,
+    "margin": 0.05,
+    "smallest_visible_scattered_fraction": 0.05
+   },
+   {
+    "tau_seq_over_lookup": 2,
+    "margin": 0.02,
+    "smallest_visible_scattered_fraction": 0.02
+   },
+   {
+    "tau_seq_over_lookup": 4,
+    "margin": 0.05,
+    "smallest_visible_scattered_fraction": 0.025
+   },
+   {
+    "tau_seq_over_lookup": 4,
+    "margin": 0.02,
+    "smallest_visible_scattered_fraction": 0.01
+   },
+   {
+    "tau_seq_over_lookup": 10,
+    "margin": 0.05,
+    "smallest_visible_scattered_fraction": 0.01
+   },
+   {
+    "tau_seq_over_lookup": 10,
+    "margin": 0.02,
+    "smallest_visible_scattered_fraction": 0.004
+   },
+   {
+    "tau_seq_over_lookup": 40,
+    "margin": 0.05,
+    "smallest_visible_scattered_fraction": 0.0025
+   },
+   {
+    "tau_seq_over_lookup": 40,
+    "margin": 0.02,
+    "smallest_visible_scattered_fraction": 0.001
+   }
+  ],
+  "ea_sweep": [
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 35.99999999999999,
+    "slowdown_bound": 35.99999999999999
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 35.99999999999999,
+    "slowdown_bound": 35.99999999999999
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 35.99999999999999,
+    "slowdown_bound": 100.0
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 71.99999999999999,
+    "slowdown_bound": 71.99999999999999
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 71.99999999999999,
+    "slowdown_bound": 71.99999999999999
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 71.99999999999999,
+    "slowdown_bound": 100.0
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 143.99999999999997,
+    "slowdown_bound": 143.99999999999997
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 143.99999999999997,
+    "slowdown_bound": 143.99999999999997
+   },
+   {
+    "leftover_bytes": 1181116006.4,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 143.99999999999997,
+    "slowdown_bound": 143.99999999999997
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 79.2,
+    "slowdown_bound": 79.2
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 79.2,
+    "slowdown_bound": 79.2
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 79.2,
+    "slowdown_bound": 100.0
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 536870912.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 158.4,
+    "slowdown_bound": 158.4
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 316.8,
+    "slowdown_bound": 316.8
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 268435456.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 240000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 633.6,
+    "slowdown_bound": 633.6
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 1267.2,
+    "slowdown_bound": 1267.2
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 1267.2,
+    "slowdown_bound": 1267.2
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 120000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 1267.2,
+    "slowdown_bound": 1267.2
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": null,
+    "slowdown_s_m": 2534.4,
+    "slowdown_bound": 2534.4
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.05,
+    "slowdown_s_m": 2534.4,
+    "slowdown_bound": 2534.4
+   },
+   {
+    "leftover_bytes": 67108864.0,
+    "stolen_link_bps": 60000000.0,
+    "stolen_compute_fraction": 0.01,
+    "slowdown_s_m": 2534.4,
+    "slowdown_bound": 2534.4
+   }
+  ],
+  "consistency_check": {
+   "what": "B6 at Box X's measured 19.9x implies a stolen link of S = 0.24 x 36 / 19.9 GB/s",
+   "implied_s_gbps": 0.4341708542713568,
+   "upstream_range_gbps": [
+    0.3,
+    0.6
+   ],
+   "inside": true
+  }
+ }
+}

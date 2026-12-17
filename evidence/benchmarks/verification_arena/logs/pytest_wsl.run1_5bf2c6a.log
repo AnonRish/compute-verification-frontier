@@ -1,0 +1,10 @@
+# WSL Ubuntu, g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0, Python 3.14.4, torch 2.13.0+cpu, no Python.h; commit 5bf2c6a (arena code unchanged since)
+# python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests
+............................................sss......................... [ 71%]
+.............................                                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] benchmarks/verification_arena/tests/test_arena_kernels_native.py:142: this Python has no development headers (Python.h): the extension cannot be built
+SKIPPED [1] benchmarks/verification_arena/tests/test_arena_kernels_native.py:164: this Python has no development headers (Python.h): the extension cannot be built
+SKIPPED [1] benchmarks/verification_arena/tests/test_arena_kernels_native.py:179: this Python has no development headers (Python.h): the extension cannot be built
+98 passed, 3 skipped, 2 deselected in 117.51s (0:01:57)
+exit=0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Play E1-E6 (evasions.py) and the honest prover against cvf_arena_blue: the CPU reference defaults, then the blue
+"""Play E1-E7 (evasions.py) and the honest prover against cvf_arena_blue: the CPU reference defaults, then the blue
 counter-configuration derived for the same device.
 
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json

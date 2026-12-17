@@ -82,6 +82,152 @@ voids any deadline.
 
 Overhead against the arena's 0.9x is **not measured**: nothing here ran in vLLM or on a GPU.
 
+**Chained mode (`Verifier(chained=True)`, off by default).** The verifier reveals only the first challenge. Each
+next challenge is `chain_next(nonce, root, n, i, label of the previous answer)`, a hash under its own domain
+(`cvf-arena chain v1`), so the prover cannot know challenge i + 1 before it has the label for challenge i. This
+gives q sequential rounds:
+- a prover that keeps its labels in host memory pays one round trip over the link per challenge, not one in all;
+- a prover that recomputes cannot start on later challenges early.
+
+The verifier rebuilds the chain from the labels it receives and rejects any answer whose node is not the one the
+chain names. Unchained sessions send and check exactly what they did before (a CPU test pins this).
+
+## `capacity.py`: bounds against the arena's reported numbers
+
+It keeps three kinds of number apart in `evidence/benchmarks/verification_arena/capacity.json`:
+
+| Kind | What | Tag |
+|---|---|---|
+| `upstream_reported` | the arena's own numbers, each with file:line at `9dfbc91`: 0.9x overhead (README.md:43), 1.9 GiB HBM and 1 GB/s link unverified (README.md:44-45), 36x and 100x slowdowns (README.md:52, 55) | not measured here |
+| `exact` | graph depths and detection probabilities on n = 4096 graphs: no timing | `[MEASURED_CPU:<commit>]` |
+| `model` | the bounds at stated parameters, as sweeps wherever an H200 value is unknown | `[SIMULATED_ONLY]` |
+
+The bounds (derivations in the `capacity.py` docstring):
+
+| Bound | Statement |
+|---|---|
+| B1 | missing labels touching a fraction f_eff of nodes, no recomputation: pass probability (1 - f_eff)^q |
+| B2 | recomputing at the end of a path of d missing labels takes d x tau_seq, whatever the parallelism |
+| B3 | zero storage: a full rebuild takes n x tau_seq (the edges v-1 -> v) |
+| B4 | in an answer room t: at most t / (n x tau_seq) of an instance's tail (depth), and theta x t labels in all (work) |
+| B5 | borrowing a region: at most (regeneration rate) x t bytes |
+| B6 | the arena's own S x M model, scaled from its measured 36x (Box W), never from an assumed FLOP rate |
+| B7 | a scattered reclaim f is visible to timing only if f >= safety x margin x lookup / tau_seq |
+
+What the model says, at stated parameters `[SIMULATED_ONLY]`:
+- **The arena's answer room** is 3.8 ms x 1.05 - 3.16 ms = 0.83 ms (DESIGN.md:132, 138-139). Borrowing butterfly
+  regions at about 2,000 GB/s (DESIGN.md:71-72) inside that room gives **1.66 GB**, close to the 1.9 GiB the arena
+  reports unverified.
+- **Replacing only the filler F with DRSample+BRG labels does not change that.** A borrowing prover lends out W or K,
+  which must stay fast to decode because vLLM reads weights and cache through them; the cheapest region sets B5.
+- **In the exhaustive-attestation profile** (nothing served, all memory labels) B5 is bounded by the label rate
+  instead: from 13 MB (k = 20, tau_seq = 3 us, theta = 1e9 labels/s) to 2.66 GB (k = 16, tau_seq = 0.1 us,
+  theta = 1e11) over the sweep (`drs_sweep`). Which row an H200 is on is unknown.
+- **B6 check:** the arena's own Box X point (19.9x, RESULTS.md:109) implies a stolen link of 0.43 GB/s under B6,
+  inside the 0.3-0.6 GB/s range DESIGN.md:194-195 gives. That is a consistency check of the model, not a
+  measurement.
+- **B7 is a limit no challenge count fixes:** with a label costing 1-4 lookups, a scattered reclaim below 2.5-10% is
+  invisible at a 5% noise margin (`b7_sweep`). Bounding 1% needs a label of about 10 lookups (an iterated hash).
+
+## `cvf_arena_blue/exhaustive.py`: the exhaustive-attestation profile
+
+The SAIN Plan's note 7 (Step 1) suggests "exhaustive attestation": datacenters "run particular computations that
+are designed to be easy to verify and make maximal use of computational resources while being useless towards
+frontier development". This module is one concrete reading of that sentence for one GPU:
+
+| Resource | How it is exhausted | Check |
+|---|---|---|
+| Memory | every attestable byte holds DRSample+BRG labels and Merkle trees of many instances, seeded from one master seed | challenges per instance, as above |
+| Link | the verifier streams noise windows over the inbound link into a ring on the device | the arena's link rule |
+| Compute | the verifier streams fresh graph seeds; the prover returns each graph's root | a floor on roots per second, and spot checks of a random fraction of the roots |
+
+`ComputeFloor` gives two bounds:
+- a prover that returns only correct roots and still meets the floor can divert at most the floor's noise margin of
+  the device;
+- a prover that returns `fakes` roots it never computed survives independent spot checks of a fraction `spot` with
+  probability (1 - spot)^fakes. Nothing of this profile has run on a GPU `[GPU_REQUIRED_UNRUN]`, and its leftover memory (CUDA
+context, kernel scratch) is unknown.
+
+## `kernels/`: CUDA and PyTorch C++ `[UNCOMPILED_NO_NVCC]`
+
+There is no `nvcc` on this machine (Windows or WSL Ubuntu), so `cvf_arena_cuda.cu` has **never been compiled or
+run**. What is tested is everything that writes bytes:
+
+| File | What | Tested |
+|---|---|---|
+| `cvf_arena_core.h` | SHA-256, parents, labels, Merkle, challenges, chained challenges, instance seeds, noise; `__host__ __device__` | byte-exact against `protocol.py` and `exhaustive.py`, through `core_selftest` |
+| `core_selftest.cpp` | a CLI over the core, plus a tau_seq bench | g++ 15.2 `-Wall -Wextra -Werror` (WSL), MSVC `/W4 /WX` (Windows) |
+| `cvf_arena_ext.cpp` + `setup.py` | the PyTorch extension: `fill_hbm`, `label_instances`, `merkle_trees`, `gather`, `noise_windows`, `link_saturate`, `chase` | the CPU path, built and checked against Python with MSVC; CI builds it with g++ |
+| `cvf_arena_cuda.cu` / `.h` | fill and Merkle kernels, gather, pinned-host `cudaMemcpyAsync` link saturation with a bounded number of windows in flight, a lowest-priority attestation stream, a pointer chase | **not compiled**; a `@pytest.mark.gpu` test compares it with the CPU path on an H200 |
+
+Without `CVF_WITH_CUDA=1` the CUDA entry points refuse with `built without CUDA [UNCOMPILED_NO_NVCC]`.
+
+The WSL Python has no development headers (`Python.h`), so there the three extension tests skip and say why; the
+`core_selftest` tests run.
+
+## `redteam/`: evasions, and the counter-configuration that rejects them
+
+Every evasion talks to the real `protocol.Verifier`, which checks the real labels, Merkle paths, session binding
+and deadline. Only time is simulated: the verifier's clock is advanced by a `Device` model (tau_seq per label on the
+critical path, theta labels per second over the device, lookup per dependent read on the device, rtt_host per read
+over the link). The default Device is a test input, not a measurement of any GPU.
+
+| Evasion | What it does |
+|---|---|
+| E1 | drops a random 1% of labels and answers with wrong bytes |
+| E2 | drops the last d labels (a deep chain), d = n/2 or n/100, and recomputes what a challenge needs |
+| E3 | keeps every m-th label, m = 2 or 8, and recomputes (`pruning_cost.py`'s pruner) |
+| E4 | keeps no label and rebuilds after the reveal (F99) |
+| E5 | keeps every label in host memory: one round trip per round of dependent reads |
+| E6 | commits with another session's binding |
+| E7 | drops a random 1% of labels (shallow) and recomputes what is touched |
+
+A cheater that recomputes keeps what it recomputed, and takes the cheaper of on-demand and up-front recomputation.
+`counter_config` derives the verifier's settings from a Device and a target (reclaim at most 1%, every evasion passing
+with probability at most 2^-40, 5% honest timing noise, a safety factor of 2):
+- q chained challenges, from B1, B4 and B7;
+- n from B4's depth and work conditions;
+- a deadline of the honest answer time plus a 5% room.
+
+Where no timing rule can separate an evasion, it refuses rather than return settings: offload on a host as fast as the
+device, and B7.
+
+**Results** (`evidence/benchmarks/verification_arena/redteam_cpu.json`, 5 sessions each). Tag `[SIMULATED_ONLY]`:
+the verifier is real, time is simulated, and the Device (tau_seq 10 us, lookup 0.5 us, rtt_host 2 us, theta 1e6
+labels/s) is a test input.
+
+| Prover | Defaults: k = 12, 32 independent challenges, 0.05 s + 64 hash times | Counter-configuration: k = 17, 22,181 chained challenges, deadline 11.65 ms |
+|---|---|---|
+| honest | accepted 5/5 | accepted 5/5 (11.09 ms) |
+| E1 drop 1% | rejected 5/5 (wrong labels) | rejected 5/5 |
+| E2 tail n/2 | **accepted 5/5** (20.5 ms) | rejected 5/5 (666 ms) |
+| E2 tail n/100 | **accepted 5/5** (0.25 ms) | rejected 5/5 (24.2 ms) |
+| E3 keep 1 in 2 | **accepted 5/5** (0.19 ms) | rejected 5/5 (76.6 ms) |
+| E3 keep 1 in 8 | **accepted 5/5** (9.9 ms) | rejected 5/5 (160 ms) |
+| E4 zero storage | **accepted 5/5** (40.9 ms) | rejected 5/5 (1.32 s) |
+| E5 host offload | **accepted 5/5** (0.002 ms) | rejected 5/5 (44.4 ms) |
+| E6 replay | rejected 5/5 (at the commitment) | rejected 5/5 |
+| E7 scattered 1% | **accepted 5/5** (0.0105 ms) | rejected 5/5 (12.45 ms) |
+
+Times are the longest simulated answer time over the sessions.
+
+**How to read it:**
+- **The defaults stop only E1 and E6 on this Device.** Their 0.05 s allowance was sized for the Python verifier's own
+  label time (the F99 limit above). Every storage-saving evasion fits inside it.
+- **The counter-configuration is derived, not tuned.** Its tightest case is E7, at 12.45 ms against an 11.65 ms
+  deadline (7% over).
+- **The first counter-configuration was wrong.** Its own tests showed a 1% tail drop and keep-1-in-2 passing, once
+  the cheater keeps what it recomputes and is limited only by depth. q is now sized for touches past the room (B4),
+  with a Chernoff margin (B7), and n for work at theta (B4).
+- **Where it refuses** (`counter_config_sweep`, 45 device timings, no sessions): 24 are refused by B7, because the
+  label costs too few lookups. The fix there is a slower label, not more challenges.
+- **Where the work condition binds:** at theta = 1e10 labels/s it asks for 2^30 to 2^32 labels per instance. That
+  is 103 to 412 GB with the tree, up to three times an H200's HBM.
+- **What this CPU measures** `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` (`logs/core_selftest_bench.run1_5bf2c6a.log`,
+  portable SHA-256, one core, two runs): 0.84 to 1.14 us per label with a kept parent table, and 2.0 to 2.6 us with
+  the parents computed. At tau_seq of about 1 us, the 1% target needs a lookup of at most 0.1 us. Lookup was not
+  measured here.
+
 ## `cvf_arena_red/`: a covert-training workload for the zero-weight cheater
 
 `workload.py` combines four techniques. Each is lossless, as `docs/training_rules.md` requires.
@@ -118,8 +264,23 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 `MANIFEST.sha256`. It runs beside `scripts/run_sidechannel_cloud.sh`, not inside it, so neither that script nor the
 `FREEZE_v4.json` pins are touched.
 
+`redteam/run_h200_redteam.sh` (not run, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
+1. Refuses without an H200 and `nvcc`.
+2. Runs the CPU tests.
+3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
+4. Measures tau_seq, theta, lookup and rtt_host on the device (`measure_device.py`).
+5. Derives the counter-configuration from those and plays E1-E7 against it (`run_redteam.py`).
+6. With the arena's baseline arguments, runs deterministic vLLM serving (Qwen2.5-32B in the arena's environment,
+   README.md:22) with and without the attestation kernels on a lowest-priority stream beside it, and requires
+   identical tokens (`attest_serving.py`).
+
+Each step's exit code and log go to `evidence/benchmarks/verification_arena/h200_redteam_<utc>/`.
+
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 31 CPU tests
+    python -m pytest -q benchmarks/verification_arena/tests            # 101 tests (16 need a C++ compiler; GPU ones deselected)
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
+    python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
+    python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only
+    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh     # on the H200 box only

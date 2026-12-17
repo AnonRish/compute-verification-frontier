@@ -1,0 +1,6 @@
+# Windows, MSVC 14.44 (VS 2022 Build Tools environment, vcvars64), CL unset; commit 5bf2c6a (arena code unchanged since)
+# the core_selftest tests only: cl /nologo /std:c++17 /O2 /W4 /WX /EHsc /D_CRT_SECURE_NO_WARNINGS core_selftest.cpp
+# python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests/test_arena_kernels_native.py -k "not extension and not cuda_kernels"
+.............                                                            [100%]
+13 passed, 4 deselected in 11.26s
+exit=0

@@ -1,0 +1,8 @@
+# Windows, MSVC 14.44 (VS 2022 Build Tools environment, vcvars64), torch 2.13.0+cpu; commit 5bf2c6a (arena code unchanged since)
+# DISTUTILS_USE_SDK=1; CL=/std:c++20 /permissive- /Zc:__cplusplus /DTORCH_API_INCLUDE_EXTENSION_H /DTORCH_EXTENSION_NAME=cvf_arena_ext plus warning suppressions for torch's headers (C4819 C4251 C4244 C4267 C4275 C4018 C4190 C4624 C4067 C4068): the flags torch's own MSVC build passes but setuptools drops here
+# core_selftest is built by the test itself with /W4 /WX, but CL applies to every cl call, so in this run it also
+# had the suppressions above: core_selftest's warning-clean build is pytest_native_msvc_core.run1_5bf2c6a.log
+# python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests/test_arena_kernels_native.py
+................                                                         [100%]
+16 passed, 1 deselected in 88.15s (0:01:28)
+exit=0
