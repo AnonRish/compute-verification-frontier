@@ -1,0 +1,435 @@
+# BEFORE the fixes: tests/test_reader_faults.py on an untouched worktree of 0216b50 (pre-fix readers). Shim: ReaderFault and check_window did not exist, so the copy defines ReaderFault as an exception nothing raises and check_window as a no-op (the pre-fix behaviour: no window check).
+# command: python -m pytest -q -p no:cacheprovider tests/test_reader_faults.py -rf (in packages/pilot)
+.FFFFF.FFFFFFFF.FF.FF...FFFFF.FFFFF...                                   [100%]
+================================== FAILURES ===================================
+______ test_an_impossible_reading_stops_the_block[reset-went backwards] _______
+
+fault = 'reset', match = 'went backwards'
+
+    @pytest.mark.parametrize("fault,match", [
+        ("reset", "went backwards"),
+        ("nan", "non-finite"),
+        ("util_high", "outside"),
+        ("clock_back", "went backwards inside it"),
+        ("clock_fwd", "no utilisation sample"),
+    ])
+    def test_an_impossible_reading_stops_the_block(fault, match):
+>       with pytest.raises(ReaderFault, match=match):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:97: Failed
+_________ test_an_impossible_reading_stops_the_block[nan-non-finite] __________
+
+fault = 'nan', match = 'non-finite'
+
+    @pytest.mark.parametrize("fault,match", [
+        ("reset", "went backwards"),
+        ("nan", "non-finite"),
+        ("util_high", "outside"),
+        ("clock_back", "went backwards inside it"),
+        ("clock_fwd", "no utilisation sample"),
+    ])
+    def test_an_impossible_reading_stops_the_block(fault, match):
+>       with pytest.raises(ReaderFault, match=match):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:97: Failed
+________ test_an_impossible_reading_stops_the_block[util_high-outside] ________
+
+fault = 'util_high', match = 'outside'
+
+    @pytest.mark.parametrize("fault,match", [
+        ("reset", "went backwards"),
+        ("nan", "non-finite"),
+        ("util_high", "outside"),
+        ("clock_back", "went backwards inside it"),
+        ("clock_fwd", "no utilisation sample"),
+    ])
+    def test_an_impossible_reading_stops_the_block(fault, match):
+>       with pytest.raises(ReaderFault, match=match):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:97: Failed
+_ test_an_impossible_reading_stops_the_block[clock_back-went backwards inside it] _
+
+fault = 'clock_back', match = 'went backwards inside it'
+
+    @pytest.mark.parametrize("fault,match", [
+        ("reset", "went backwards"),
+        ("nan", "non-finite"),
+        ("util_high", "outside"),
+        ("clock_back", "went backwards inside it"),
+        ("clock_fwd", "no utilisation sample"),
+    ])
+    def test_an_impossible_reading_stops_the_block(fault, match):
+>       with pytest.raises(ReaderFault, match=match):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:97: Failed
+_ test_an_impossible_reading_stops_the_block[clock_fwd-no utilisation sample] _
+
+fault = 'clock_fwd', match = 'no utilisation sample'
+
+    @pytest.mark.parametrize("fault,match", [
+        ("reset", "went backwards"),
+        ("nan", "non-finite"),
+        ("util_high", "outside"),
+        ("clock_back", "went backwards inside it"),
+        ("clock_fwd", "no utilisation sample"),
+    ])
+    def test_an_impossible_reading_stops_the_block(fault, match):
+>       with pytest.raises(ReaderFault, match=match):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:97: Failed
+_____ test_check_window_refuses_each_impossible_case[0.0-1.0-2.0-utils0] ______
+
+dur = 0.0, e0 = 1.0, e1 = 2.0, utils = [0.5]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[-1.0-1.0-2.0-utils1] _____
+
+dur = -1.0, e0 = 1.0, e1 = 2.0, utils = [0.5]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[inf-1.0-2.0-utils2] ______
+
+dur = inf, e0 = 1.0, e1 = 2.0, utils = [0.5]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[1.0-2.0-1.0-utils3] ______
+
+dur = 1.0, e0 = 2.0, e1 = 1.0, utils = [0.5]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[1.0-1.0-inf-utils4] ______
+
+dur = 1.0, e0 = 1.0, e1 = inf, utils = [0.5]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils5] ______
+
+dur = 1.0, e0 = 1.0, e1 = 2.0, utils = []
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils6] ______
+
+dur = 1.0, e0 = 1.0, e1 = 2.0, utils = [-0.01]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+_____ test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils7] ______
+
+dur = 1.0, e0 = 1.0, e1 = 2.0, utils = [nan]
+
+    @pytest.mark.parametrize("dur,e0,e1,utils", [
+        (0.0, 1.0, 2.0, [0.5]), (-1.0, 1.0, 2.0, [0.5]), (math.inf, 1.0, 2.0, [0.5]), (1.0, 2.0, 1.0, [0.5]),
+        (1.0, 1.0, math.inf, [0.5]), (1.0, 1.0, 2.0, []), (1.0, 1.0, 2.0, [-0.01]), (1.0, 1.0, 2.0, [math.nan]),
+    ])
+    def test_check_window_refuses_each_impossible_case(dur, e0, e1, utils):
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:111: Failed
+________ test_check_window_refuses_too_few_samples_and_accepts_enough _________
+
+    def test_check_window_refuses_too_few_samples_and_accepts_enough():
+>       with pytest.raises(ReaderFault, match="starved of CPU"):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:120: Failed
+______________ test_a_power_cap_dropped_during_a_block_stops_it _______________
+
+    def test_a_power_cap_dropped_during_a_block_stops_it():
+>       with pytest.raises(ReaderFault, match="power limit changed from 700 W to 350 W"):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:141: Failed
+___________________ test_a_starved_sampler_stops_the_block ____________________
+
+    def test_a_starved_sampler_stops_the_block():
+>       with pytest.raises(ReaderFault, match="starved of CPU"):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:151: Failed
+___ test_a_trial_stopped_by_a_fault_keeps_its_finished_blocks_and_says_why ____
+
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_trial_stopped_by_a_faul0')
+
+    def test_a_trial_stopped_by_a_fault_keeps_its_finished_blocks_and_says_why(tmp_path):
+        f = Faulty("reset", after=1500)                       # well into the reference blocks
+        cfg = TrialConfig(status="HARDWARE-MOCK", L=30, n_ref_blocks=60, n_audit_blocks=60, n_regimes=1, alpha=0.01,
+                          classes=("constant",), intensities=(0.2,))
+>       with pytest.raises(ReaderFault):
+E       Failed: DID NOT RAISE <class 'test_reader_faults.ReaderFault'>
+
+tests\test_reader_faults.py:159: Failed
+_________ test_a_power_trace_with_a_non_finite_sample_is_refused[nan] _________
+
+bad = nan
+
+    @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])
+    def test_a_power_trace_with_a_non_finite_sample_is_refused(bad):
+        t = np.arange(0.0, 10.0, 0.01)
+        p = np.full(len(t), 250.0)
+        p[37] = bad
+        out = D.check_absolute_power(t, p)
+>       assert out["ok"] is False and "not finite" in out["warnings"][0]
+E       assert (True is False)
+
+tests\test_reader_faults.py:231: AssertionError
+_________ test_a_power_trace_with_a_non_finite_sample_is_refused[inf] _________
+
+bad = inf
+
+    @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])
+    def test_a_power_trace_with_a_non_finite_sample_is_refused(bad):
+        t = np.arange(0.0, 10.0, 0.01)
+        p = np.full(len(t), 250.0)
+        p[37] = bad
+        out = D.check_absolute_power(t, p)
+>       assert out["ok"] is False and "not finite" in out["warnings"][0]
+E       assert (True is False)
+
+tests\test_reader_faults.py:231: AssertionError
+________ test_a_power_trace_with_a_non_finite_sample_is_refused[-inf] _________
+
+bad = -inf
+
+    @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])
+    def test_a_power_trace_with_a_non_finite_sample_is_refused(bad):
+        t = np.arange(0.0, 10.0, 0.01)
+        p = np.full(len(t), 250.0)
+        p[37] = bad
+        out = D.check_absolute_power(t, p)
+>       assert out["ok"] is False and "not finite" in out["warnings"][0]
+E       AssertionError: assert (False is False and 'not finite' in 'the mean power is -inf W: not a power trace')
+
+tests\test_reader_faults.py:231: AssertionError
+____________ test_a_power_trace_with_a_non_finite_time_is_refused _____________
+
+    def test_a_power_trace_with_a_non_finite_time_is_refused():
+        t = np.arange(0.0, 10.0, 0.01)
+        t[5] = math.nan
+>       assert D.check_absolute_power(t, np.full(len(t), 250.0))["ok"] is False
+E       assert True is False
+
+tests\test_reader_faults.py:237: AssertionError
+________________ test_an_empty_power_trace_is_refused_by_name _________________
+
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_an_empty_power_trace_is_r0')
+
+    def test_an_empty_power_trace_is_refused_by_name(tmp_path):
+        (tmp_path / "e.csv").write_text("", encoding="utf-8")
+        with pytest.raises(ValueError, match="empty"):
+>           D.load_csv(tmp_path / "e.csv")
+
+tests\test_reader_faults.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_an_empty_power_trace_is_r0/e.csv')
+ts_col = 'timestamp_s', p_col = 'power_w', scale = 1.0, ts_unit = 's'
+
+    def load_csv(path, ts_col: str = "timestamp_s", p_col: str = "power_w", scale: float = 1.0, ts_unit: str = "s"):
+        """Read `timestamp_s,power_w` (header optional). `scale` converts the power column to watts, `ts_unit` the time column
+        to seconds. Loads the whole file: reduce very large traces first with `decimate_csv`."""
+        import csv
+        with open(path, newline="") as f:
+            rows = list(csv.reader(f))
+>       head = [h.strip() for h in rows[0]]
+E       IndexError: list index out of range
+
+src\closure\dcbus.py:18: IndexError
+___________ test_a_powersensor3_row_with_nan_is_skipped_and_counted ___________
+
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_powersensor3_row_with_n0')
+
+    def test_a_powersensor3_row_with_nan_is_skipped_and_counted(tmp_path):
+        rows = [HEADER]
+        for i in range(1000):
+            p = "nan" if i == 500 else ("inf" if i == 600 else "200.0")
+            rows.append(f"S {1.7e9 + i * 1e-3:.6f} 1000 {i} 1 12 {p} 1 12 0 {p}")
+        (tmp_path / "d.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        out = D.powersensor3_to_csv(tmp_path / "d.txt", tmp_path / "o.csv", window_s=0.1)
+>       assert out["rows_nonfinite"] == 2 and out["rows_skipped"] == 2
+E       KeyError: 'rows_nonfinite'
+
+tests\test_reader_faults.py:262: KeyError
+_________ test_a_hostile_record_length_is_refused_without_reading_it __________
+
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_hostile_record_length_i0')
+
+    def test_a_hostile_record_length_is_refused_without_reading_it(tmp_path):
+        good = _rec(_udp_frame())
+        path = tmp_path / "x.pcap"
+        path.write_bytes(_hdr() + good + struct.pack("<IIII", 1, 0, 0xFFFFFFF0, 0xFFFFFFF0) + b"\x00" * 64)
+        st = TR.PcapStats()
+        tracemalloc.start()
+        pk = list(TR.iter_pcap(path, st))
+        peak = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+>       assert len(pk) == 1 and st.unparsed_packets == {"corrupt_record_length": 1} and st.total_packets == 2
+E       AssertionError: assert (1 == 1 and {'truncated_file': 1} == {'corrupt_record_length': 1}
+E        +  where 1 = len([Pkt(ts=1.0, src='192.0.2.1', dst='198.51.100.2', sport=1000, dport=2000, proto=17, payload_len=4)])
+E         
+E         Left contains 1 more item:
+E         {'truncated_file': 1}
+E         Right contains 1 more item:
+E         {'corrupt_record_length': 1}
+E         Use -v to get more diff)
+
+tests\test_reader_faults.py:289: AssertionError
+_________ test_a_record_longer_than_the_files_own_snaplen_is_refused __________
+
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_record_longer_than_the_0')
+
+    def test_a_record_longer_than_the_files_own_snaplen_is_refused(tmp_path):
+        f = _udp_frame()
+        path = tmp_path / "s.pcap"
+        path.write_bytes(_hdr(snaplen=32) + _rec(f[:32], orig=len(f)) + _rec(f))
+        st = TR.PcapStats()
+        pk = list(TR.iter_pcap(path, st))
+>       assert st.unparsed_packets.get("corrupt_record_length") == 1 and len(pk) <= 1
+E       AssertionError: assert (None == 1)
+E        +  where None = <built-in method get of dict object at 0x00000263FEA3C880>('corrupt_record_length')
+E        +    where <built-in method get of dict object at 0x00000263FEA3C880> = {'short_ip': 1}.get
+E        +      where {'short_ip': 1} = PcapStats(total_packets=2, total_wire_bytes=92, unparsed_packets={'short_ip': 1}, unparsed_wire_bytes={'short_ip': 46}).unparsed_packets
+
+tests\test_reader_faults.py:299: AssertionError
+____________ test_a_file_cut_inside_a_record_header_is_counted[3] _____________
+
+cut = 3
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_file_cut_inside_a_recor0')
+
+    @pytest.mark.parametrize("cut", [3, 15])
+    def test_a_file_cut_inside_a_record_header_is_counted(cut, tmp_path):
+        path = tmp_path / "c.pcap"
+        path.write_bytes(_hdr() + _rec(_udp_frame()) + _rec(_udp_frame())[:cut])
+        st = TR.PcapStats()
+        assert len(list(TR.iter_pcap(path, st))) == 1
+>       assert st.unparsed_packets == {"truncated_file": 1}
+E       AssertionError: assert {} == {'truncated_file': 1}
+E         
+E         Right contains 1 more item:
+E         {'truncated_file': 1}
+E         Use -v to get more diff
+
+tests\test_reader_faults.py:308: AssertionError
+____________ test_a_file_cut_inside_a_record_header_is_counted[15] ____________
+
+cut = 15
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-100/test_a_file_cut_inside_a_recor1')
+
+    @pytest.mark.parametrize("cut", [3, 15])
+    def test_a_file_cut_inside_a_record_header_is_counted(cut, tmp_path):
+        path = tmp_path / "c.pcap"
+        path.write_bytes(_hdr() + _rec(_udp_frame()) + _rec(_udp_frame())[:cut])
+        st = TR.PcapStats()
+        assert len(list(TR.iter_pcap(path, st))) == 1
+>       assert st.unparsed_packets == {"truncated_file": 1}
+E       AssertionError: assert {} == {'truncated_file': 1}
+E         
+E         Right contains 1 more item:
+E         {'truncated_file': 1}
+E         Use -v to get more diff
+
+tests\test_reader_faults.py:308: AssertionError
+============================== warnings summary ===============================
+tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[clock_fwd-no utilisation sample]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+    return _methods._mean(a, axis=axis, dtype=dtype,
+
+tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[clock_fwd-no utilisation sample]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_sample_is_refused[inf]
+tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_sample_is_refused[-inf]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+    x = um.subtract(arr, arrmean, out=...)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[reset-went backwards]
+FAILED tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[nan-non-finite]
+FAILED tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[util_high-outside]
+FAILED tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[clock_back-went backwards inside it]
+FAILED tests/test_reader_faults.py::test_an_impossible_reading_stops_the_block[clock_fwd-no utilisation sample]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[0.0-1.0-2.0-utils0]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[-1.0-1.0-2.0-utils1]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[inf-1.0-2.0-utils2]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[1.0-2.0-1.0-utils3]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[1.0-1.0-inf-utils4]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils5]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils6]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_each_impossible_case[1.0-1.0-2.0-utils7]
+FAILED tests/test_reader_faults.py::test_check_window_refuses_too_few_samples_and_accepts_enough
+FAILED tests/test_reader_faults.py::test_a_power_cap_dropped_during_a_block_stops_it
+FAILED tests/test_reader_faults.py::test_a_starved_sampler_stops_the_block - ...
+FAILED tests/test_reader_faults.py::test_a_trial_stopped_by_a_fault_keeps_its_finished_blocks_and_says_why
+FAILED tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_sample_is_refused[nan]
+FAILED tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_sample_is_refused[inf]
+FAILED tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_sample_is_refused[-inf]
+FAILED tests/test_reader_faults.py::test_a_power_trace_with_a_non_finite_time_is_refused
+FAILED tests/test_reader_faults.py::test_an_empty_power_trace_is_refused_by_name
+FAILED tests/test_reader_faults.py::test_a_powersensor3_row_with_nan_is_skipped_and_counted
+FAILED tests/test_reader_faults.py::test_a_hostile_record_length_is_refused_without_reading_it
+FAILED tests/test_reader_faults.py::test_a_record_longer_than_the_files_own_snaplen_is_refused
+FAILED tests/test_reader_faults.py::test_a_file_cut_inside_a_record_header_is_counted[3]
+FAILED tests/test_reader_faults.py::test_a_file_cut_inside_a_record_header_is_counted[15]
+27 failed, 11 passed, 4 warnings in 5.65s

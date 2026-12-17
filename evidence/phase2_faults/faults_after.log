@@ -1,0 +1,4 @@
+# AFTER the fixes: the same tests on the working tree on top of 0216b50.
+# command: python -m pytest -q -p no:cacheprovider tests/test_reader_faults.py -rf (in packages/pilot)
+......................................                                   [100%]
+38 passed in 1.03s

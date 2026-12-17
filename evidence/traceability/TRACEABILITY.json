@@ -1,0 +1,1714 @@
+{
+ "header": {
+  "tag": "[MEASURED_CPU]",
+  "commit": "0216b504bd626f7290c2335fbcda3397c250dfea",
+  "tree": "modified",
+  "utc": "2026-12-17T00:21:03+00:00",
+  "python": "3.12.10",
+  "platform": "Windows"
+ },
+ "structural_errors": {
+  "plan_a": [],
+  "hardwired_pause": []
+ },
+ "pilot_cited_tests": {
+  "n": 132,
+  "pytest_returncode": 0,
+  "pytest_tail": [
+   "132 passed in 121.41s (0:02:01)"
+  ],
+  "outcomes": {
+   "tests/test_approval_captrade.py::test_approval_stages_and_lists": "passed",
+   "tests/test_approval_captrade.py::test_fleet_caps_and_edge_cap": "passed",
+   "tests/test_approval_captrade.py::test_permit_ledger_respects_cap_path": "passed",
+   "tests/test_approval_captrade.py::test_stage_progression": "passed",
+   "tests/test_assurance.py::test_assurance_curve_matches_plan_formula": "passed",
+   "tests/test_assurance.py::test_compose_independent_vs_correlated": "passed",
+   "tests/test_assurance.py::test_detection_time_and_granularity": "passed",
+   "tests/test_cadence.py::test_cadence_check_cli": "passed",
+   "tests/test_cadence.py::test_training_is_flagged_and_inference_false_alarms_stay_near_alpha": "passed",
+   "tests/test_cadence.py::test_varying_the_work_per_iteration_weakens_the_line": "passed",
+   "tests/test_claims.py::test_all_claims_reproduce_except_flagged": "passed",
+   "tests/test_claims.py::test_packet_math_identities": "passed",
+   "tests/test_claims.py::test_retrofit_schedule_matches_plan": "passed",
+   "tests/test_dcbus.py::test_window_energy_is_exact_for_constant_and_ramp_power": "passed",
+   "tests/test_evidence.py::test_chain_detects_tampering_and_truncation": "passed",
+   "tests/test_frontier.py::test_a_sampled_answer_is_reproducible_only_with_the_committed_seed": "passed",
+   "tests/test_frontier.py::test_moe_check_accepts_an_honest_fp16_router_and_needs_ties_only_where_routing_flips": "passed",
+   "tests/test_frontier.py::test_moe_check_rejects_a_provider_that_skips_the_router": "passed",
+   "tests/test_frontier.py::test_speculative_decoding_output_is_the_targets_and_the_draft_is_ignored": "passed",
+   "tests/test_gateway.py::test_boot_accepts_only_whitelisted_weights_and_serving_waits_for_boot": "passed",
+   "tests/test_gateway.py::test_changes_below_the_honest_numerical_spread_pass_recomputation": "passed",
+   "tests/test_gateway.py::test_keyed_sampling_hits_epsilon_and_the_revealed_key_proves_the_sample": "passed",
+   "tests/test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server": "passed",
+   "tests/test_gateway.py::test_the_io_log_is_a_hash_chain_that_exposes_edits_drops_and_reordering": "passed",
+   "tests/test_ledger.py::test_audit_sample_size_hypergeometric": "passed",
+   "tests/test_ledger.py::test_bucket_and_tier_rules": "passed",
+   "tests/test_ledger.py::test_combine_reduces_uncertainty": "passed",
+   "tests/test_ledger.py::test_reconcile_flags_underdeclaration": "passed",
+   "tests/test_ledger.py::test_stock_ledger_accounting": "passed",
+   "tests/test_meter_pcap.py::test_ac_coupled_trace_is_rejected_and_a_dc_coupled_trace_is_accepted": "passed",
+   "tests/test_meter_pcap.py::test_iter_pcap_is_a_generator_parses_ipv6_and_counts_what_it_cannot_attribute": "passed",
+   "tests/test_meter_pcap.py::test_traffic_check_cli_streams_ipv6_and_reports_unparsed": "passed",
+   "tests/test_meter_pcap.py::test_unattributed_frames_fail_the_closure_unless_explicitly_tolerated": "passed",
+   "tests/test_metrics.py::test_bad_scorecards_are_refused": "passed",
+   "tests/test_metrics.py::test_every_recorded_scorecard_is_complete_and_in_range": "passed",
+   "tests/test_metrics.py::test_metrics_cli": "passed",
+   "tests/test_metrics.py::test_the_assurance_metric_is_the_plans_formula": "passed",
+   "tests/test_pause_bridge.py::test_blended_pi_and_source": "passed",
+   "tests/test_pause_bridge.py::test_bridge_on_a_real_quick_trial": "passed",
+   "tests/test_pause_bridge.py::test_closure_discount_from_synthetic_results": "passed",
+   "tests/test_pause_bridge.py::test_detection_at_and_game": "passed",
+   "tests/test_pause_census.py::test_buyback_budget": "passed",
+   "tests/test_pause_census.py::test_chao1_and_lincoln_petersen": "passed",
+   "tests/test_pause_census.py::test_dark_compute_scenarios": "passed",
+   "tests/test_pause_census.py::test_failure_model_vintages": "passed",
+   "tests/test_pause_census.py::test_missing_fraction_chain": "passed",
+   "tests/test_pause_census.py::test_reconcile_documented_but_undeclared": "passed",
+   "tests/test_pause_census.py::test_split_residual": "passed",
+   "tests/test_pause_census.py::test_table_5_1_reproduces": "passed",
+   "tests/test_pause_claims.py::test_claims_are_sensitive_to_the_model": "passed",
+   "tests/test_pause_claims.py::test_paper_claims_reproduce_except_flagged": "passed",
+   "tests/test_pause_fab.py::test_consumable_balance": "passed",
+   "tests/test_pause_fab.py::test_custody_and_litho_reconciliation": "passed",
+   "tests/test_pause_fab.py::test_litho_dark_source": "passed",
+   "tests/test_pause_fab.py::test_min_detectable_and_months": "passed",
+   "tests/test_pause_fab.py::test_reconcile_fab_flags_unlogged_wafers_and_missing_dies": "passed",
+   "tests/test_pause_fab.py::test_sampling_detection_matches_paper": "passed",
+   "tests/test_pause_inference_only.py::test_attention_flop_share": "passed",
+   "tests/test_pause_inference_only.py::test_fleet_phi_weighting": "passed",
+   "tests/test_pause_inference_only.py::test_gemm_audit_open_design_is_exposed": "passed",
+   "tests/test_pause_inference_only.py::test_gemm_audit_partial_protection_and_multi_feeder": "passed",
+   "tests/test_pause_inference_only.py::test_gemm_audit_sealed_or_authenticated_passes": "passed",
+   "tests/test_pause_inference_only.py::test_residual_training_factor_and_fleet_exposure": "passed",
+   "tests/test_pause_inference_only.py::test_token_oracle_bound": "passed",
+   "tests/test_pause_inference_only.py::test_token_port_is_not_an_attack_surface": "passed",
+   "tests/test_pause_ledger.py::test_allowance_schedule": "passed",
+   "tests/test_pause_ledger.py::test_certify_and_erosion": "passed",
+   "tests/test_pause_ledger.py::test_headroom_per_line_vs_summed": "passed",
+   "tests/test_pause_ledger.py::test_max_licensed_is_the_binding_budget": "passed",
+   "tests/test_pause_ledger.py::test_offshore_removes_breakout_exposure_only": "passed",
+   "tests/test_pause_ledger.py::test_scenarios_order_the_dark_compute_line": "passed",
+   "tests/test_pause_ledger.py::test_section_6_4_lines_match_reference_values": "passed",
+   "tests/test_pause_ledger.py::test_strategic_reserve_and_preserve_lines": "passed",
+   "tests/test_pause_ledger.py::test_years_of_durability": "passed",
+   "tests/test_pause_msic_game.py::test_game_classification_and_equilibria": "passed",
+   "tests/test_pause_msic_game.py::test_monitoring_quality_changes_the_threshold": "passed",
+   "tests/test_pause_msic_game.py::test_msic_adoption_rule_and_panel": "passed",
+   "tests/test_pause_msic_game.py::test_patience_threshold_closed_form_matches_bisection": "passed",
+   "tests/test_pause_msic_game.py::test_prices_utilisation_and_replacement": "passed",
+   "tests/test_pause_msic_game.py::test_stranded_capital_and_breakeven": "passed",
+   "tests/test_pause_msic_game.py::test_total_variation_and_load_demand": "passed",
+   "tests/test_pause_supply_chain.py::test_a_single_outside_supplier_is_a_leak": "passed",
+   "tests/test_pause_supply_chain.py::test_census_gaps": "passed",
+   "tests/test_pause_supply_chain.py::test_each_departure_opens_the_stages_the_paper_describes": "passed",
+   "tests/test_pause_supply_chain.py::test_paper_coalition_controls_every_listed_stage": "passed",
+   "tests/test_pause_supply_chain.py::test_table_6_1_ranges_move_the_transitional_line": "passed",
+   "tests/test_pause_thresholds.py::test_blind_leap_overhead_closed_form_matches_geometric_sum": "passed",
+   "tests/test_pause_thresholds.py::test_breakout_sensitivity_and_pause_delay": "passed",
+   "tests/test_pause_thresholds.py::test_chinchilla_mapping_roundtrip": "passed",
+   "tests/test_pause_thresholds.py::test_erosion_and_years_for_oom": "passed",
+   "tests/test_pause_thresholds.py::test_fleet_threshold_scaling_laws": "passed",
+   "tests/test_pause_thresholds.py::test_h100e_constants": "passed",
+   "tests/test_pause_thresholds.py::test_is_beyond_threshold_either_ceiling": "passed",
+   "tests/test_pause_thresholds.py::test_private_evasion_fleet_and_pareto_stress": "passed",
+   "tests/test_pause_thresholds.py::test_table_3_1_values_at_full_precision": "passed",
+   "tests/test_pause_transition.py::test_cap_schedule_and_trade_in": "passed",
+   "tests/test_pause_transition.py::test_license_auction_clears_uniformly": "passed",
+   "tests/test_pause_transition.py::test_phase_classifier": "passed",
+   "tests/test_pause_transition.py::test_phase_durations": "passed",
+   "tests/test_pause_transition.py::test_reallocation_and_demand_catch_up": "passed",
+   "tests/test_pause_transition.py::test_table_4_1_matches_the_paper": "passed",
+   "tests/test_pause_whitelist_registry.py::test_awic_accepts_only_hardwired_hash": "passed",
+   "tests/test_pause_whitelist_registry.py::test_dewhitelist_rewhitelist_conditions": "passed",
+   "tests/test_pause_whitelist_registry.py::test_finetune_requires_servable_base_inherits_conditions_and_follows_recall": "passed",
+   "tests/test_pause_whitelist_registry.py::test_impossible_location_marks_chip_silent": "passed",
+   "tests/test_pause_whitelist_registry.py::test_latency_location_check": "passed",
+   "tests/test_pause_whitelist_registry.py::test_manifest_hash_binds_architecture_and_weights": "passed",
+   "tests/test_pause_whitelist_registry.py::test_registry_lifecycle_and_dark_charge": "passed",
+   "tests/test_pause_whitelist_registry.py::test_verify_deployed_detects_changed_weights": "passed",
+   "tests/test_pause_whitelist_registry.py::test_whitelist_deadline_and_duplicates": "passed",
+   "tests/test_pause_whitelist_registry.py::test_whitelist_events_are_chained_and_tamper_evident": "passed",
+   "tests/test_probe.py::test_bridge_charges_the_slack_inflated_gap_when_slack_was_measured": "passed",
+   "tests/test_probe.py::test_run_probe_on_the_fake_rig_measures_three_variants_and_a_floor": "passed",
+   "tests/test_repro.py::test_substitution_detection_curve_is_monotone": "passed",
+   "tests/test_repro.py::test_tolerance_calibration_controls_false_alarms": "passed",
+   "tests/test_repro.py::test_variant_kernel_is_batch_dependent_invariant_is_not": "passed",
+   "tests/test_residual.py::test_detects_constant_hidden_load_and_bound_covers_truth": "passed",
+   "tests/test_state.py::test_dropping_stream_blocks_is_caught_at_the_binomial_rate": "passed",
+   "tests/test_state.py::test_parking_state_in_a_slow_tier_is_caught_by_time_not_digest": "passed",
+   "tests/test_state.py::test_stream_is_random_access_and_verifier_needs_no_storage": "passed",
+   "tests/test_taps.py::test_canaries_confirm_a_present_tap_and_a_removed_one_is_caught_within_the_bound": "passed",
+   "tests/test_taps.py::test_canary_times_and_payloads_cannot_be_predicted_without_the_key": "passed",
+   "tests/test_taps.py::test_challenges_come_from_the_nonce_and_the_detection_math_is_exact": "passed",
+   "tests/test_taps.py::test_merkle_proofs_open_one_group_and_bind_its_position": "passed",
+   "tests/test_taps.py::test_one_flipped_byte_is_located_to_its_group": "passed",
+   "tests/test_taps.py::test_payload_mode_returns_the_bytes_and_the_default_mode_is_unchanged": "passed",
+   "tests/test_traffic.py::test_closure_flags_unknown_flow_and_extra_bytes": "passed",
+   "tests/test_traffic.py::test_closure_reports_tap_loss_as_missing": "passed",
+   "tests/test_traffic.py::test_pcap_roundtrip": "passed",
+   "tests/test_traffic.py::test_timing_grid_conformance_and_capacity_bound": "passed",
+   "tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane": "passed",
+   "tests/test_trial.py::test_verify_catches_tampered_results_prereg_and_signature": "passed"
+  }
+ },
+ "external_suites": {
+  "ai-2040-plan-a-toolkit": {
+   "status": "pass",
+   "passed": 282,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 148.9
+  },
+  "ai-2040-verification": {
+   "status": "pass",
+   "passed": 4,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 5.6
+  },
+  "aisecurity-rfds": {
+   "status": "pass",
+   "passed": 1443,
+   "skipped": 68,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 410.9
+  },
+  "assurance-curves": {
+   "status": "pass",
+   "passed": 112,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 20.3
+  },
+  "compute-ledger": {
+   "status": "pass",
+   "passed": 87,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 9.9
+  },
+  "continental-load-registry": {
+   "status": "pass",
+   "passed": 84,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 7.3
+  },
+  "covert-timing-warden": {
+   "status": "pass",
+   "passed": 115,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 32.4
+  },
+  "cuda-guard": {
+   "status": "pass",
+   "passed": 41,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 25.2
+  },
+  "fides": {
+   "status": "pass",
+   "passed": 121,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 123.0
+  },
+  "frontier-verify": {
+   "status": "pass",
+   "passed": 128,
+   "skipped": 7,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 81.4
+  },
+  "packet-forge": {
+   "status": "pass",
+   "passed": 70,
+   "skipped": 16,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 57.3
+  },
+  "tap-logger-rtl": {
+   "status": "fail",
+   "passed": 39,
+   "skipped": 4,
+   "failures": 1,
+   "errors": 0,
+   "seconds": 51.7
+  },
+  "weight-diode": {
+   "status": "pass",
+   "passed": 158,
+   "skipped": 0,
+   "failures": 0,
+   "errors": 0,
+   "seconds": 18.1
+  }
+ },
+ "hardwired_pause_printed_numbers": {
+  "OK": 111,
+  "WORDING": 3,
+  "INCONSISTENT": 0,
+  "total": 114,
+  "not_ok": {
+   "HP.62.FE.printed": {
+    "status": "WORDING",
+    "note": "true only with unrounded intermediates (rho_E = 10.6, U_F = 0.2128), as footnote 50 states; the rounded values printed beside the formula give 6.7M"
+   },
+   "HP.64.hc.two.sum": {
+    "status": "WORDING",
+    "note": "1.91 orders of magnitude when the lines are added: the authors' supplement reads lines separately (the supplement says the lines are not added, since they apply at different dates), so this holds line by line"
+   },
+   "HP.61.twin": {
+    "status": "WORDING",
+    "note": "exactly 2.0 for a twin term on its own; adding the other lines (0.20% covert) leaves 1.75"
+   }
+  }
+ },
+ "plan_a": {
+  "n": 79,
+  "verdicts": {
+   "traced": 49,
+   "outside software": 19,
+   "partial: cited tests pass": 11
+  },
+  "rows": [
+   {
+    "id": "VP-0.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_assurance_curve_matches_plan_formula": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-0.2",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-0.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_reconcile_flags_underdeclaration": "passed",
+     "external/compute-ledger/tests/test_distributions_reconcile.py::test_reproduces_the_three_published_quantiles_exactly": "passed",
+     "external/compute-ledger/tests/test_distributions_reconcile.py::test_wider_estimates_leave_more_room_for_hidden_stock": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-1.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_stock_ledger_accounting": "passed",
+     "tests/test_ledger.py::test_combine_reduces_uncertainty": "passed",
+     "external/compute-ledger/tests/test_plan_a.py::test_every_published_figure_is_reproduced_from_its_inputs": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-1.2",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-1.3",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-IO.1",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-IO.1b",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_traffic.py::test_closure_flags_unknown_flow_and_extra_bytes": "passed",
+     "tests/test_meter_pcap.py::test_unattributed_frames_fail_the_closure_unless_explicitly_tolerated": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.2",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-IO.2b",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_traffic.py::test_closure_reports_tap_loss_as_missing": "passed",
+     "tests/test_meter_pcap.py::test_iter_pcap_is_a_generator_parses_ipv6_and_counts_what_it_cannot_attribute": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.3",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_repro.py::test_variant_kernel_is_batch_dependent_invariant_is_not": "passed",
+     "external/fides/tests/test_packet_reconstruction.py::test_message_reconstructs_correctly_regardless_of_arrival_order": "passed",
+     "external/fides/tests/test_determinism.py::test_deterministic_sum_gives_identical_bits_across_repeated_calls": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_claims.py::test_packet_math_identities": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.5",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-IO.6a",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_state.py::test_dropping_stream_blocks_is_caught_at_the_binomial_rate": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.6b",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_traffic.py::test_timing_grid_conformance_and_capacity_bound": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.6c",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_residual.py::test_detects_constant_hidden_load_and_bound_covers_truth": "passed",
+     "tests/test_probe.py::test_run_probe_on_the_fake_rig_measures_three_variants_and_a_floor": "passed",
+     "tests/test_meter_pcap.py::test_ac_coupled_trace_is_rejected_and_a_dc_coupled_trace_is_accepted": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.7",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_gateway.py::test_boot_accepts_only_whitelisted_weights_and_serving_waits_for_boot": "passed",
+     "tests/test_gateway.py::test_keyed_sampling_hits_epsilon_and_the_revealed_key_proves_the_sample": "passed",
+     "tests/test_gateway.py::test_the_io_log_is_a_hash_chain_that_exposes_edits_drops_and_reordering": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.8a",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_state.py::test_stream_is_random_access_and_verifier_needs_no_storage": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-IO.8b",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/fides/tests/test_zk_verification.py::test_honest_inference_epoch_proof_verifies": "passed",
+     "external/fides/tests/test_zk_verification.py::test_training_epoch_cannot_produce_a_valid_inference_only_proof": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "VP-IO.8c",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-T.2028",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_reconcile_flags_underdeclaration": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_audit_sample_size_hypergeometric": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.2",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_bucket_and_tier_rules": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_bucket_and_tier_rules": "passed",
+     "external/compute-ledger/tests/test_units_stock.py::test_ai_relevance_matches_the_plans_three_examples": "passed",
+     "external/compute-ledger/tests/test_units_stock.py::test_tpp_round_trip": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_claims.py::test_retrofit_schedule_matches_plan": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.5",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-2.6",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-2.7",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_approval_captrade.py::test_fleet_caps_and_edge_cap": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.8",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_metrics.py::test_every_recorded_scorecard_is_complete_and_in_range": "passed",
+     "tests/test_metrics.py::test_the_assurance_metric_is_the_plans_formula": "passed",
+     "tests/test_metrics.py::test_bad_scorecards_are_refused": "passed",
+     "tests/test_metrics.py::test_metrics_cli": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.9",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-2.10",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_approval_captrade.py::test_approval_stages_and_lists": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.11",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_approval_captrade.py::test_stage_progression": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.12",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/covert-timing-warden/tests/test_capacity.py::test_bsc_matches_closed_form_and_bracket_contains_it": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "VP-2.13",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_detection_time_and_granularity": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.14",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "external/weight-diode/tests/test_transfer.py::test_clean_transfer_and_progress_api": "passed",
+     "external/weight-diode/tests/test_udp_cli.py::test_real_udp_transfer_over_loopback_with_loss_and_the_receiver_never_transmits": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.15",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_claims.py::test_all_claims_reproduce_except_flagged": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-2.16",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.1",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.2",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_approval_captrade.py::test_permit_ledger_respects_cap_path": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-3.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_approval_captrade.py::test_fleet_caps_and_edge_cap": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-3.5",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.6",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_detection_time_and_granularity": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-3.7",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.8",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/continental-load-registry/tests/test_track3_bound.py::test_closed_population_produces_conservative_site_bound": "passed",
+     "external/continental-load-registry/tests/test_track3_bound.py::test_open_population_stays_unknown": "passed",
+     "external/continental-load-registry/tests/test_track3_certificate.py::test_zero_failure_bound_matches_closed_form": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "VP-3.9",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "VP-3.10",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane": "passed",
+     "tests/test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "VP-A.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_assurance_curve_matches_plan_formula": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-A.2",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_claims.py::test_packet_math_identities": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-A.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_assurance_curve_matches_plan_formula": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "VP-A.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_claims.py::test_all_claims_reproduce_except_flagged": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-01",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "GI-WS-02",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server": "passed",
+     "tests/test_taps.py::test_payload_mode_returns_the_bytes_and_the_default_mode_is_unchanged": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-03",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_taps.py::test_one_flipped_byte_is_located_to_its_group": "passed",
+     "tests/test_taps.py::test_merkle_proofs_open_one_group_and_bind_its_position": "passed",
+     "tests/test_taps.py::test_challenges_come_from_the_nonce_and_the_detection_math_is_exact": "passed",
+     "external/tap-logger-rtl/tests/test_rtl.py::test_core_matches_hashlib_on_random_messages": "passed",
+     "external/tap-logger-rtl/tests/test_reference.py::test_any_single_bit_flip_is_detected_at_its_frame": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-04",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "external/weight-diode/tests/test_udp_cli.py::test_real_udp_transfer_over_loopback_with_loss_and_the_receiver_never_transmits": "passed",
+     "external/weight-diode/tests/test_negative_controls.py::test_without_a_whitelist_an_unapproved_file_is_accepted": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-05",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_repro.py::test_tolerance_calibration_controls_false_alarms": "passed",
+     "external/fides/tests/test_determinism.py::test_deterministic_sum_gives_identical_bits_across_repeated_calls": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-06",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_repro.py::test_variant_kernel_is_batch_dependent_invariant_is_not": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-07",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/packet-forge/tests/test_corpus.py::test_pipeline_matches_oracle_for_every_arrival_order": "passed",
+     "external/packet-forge/tests/test_assembler_vs_oracle.py::test_dense_overlap_fuzz": "passed",
+     "external/fides/tests/test_packet_reconstruction.py::test_message_reconstructs_correctly_regardless_of_arrival_order": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-WS-08",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "external/fides/tests/test_toploc_reference.py::test_fabricated_unrelated_values_fail_to_match_well": "passed",
+     "external/fides/tests/test_toploc_reference.py::test_honest_recomputation_with_small_jitter_matches_mostly": "passed",
+     "external/fides/tests/test_difr_reference.py::test_tampered_distribution_shows_measurable_divergence": "passed",
+     "external/fides/tests/test_difr_reference.py::test_matching_only_the_mode_does_not_evade_detection": "passed",
+     "tests/test_frontier.py::test_a_sampled_answer_is_reproducible_only_with_the_committed_seed": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-09",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_frontier.py::test_moe_check_accepts_an_honest_fp16_router_and_needs_ties_only_where_routing_flips": "passed",
+     "tests/test_frontier.py::test_moe_check_rejects_a_provider_that_skips_the_router": "passed",
+     "tests/test_frontier.py::test_speculative_decoding_output_is_the_targets_and_the_draft_is_ignored": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-WS-10",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server": "passed",
+     "tests/test_gateway.py::test_changes_below_the_honest_numerical_spread_pass_recomputation": "passed",
+     "tests/test_repro.py::test_substitution_detection_curve_is_monotone": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-11",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "external/fides/tests/test_server_attestation.py::test_honest_server_passes_challenge": "passed",
+     "external/fides/tests/test_server_attestation.py::test_modified_software_fails_even_with_correct_state": "passed",
+     "external/cuda-guard/tests/test_hardware.py::test_attestation_skips_fast_without_hanging_when_no_cc_gpu": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-12",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_taps.py::test_canaries_confirm_a_present_tap_and_a_removed_one_is_caught_within_the_bound": "passed",
+     "tests/test_taps.py::test_canary_times_and_payloads_cannot_be_predicted_without_the_key": "passed",
+     "tests/test_traffic.py::test_closure_reports_tap_loss_as_missing": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-13",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_evidence.py::test_chain_detects_tampering_and_truncation": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-14",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "GI-WS-15",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_state.py::test_parking_state_in_a_slow_tier_is_caught_by_time_not_digest": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-16",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "external/covert-timing-warden/tests/test_mitigate.py::test_quantizer_capacity_brackets": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-WS-17",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_residual.py::test_detects_constant_hidden_load_and_bound_covers_truth": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-T1",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "GI-T2",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_trial.py::test_full_sim_trial_is_verifiable_and_sane": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-T3",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_ledger.py::test_reconcile_flags_underdeclaration": "passed",
+     "external/continental-load-registry/tests/test_track3_bound.py::test_missing_site_evidence_blocks_numeric_global_bound": "passed",
+     "external/continental-load-registry/tests/test_track3_tail_audit.py::test_balanced_population_produces_zero_failures": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-T4",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_detection_time_and_granularity": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-OP.1",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_traffic.py::test_pcap_roundtrip": "passed",
+     "tests/test_meter_pcap.py::test_traffic_check_cli_streams_ipv6_and_reports_unparsed": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-OP.2",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_traffic.py::test_timing_grid_conformance_and_capacity_bound": "passed",
+     "external/covert-timing-warden/tests/test_capacity.py::test_bsc_matches_closed_form_and_bracket_contains_it": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-OP.3",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/fides/tests/test_zk_verification.py::test_training_epoch_cannot_produce_a_valid_inference_only_proof": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-OP.4",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_assurance.py::test_compose_independent_vs_correlated": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "GI-OP.5",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_trial.py::test_verify_catches_tampered_results_prereg_and_signature": "passed",
+     "external/cuda-guard/tests/test_verdict.py::test_never_reduces_to_pass_fail": "passed",
+     "external/fides/tests/test_ledger.py::test_untampered_chain_verifies": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-OP.6",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "external/cuda-guard/tests/test_hardware.py::test_composition_never_upgrades_unknown_registry_to_authorized": "passed",
+     "external/cuda-guard/tests/test_ledger.py::test_modification_detected": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "GI-OP.7",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   }
+  ]
+ },
+ "hardwired_pause": {
+  "n": 75,
+  "verdicts": {
+   "traced": 47,
+   "partial: cited tests pass": 11,
+   "outside software": 17
+  },
+  "rows": [
+   {
+    "id": "HP-1.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_is_beyond_threshold_either_ceiling": "passed",
+     "tests/test_pause_thresholds.py::test_chinchilla_mapping_roundtrip": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-1.2",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_whitelist_deadline_and_duplicates": "passed",
+     "tests/test_pause_whitelist_registry.py::test_dewhitelist_rewhitelist_conditions": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-1.3",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_dewhitelist_rewhitelist_conditions": "passed",
+     "tests/test_pause_whitelist_registry.py::test_awic_accepts_only_hardwired_hash": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-1.4a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_reconcile_fab_flags_unlogged_wafers_and_missing_dies": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-1.4b",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-1.5",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_reconcile_documented_but_undeclared": "passed",
+     "tests/test_pause_census.py::test_table_5_1_reproduces": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-2.3a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_msic_game.py::test_game_classification_and_equilibria": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-2.3b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_msic_game.py::test_patience_threshold_closed_form_matches_bisection": "passed",
+     "tests/test_pause_msic_game.py::test_monitoring_quality_changes_the_threshold": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-2.3c",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_bridge.py::test_detection_at_and_game": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-2.2",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_supply_chain.py::test_paper_coalition_controls_every_listed_stage": "passed",
+     "tests/test_pause_supply_chain.py::test_census_gaps": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.1a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_h100e_constants": "passed",
+     "tests/test_pause_inference_only.py::test_residual_training_factor_and_fleet_exposure": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.1b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_inference_only.py::test_residual_training_factor_and_fleet_exposure": "passed",
+     "tests/test_pause_inference_only.py::test_fleet_phi_weighting": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.2a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_table_3_1_values_at_full_precision": "passed",
+     "tests/test_pause_thresholds.py::test_fleet_threshold_scaling_laws": "passed",
+     "tests/test_pause_thresholds.py::test_blind_leap_overhead_closed_form_matches_geometric_sum": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.2b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_erosion_and_years_for_oom": "passed",
+     "tests/test_pause_thresholds.py::test_breakout_sensitivity_and_pause_delay": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.3a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_section_6_4_lines_match_reference_values": "passed",
+     "tests/test_pause_ledger.py::test_certify_and_erosion": "passed",
+     "tests/test_pause_ledger.py::test_scenarios_order_the_dark_compute_line": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.3b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_max_licensed_is_the_binding_budget": "passed",
+     "tests/test_pause_ledger.py::test_allowance_schedule": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.4a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_manifest_hash_binds_architecture_and_weights": "passed",
+     "tests/test_pause_whitelist_registry.py::test_verify_deployed_detects_changed_weights": "passed",
+     "tests/test_pause_whitelist_registry.py::test_whitelist_deadline_and_duplicates": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.4b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_dewhitelist_rewhitelist_conditions": "passed",
+     "tests/test_pause_whitelist_registry.py::test_finetune_requires_servable_base_inherits_conditions_and_follows_recall": "passed",
+     "tests/test_pause_whitelist_registry.py::test_whitelist_events_are_chained_and_tamper_evident": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.2.4c",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.3.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_section_6_4_lines_match_reference_values": "passed",
+     "tests/test_pause_ledger.py::test_strategic_reserve_and_preserve_lines": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.2a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_registry_lifecycle_and_dark_charge": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.2b",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_latency_location_check": "passed",
+     "tests/test_pause_whitelist_registry.py::test_impossible_location_marks_chip_silent": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.2c",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_buyback_budget": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-3.3.2d",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.3.3a",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_bridge.py::test_closure_discount_from_synthetic_results": "passed",
+     "tests/test_pause_bridge.py::test_blended_pi_and_source": "passed",
+     "tests/test_pause_bridge.py::test_bridge_on_a_real_quick_trial": "passed",
+     "tests/test_residual.py::test_detects_constant_hidden_load_and_bound_covers_truth": "passed",
+     "tests/test_probe.py::test_bridge_charges_the_slack_inflated_gap_when_slack_was_measured": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.2e",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.3.3b",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.3.3c",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.3.3d",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_section_6_4_lines_match_reference_values": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-3.3.3e",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_strategic_reserve_and_preserve_lines": "passed",
+     "tests/test_pause_fab.py::test_custody_and_litho_reconciliation": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-3.3.3f",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_impossible_location_marks_chip_silent": "passed",
+     "external/fides/tests/test_server_attestation.py::test_modified_software_fails_even_with_correct_state": "passed",
+     "external/cuda-guard/tests/test_ledger.py::test_modification_detected": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.3g",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_residual.py::test_detects_constant_hidden_load_and_bound_covers_truth": "passed",
+     "tests/test_dcbus.py::test_window_energy_is_exact_for_constant_and_ramp_power": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.3h",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_cadence.py::test_training_is_flagged_and_inference_false_alarms_stay_near_alpha": "passed",
+     "tests/test_cadence.py::test_varying_the_work_per_iteration_weakens_the_line": "passed",
+     "tests/test_cadence.py::test_cadence_check_cli": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.4a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_custody_and_litho_reconciliation": "passed",
+     "tests/test_pause_fab.py::test_litho_dark_source": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.4b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_sampling_detection_matches_paper": "passed",
+     "tests/test_pause_fab.py::test_min_detectable_and_months": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.4c",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_consumable_balance": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.4d",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_custody_and_litho_reconciliation": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.3.4e",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "external/continental-load-registry/tests/test_track3_bound.py::test_open_population_stays_unknown": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-3.3.5",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.4.1",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.4.2",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_transition.py::test_phase_classifier": "passed",
+     "tests/test_pause_whitelist_registry.py::test_whitelist_deadline_and_duplicates": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.4.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_transition.py::test_license_auction_clears_uniformly": "passed",
+     "tests/test_pause_transition.py::test_cap_schedule_and_trade_in": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-3.4.4",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_registry_lifecycle_and_dark_charge": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-3.5",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-3.6",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-4.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_inference_only.py::test_token_oracle_bound": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-4.2",
+    "status": "hardware-gated",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_inference_only.py::test_gemm_audit_open_design_is_exposed": "passed",
+     "tests/test_pause_inference_only.py::test_gemm_audit_sealed_or_authenticated_passes": "passed",
+     "tests/test_pause_inference_only.py::test_gemm_audit_partial_protection_and_multi_feeder": "passed",
+     "tests/test_pause_inference_only.py::test_token_port_is_not_an_attack_surface": "passed",
+     "tests/test_pause_inference_only.py::test_attention_flop_share": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-4.3",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_awic_accepts_only_hardwired_hash": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-4.5",
+    "status": "physical",
+    "kind": "physical",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-4.4a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_transition.py::test_phase_durations": "passed",
+     "tests/test_pause_transition.py::test_table_4_1_matches_the_paper": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-4.4b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_transition.py::test_phase_durations": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.2",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_supply_chain.py::test_each_departure_opens_the_stages_the_paper_describes": "passed",
+     "tests/test_pause_supply_chain.py::test_a_single_outside_supplier_is_a_leak": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.4a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_reconcile_documented_but_undeclared": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.4b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_buyback_budget": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.5a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_missing_fraction_chain": "passed",
+     "tests/test_pause_census.py::test_table_5_1_reproduces": "passed",
+     "tests/test_pause_census.py::test_split_residual": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.5b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_failure_model_vintages": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-5.5c",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_census.py::test_chao1_and_lincoln_petersen": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.2.3",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_breakout_sensitivity_and_pause_delay": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.2.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_private_evasion_fleet_and_pareto_stress": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.3",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_thresholds.py::test_erosion_and_years_for_oom": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-6.4",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_section_6_4_lines_match_reference_values": "passed",
+     "tests/test_pause_census.py::test_dark_compute_scenarios": "passed",
+     "tests/test_pause_supply_chain.py::test_table_6_1_ranges_move_the_transitional_line": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.5a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_headroom_per_line_vs_summed": "passed",
+     "tests/test_pause_ledger.py::test_years_of_durability": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.5b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_ledger.py::test_allowance_schedule": "passed",
+     "tests/test_pause_ledger.py::test_offshore_removes_breakout_exposure_only": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-6.5c",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-6.5d",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_fab.py::test_litho_dark_source": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-7.1",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-7.2",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_transition.py::test_reallocation_and_demand_catch_up": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-7.3a",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_msic_game.py::test_msic_adoption_rule_and_panel": "passed",
+     "tests/test_pause_msic_game.py::test_prices_utilisation_and_replacement": "passed",
+     "tests/test_pause_msic_game.py::test_total_variation_and_load_demand": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-7.3b",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_msic_game.py::test_stranded_capital_and_breakeven": "passed"
+    },
+    "verdict": "traced"
+   },
+   {
+    "id": "HP-7.4",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-7.5",
+    "status": "partial",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_whitelist_registry.py::test_finetune_requires_servable_base_inherits_conditions_and_follows_recall": "passed"
+    },
+    "verdict": "partial: cited tests pass"
+   },
+   {
+    "id": "HP-7.6",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-8",
+    "status": "policy",
+    "kind": "policy",
+    "tests": {},
+    "verdict": "outside software"
+   },
+   {
+    "id": "HP-R.1",
+    "status": "implemented",
+    "kind": "software",
+    "tests": {
+     "tests/test_pause_claims.py::test_paper_claims_reproduce_except_flagged": "passed",
+     "tests/test_pause_claims.py::test_claims_are_sensitive_to_the_model": "passed"
+    },
+    "verdict": "traced"
+   }
+  ]
+ }
+}

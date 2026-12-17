@@ -1,0 +1,3 @@
+# R08 before the fix: git HEAD 03abc13 (closure.slope_anchor absent), 2026-12-16T22:57:56Z
+R08 timechannel-slope-poison: FAIL (bypass present) 4/12 trials insecure; registered H1.4 only (closure.slope_anchor absent): idle_gated[cov=0.111..0.300 flagged=0/4 refused=0] work_prop[cov=1.000..1.000 flagged=0/4 refused=0] honest[cov=nan..nan flagged=0/4 refused=0] frac=0.2 seeds=101,102 both clock regimes
+exit=1 wall_s=9

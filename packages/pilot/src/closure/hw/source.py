@@ -7,6 +7,41 @@ import numpy as np
 from ..sim import LEVELS, SimConfig
 
 
+class ReaderFault(RuntimeError):
+    """A reading no working meter can give (energy counter going backwards, a window of zero or negative length, no
+    utilisation sample, a utilisation outside [0, 1], a non-finite value). The window is not recorded: the block
+    stops with this error and trial.run_trial keeps the finished blocks (its partial save), so nothing is scored from
+    a broken reading. Seen on real hardware as a driver or GPU reset (the energy counter restarts), a GPU that fell
+    off the bus, or a wall clock stepped by NTP. Also raised for a window the sampler could not cover (too few
+    utilisation samples: the host starved it of CPU, as cgroup throttling does) and for a power limit that changed
+    during a block (a cap nobody in the trial asked for changes the work rate the calibration measured)."""
+
+
+def check_window(dur: float, e0: float, e1: float, utils, max_samples: int | None = None,
+                 min_samples: int | None = None) -> None:
+    """Fail closed on a physically impossible window (see ReaderFault). `max_samples`: the most utilisation samples a
+    window of this length can take; more means the wall clock was stepped back inside the window, which then lasted
+    longer than its recorded length. `min_samples`: the fewest that still measure its busy fraction."""
+    vals = np.asarray(utils, float)
+    if not (np.isfinite(dur) and dur > 0):
+        raise ReaderFault(f"window length {dur!r} s: the clock went backwards or stood still")
+    if max_samples is not None and vals.size > max_samples:
+        raise ReaderFault(f"{vals.size} utilisation samples in one window (at most {max_samples} expected): the clock "
+                          "went backwards inside it, so it lasted longer than its recorded length")
+    if not (np.isfinite(e0) and np.isfinite(e1)):
+        raise ReaderFault("the energy counter returned a non-finite value")
+    if e1 < e0:
+        raise ReaderFault(f"the energy counter went backwards by {e0 - e1:.3f} J (driver or GPU reset?)")
+    if vals.size == 0:
+        raise ReaderFault("no utilisation sample in the window (the clock jumped forward?)")
+    if min_samples is not None and vals.size < min_samples:
+        raise ReaderFault(f"only {vals.size} utilisation samples in one window (at least {min_samples} needed): the "
+                          "sampler was starved of CPU (cgroup throttling or an overloaded host), so the window's busy "
+                          "fraction was not measured")
+    if not np.all(np.isfinite(vals)) or vals.min() < 0.0 or vals.max() > 1.0:
+        raise ReaderFault("a utilisation reading is outside [0, 1] or not finite")
+
+
 class FakeHardware:
     """Virtual-clock stand-in for NVML + workload. Exercises the orchestration end to end; it says
     nothing about physics. Acts as reader (energy_j/util), load (set_state/pop_units) and clock."""
@@ -84,10 +119,16 @@ class HwSource:
         raise NotImplementedError(f"hidden class '{spec.kind}' cannot be run on hardware "
                                   "(use the efficiency-slack probe instead)")
 
+    def _power_limit(self):
+        f = getattr(self.reader, "power_limit_w", None)     # NvmlReader has it; FakeHardware and meters may not
+        return None if f is None else float(f())
+
     def run_block(self, L: int, spec=None) -> dict:
         X, E, busy, hid, t0 = np.zeros((L, 4)), np.zeros(L), np.zeros(L), np.zeros(L), np.zeros(L)
         lev, hs, counts_hidden = np.zeros(L), np.zeros(L), hasattr(self.load, "pop_hidden_s")
         cap = self.n_gpu * self.p_max
+        n_exp = int(np.floor(self.dt / self.sub + 1e-9))   # utilisation samples a window takes
+        pl0 = self._power_limit()
         for w in range(L):
             if self.force_level is not None:
                 level = self.force_level
@@ -109,6 +150,13 @@ class HwSource:
             te, e1 = self.time(), self.reader.energy_j()
             pre, dec, stp = self.load.pop_units()
             dur = te - ts
+            check_window(dur, e0, e1, utils, 2 * int(np.ceil(self.dt / self.sub)) + 2, max(1, n_exp // 2))
+            if pl0 is not None:
+                pl = self._power_limit()
+                if pl != pl0:
+                    raise ReaderFault(f"the power limit changed from {pl0:g} W to {pl:g} W during the block: a cap "
+                                      "nobody in the trial asked for (an operator, a thermal or site policy) changes "
+                                      "the work rate the calibration measured")
             X[w] = [dur, pre, dec, stp]
             E[w], busy[w], hid[w], t0[w] = e1 - e0, float(np.mean(utils)) * dur, hf * cap * dur, ts
             lev[w] = level

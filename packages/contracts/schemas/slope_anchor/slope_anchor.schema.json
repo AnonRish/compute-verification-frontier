@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cvf:contracts/slope_anchor/1",
+  "title": "Slope anchor: least busy seconds per verified unit for the H1.4 busy floor",
+  "description": "A cost figure the operator does not control, pinned by SHA-256 (canonical JSON, sorted keys) in a pre-registration. Read by packages/pilot/src/closure/slope_anchor.py, which also checks what JSON Schema cannot (levels strictly increasing, busy_s <= duration_s, rates not falling with level). See evidence/redteam/RESIDUALS.md, TC-POISON-SLOPE, and trust assumption TA-SLOPE.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source", "sku", "clock_regime", "unit_column", "flop_per_unit", "tol_busy", "tol_energy"],
+  "properties": {
+    "schema": {"const": "cvf.slope-anchor/1"},
+    "source": {"enum": ["sealed_reference_calibration", "vendor_peak_throughput"]},
+    "simulated": {"type": "boolean", "description": "true for a simulated anchor; refused for a real trial"},
+    "sku": {"type": "string", "minLength": 1, "description": "GPU model, firmware and driver of the reference unit"},
+    "clock_regime": {"enum": ["locked", "unlocked"]},
+    "unit_column": {"type": "integer", "minimum": 1, "description": "index of the column of X that counts verified units"},
+    "flop_per_unit": {"type": "number", "exclusiveMinimum": 0},
+    "tol_busy": {"type": "number", "minimum": 0, "maximum": 0.25},
+    "tol_energy": {"type": "number", "minimum": 0, "maximum": 0.5},
+    "reference_unit": {"type": "string", "minLength": 1},
+    "attestation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "idle_power_w": {"type": "number", "exclusiveMinimum": 0},
+    "peak_flop_per_s": {"type": "number", "exclusiveMinimum": 0},
+    "note": {"type": "string"},
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "duration_s", "units", "busy_s", "energy_dyn_j"],
+        "properties": {
+          "level": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "units": {"type": "number", "exclusiveMinimum": 0},
+          "busy_s": {"type": "number", "exclusiveMinimum": 0},
+          "energy_dyn_j": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {"source": {"const": "sealed_reference_calibration"}, "points": {"minItems": 3}},
+      "required": ["reference_unit", "attestation_sha256", "idle_power_w", "points"],
+      "not": {"required": ["peak_flop_per_s"]}
+    },
+    {
+      "properties": {"source": {"const": "vendor_peak_throughput"}, "points": {"maxItems": 0}},
+      "required": ["peak_flop_per_s"]
+    }
+  ]
+}

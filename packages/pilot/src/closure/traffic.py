@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+MAX_SNAPLEN = 262144          # libpcap's MAXIMUM_SNAPLEN: no well-formed classic pcap record is longer
+
 
 @dataclass(frozen=True)
 class Pkt:
@@ -110,11 +112,21 @@ def iter_pcap(src, stats: "PcapStats | None" = None, with_payload: bool = False)
             raise ValueError("not a classic pcap file")
         if struct.unpack(end + "I", hdr[20:24])[0] != 1:
             raise ValueError("only Ethernet (linktype 1) is supported")
+        # A record can hold at most the snaplen in the file header (tcpdump -s 0 writes 262144). A larger length is a
+        # corrupt or hostile file: reading it would first allocate that many bytes (up to 4 GiB), so it is refused.
+        snaplen = struct.unpack(end + "I", hdr[16:20])[0]
+        max_incl = snaplen if 0 < snaplen <= MAX_SNAPLEN else MAX_SNAPLEN
         while True:
             rh = f.read(16)
             if len(rh) < 16:
+                if rh:                                        # the file was cut inside a record header
+                    st.skip("truncated_file", 0)
                 break
             sec, frac, incl, orig = struct.unpack(end + "IIII", rh)
+            if incl > max_incl:
+                st.total_packets += 1
+                st.skip("corrupt_record_length", orig)
+                break
             pkt = f.read(incl)
             st.total_packets += 1
             st.total_wire_bytes += orig

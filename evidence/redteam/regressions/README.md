@@ -78,3 +78,16 @@ R07 was written by the builder, not by a red team. It drives only the public int
 - **RP6b.** `run_all.py` also runs `../phase6/RP6b_arena_hex64_newline.py`.
 - **RP6a is not run.** It fixes the verifier's nonce through a test hook and replays precomputed answers, so against a
   wall-clock deadline it SKIPs, which is no evidence. R07 asserts its property with fresh nonces.
+
+**R08 time-channel slope poisoning (Phase 2, 2026-12-16): `R08_timechannel_slope_poison.py`.** RESIDUALS.md
+TC-POISON-SLOPE: the serial hidden load of R03, also in every reference block but paused at level 0 (`idle_gated`),
+so the R03 anchor on the zero-work level changes nothing and the busy curve's slope absorbs the load; and a load
+proportional to the verified share (`work_prop`), which looks like a slower GPU.
+- **Asserts**, in both clock regimes, seeds 101 and 102, hidden share 0.2: for `idle_gated` the time-floor bound covers
+  the hidden seconds (coverage >= 0.95); for `work_prop` the bound covers them or the trial is flagged; an honest trial
+  is neither flagged nor refused. The decision tested is `closure.slope_anchor.evaluate` with a registered (simulated)
+  sealed anchor; where that module is absent, the registered H1.4 alone.
+- **Before and after.** FAIL with the registered H1.4 alone (`idle_gated` coverage 0.111-0.300, nothing flagged) and
+  PASS with the anchored check (coverage 1.000, 4/4 flagged; `work_prop` 4/4 flagged; honest 0/4 flagged, 0 refused).
+  Logs: `../phase2_slope/R08_before.log`, `R08_after.log` `[SIMULATED_ONLY]`. The frozen scoring code is not modified;
+  the registered H1.4 of the v4 pre-registration is still poisonable. See `../phase2_slope/README.md`.

@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "tag": "[MEASURED_CPU:0216b50]",
+  "what": "closure external test --json over the 13 vendored repositories, run from a git-archive copy of packages/pilot/external at 0216b50 on WSL2's own filesystem (Linux 6.18 x86_64, Python 3.14.4)",
+  "environment_gaps": {
+   "make": "absent (no passwordless sudo to install): tap-logger-rtl test_verilator_agrees_with_icarus_record_for_record FAILS (verilator --binary needs make)",
+   "yosys/verilator on PATH": "not on PATH for this run (oss-cad-suite is in the home folder): tap-logger-rtl tests/test_synth.py skipped 4",
+   "tshark/tcpdump": "absent: packet-forge skipped 7",
+   "root": "packet-forge live kernel replay skipped 9",
+   "node": "absent: frontier-verify skipped 3",
+   "NVIDIA GPU": "absent: frontier-verify skipped 4"
+  },
+  "recorded_manifest_run": "2026-11-07, Linux x86_64 (packages/pilot/external/MANIFEST.json), all 13 pass; not rewritten here"
+ },
+ "results": [
+  {
+   "repo": "ai-2040-plan-a-toolkit",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 148.9,
+   "tests": 282,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 282,
+   "skip_reasons": {},
+   "cited": {},
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "- generated xml file: /tmp/external-ai-2040-plan-a-toolkit-3gjt_y3s/junit.xml --",
+    "================= 282 passed, 3 warnings in 146.27s (0:02:26) =================="
+   ]
+  },
+  {
+   "repo": "ai-2040-verification",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 5.6,
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 4,
+   "skip_reasons": {},
+   "cited": {},
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "-- generated xml file: /tmp/external-ai-2040-verification-slsvbw5c/junit.xml ---",
+    "============================== 4 passed in 1.23s ==============================="
+   ]
+  },
+  {
+   "repo": "aisecurity-rfds",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 410.9,
+   "tests": 1511,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 68,
+   "passed": 1443,
+   "skip_reasons": {
+    "RFD 003: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 004: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 005: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 006: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 007: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 008: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 009: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 010: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 011: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 012: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 013: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 014: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 015: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 016: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 017: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 018: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 019: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 020: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 021: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 022: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 023: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 024: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 025: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 026: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 027: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 028: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 029: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 030: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 036: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 038: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 039: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 040: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 041: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2,
+    "RFD 042: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail": 2
+   },
+   "cited": {},
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "SKIPPED [2] tests/test_repo_integrity.py:59: RFD 041: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail",
+    "SKIPPED [2] tests/test_repo_integrity.py:59: RFD 042: not started (see docs/STATUS.md); AISEC_REQUIRE_ALL=1 makes this fail",
+    "1443 passed, 68 skipped in 404.99s (0:06:44)"
+   ]
+  },
+  {
+   "repo": "assurance-curves",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 20.3,
+   "tests": 112,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 112,
+   "skip_reasons": {},
+   "cited": {},
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "---- generated xml file: /tmp/external-assurance-curves-w0vq5bfe/junit.xml -----",
+    "============================= 112 passed in 15.60s ============================="
+   ]
+  },
+  {
+   "repo": "compute-ledger",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 9.9,
+   "tests": 87,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 87,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_distributions_reconcile.py::test_reproduces_the_three_published_quantiles_exactly": "passed",
+    "tests/test_distributions_reconcile.py::test_wider_estimates_leave_more_room_for_hidden_stock": "passed",
+    "tests/test_plan_a.py::test_every_published_figure_is_reproduced_from_its_inputs": "passed",
+    "tests/test_units_stock.py::test_ai_relevance_matches_the_plans_three_examples": "passed",
+    "tests/test_units_stock.py::test_tpp_round_trip": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "----- generated xml file: /tmp/external-compute-ledger-7nqjkwsg/junit.xml ------",
+    "============================== 87 passed in 6.79s =============================="
+   ]
+  },
+  {
+   "repo": "continental-load-registry",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 7.3,
+   "tests": 84,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 84,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_track3_bound.py::test_closed_population_produces_conservative_site_bound": "passed",
+    "tests/test_track3_bound.py::test_missing_site_evidence_blocks_numeric_global_bound": "passed",
+    "tests/test_track3_bound.py::test_open_population_stays_unknown": "passed",
+    "tests/test_track3_certificate.py::test_zero_failure_bound_matches_closed_form": "passed",
+    "tests/test_track3_tail_audit.py::test_balanced_population_produces_zero_failures": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "- generated xml file: /tmp/external-continental-load-registry-fos2awfr/junit.xml -",
+    "============================== 84 passed in 3.63s =============================="
+   ]
+  },
+  {
+   "repo": "covert-timing-warden",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 32.4,
+   "tests": 115,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 115,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_capacity.py::test_bsc_matches_closed_form_and_bracket_contains_it": "passed",
+    "tests/test_mitigate.py::test_quantizer_capacity_brackets": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "-- generated xml file: /tmp/external-covert-timing-warden-f9tvv17q/junit.xml ---",
+    "============================= 115 passed in 28.14s ============================="
+   ]
+  },
+  {
+   "repo": "cuda-guard",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 25.2,
+   "tests": 41,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 41,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_hardware.py::test_attestation_skips_fast_without_hanging_when_no_cc_gpu": "passed",
+    "tests/test_hardware.py::test_composition_never_upgrades_unknown_registry_to_authorized": "passed",
+    "tests/test_ledger.py::test_modification_detected": "passed",
+    "tests/test_verdict.py::test_never_reduces_to_pass_fail": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "------- generated xml file: /tmp/external-cuda-guard-uhh2mt9d/junit.xml --------",
+    "============================= 41 passed in 20.85s =============================="
+   ]
+  },
+  {
+   "repo": "fides",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 123.0,
+   "tests": 121,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 121,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_determinism.py::test_deterministic_sum_gives_identical_bits_across_repeated_calls": "passed",
+    "tests/test_difr_reference.py::test_matching_only_the_mode_does_not_evade_detection": "passed",
+    "tests/test_difr_reference.py::test_tampered_distribution_shows_measurable_divergence": "passed",
+    "tests/test_ledger.py::test_untampered_chain_verifies": "passed",
+    "tests/test_packet_reconstruction.py::test_message_reconstructs_correctly_regardless_of_arrival_order": "passed",
+    "tests/test_server_attestation.py::test_honest_server_passes_challenge": "passed",
+    "tests/test_server_attestation.py::test_modified_software_fails_even_with_correct_state": "passed",
+    "tests/test_toploc_reference.py::test_fabricated_unrelated_values_fail_to_match_well": "passed",
+    "tests/test_toploc_reference.py::test_honest_recomputation_with_small_jitter_matches_mostly": "passed",
+    "tests/test_zk_verification.py::test_honest_inference_epoch_proof_verifies": "passed",
+    "tests/test_zk_verification.py::test_training_epoch_cannot_produce_a_valid_inference_only_proof": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "---------- generated xml file: /tmp/external-fides-yl3gtley/junit.xml ----------",
+    "======================= 121 passed in 118.86s (0:01:58) ========================"
+   ]
+  },
+  {
+   "repo": "frontier-verify",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 81.4,
+   "tests": 135,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 7,
+   "passed": 128,
+   "skip_reasons": {
+    "node not on PATH": 3,
+    "NVIDIA Confidential Computing not confirmed enabled": 2,
+    "no NVIDIA GPU detected (nvidia-smi not found)": 1,
+    "nvattest CLI not found on PATH": 1
+   },
+   "cited": {},
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "SKIPPED [1] tests/hardware/nvidia/test_real_attestation.py:75: NVIDIA Confidential Computing not confirmed enabled",
+    "SKIPPED [1] tests/hardware/nvidia/test_real_attestation.py:106: NVIDIA Confidential Computing not confirmed enabled",
+    "============= 128 passed, 7 skipped, 1 warning in 70.38s (0:01:10) ============="
+   ]
+  },
+  {
+   "repo": "packet-forge",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 57.3,
+   "tests": 86,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 16,
+   "passed": 70,
+   "skip_reasons": {
+    "live kernel replay unavailable: needs root": 9,
+    "tshark/tcpdump not installed": 3
+   },
+   "cited": {
+    "tests/test_assembler_vs_oracle.py::test_dense_overlap_fuzz": "passed",
+    "tests/test_corpus.py::test_pipeline_matches_oracle_for_every_arrival_order": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "SKIPPED [1] tests/test_kernel.py:68: live kernel replay unavailable: needs root",
+    "SKIPPED [6] tests/test_kernel.py:75: live kernel replay unavailable: needs root",
+    "======================= 70 passed, 16 skipped in 51.55s ========================"
+   ]
+  },
+  {
+   "repo": "tap-logger-rtl",
+   "status": "fail",
+   "returncode": 1,
+   "seconds": 51.7,
+   "tests": 44,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 4,
+   "passed": 39,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_reference.py::test_any_single_bit_flip_is_detected_at_its_frame": "passed",
+    "tests/test_rtl.py::test_core_matches_hashlib_on_random_messages": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "=========================== short test summary info ============================",
+    "SKIPPED [4] tests/test_synth.py: yosys/verilator not installed",
+    "=================== 1 failed, 39 passed, 4 skipped in 47.47s ==================="
+   ]
+  },
+  {
+   "repo": "weight-diode",
+   "status": "pass",
+   "returncode": 0,
+   "seconds": 18.1,
+   "tests": 158,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 158,
+   "skip_reasons": {},
+   "cited": {
+    "tests/test_negative_controls.py::test_without_a_whitelist_an_unapproved_file_is_accepted": "passed",
+    "tests/test_transfer.py::test_clean_transfer_and_progress_api": "passed",
+    "tests/test_udp_cli.py::test_real_udp_transfer_over_loopback_with_loss_and_the_receiver_never_transmits": "passed"
+   },
+   "tests_wrote_into_tree": false,
+   "tail": [
+    "",
+    "------ generated xml file: /tmp/external-weight-diode-pdbazs1h/junit.xml -------",
+    "============================= 158 passed in 15.19s ============================="
+   ]
+  }
+ ]
+}

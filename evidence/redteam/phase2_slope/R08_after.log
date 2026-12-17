@@ -1,0 +1,3 @@
+# R08 after the fix (closure.slope_anchor present; working tree on top of 0216b50), 2026-12-16T23:46:25Z
+R08 timechannel-slope-poison: PASS anchored: idle_gated[cov=1.000..1.000 flagged=4/4 refused=0] work_prop[cov=1.000..1.000 flagged=4/4 refused=0] honest[cov=nan..nan flagged=0/4 refused=0] frac=0.2 seeds=101,102 both clock regimes
+exit=0 wall_s=22

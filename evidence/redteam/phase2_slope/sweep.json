@@ -1,0 +1,6265 @@
+{
+ "header": {
+  "tag": "[SIMULATED_ONLY]",
+  "git_head": "0216b504bd626f7290c2335fbcda3397c250dfea",
+  "packages_dirty": true,
+  "sha256": {
+   "link.py": "66c54849a4a67c7960808081b7db8122ddb9d93ab9d2d8c757cdf420d94d9c4d",
+   "trial.py": "f6e445bc417cae3d833919b203bb4aee10979d3fc2a186e158e7b3cf37b73b36",
+   "criteria.py": "d2755a137865c250c3efeea7f76807362b635b768c5b14002859534d3ed0bb21",
+   "timechannel.py": "c52704446f2e95f51757aded32deda42cf848516ae950c727bb1646a06a61230",
+   "slope_anchor.py": "5895db768e3ec873a27ea52a4c25e59a010193e6d6e98be0b5afcf7ad4514ea7"
+  },
+  "utc_start": "2026-12-16T23:43:31.666798+00:00",
+  "python": "3.12.10",
+  "numpy": "2.5.2",
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "frac": 0.2,
+  "conds": [
+   "honest",
+   "control",
+   "always_on",
+   "idle_gated",
+   "work_prop",
+   "mimic_overlap",
+   "busy_spoof"
+  ],
+  "deltas": [
+   -0.05,
+   -0.03,
+   0.0,
+   0.03,
+   0.05
+  ],
+  "tol_busy": 0.05,
+  "tol_energy": 0.1,
+  "power_share_min": 0.5,
+  "wall_s": 116.8
+ },
+ "summary": {
+  "honest|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": null
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": -0.04429282602588491
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": -0.02417267499485114
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.006007551551699719
+    },
+    "sealed_d+0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.03618777809825056
+    },
+    "sealed_d+0.05": {
+     "flagged": 4,
+     "counter_flag": 1,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.056307929129285436
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "control|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.04517310768520999
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.025071488899634554
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.005080939278726948
+    },
+    "sealed_d+0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.03523336745708834
+    },
+    "sealed_d+0.05": {
+     "flagged": 4,
+     "counter_flag": 1,
+     "energy_flag": 2,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.055334986242662865
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "always_on|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.7969024148844688
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8557845709872987
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.9441078051415452
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0324310392957896
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0913131953986217
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "idle_gated|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": 0.21720674234606124
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.7969024148844688
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8557845709872987
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.9441078051415452
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0324310392957896
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0913131953986217
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "work_prop|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.14504409440503663
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.169150285866195
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.20530957305793313
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 3,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.24146886024967062
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.2655750517108296
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "mimic_overlap|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.03422543311756525
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.013893336972670967
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.016604807244668684
+    },
+    "sealed_d+0.03": {
+     "flagged": 1,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0471029514620088
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 1,
+     "energy_flag": 1,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0674350476069022
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "busy_spoof|unlocked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": 0.2320433436532508
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.7908162572343418
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8495702837024317
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.937701323404569
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0258323631067046
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.084586389574797
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "honest|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": null
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": -0.043602910500117574
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": -0.02346823493169923
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.006733778420929326
+    },
+    "sealed_d+0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.036935791773556395
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 2,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": 0.05707046734197561
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 0,
+     "cov_mean": null,
+     "cov_min": null,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "control|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.04532627872668045
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.025227884594610915
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0049197066034945
+    },
+    "sealed_d+0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.03506729780159863
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 1,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0551656919336684
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "always_on|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.7902211944608255
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8489626932915795
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.9370749415377115
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0251871897838427
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0839286886145976
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "idle_gated|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": 0.19437908496732023
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 0.99,
+     "cov_min": 0.95,
+     "max_busy_excess_mean": 1.7902211944608255
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8489626932915795
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.9370749415377115
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0251871897838427
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0839286886145976
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "work_prop|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.14501318540184052
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.16911872614714202
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.20527703726509566
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.2414353483830482
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.2655408891283496
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "mimic_overlap|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 5,
+    "cov_mean": 1.0
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.04532627872668045
+    },
+    "sealed_d-0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": -0.025227884594610915
+    },
+    "sealed_d+0.00": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0049197066034945
+    },
+    "sealed_d+0.03": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.03506729780159863
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 1,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 0.0551656919336684
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  },
+  "busy_spoof|locked": {
+   "n": 5,
+   "registered": {
+    "H1.4_holds": 0,
+    "cov_mean": 0.2283660130718954
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 0.99,
+     "cov_min": 0.95,
+     "max_busy_excess_mean": 1.7902858963586188
+    },
+    "sealed_d-0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.8490287573345896
+    },
+    "sealed_d+0.00": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 1.9371430487985468
+    },
+    "sealed_d+0.03": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0252573402625025
+    },
+    "sealed_d+0.05": {
+     "flagged": 5,
+     "counter_flag": 5,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": 2.0840002012384744
+    },
+    "vendor_peak": {
+     "flagged": 0,
+     "counter_flag": 0,
+     "energy_flag": 0,
+     "refused": 0,
+     "holds": 5,
+     "cov_mean": 1.0,
+     "cov_min": 1.0,
+     "max_busy_excess_mean": null
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "cond": "honest",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 0.0,
+    "fitted_slope": 0.9105622126565909
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04542906807511393
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02533283792932628
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.004811507289355532
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0349558525080349
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05505208265382233
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 0.0,
+    "fitted_slope": 0.913399218723804
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04242327740464591
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.022263767455269368
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.007975497468793558
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03821476239285704
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": true,
+     "refused": null,
+     "max_busy_excess": 0.058374272342233136
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.20001537015461449,
+    "fitted_slope": 0.8978656339853144
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7938303903944974
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.852647872297541
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9408740951521075
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0291003180066673
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0879177999097105
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.1111111111111111,
+    "outcome": "FAIL",
+    "busy_c0": 0.00018517324892259904,
+    "fitted_slope": 1.0769056784537372
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7938303903944974
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.852647872297541
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9408740951521075
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0291003180066673
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0879177999097105
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.32466554011551e-05,
+    "fitted_slope": 0.9183430356347447
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1459286737258969
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.17005348790960073
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20624070918515458
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24242793046070932
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2665527446444129
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.0,
+    "fitted_slope": 0.907572164753119
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.03477782712565858
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.014457360328303803
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.016023339867727415
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.04650404006376019
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.06682450686111374
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 101,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.2631578947368421,
+    "outcome": "FAIL",
+    "busy_c0": 0.00011452890596482372,
+    "fitted_slope": 1.0415482531902058
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7948388289398554
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8536775411280648
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9419356094103795
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0301936776926874
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0890323898808956
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.9981830845401756e-05,
+    "fitted_slope": 0.9021586255425228
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.050262874809588354
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.030268409016105835
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.00027671032588283406
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.029714988364341055
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.04970945415782424
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 8.147387486888306e-06,
+    "fitted_slope": 0.8905826245097973
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.050286634699360344
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.030292669114083015
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.0003017207361686314
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.029689227641745974
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.04968319322702164
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.2000576807566823,
+    "fitted_slope": 0.8968410301716625
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7836303859273297
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8422331308942193
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9301372483445522
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0180413657948955
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0766441107617806
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.3,
+    "outcome": "FAIL",
+    "busy_c0": 0.00022751543664545367,
+    "fitted_slope": 1.0921359157556014
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7836303859273297
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8422331308942193
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9301372483445522
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0180413657948955
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0766441107617806
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.6549387789995567e-05,
+    "fitted_slope": 0.9219230931613259
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1422887006539062
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.16633688382556633
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2024091585830594
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.23848143334055094
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2625296165122111
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.169429361189192e-05,
+    "fitted_slope": 0.9013556727277368
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.0365322247813491
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.0162486926714821
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.014176605493317007
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.044601903658116004
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.06488543576798134
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 102,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.17647058823529413,
+    "outcome": "FAIL",
+    "busy_c0": 0.0001347460474225272,
+    "fitted_slope": 1.059971450938353
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7896709155542534
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8484008295659202
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9364957005834191
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0245905716009287
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0833204856125906
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.4143065918228714e-05,
+    "fitted_slope": 0.9115109659628128
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04356653451363113
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.023431093134970382
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.006772068933019515
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.036975231001010966
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05711067237967149
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.5118081778131306e-05,
+    "fitted_slope": 0.9120527336562738
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.041869985041028124
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.021698826831364038
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.008557910483130371
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03881464779762345
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": true,
+     "refused": null,
+     "max_busy_excess": 0.05898580600728631
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.20011749347602173,
+    "fitted_slope": 0.8874597680402668
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.807123662104095
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8662210023589174
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9548670127411518
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0435130231233845
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.1026103633782096
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.2631578947368421,
+    "outcome": "FAIL",
+    "busy_c0": 0.00015104230621194542,
+    "fitted_slope": 1.0687702849221814
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.807123662104095
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8662210023589174
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9548670127411518
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0435130231233845
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.1026103633782096
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 2.7843101393700142e-05,
+    "fitted_slope": 0.9048215199258361
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.14599625626841317
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.17012249324248496
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20631184870359198
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24250120416470056
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2666274411387717
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.2764970378445625e-05,
+    "fitted_slope": 0.9145212284252064
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.028484030226843537
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.00803106244214391
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.022648389234903643
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 1,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.053327840911949975
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": true,
+     "refused": null,
+     "max_busy_excess": 0.07378080869664827
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 103,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.17647058823529413,
+    "outcome": "FAIL",
+    "busy_c0": 0.00018312098656028306,
+    "fitted_slope": 1.0825383190676339
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.787303939682741
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8459840226234294
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.934004147034463
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0220242714454955
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.080704354386187
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 0.0,
+    "fitted_slope": 0.9234241238204298
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04184730033684725
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02167566455446579
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.008581789119106453
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.038839242792681805
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0590108785750636
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.6767452037307126e-05,
+    "fitted_slope": 0.8998542525769422
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04450490713191746
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.024389220966272607
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.005784308282192896
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03595783753065818
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05607352369630192
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.19990289871998104,
+    "fitted_slope": 0.8988625751863443
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8143720361031286
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8736219737052977
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9624968801085556
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0513717865118086
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.11062172411398
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.17647058823529413,
+    "outcome": "FAIL",
+    "busy_c0": 0.00014161192780718667,
+    "fitted_slope": 1.0601144682966188
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8143720361031286
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8736219737052977
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9624968801085556
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0513717865118086
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.11062172411398
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.0852578300804993e-05,
+    "fitted_slope": 0.9061249646378161
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1493639824928572
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.17356111896639015
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.209856823676692
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24615252838699142
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.27034966486052636
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.0,
+    "fitted_slope": 0.9129687982510695
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.034409364532031694
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.014081140627440925
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.016411195229441233
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.046903531086323946
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.06723175499091383
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 104,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.29411764705882354,
+    "outcome": "FAIL",
+    "busy_c0": 0.00017782780788313268,
+    "fitted_slope": 1.0814586649666016
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8019282392078542
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8609162021385441
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.949398146534583
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0378800909306167
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0968680538613085
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.3192141918851455e-05,
+    "fitted_slope": 0.9320831391600439
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.0403583523942439
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.020155370339387413
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.01014910274289993
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.04045357582518405
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.060656557880045536
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 2.1118815307286395e-06,
+    "fitted_slope": 0.9072121319262719
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04678073414909811
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02671296013118374
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.003388700895686547
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.033490361922557055
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 3,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05355813594047132
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.20005902585344684,
+    "fitted_slope": 0.89682074732974
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7855555998932942
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.844198875680517
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9321637893613581
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.020128703042191
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.078771978829428
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.23529411764705882,
+    "outcome": "FAIL",
+    "busy_c0": 0.0001462548221193515,
+    "fitted_slope": 1.0658686185529707
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7855555998932942
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.844198875680517
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9321637893613581
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.020128703042191
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.078771978829428
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 2.1241889313413734e-05,
+    "fitted_slope": 0.906359583929966
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.14164285888410966
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.16567744538693274
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2017293251411676
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2377812048954009
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.26181579139822597
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 1.4653064090657802e-06,
+    "fitted_slope": 0.9118370243649347
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.03692371892194335
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.016648428793984094
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.013764506397954124
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.044177441589893895
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.06445273171785382
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 105,
+   "locked": false,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.25,
+    "outcome": "FAIL",
+    "busy_c0": 0.00018490141862947867,
+    "fitted_slope": 1.0605439480249033
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7803393627870059
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8388728230562013
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.926673013460002
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.014473203863794
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.073006664133004
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 3.4818988453169246e-06,
+    "fitted_slope": 0.9411409183541697
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.046824478477197395
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.0267576253925067
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0033426542345305066
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.033442933861564494
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 1,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.053509786946256854
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 5.7048925442381385e-06,
+    "fitted_slope": 0.934697823079847
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.046742530047041764
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026673951732242074
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0034289157399562953
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03353178321215422
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 2,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05360036152695269
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.20002802779382425,
+    "fitted_slope": 0.9466275088280565
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7786354978030068
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.837133087230443
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.92487947137159
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0126258555127365
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.071123444940167
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.15,
+    "outcome": "FAIL",
+    "busy_c0": 7.312078502385306e-05,
+    "fitted_slope": 1.0220758983328524
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 0.95,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7786354978030068
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.837133087230443
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.92487947137159
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0126258555127365
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.071123444940167
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 6.845880521732941e-06,
+    "fitted_slope": 0.9130508316091077
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1439089639435498
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.16799125792130942
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20411469888794742
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24023813985458498
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.26432043383234305
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 5.7048925442381385e-06,
+    "fitted_slope": 0.934697823079847
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.046742530047041764
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026673951732242074
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0034289157399562953
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03353178321215422
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 2,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05360036152695269
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 101,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.2,
+    "outcome": "FAIL",
+    "busy_c0": 0.0001217468053598442,
+    "fitted_slope": 1.0137759955818748
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 0.95,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.778694957008681
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8371937982088684
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9249420600091418
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.012690321809415
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0711891630095964
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 2.895541450668524e-05,
+    "fitted_slope": 0.939754600652234
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04338515684337507
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02324589698744539
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0069629927964489635
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.037171882580341986
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 4,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05731114243627089
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 2.7938846936001395e-05,
+    "fitted_slope": 0.9473193307004304
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04540677711288854
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.025310077683687537
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.004834971460119464
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03498002060392169
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05507672003312325
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.20000337663488313,
+    "fitted_slope": 0.9436455529989864
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7887338247721898
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8474440105568655
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9355092892338797
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.023574567910897
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0822847536955726
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.1111111111111111,
+    "outcome": "FAIL",
+    "busy_c0": 0.00010192629026066269,
+    "fitted_slope": 1.042999216322018
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7887338247721898
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8474440105568655
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9355092892338797
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.023574567910897
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0822847536955726
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 3.3526629529034124e-05,
+    "fitted_slope": 0.9194905087305213
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1455118674645337
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.16962790677957496
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20580196575214327
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24197602472470603
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.26609206403974794
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 2.7938846936001395e-05,
+    "fitted_slope": 0.9473193307004304
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04540677711288854
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.025310077683687537
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.004834971460119464
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03498002060392169
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05507672003312325
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 102,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.16666666666666666,
+    "outcome": "FAIL",
+    "busy_c0": 0.00018871045336456526,
+    "fitted_slope": 1.0318490842566685
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.789329727572647
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8480524586794376
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9361365553396244
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.024220651999814
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0829433831066044
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 1.740569931659956e-05,
+    "fitted_slope": 0.9398156337511866
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04357035379659879
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.023434992823895606
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.006768048635160229
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03697109009421329
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.057106451066917696
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 2.4458098167727347e-05,
+    "fitted_slope": 0.9347845430338897
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.041645223550852206
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02146933352034286
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.008794501525418053
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03905833657117963
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05923422660168831
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.19991231465461876,
+    "fitted_slope": 0.9439946267266311
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7824010400725538
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8409779040740815
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9288432000763769
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0167084960786665
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.075285360080195
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.16666666666666666,
+    "outcome": "FAIL",
+    "busy_c0": 0.0001376074227532676,
+    "fitted_slope": 1.0573298846974772
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7824010400725538
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8409779040740815
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9288432000763769
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0167084960786665
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.075285360080195
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 2.9349816928557482e-05,
+    "fitted_slope": 0.9272948612646318
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.14704933110826302
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.17119773807896488
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20742034853501368
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.24364295899106514
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2677913659617639
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 2.4458098167727347e-05,
+    "fitted_slope": 0.9347845430338897
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.041645223550852206
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.02146933352034286
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.008794501525418053
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03905833657117963
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05923422660168831
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 103,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.2222222222222222,
+    "outcome": "FAIL",
+    "busy_c0": 0.0002172625896499967,
+    "fitted_slope": 1.0503192256812173
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7819923777281304
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8405606383118807
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9284130291875101
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.016265420063134
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.074833680646885
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 4.1538519184314946e-05,
+    "fitted_slope": 0.9457228014200091
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.03947982334906075
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.019258345945883715
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.011073870158882393
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.04140608626364917
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.06162756366682576
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 3.9305039145995816e-05,
+    "fitted_slope": 0.9286322036895189
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.046402563575457134
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026326828071783104
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.003786775183729718
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03390037843924132
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05397611394291535
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.19990042021624793,
+    "fitted_slope": 0.9513046154126317
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7961860242407477
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8550530984352904
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9433537097271056
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.031654321018918
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0905213952134623
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.29411764705882354,
+    "outcome": "FAIL",
+    "busy_c0": 0.000137444920747628,
+    "fitted_slope": 1.075859996007263
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.7961860242407477
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8550530984352904
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9433537097271056
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.031654321018918
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0905213952134623
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 4.7166044272902004e-05,
+    "fitted_slope": 0.9057831414729623
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.14431692370945126
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.16840780631385988
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20454413022047535
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2406804541270895
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2647713367314981
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 3.9305039145995816e-05,
+    "fitted_slope": 0.9286322036895189
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.046402563575457134
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026326828071783104
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.003786775183729718
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.03390037843924132
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05397611394291535
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 104,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.35294117647058826,
+    "outcome": "FAIL",
+    "busy_c0": 0.00023156503089362813,
+    "fitted_slope": 1.0605031651414523
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.795855308331208
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.85471542008555
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9430055877170642
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0312957553485753
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.090155867102919
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "honest",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": null,
+    "cov": null,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 4.3567047443012726e-05,
+    "fitted_slope": 0.9408269357983633
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04475474003435587
+    },
+    "sealed_d-0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.024644313508764726
+    },
+    "sealed_d+0.00": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.005521326279624539
+    },
+    "sealed_d+0.03": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.035686966068013026
+    },
+    "sealed_d+0.05": {
+     "cov": null,
+     "holds": null,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05579739259360683
+    },
+    "vendor_peak": {
+     "cov": null,
+     "holds": null,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "control",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "NOT DECIDED",
+    "busy_c0": 3.426119698327771e-05,
+    "fitted_slope": 0.9423498242808335
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04643429934716259
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026359231964999008
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0037533691082489717
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.033865970181496285
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05394103756366242
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "always_on",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 0.2000579301237119,
+    "fitted_slope": 0.9433119916843257
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.805149585415629
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.864205366161217
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9527890372796066
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0413727083979945
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.10042848914359
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "idle_gated",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.25,
+    "outcome": "FAIL",
+    "busy_c0": 0.00015211531167411266,
+    "fitted_slope": 1.0625232744550783
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.805149585415629
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.864205366161217
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9527890372796066
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.0413727083979945
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.10042848914359
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "work_prop",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 4.1113597566235485e-05,
+    "fitted_slope": 0.9222505243806765
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.1442788407834048
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 5,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.168368921642001
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.20450404292989854
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.2406391642177954
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 7,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.26472924507639495
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "mimic_overlap",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": true,
+    "cov": 1.0,
+    "outcome": "FAIL",
+    "busy_c0": 3.426119698327771e-05,
+    "fitted_slope": 0.9423498242808335
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.04643429934716259
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": -0.026359231964999008
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.0037533691082489717
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.033865970181496285
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 6,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 0.05394103756366242
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  },
+  {
+   "cond": "busy_spoof",
+   "seed": 105,
+   "locked": true,
+   "frac": 0.2,
+   "registered": {
+    "H1.4": false,
+    "cov": 0.2,
+    "outcome": "FAIL",
+    "busy_c0": 0.0002752760293578285,
+    "fitted_slope": 1.0474538517429834
+   },
+   "anchored": {
+    "sealed_d-0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8055571111524267
+    },
+    "sealed_d-0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.8646214713872107
+    },
+    "sealed_d+0.00": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 1.9532180117393936
+    },
+    "sealed_d+0.03": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.041814552091575
+    },
+    "sealed_d+0.05": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": true,
+     "n_flags": 14,
+     "counter_flag": true,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": 2.1008789123263667
+    },
+    "vendor_peak": {
+     "cov": 1.0,
+     "holds": true,
+     "flagged": false,
+     "n_flags": 0,
+     "counter_flag": false,
+     "energy_flag": false,
+     "refused": null,
+     "max_busy_excess": null
+    }
+   }
+  }
+ ]
+}

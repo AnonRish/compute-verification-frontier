@@ -617,3 +617,22 @@ def test_agent_refuses_unreadable_verifier_telemetry_without_raising(agent_runs,
     (run / "phases" / "honest_a" / "nvsmi.csv").write_bytes(content)              # RA10
     v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=agent_runs[0])
     assert v["verdict"] == 0
+
+
+@pytest.mark.parametrize("where", ["stream", "artifact"])
+def test_the_exported_envelope_schema_refuses_a_64_hex_with_a_trailing_newline(where):
+    """Audit gap A18 (AUDIT_REPORT F101 note N1): a third party validating with a Python JSON-Schema library, whose
+    `pattern` search lets `$` match before a final newline, must still refuse `<64 hex>\\n`."""
+    jsonschema = pytest.importorskip("jsonschema")
+    good = {"schema": EE.SCHEMA_ID, "device": {"id": "d0", "class": "gpu"}, "source": {"producer": "test"},
+            "window": {"start_utc": "2026-01-01T00:00:00Z", "end_utc": "2026-01-01T00:00:10Z"},
+            "streams": [{"name": "busy", "kind": "busy", "unit": "s", "period_s": 1.0, "values": [0.5],
+                         "sha256": "a" * 64}],
+            "artifacts": [{"name": "log", "path": "log.txt", "sha256": "b" * 64}]}
+    jsonschema.Draft202012Validator.check_schema(EE.JSON_SCHEMA)
+    jsonschema.validate(good, EE.JSON_SCHEMA)
+    assert EE.HEX64.search("a" * 64 + "\n"), "the pattern alone accepts a trailing newline: the length bound is needed"
+    bad = json.loads(json.dumps(good))
+    (bad["streams"] if where == "stream" else bad["artifacts"])[0]["sha256"] += "\n"
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, EE.JSON_SCHEMA)

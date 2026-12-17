@@ -5,10 +5,16 @@ and exits non-zero only on FAIL. A CONFIRMED finding's regression is expected to
 bypass exists (it asserts the SECURE behaviour). This driver exits non-zero if any regression FAILs,
 which is the intended state until the findings are fixed.
 
-    python run_all.py        # Windows Python 3.12 or WSL python3 3.14, stdlib only
+    python run_all.py                  # Windows Python 3.12 or WSL python3 3.14, stdlib only
+    python run_all.py --log runs/x.log # also write the output, with its header, to a file
+
+The output starts with '#' header lines (audit gap A19): the commit, whether the tree had uncommitted changes, the UTC
+start time, the command and the Python version, so a saved log says what it was run on.
 """
 from __future__ import annotations
 
+import datetime
+import platform
 import subprocess
 import sys
 from pathlib import Path
@@ -27,7 +33,30 @@ except ImportError:  # pragma: no cover - packages/contracts is part of this che
 PHASE6 = [HERE.parent / "phase6" / "RP6b_arena_hex64_newline.py"]
 
 
-def main() -> int:
+def _header(argv) -> list[str]:
+    def git(*a):
+        r = subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+    status = git("status", "--porcelain", "--untracked-files=no")
+    return [f"# commit {git('rev-parse', 'HEAD') or 'unknown'}",
+            "# tree " + ("unknown" if status is None else ("clean" if not status else
+                                                           f"{len(status.splitlines())} tracked file(s) modified")),
+            f"# utc_start {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
+            "# command python " + " ".join(["evidence/redteam/regressions/run_all.py", *argv]),
+            f"# python {platform.python_version()} ({platform.system()})"]
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    log = None
+    if argv[:1] == ["--log"] and len(argv) == 2:
+        log = Path(argv[1])
+    elif argv:
+        print("usage: run_all.py [--log PATH]", file=sys.stderr)
+        return 2
+    lines = _header(argv)
+    for ln in lines:
+        print(ln, flush=True)
     tests = sorted(p for p in HERE.glob("R[0-9][0-9]_*.py")) + [p for p in PHASE6 if p.is_file()]
     rows = []
     any_fail = False
@@ -44,18 +73,18 @@ def main() -> int:
             rows.append((t.name, "TIMEOUT", "timed out", None))
             any_fail = True
     w = max((len(n) for n, *_ in rows), default=10)
-    print("=" * 80)
-    print(f"{'regression':<{w}}  status  detail")
-    print("-" * 80)
-    for name, status, line, _ in rows:
-        print(f"{name:<{w}}  {status:<6}  {redact(line, REPO)}")
-    print("=" * 80)
+    body = ["=" * 80, f"{'regression':<{w}}  status  detail", "-" * 80]
+    body += [f"{name:<{w}}  {status:<6}  {redact(line, REPO)}" for name, status, line, _ in rows]
     n_fail = sum(1 for _, s, *_ in rows if s in ("FAIL", "TIMEOUT"))
     n_pass = sum(1 for _, s, *_ in rows if s == "PASS")
     n_skip = sum(1 for _, s, *_ in rows if s == "SKIP")
-    print(f"{len(rows)} regressions: {n_fail} FAIL, {n_pass} PASS, {n_skip} SKIP")
-    print("(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so "
-          "fails while the bypass is present.)")
+    body += ["=" * 80, f"{len(rows)} regressions: {n_fail} FAIL, {n_pass} PASS, {n_skip} SKIP",
+             "(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so "
+             "fails while the bypass is present.)"]
+    print("\n".join(body))
+    if log is not None:
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(redact("\n".join(lines + body), REPO) + "\n", encoding="utf-8", newline="\n")
     return 1 if any_fail else 0
 
 

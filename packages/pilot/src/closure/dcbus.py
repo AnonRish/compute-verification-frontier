@@ -14,7 +14,9 @@ def load_csv(path, ts_col: str = "timestamp_s", p_col: str = "power_w", scale: f
     to seconds. Loads the whole file: reduce very large traces first with `decimate_csv`."""
     import csv
     with open(path, newline="") as f:
-        rows = list(csv.reader(f))
+        rows = [r for r in csv.reader(f) if r]
+    if not rows:
+        raise ValueError(f"{path}: the power trace is empty")
     head = [h.strip() for h in rows[0]]
     try:
         i, j, body = head.index(ts_col), head.index(p_col), rows[1:]
@@ -30,10 +32,15 @@ def check_absolute_power(t, p, ref_mean_w: float | None = None) -> dict:
     """Closure needs *absolute* power in watts. An AC-coupled probe (a Rogowski coil, say: no DC response) shows the shape
     of the load but not its level, so its trace is roughly zero-mean and swings negative, and integrating it gives
     nonsense joules. Such a trace is rejected; a calibrated shunt, Hall-effect sensor or PSU/PDU meter is what is needed."""
-    p = np.asarray(p, float)
+    p, t = np.asarray(p, float), np.asarray(t, float)
     if len(p) < 2:
         return {"ok": False, "mean_w": None, "sd_w": None, "negative_fraction": None,
                 "warnings": ["the trace has fewer than two samples"]}
+    bad = int((~np.isfinite(p)).sum() + (~np.isfinite(t)).sum())
+    if bad:                     # a NaN or inf would pass every test below and turn window energies into NaN
+        return {"ok": False, "mean_w": None, "sd_w": None, "negative_fraction": None,
+                "warnings": [f"{bad} time or power value(s) are not finite (NaN or inf): the meter or its export is "
+                             "broken; closure does not integrate such a trace"]}
     mean, sd, neg = float(p.mean()), float(p.std()), float(np.mean(p < 0))
     warnings, ok = [], True
     if neg > 0.02:
@@ -179,9 +186,15 @@ def _ps3_rows(path, stats: dict):
                 stats["rows_skipped"] = stats.get("rows_skipped", 0) + 1
                 continue
             try:
-                yield float(parts[i_t]), float(parts[i_p]), parts[0]
+                t, p = float(parts[i_t]), float(parts[i_p])
             except ValueError:
                 stats["rows_skipped"] = stats.get("rows_skipped", 0) + 1
+                continue
+            if not (np.isfinite(t) and np.isfinite(p)):   # 'nan' and 'inf' parse as floats; never integrate them
+                stats["rows_nonfinite"] = stats.get("rows_nonfinite", 0) + 1
+                stats["rows_skipped"] = stats.get("rows_skipped", 0) + 1
+                continue
+            yield t, p, parts[0]
 
 
 def _dequantise(rows, stats: dict):
@@ -254,7 +267,8 @@ def powersensor3_to_csv(src, dst, window_s: float = 0.01, t0: float | None = Non
     dur = (out["t_end"] - out["t_start"]) if out["t_start"] is not None and out["t_end"] is not None else 0.0
     out.update({"source": "PowerSensor3 dump", "absolute_times": absolute, "t0_applied": None if absolute else shift,
                 "sensor_pairs": stats.get("pairs"), "markers": stats["markers"],
-                "rows_skipped": stats.get("rows_skipped", 0), "headers_skipped": stats.get("headers_skipped", 0),
+                "rows_skipped": stats.get("rows_skipped", 0), "rows_nonfinite": stats.get("rows_nonfinite", 0),
+                "headers_skipped": stats.get("headers_skipped", 0),
                 "max_rows_sharing_one_printed_time": stats.get("max_shared_time_rows", 1),
                 "mean_w": (out["energy_j_in"] / dur) if dur > 0 else None,
                 "sample_rate_hz": ((out["rows_in"] - 1) / dur) if dur > 0 else None})

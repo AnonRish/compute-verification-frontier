@@ -1,0 +1,5 @@
+# alloc_probe.py, declared record length 268435456 B (256 MiB), 64 B of actual data. Windows, Python 3.12. [MEASURED_CPU:0216b50]
+# pre-fix: the reader of commit 0216b50 (a worktree; unchanged since Phase 1)
+declared record length 268435456 B: peak traced allocation 256.0 MiB; counted {'truncated_file': 1}
+# fixed: the working tree with the Phase 2 reader fix
+declared record length 268435456 B: peak traced allocation 0.0 MiB; counted {'corrupt_record_length': 1}

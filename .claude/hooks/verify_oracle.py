@@ -43,6 +43,25 @@ def main() -> int:
             if res.returncode != 0:
                 errors.append(f"FAIL: modified packages/pilot pytest failed:\n{res.stdout[-1000:]}\n{res.stderr[-1000:]}")
 
+    # Audit gap A2: the red-team regressions and the benchmark suites, ONLY if what they exercise has uncommitted or
+    # staged edits (as for the pilot suite above; CI runs both on every push).
+    watched = ["packages", "benchmarks", "evidence/redteam/regressions", "evidence/redteam/phase6"]
+    diff = subprocess.run(["git", "status", "--porcelain", "--", *watched], capture_output=True, text=True)
+    if diff.stdout.strip():
+        res = subprocess.run([sys.executable, "-B", "evidence/redteam/regressions/run_all.py"],
+                             capture_output=True, text=True)
+        if res.returncode != 0:
+            errors.append(f"FAIL: evidence/redteam/regressions/run_all.py:\n{res.stdout[-1500:]}\n{res.stderr[-500:]}")
+    bench = subprocess.run(["git", "status", "--porcelain", "--", "benchmarks"], capture_output=True, text=True)
+    if bench.stdout.strip():
+        for suite in ("benchmarks/verifier_challenge/tests", "benchmarks/inference_proofs/systems/cvf-gpt2/tests",
+                      "benchmarks/verification_arena/tests"):
+            if pathlib.Path(suite).is_dir():
+                res = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite],
+                                     capture_output=True, text=True)
+                if res.returncode != 0:
+                    errors.append(f"FAIL: {suite} pytest failed:\n{res.stdout[-1000:]}\n{res.stderr[-500:]}")
+
     # Run Lean 4 build whenever .lean files exist
     zk_root = pathlib.Path("packages/zk-research")
     has_lean = any(zk_root.rglob("*.lean")) if zk_root.exists() else False
