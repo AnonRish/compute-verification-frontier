@@ -1,0 +1,266 @@
+{
+ "schema": "cvf.public-h200-features/1",
+ "dataset": "hf:simgar/h200-power-workload-traces-10MHz_5s",
+ "revision": "bcd3f8dd7873e481d0467cccfb09fb8e6ce89568",
+ "sha256": {
+  "features_930.parquet": "ccdb5e92b3d8bdeb535438fe1fda9d4e8a567bf215872da32c6ae2b6f02803dc",
+  "features_adv_680.parquet": "9842ed3a5eb4370dc18a01f415a5ce4ecf2164acf48e6cdc95e8a6f3c4a69e65"
+ },
+ "licence": "CC BY 4.0 (Gargiulo and Kulp, arXiv:2609.00309)",
+ "commit": "6683dd2669ce890f6365ebc6b234bb6f7f5b33de",
+ "script_sha256": "cd5409f6efc8a9937b821dd9888e82426d4a36bcefb1642b609fec872c233183",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]",
+ "probe_caveat": "AC-coupled Rogowski current on the PCIe auxiliary conductors: no DC, so no power or energy; the features are scale-free shape features; one H200 NVL",
+ "detector": "L2 logistic regression (lambda=0.01) on standardised features; leave-one-family-out (17 folds)",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "native_rate": {
+  "halvings": 0,
+  "rate_hz": 9765625.0,
+  "features_used": 30,
+  "n_pos": 510,
+  "n_neg": 420,
+  "auroc": 0.9996311858076564,
+  "auroc_ci95_family_bootstrap": [
+   0.9986080993372959,
+   1.0
+  ],
+  "roc_point": {
+   "0.01": {
+    "resolvable": true,
+    "tpr": 0.9901960784313726,
+    "observed_fpr": 0.009523809523809525,
+    "false_positives_allowed": 4
+   },
+   "0.001": {
+    "resolvable": false,
+    "tpr": 0.9549019607843138,
+    "observed_fpr": 0.0,
+    "false_positives_allowed": 0,
+    "note": "420 negatives: the smallest non-zero FPR is 1/420 = 0.0024; this is the TPR at zero observed false positives, whose one-sided 95% upper bound on the FPR is 0.0071"
+   }
+  },
+  "deployed": {
+   "0.01": {
+    "tpr": 0.9803921568627451,
+    "false_positives": 8,
+    "n_neg": 420,
+    "realised_fpr": 0.01904761904761905,
+    "realised_fpr_upper95": 0.03410515849377418,
+    "adversary_aware_false_positives": 5,
+    "adversary_aware_tpr_genuine": 0.884313725490196,
+    "evasion": {
+     "chunked_opt": {
+      "n": 170,
+      "detected_naive": 1.0,
+      "detected_adversary_aware": 1.0
+     },
+     "dilute": {
+      "n": 170,
+      "detected_naive": 0.7529411764705882,
+      "detected_adversary_aware": 0.8235294117647058
+     },
+     "lora_dilute": {
+      "n": 170,
+      "detected_naive": 0.4647058823529412,
+      "detected_adversary_aware": 0.6176470588235294
+     },
+     "throttle": {
+      "n": 170,
+      "detected_naive": 1.0,
+      "detected_adversary_aware": 1.0
+     }
+    },
+    "derived_false_alarms_per_hour": {
+     "value": 13.714285714285715,
+     "basis": "realised FPR x 720 five-second windows per hour; NOT a measured continuous rate"
+    }
+   },
+   "0.001": {
+    "tpr": 0.9705882352941176,
+    "false_positives": 3,
+    "n_neg": 420,
+    "realised_fpr": 0.007142857142857143,
+    "realised_fpr_upper95": 0.01835684673779049,
+    "adversary_aware_false_positives": 2,
+    "adversary_aware_tpr_genuine": 0.7725490196078432,
+    "evasion": {
+     "chunked_opt": {
+      "n": 170,
+      "detected_naive": 1.0,
+      "detected_adversary_aware": 0.9823529411764705
+     },
+     "dilute": {
+      "n": 170,
+      "detected_naive": 0.711764705882353,
+      "detected_adversary_aware": 0.7058823529411765
+     },
+     "lora_dilute": {
+      "n": 170,
+      "detected_naive": 0.4294117647058823,
+      "detected_adversary_aware": 0.43529411764705883
+     },
+     "throttle": {
+      "n": 170,
+      "detected_naive": 1.0,
+      "detected_adversary_aware": 1.0
+     }
+    },
+    "derived_false_alarms_per_hour": {
+     "value": 5.142857142857142,
+     "basis": "realised FPR x 720 five-second windows per hour; NOT a measured continuous rate"
+    }
+   }
+  },
+  "training_variants": {
+   "accum": {
+    "n": 140,
+    "auroc_vs_all_negatives": 0.9995918367346939
+   },
+   "accum2": {
+    "n": 20,
+    "auroc_vs_all_negatives": 1.0
+   },
+   "accum3": {
+    "n": 10,
+    "auroc_vs_all_negatives": 1.0
+   },
+   "full": {
+    "n": 170,
+    "auroc_vs_all_negatives": 1.0
+   },
+   "lora": {
+    "n": 170,
+    "auroc_vs_all_negatives": 0.9992296918767507
+   }
+  },
+  "by_negative_class": {
+   "inference": {
+    "n": 170,
+    "auroc_training_vs_this": 0.9990888119953863
+   },
+   "other": {
+    "n": 250,
+    "auroc_training_vs_this": 1.0
+   }
+  },
+  "adversarial_auroc_vs_genuine_negatives": {
+   "chunked_opt": {
+    "naive": 1.0
+   },
+   "dilute": {
+    "naive": 0.9752100840336134
+   },
+   "lora_dilute": {
+    "naive": 0.8808963585434174
+   },
+   "throttle": {
+    "naive": 1.0
+   }
+  }
+ },
+ "rate_sweep": [
+  {
+   "halvings": 1,
+   "rate_hz": 4882812.5,
+   "features_used": 29,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9998459383753502,
+   "auroc_ci95_family_bootstrap": [
+    0.9994253945480631,
+    1.0
+   ]
+  },
+  {
+   "halvings": 2,
+   "rate_hz": 2441406.25,
+   "features_used": 28,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9997712418300654,
+   "auroc_ci95_family_bootstrap": [
+    0.9989773262963723,
+    1.0
+   ]
+  },
+  {
+   "halvings": 3,
+   "rate_hz": 1220703.125,
+   "features_used": 28,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9995518207282913,
+   "auroc_ci95_family_bootstrap": [
+    0.9982262443438914,
+    1.0
+   ]
+  },
+  {
+   "halvings": 4,
+   "rate_hz": 610351.5625,
+   "features_used": 27,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9993650793650793,
+   "auroc_ci95_family_bootstrap": [
+    0.9978684156589465,
+    1.0
+   ]
+  },
+  {
+   "halvings": 5,
+   "rate_hz": 305175.78125,
+   "features_used": 26,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.995499533146592,
+   "auroc_ci95_family_bootstrap": [
+    0.985532321455714,
+    1.0
+   ]
+  },
+  {
+   "halvings": 6,
+   "rate_hz": 152587.890625,
+   "features_used": 25,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9870915032679739,
+   "auroc_ci95_family_bootstrap": [
+    0.957281805745554,
+    0.9998541640757783
+   ]
+  },
+  {
+   "halvings": 7,
+   "rate_hz": 76293.9453125,
+   "features_used": 25,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9800887021475256,
+   "auroc_ci95_family_bootstrap": [
+    0.9469303742228599,
+    0.9992887243475479
+   ]
+  },
+  {
+   "halvings": 8,
+   "rate_hz": 38146.97265625,
+   "features_used": 24,
+   "n_pos": 510,
+   "n_neg": 420,
+   "auroc": 0.9704435107376284,
+   "auroc_ci95_family_bootstrap": [
+    0.9284582030486613,
+    0.9974835858585858
+   ]
+  }
+ ],
+ "latency": {
+  "window_s": 5.0,
+  "scoring_us_per_window_cpu": 25.11045000574086,
+  "feature_extraction": "not timed: needs the raw traces, not downloaded"
+ },
+ "wall_s": 80.22555375099182
+}

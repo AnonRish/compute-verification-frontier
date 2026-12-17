@@ -267,6 +267,15 @@ Pooled over both directions (host 1 -> host 2, and host 2 -> host 1):
 | `adv_big_as_small` | training, gpt-tiny, pretrain | training, gpt-small, pretrain | 2.18 / 2.09 |
 | `adv_finetune_as_pretrain` | training, gpt-tiny, pretrain | training, gpt-tiny, finetune | 1.77 / 1.64 |
 
+**Detection metrics** (`label_audit_metrics.json`, written by `score_label_audit.py` from `label_audit_loho.run1.json` and the dataset's phase events, nothing re-fitted; `[MEASURED_CPU_OVER_PUBLIC_HW:hf:jasminexli/verifier-challenge-traces@0f53155]`):
+
+| Measure | Result |
+|---|---|
+| AUROC, 6 lies against 8 honest phases | 1.000. The score is the decision rule's margin (distance to the claimed class over the least distance to another class). It was chosen after the results above were read, so this AUROC is descriptive. Least lie margin 1.64, greatest honest margin 0.84 |
+| TPR at 1% and at 0.1% FPR | not resolvable from 8 honest phases (smallest step 1/8). 6/6 at zero observed false positives, whose one-sided 95% upper bound on the FPR is 0.31 |
+| False alarms per hour | 0 in 3.21 honest-phase hours (95% upper bound 0.93 per hour). The gaps between phases were not monitored |
+| Detection latency | median 922 s: the audit decides once a phase has ended, so latency is the length of the lying phase |
+
 **The closest honest call** is `honest_finetune_tiny` on host 2: distance 1.55 to its own class against 1.83 to the runner-up (ratio 1.19). Every distance from a phase to its nearest reference class is 1.35-1.89 z-units (host 1 = run `...w66yfd`, host 2 = run `...ndppqx`), so the shift between hosts is of the same order as the gap between the training classes.
 
 **What this does not show:**

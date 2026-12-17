@@ -1,0 +1,117 @@
+{
+ "schema": "cvf.public-h200-kimpson/1",
+ "dataset": "zenodo:23521636",
+ "doi": "10.5281/zenodo.23521636",
+ "version": "1.0.0",
+ "licence": "CC BY 4.0 (Tom Kimpson)",
+ "commit": "6683dd2669ce890f6365ebc6b234bb6f7f5b33de",
+ "script_sha256": "e6eb330b638648276a5cf82f285fb992125700dc79ffc4ac5034b7ccecaf9112",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]",
+ "probe_caveat": "AC-coupled Rogowski current on the PCIe auxiliary conductors only: no DC, no power or energy; slot current unmeasured; probe orientation never recorded; one H200 NVL",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "replication": {
+  "n": 300,
+  "features": [
+   "band00",
+   "band01",
+   "band02",
+   "band03",
+   "band04",
+   "band05",
+   "band06",
+   "band07",
+   "band08",
+   "band09",
+   "band10",
+   "band11",
+   "sp_centroid_log",
+   "sp_entropy",
+   "env_cv",
+   "env_crest",
+   "env_idle_frac",
+   "env_duty",
+   "env_rep_strength",
+   "env_rep_log_s",
+   "env_acf_decay_log_s"
+  ],
+  "folds": "leave-one-group-out (5 groups)",
+  "auroc": 0.83145,
+  "auroc_ci95_group_bootstrap": [
+   0.66,
+   1.0
+  ],
+  "auroc_training_vs": {
+   "inference": 1.0,
+   "non-ai": 0.6629
+  },
+  "tpr_at_fpr_0.01": {
+   "tpr": 0.0,
+   "observed_fpr": 0.01,
+   "n_neg": 200
+  },
+  "tpr_at_zero_fp": {
+   "tpr": 0.0,
+   "fpr_upper95": 0.014867039231272083,
+   "note": "0.1% FPR is not resolvable from 200 negatives"
+  },
+  "cross_signal": {
+   "tag": "[SIMULATED_ONLY] spoof substituted into measured traces",
+   "bounds_per_fold": {
+    "0": {
+     "intercept_w": 600.4100651080543,
+     "slope_w_per_decade": -280.6350323713182,
+     "q01_w": -156.69673043555423
+    },
+    "1": {
+     "intercept_w": 580.2934961657253,
+     "slope_w_per_decade": -252.42292979289317,
+     "q01_w": -196.31156542147906
+    },
+    "2": {
+     "intercept_w": 666.323057496776,
+     "slope_w_per_decade": -381.8468473141535,
+     "q01_w": -184.26696614914894
+    },
+    "3": {
+     "intercept_w": 624.128533675981,
+     "slope_w_per_decade": -310.48030151213436,
+     "q01_w": -196.15971122146368
+    },
+    "4": {
+     "intercept_w": 614.7147627850649,
+     "slope_w_per_decade": -318.6128143363914,
+     "q01_w": -180.58247251857722
+    }
+   },
+   "honest_false_flags": {
+    "training": "0/100",
+    "inference": "20/100",
+    "non-ai": "0/100"
+   },
+   "spoofed_training_flagged": "20/100",
+   "spoofed_training_flagged_by_subject": {
+    "deep": "0/20",
+    "long": "0/20",
+    "small": "6/20",
+    "tiny": "0/20",
+    "wide": "14/20"
+   },
+   "median_rms_a_by_class": {
+    "training": 6.05376284518865,
+    "inference": 6.072080992166482,
+    "non-ai": 2.989550185415645
+   },
+   "median_nvml_w_by_class": {
+    "training": 467.87575000000004,
+    "inference": 253.2025,
+    "non-ai": 512.788
+   }
+  },
+  "latency": {
+   "window_s": 5.0,
+   "feature_extraction_ms_per_window_cpu_median": 107.09369998949114
+  },
+  "wall_s": 45.42425727844238
+ }
+}

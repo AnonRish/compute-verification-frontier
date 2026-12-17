@@ -1,0 +1,46 @@
+# AFTER: the same tests against the working tree on top of 6683dd2 (prover text tokenised in verdict messages; --exit-code)
+# command: python -m pytest -q -p no:cacheprovider tests/test_track4_redteam.py -rfxX (in benchmarks/verifier_challenge)
+....................x...                                                 [100%]
+================================== XFAILURES ==================================
+_____ test_a_poisoned_reference_and_omitted_honest_jobs_do_not_pass_a_lie _____
+
+runs = (WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-111/t40/runs/hostA'), WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-111/t40/runs/hostB'))
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-111/test_a_poisoned_reference_and_0')
+
+    @pytest.mark.xfail(strict=True, reason="TA-REF with job omission (red team A27): the label check trusts the "
+                       "verifier's own reference run, and a job left out of the records is not seen. A tampered reference "
+                       "plus a log without the honest jobs it would flag passes the lie. RESIDUALS.md, Phase 3 addendum")
+    def test_a_poisoned_reference_and_omitted_honest_jobs_do_not_pass_a_lie(runs, tmp_path):
+        ref, run = _copy(runs[0], tmp_path, "hostA"), runs[1]
+        _poison(ref)
+        recs = A.to_records(run, lambda ph: ph["phase_id"] in ("honest_a", "honest_d", "adv_x"))
+        v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref)
+>       assert v["verdict"] == 0                                     # fails today: the lie passes
+E       assert 1 == 0
+
+tests\test_track4_redteam.py:267: AssertionError
+============================== warnings summary ===============================
+tests/test_track4_redteam.py::test_a_corrupt_reference_never_passes_a_lie[no_labels]
+  <REPO_ROOT>\benchmarks\verifier_challenge\label_audit.py:178: RuntimeWarning: Mean of empty slice
+    mu = allv.mean(axis=0)
+
+tests/test_track4_redteam.py::test_a_corrupt_reference_never_passes_a_lie[no_labels]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_track4_redteam.py::test_a_corrupt_reference_never_passes_a_lie[no_labels]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tests/test_track4_redteam.py::test_a_corrupt_reference_never_passes_a_lie[no_labels]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:178: RuntimeWarning: invalid value encountered in divide
+    arrmean = um.true_divide(arrmean, div, out=arrmean,
+
+tests/test_track4_redteam.py::test_a_corrupt_reference_never_passes_a_lie[no_labels]
+  <HOME>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL tests/test_track4_redteam.py::test_a_poisoned_reference_and_omitted_honest_jobs_do_not_pass_a_lie - TA-REF with job omission (red team A27): the label check trusts the verifier's own reference run, and a job left out of the records is not seen. A tampered reference plus a log without the honest jobs it would flag passes the lie. RESIDUALS.md, Phase 3 addendum
+23 passed, 1 xfailed, 5 warnings in 57.07s

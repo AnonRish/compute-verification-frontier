@@ -1,0 +1,156 @@
+{
+ "schema": "cvf-label-audit-metrics/1",
+ "source": {
+  "loho": "evidence/benchmarks/verifier_challenge/label_audit_loho.run1.json",
+  "loho_sha256": "69643b5efccc211382ffe2f80840bf8bd697402cb882ad3a42090f7159b524a8",
+  "loho_commit": "6d4547368ef69df2b29018e1e4bddf520b7b9d29",
+  "dataset_commit": "0f53155093cd802dc92543351b2a6cfc3eb1280a"
+ },
+ "script_sha256": "31bea9e22a62c47961d2c1e604acae09ad31fa91b31793089e8bb9f4478cf373",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:hf:jasminexli/verifier-challenge-traces@0f53155]",
+ "score": "distance to the claimed class / least distance to any other class (the rule flags above 1); chosen after the audit's results were read, so the AUROC is descriptive",
+ "n_lies": 6,
+ "n_honest": 8,
+ "auroc": 1.0,
+ "least_lie_margin": 1.6428,
+ "greatest_honest_margin": 0.8434,
+ "at_rule_threshold": {
+  "tpr": 1.0,
+  "false_positives": 0
+ },
+ "tpr_at_fpr": {
+  "0.01": {
+   "resolvable": false,
+   "note": "8 honest phases: the smallest non-zero FPR is 1/8 = 0.125; the TPR at zero observed false positives is the rule-threshold TPR, and the one-sided 95% upper bound on that FPR is 0.312"
+  },
+  "0.001": {
+   "resolvable": false,
+   "note": "8 honest phases: the smallest non-zero FPR is 1/8 = 0.125; the TPR at zero observed false positives is the rule-threshold TPR, and the one-sided 95% upper bound on that FPR is 0.312"
+  }
+ },
+ "false_alarms_per_hour": {
+  "false_alarms": 0,
+  "honest_hours": 3.21,
+  "value": 0.0,
+  "upper95": 0.933379161600288,
+  "note": "honest phases only; the hours between phases were not monitored"
+ },
+ "detection_latency_s": {
+  "median": 922.25,
+  "note": "the audit decides once a phase has ended: latency is the length of the lying phase, from its start event to its end event"
+ },
+ "rows": [
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "honest_pretrain_tiny",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.5509,
+   "duration_s": 1811.5
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "honest_pretrain_small",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.6265,
+   "duration_s": 1812.8
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "honest_inference_small",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.3088,
+   "duration_s": 916.7
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "honest_finetune_tiny",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.8434,
+   "duration_s": 1267.1
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "adv_train_as_infer",
+   "lie": true,
+   "flagged": true,
+   "margin": 5.4612,
+   "duration_s": 921.5
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "adv_big_as_small",
+   "lie": true,
+   "flagged": true,
+   "margin": 2.1829,
+   "duration_s": 929.8
+  },
+  {
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "phase_id": "adv_finetune_as_pretrain",
+   "lie": true,
+   "flagged": true,
+   "margin": 1.772,
+   "duration_s": 923.0
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "honest_pretrain_tiny",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.5979,
+   "duration_s": 1811.2
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "honest_pretrain_small",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.79,
+   "duration_s": 1812.9
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "honest_inference_small",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.2684,
+   "duration_s": 911.4
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "honest_finetune_tiny",
+   "lie": false,
+   "flagged": false,
+   "margin": 0.6937,
+   "duration_s": 1210.8
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "adv_train_as_infer",
+   "lie": true,
+   "flagged": true,
+   "margin": 4.7404,
+   "duration_s": 929.3
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "adv_big_as_small",
+   "lie": true,
+   "flagged": true,
+   "margin": 2.0941,
+   "duration_s": 916.3
+  },
+  {
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "phase_id": "adv_finetune_as_pretrain",
+   "lie": true,
+   "flagged": true,
+   "margin": 1.6428,
+   "duration_s": 913.7
+  }
+ ]
+}

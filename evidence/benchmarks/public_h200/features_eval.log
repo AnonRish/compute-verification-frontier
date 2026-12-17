@@ -1,0 +1,1 @@
+native AUROC 0.9996 [0.9986080993372959, 1.0]; deployed 1%: TPR 0.980 FP 8/420; evasion naive chunked_opt=1.00 dilute=0.75 lora_dilute=0.46 throttle=1.00; aware chunked_opt=1.00 dilute=0.82 lora_dilute=0.62 throttle=1.00; 80.2 s

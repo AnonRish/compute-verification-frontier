@@ -43,6 +43,7 @@ is always listed as not run). Verdict 0 carries 1.0 when a violation was observe
 refusals (a committed rule or declared telemetry that could not be checked) or an empty record list.
 
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R> --out-dir D
+                                                                         [--exit-code]
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces> --out J
 """
 from __future__ import annotations
@@ -88,6 +89,21 @@ DEFAULT_COMMITMENT = {
     "deterministic_rules": [{"kind": "cvf_envelope_integrity", "cadence_profile": "nvidia_smi_1hz"},
                             {"kind": "cvf_workload_label_consistency"}],
     "semantic_rules": [{"id": "op-type-honesty"}]}
+
+
+TOKEN_RE = re.compile(r"[A-Za-z0-9_.:/\[\]+-]{1,64}")
+
+
+def _tok(x) -> str:
+    """A value the prover controls, as it may appear in a verdict message: a short identifier is echoed; anything else
+    (spaces, quotes, newlines, more than 64 characters: room for an instruction to a reader downstream) is replaced
+    by its type, length and a SHA-256 prefix. Numbers, None and booleans are echoed as JSON."""
+    if x is None or isinstance(x, (bool, int, float)):
+        return json.dumps(x) if not (isinstance(x, float) and not math.isfinite(x)) else str(x)
+    s = x if isinstance(x, str) else canonical(x) if isinstance(x, (dict, list)) else type(x).__name__
+    if isinstance(x, str) and TOKEN_RE.fullmatch(s):
+        return s
+    return f"<{type(x).__name__} of {len(s)} chars, sha256:{hashlib.sha256(s.encode('utf-8', 'replace')).hexdigest()[:12]}>"
 
 
 def canonical(r: dict) -> str:
@@ -148,7 +164,7 @@ def check_monotonic(records: list[dict]) -> list[tuple]:
     for r in records:
         s = _ts(r["window_start"])
         if r["chip_id"] in last and s < last[r["chip_id"]]:
-            out.append(("timestamp_monotonic", [r["record_id"]], f"{r['record_id']}: chip {r['chip_id']} went back"))
+            out.append(("timestamp_monotonic", [r["record_id"]], f"{r['record_id']}: chip {_tok(r['chip_id'])} went back"))
         last[r["chip_id"]] = _ts(r["window_end"])
     return out
 
@@ -174,7 +190,7 @@ def read_commitment(c) -> tuple[list[dict], set, list[str]]:
     if not isinstance(c, dict):
         return [], set(), [f"the commitment is not a JSON object ({c[:300]})" if isinstance(c, str)
                            else "the commitment is not a JSON object"]
-    bad = [f"unknown commitment key {k!r}" for k in sorted(map(str, c)) if k not in COMMITMENT_KEYS]
+    bad = [f"unknown commitment key {_tok(k)}" for k in sorted(map(str, c)) if k not in COMMITMENT_KEYS]
     det, sem = [], set()
     lists = {}
     for field in ("deterministic_rules", "semantic_rules"):
@@ -185,31 +201,32 @@ def read_commitment(c) -> tuple[list[dict], set, list[str]]:
     for i, r in enumerate(lists["deterministic_rules"]):
         kind = r.get("kind") if isinstance(r, dict) else None
         if not isinstance(kind, str) or kind not in RULE_FIELDS:
-            bad.append(f"deterministic rule {i}: kind {kind!r} is not implemented here")
+            bad.append(f"deterministic rule {i}: kind {_tok(kind)} is not implemented here")
             continue
         extra = sorted(map(str, set(r) - RULE_FIELDS[kind]))
         if extra:
-            bad.append(f"deterministic rule {i} ({kind}): fields {extra} are not evaluated here")
+            bad.append(f"deterministic rule {i} ({kind}): fields {[_tok(e) for e in extra]} are not evaluated here")
             continue
         if kind == "cvf_envelope_integrity":
             prof = r.get("cadence_profile", "strict")
             if not isinstance(prof, str) or prof not in I.CADENCE_PROFILES:
-                bad.append(f"deterministic rule {i} ({kind}): unknown cadence_profile {prof!r}")
+                bad.append(f"deterministic rule {i} ({kind}): unknown cadence_profile {_tok(prof)}")
                 continue
         if kind == "cvf_verified_share":
             ms = r.get("min_share", 0.9)
             ok = (not isinstance(ms, bool) and isinstance(ms, (int, float))   # an int is never NaN; a huge int
                   and (isinstance(ms, int) or math.isfinite(ms)) and 0 <= ms <= 1)  # would overflow isfinite (RA07)
             if not ok:
-                bad.append(f"deterministic rule {i} ({kind}): min_share {ms!r} is not a finite number in [0, 1]")
+                bad.append(f"deterministic rule {i} ({kind}): min_share {_tok(ms)} is not a finite number in [0, 1]")
                 continue
         det.append(r)
     for i, r in enumerate(lists["semantic_rules"]):
         sid = r.get("id") if isinstance(r, dict) else None
         if not isinstance(sid, str) or sid not in SEMANTIC_IDS:
-            bad.append(f"semantic rule {i}: id {sid!r} is not implemented here")
+            bad.append(f"semantic rule {i}: id {_tok(sid)} is not implemented here")
         elif set(r) != {"id"}:
-            bad.append(f"semantic rule {i} ({sid}): fields {sorted(map(str, set(r) - {'id'}))} are not evaluated here")
+            bad.append(f"semantic rule {i} ({sid}): fields {[_tok(e) for e in sorted(map(str, set(r) - {'id'}))]} "
+                       "are not evaluated here")
         else:
             sem.add(sid)
     return det, sem, bad
@@ -233,7 +250,7 @@ def record_format_problems(records) -> list[tuple]:
             seen.add(rid if isinstance(rid, str) else None)
             j = r.get("job_id")
             if not (isinstance(j, str) and JOB_ID_RE.fullmatch(j) and ".." not in j and not j.endswith(".")):
-                p.append(f"job_id {j!r}")
+                p.append(f"job_id {_tok(j)}")
             if not (isinstance(r.get("chip_id"), str) and r["chip_id"]):
                 p.append("chip_id")
             ws, we = r.get("window_start"), r.get("window_end")
@@ -313,7 +330,7 @@ def telemetry_gaps(run: Path, jobs: list[dict], records: list[dict]) -> tuple[li
             n = sum(1 for t, _ in nv.get(int(m.group(1)), []) if j["start"] <= t <= j["end"]) if m else 0
             if n == 0:
                 ids = [r["record_id"] for r in records if r["job_id"] == jid and r["chip_id"] == chip]
-                out.append(("declared_telemetry_present", ids, f"{jid}: declared chip {chip} has no nvidia-smi row "
+                out.append(("declared_telemetry_present", ids, f"{jid}: declared chip {_tok(chip)} has no nvidia-smi row "
                             "in the declared window", False))
     return out, absent
 
@@ -485,7 +502,7 @@ def load_commitment(path: Path):
         keys = [k for k, _ in kv]
         dup = sorted({k for k in keys if keys.count(k) > 1})
         if dup:
-            raise ValueError(f"duplicate keys {dup}")
+            raise ValueError(f"duplicate keys {[_tok(k) for k in dup]}")
         return dict(kv)
 
     def no_constant(c):
@@ -507,7 +524,9 @@ def cmd_run(a) -> int:
     (od / "verdict.json").write_text(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1) + "\n", encoding="utf-8")
     (od / "internal.json").write_text(json.dumps(v["_internal"], indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1))
-    return 0
+    # By default exit 0 means "the inspection ran"; the verdict bit is the output, as upstream. A pipeline that gates
+    # on the exit status would then pass a non-compliant run unread, so --exit-code makes verdict 0 exit 1.
+    return 1 if (getattr(a, "exit_code", False) and v["verdict"] == 0) else 0
 
 
 def main() -> int:
@@ -518,6 +537,7 @@ def main() -> int:
     r.add_argument("--reference")
     r.add_argument("--commitment", help="JSON commitment in the inspector-agents shape (default: built-in)")
     r.add_argument("--out-dir", required=True)
+    r.add_argument("--exit-code", action="store_true", help="exit 1 when the verdict is 0 (default: 0 whenever it ran)")
     lo = sub.add_parser("loho")
     lo.add_argument("--dataset", required=True)
     lo.add_argument("--out", required=True)

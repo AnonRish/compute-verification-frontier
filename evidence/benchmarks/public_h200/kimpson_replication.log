@@ -1,0 +1,1 @@
+replication: AUROC 0.8315 [0.66, 1.0]; TPR@1% 0.000; TPR@0FP 0.000; cross-signal honest {'training': '0/100', 'inference': '20/100', 'non-ai': '0/100'} spoof 20/100; 45.4 s

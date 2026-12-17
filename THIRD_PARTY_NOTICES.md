@@ -44,12 +44,15 @@ made, treat `aisecurity-rfds` and `cuda-guard` as all rights reserved by their a
 | `packages/zk-research/crates/pebbling` | ePrint 2017/443, Algorithm 1 (the statement); poc-memory-exhaustion `ad5a14a` was read only (no licence file at that commit; the earlier port was replaced) | n/a (written new) | [`crates/pebbling/PROVENANCE.md`](packages/zk-research/crates/pebbling/PROVENANCE.md) |
 | `benchmarks/verifier_challenge/cvf_inspector_agent.py` | jasonhausenloy/inspector-agents `3828b76`: the `inspect(commitment, records)` interface and the keys of `Verdict.to_dict()`, read as text, never imported or run | no licence file in the upstream checkout; only an interface shape is reused, no code | the module docstring |
 | `benchmarks/verification_arena/register_on_box.py` | sg-ai-safety-hub/verification-arena `9dfbc91` | Apache-2.0 | edits a scratch clone on the rented machine; nothing upstream is in the tree |
+| `benchmarks/verifier_challenge/avo_adapter.py`, `evidence/benchmarks/avo_workload_detectors/` | OpenLabAIVerification/workload-detectors `1c1c0b0`: the field names and headings of `templates/detector.md` and the adversary levels A0-A2 | Apache-2.0 (code), CC BY 4.0 (text) | the cards follow the template's structure; their content is this repository's own results. The upstream clone lives in `data_cache/upstream/` (git-ignored) |
 
 ## Data read, never committed
 
 | Data | Licence | Where it lives |
 |---|---|---|
 | Verifier Challenge Traces v0.1 (`huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`) | CC BY 4.0 (dataset card: "Telemetry and labels") | `external_bench/` (git-ignored). Only derived counts and scores are committed |
+| NVIDIA H200 NVL current traces (Tom Kimpson, Zenodo record 23521636, DOI 10.5281/zenodo.23521636, v1.0.0) | CC BY 4.0 | `data_cache/kimpson_h200/` (git-ignored), fetched and checked by `benchmarks/public_h200/fetch.py`. Only derived scores are committed |
+| H200 GPU Power-Draw Workload Traces, 10 MHz, 5 s (S. Gargiulo and G. Kulp, `huggingface.co/datasets/simgar/h200-power-workload-traces-10MHz_5s` at `bcd3f8d`; arXiv:2609.00309) | CC BY 4.0 | `data_cache/simgar_h200/` (git-ignored): the two feature tables only. Only derived scores are committed |
 | Downloaded corpora and source PDFs | their own | `data_cache/` (git-ignored), with checksums recorded in `evidence/` |
 
 ## Source documents

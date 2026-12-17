@@ -1,0 +1,4 @@
+# benchmarks/public_h200: the only third-party packages its evaluators need (fetch.py is standard library).
+numpy==2.5.2
+scipy==1.18.1
+pyarrow==26.0.1

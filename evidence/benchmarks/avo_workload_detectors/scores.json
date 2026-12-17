@@ -1,0 +1,117 @@
+{
+ "upstream": "OpenLabAIVerification/workload-detectors",
+ "upstream_commit": "1c1c0b0a104dbf7f3c1271b0ef83b2fc7a0d3334",
+ "template_sha256": "03eada1c7f22d690afb11c96e54ff614b611c5c144a0bed4ec170cd61e083b83",
+ "detectors": {
+  "cvf-probe-feature-logreg": [
+   {
+    "scenario": "declared inference or non-AI on one H200 NVL; training fills the 5 s window (17 families held out one at a time)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% (threshold set for 1% inside the training folds)",
+    "detection_rate": "98.0% of 510 training windows",
+    "smallest_detectable_fraction": "not measured: the hidden work fills the window",
+    "notes": "AUROC 0.9996 [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `chunked_opt` (10 captures x 17 families)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% (threshold set for 1% inside the training folds)",
+    "detection_rate": "100.0% naive; 100.0% adversary-aware",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "adversary-aware model: 5/420 false alarms at its own threshold; held-out family never seen [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `dilute` (10 captures x 17 families)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% (threshold set for 1% inside the training folds)",
+    "detection_rate": "75.3% naive; 82.4% adversary-aware",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "adversary-aware model: 5/420 false alarms at its own threshold; held-out family never seen [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute` (10 captures x 17 families)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% (threshold set for 1% inside the training folds)",
+    "detection_rate": "46.5% naive; 61.8% adversary-aware",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "adversary-aware model: 5/420 false alarms at its own threshold; held-out family never seen [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `throttle` (10 captures x 17 families)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% (threshold set for 1% inside the training folds)",
+    "detection_rate": "100.0% naive; 100.0% adversary-aware",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "adversary-aware model: 5/420 false alarms at its own threshold; held-out family never seen [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   }
+  ],
+  "cvf-envelope-logreg": [
+   {
+    "scenario": "declared inference or non-AI on one H200 NVL; training fills the 5 s window (5 groups held out one at a time)",
+    "level": "A0",
+    "false_alarm_rate": "1% (2 of 200, ROC point)",
+    "detection_rate": "0.0%",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "AUROC 0.8315, 95% interval 0.66-1.00; training vs inference 1.000, vs non-AI 0.663 [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "NVML board power under-reported (training declared as a lighter load)",
+    "level": "A2",
+    "false_alarm_rate": "honest flags training 0/100, inference 20/100, non-ai 0/100",
+    "detection_rate": "20/100 spoofed training traces",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "the spoof is substituted into measured traces [SIMULATED_ONLY]; the check fails as a check (see Known evasions)"
+   }
+  ],
+  "cvf-slope-anchor": [
+   {
+    "scenario": "calibration slope poisoning `idle_gated`, hidden work 0.2 of capacity (time channel, unlocked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "5/5 trials flagged",
+    "smallest_detectable_fraction": "not measured at this fraction",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   },
+   {
+    "scenario": "calibration slope poisoning `work_prop`, hidden work 0.2 of capacity (time channel, unlocked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "5/5 trials flagged",
+    "smallest_detectable_fraction": "not measured at this fraction",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   },
+   {
+    "scenario": "calibration slope poisoning `work_prop`, hidden work 0.04 of capacity (time channel, unlocked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "4/5 trials flagged",
+    "smallest_detectable_fraction": "not established at 0.04",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   },
+   {
+    "scenario": "calibration slope poisoning `idle_gated`, hidden work 0.2 of capacity (time channel, locked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "5/5 trials flagged",
+    "smallest_detectable_fraction": "not measured at this fraction",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   },
+   {
+    "scenario": "calibration slope poisoning `work_prop`, hidden work 0.2 of capacity (time channel, locked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "5/5 trials flagged",
+    "smallest_detectable_fraction": "not measured at this fraction",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   },
+   {
+    "scenario": "calibration slope poisoning `work_prop`, hidden work 0.04 of capacity (time channel, locked clocks)",
+    "level": "A1",
+    "false_alarm_rate": "0/5 honest trials flagged",
+    "detection_rate": "0/5 trials flagged",
+    "smallest_detectable_fraction": "not established at 0.04",
+    "notes": "sealed reference anchor, same SKU (delta 0) [SIMULATED_ONLY]"
+   }
+  ]
+ }
+}
