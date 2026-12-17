@@ -1,0 +1,32 @@
+// cvf_arena_cuda.h: declarations of the launchers in cvf_arena_cuda.cu [UNCOMPILED_NO_NVCC].
+#pragma once
+#include <stdint.h>
+
+#include <vector>
+
+namespace cvf {
+struct LinkStats {
+    uint64_t windows;   // windows whose copy completed
+    uint64_t bytes;     // bytes those windows carried
+    double seconds;     // host wall time from the first issue to the last completion
+    double gbps;        // bytes / seconds / 1e9, on the host's own clock
+};
+}  // namespace cvf
+
+#if defined(CVF_WITH_CUDA) || defined(__CUDACC__)
+#include <cuda_runtime.h>
+
+void cvf_cuda_label_instances(const uint8_t* seeds_dev, uint64_t m, uint64_t n, uint8_t* labels_dev,
+                              cudaStream_t stream);
+void cvf_cuda_merkle_trees(const uint8_t* labels_dev, uint64_t m, uint64_t n, uint8_t* tree_dev, cudaStream_t stream);
+void cvf_cuda_gather(const uint8_t* buf_dev, const int64_t* idx_dev, uint64_t count, uint8_t* out_dev,
+                     cudaStream_t stream);
+cvf::LinkStats cvf_cuda_link_saturate(uint8_t* ring_dev, uint64_t ring_windows, uint64_t window_bytes,
+                                      const uint8_t* pool_pinned, uint64_t pool_windows, double seconds, int lead,
+                                      cudaStream_t stream, std::vector<double>* completions);
+cudaStream_t cvf_cuda_attest_stream();
+// Seconds for `steps` dependent reads of next[] by one device thread; next is device memory, or pinned host memory
+// when host_memory is true (read over the link). *end receives the last index reached.
+double cvf_cuda_chase(const int64_t* next, bool host_memory, uint64_t steps, int64_t start, int64_t* end,
+                      cudaStream_t stream);
+#endif

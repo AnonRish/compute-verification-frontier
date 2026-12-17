@@ -15,6 +15,10 @@ Order (the lesson of this repository's R02 / T3-CLAIRVOYANT, fixed at c36ebe1):
      to check, against a deadline; nothing the prover reports about its own work is read (Phase 6 RP6a).
   The signed body also carries the session's graph seed and nonce commitment, so a commitment cannot be replayed
   into another session (Phase 6 hardening note).
+  Chained mode (Verifier(chained=True), Phase 5 red team): only the first challenge is revealed; challenge i >= 1 is
+  chain_next(nonce, root, n, i, label of answer i - 1), so a prover cannot fetch the challenged labels in one round
+  and pays one lookup latency per challenge (redteam/evasions.py, E5 host offload). Off by default: the messages
+  and checks of an unchained session are unchanged.
 
 Graph: n = 2^k nodes. Node v >= 1 has parent v - 1; node v >= 2 also has a DRSample long edge (Alwen, Blocki,
 Harsha, ePrint 2017/443, Algorithm 1: bucket g' uniform in [1, floor(log2 v) + 1], g = min(v, 2^g'), distance r
@@ -40,6 +44,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}")             # always used with fullmatch: "$
 DOM_LABEL, DOM_EDGE, DOM_CHAL, DOM_NONCE, DOM_NODE = (b"cvf-arena label v1", b"cvf-arena edge v1",
                                                      b"cvf-arena challenge v1", b"cvf-arena nonce v1",
                                                      b"cvf-arena merkle v1")
+DOM_CHAIN = b"cvf-arena chain v1"
 
 
 def H(*parts: bytes) -> bytes:
@@ -118,6 +123,11 @@ def challenges(nonce: bytes, root: bytes, n: int, k: int) -> list:
     return [_u64(nonce + root, DOM_CHAL, i) % n for i in range(k)]
 
 
+def chain_next(nonce: bytes, root: bytes, n: int, i: int, prev_label: bytes) -> int:
+    """Challenge i >= 1 of a chained session: it depends on the label answered for challenge i - 1."""
+    return int.from_bytes(H(DOM_CHAIN, nonce, root, i.to_bytes(8, "big"), prev_label)[:8], "big") % n
+
+
 def canon(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()
 
@@ -141,7 +151,8 @@ class Verifier:
     (measure_hash_s; pass hash_s to fix it). A prover that stores fewer labels must recompute after the reveal, and
     pays for it in time. No field of the answers is trusted for this (Phase 6 RP6a). The deadline only separates
     provers whose recomputation is large next to allowance_s and to the timing noise: see pruning_cost.py.
-    _nonce is the verifier's own secret; fixing it (a test hook) lets answers be precomputed and voids the deadline."""
+    _nonce is the verifier's own secret; fixing it (a test hook) lets answers be precomputed and voids the deadline.
+    chained: reveal only the first challenge, derive each next one from the label answered before it (chain_next)."""
     k_log2: int = 16                         # n = 65536: a zero-label rebuild misses the deadline (F99; pruning_cost)
     n_challenges: int = 32
     deadline_hashes: int = 64                # recomputation budget, in units of the verifier's own hash time
@@ -154,6 +165,7 @@ class Verifier:
     state: str = "started"
     commitment: dict | None = None
     _t_reveal: float | None = field(default=None, repr=False)
+    chained: bool = False
 
     def __post_init__(self):
         if self.hash_s is None:
@@ -168,8 +180,9 @@ class Verifier:
         return self.allowance_s + self.deadline_hashes * self.hash_s
 
     def start(self) -> dict:
-        return {"graph_seed": self.graph_seed.hex(), "k_log2": self.k_log2, "n_challenges": self.n_challenges,
-                "nonce_commitment": H(DOM_NONCE, self._nonce).hex()}
+        out = {"graph_seed": self.graph_seed.hex(), "k_log2": self.k_log2, "n_challenges": self.n_challenges,
+               "nonce_commitment": H(DOM_NONCE, self._nonce).hex()}
+        return {**out, "chained": True} if self.chained else out
 
     def receive_commitment(self, msg: dict) -> list:
         """Problems with the prover's signed commitment; [] accepts it and moves to 'committed'."""
@@ -210,7 +223,10 @@ class Verifier:
             raise RuntimeError("no accepted commitment: the nonce is revealed only after one")
         self.state = "revealed"
         root = bytes.fromhex(self.commitment["root"])
-        out = {"nonce": self._nonce.hex(), "challenges": challenges(self._nonce, root, self.n, self.n_challenges)}
+        out = {"nonce": self._nonce.hex(),
+               "challenges": challenges(self._nonce, root, self.n, 1 if self.chained else self.n_challenges)}
+        if self.chained:
+            out["chained"] = True
         self._t_reveal = self.clock()                   # the last thing before the challenges leave the verifier
         return out
 
@@ -219,12 +235,12 @@ class Verifier:
         if self.state != "revealed":
             raise RuntimeError("check before reveal")
         root = bytes.fromhex(self.commitment["root"])
-        want = challenges(self._nonce, root, self.n, self.n_challenges)
         bad = []
         if not isinstance(answers, list):
             answers = []
             bad.append("answers are not a list")
-        if [a.get("node") if isinstance(a, dict) else None for a in answers] != want:
+        want = self._want(root, answers)
+        if len(want) != self.n_challenges or [a.get("node") if isinstance(a, dict) else None for a in answers] != want:
             bad.append("answers do not follow the challenge list")
         for a in answers:
             if not isinstance(a, dict):
@@ -246,6 +262,20 @@ class Verifier:
         self.state = "done"
         return {"accept": not bad, "problems": bad, "elapsed_s": elapsed, "deadline_s": self.deadline_s}
 
+    def _want(self, root: bytes, answers: list) -> list:
+        """The challenge list the answers must follow. Chained: each next challenge from the label answered before
+        it; the list stops early at an answer without a hex label (and then cannot match)."""
+        if not self.chained:
+            return challenges(self._nonce, root, self.n, self.n_challenges)
+        want = challenges(self._nonce, root, self.n, 1)
+        for i in range(1, self.n_challenges):
+            try:
+                prev = bytes.fromhex(answers[i - 1]["label"])
+            except (IndexError, KeyError, TypeError, ValueError):
+                break
+            want.append(chain_next(self._nonce, root, self.n, i, prev))
+        return want
+
 
 # ------------------------------------------------------------------------------------------------ provers
 class HonestProver:
@@ -258,6 +288,7 @@ class HonestProver:
         self.state_bytes = state_bytes
         self._sk = seed32 or os.urandom(32)
         self.session = {"graph_seed": start["graph_seed"], "nonce_commitment": start["nonce_commitment"]}
+        self.n_challenges = int(start["n_challenges"])
         self.hashes = 0          # the prover's own count of label recomputations: a measurement, never sent
 
     def body(self) -> dict:
@@ -276,8 +307,10 @@ class HonestProver:
         return self.labels[v], 0
 
     def answer(self, reveal: dict) -> list:
-        out = []
-        for v in reveal["challenges"]:
+        out, todo = [], list(reveal["challenges"])
+        chained = reveal.get("chained") is True
+        while todo:
+            v = todo.pop(0)
             lab, c = self.get_label(v)
             ps = {}
             for p in parents(self.seed, self.n, v):
@@ -286,6 +319,8 @@ class HonestProver:
                 ps[str(p)] = {"label": pl.hex(), "path": self.tree.path(p)}
             self.hashes += c
             out.append({"node": v, "label": lab.hex(), "path": self.tree.path(v), "parents": ps})
+            if chained and len(out) < self.n_challenges:
+                todo.append(chain_next(bytes.fromhex(reveal["nonce"]), self.tree.root, self.n, len(out), lab))
         return out
 
 
