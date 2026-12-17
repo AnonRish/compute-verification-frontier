@@ -1,7 +1,8 @@
 # Builds both Lean packages of packages/zk-research and audits their axioms, runs the Rust pebbling crate's
 # format, lint and test checks, and runs all regressions, including R01, against this build.
 #   core: ZkResearch, cvf-lookup and cvf-bf16 (core Lean 4.36.0, no Mathlib)
-#   real: ZkReal, the real-analysis half of the bf16 SiLU theorem (Mathlib v4.36.0, prebuilt .olean cache)
+#   real: ZkReal, the real-analysis half of the bf16 SiLU, exp and sigmoid table theorems (Mathlib v4.36.0,
+#         prebuilt .olean cache; the kernel evaluates the three entry checkers on all 65,536 codes)
 # Every declaration listed in an audit script must answer, and none may use an axiom outside
 # propext, Classical.choice and Quot.sound (.github/scripts/axiom_check.py).
 # Not covered here: the silicon package's Lean contracts (silicon-formal.yml).

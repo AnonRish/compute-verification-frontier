@@ -1,0 +1,9 @@
+{
+ "tag": "[SIMULATED_ONLY]",
+ "positive_finite_nonzero_codes": 32639,
+ "codes_coverable_with_pi_to_1e-20": 23472,
+ "codes_needing_more": 9167,
+ "bits_of_pi_every_code_needs": 143.8,
+ "hardest_code": "0x7f16",
+ "note": "w = 1e-20 is about 66 bits; a code needs log2(k / (2^-9 d)) bits"
+}

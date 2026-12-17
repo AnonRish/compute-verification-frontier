@@ -12,3 +12,5 @@ import ZkResearch.Bf16
 import ZkResearch.Bytes
 import ZkResearch.TableLookup
 import ZkResearch.Bf16Verifier
+import ZkResearch.Bf16Fns
+import ZkResearch.Bf16FnVerifier

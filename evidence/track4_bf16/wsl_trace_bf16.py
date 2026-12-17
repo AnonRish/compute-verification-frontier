@@ -7,11 +7,16 @@
 The method is bridge/wsl_bridge.py's step_trace / step_tracectl (same tracer, same filters, same
 environment), for cvf-bf16's file names. CASE holds commit.txt, request.bin, claimed.bin,
 proof/meta.bin, proof/mult.bin and nothing else. Writes WORK/logs/<step>.json.
+
+With CVF_BF16_FN=exp or CVF_BF16_FN=sigmoid in the environment (Phase 4, Priority A) the verifier
+call is `cvf-bf16 verify-fn FN` and the control writes the model with `dump-table-fn FN`; unset,
+it is the Step 4.1 SiLU run unchanged.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -20,6 +25,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wsl_bridge import WEIGHTY, env_record, measured, write  # noqa: E402  (copied next to this file)
 
 GPUISH = ("/dev/nvidia", "/dev/dxg", "/dev/dri", "/dev/kfd")
+PINNEDS = {"silu": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+           "exp": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3"}
+FN = os.environ.get("CVF_BF16_FN", "silu")
+if FN not in PINNEDS:
+    raise SystemExit(f"CVF_BF16_FN must be one of {sorted(PINNEDS)}")
+VERIFY = ["verify"] if FN == "silu" else ["verify-fn", FN]
+DUMP = ["dump-table"] if FN == "silu" else ["dump-table-fn", FN]
+MODEL = f"model/{FN}_bf16_table.safetensors"
 
 
 def step_trace(work: Path, ot: Path, exe: Path, case: Path) -> int:
@@ -32,7 +46,7 @@ def step_trace(work: Path, ot: Path, exe: Path, case: Path) -> int:
     listing = sorted(str(p.relative_to(run_dir)) for p in run_dir.rglob("*"))
     commit = (run_dir / "commit.txt").read_text().strip()
     env = {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": str(tr), "LC_ALL": "C"}
-    cmd = [str(ot), str(tr / "opentrace.jsonl"), "--", str(exe), "verify", commit,
+    cmd = [str(ot), str(tr / "opentrace.jsonl"), "--", str(exe), *VERIFY, commit,
            "request.bin", "claimed.bin", "proof"]
     r = measured(cmd, run_dir, env=env)
     events, footer = [], None
@@ -50,7 +64,7 @@ def step_trace(work: Path, ot: Path, exe: Path, case: Path) -> int:
     in_case = sorted(p for p in ok_paths if p.startswith(str(run_dir)))
     expected_case = sorted(str(run_dir / f) for f in ("request.bin", "claimed.bin", "proof/meta.bin", "proof/mult.bin"))
     summary = {
-        "command": "opentrace trace.jsonl -- cvf-bf16 verify <commit> request.bin claimed.bin proof",
+        "command": f"opentrace trace.jsonl -- cvf-bf16 {' '.join(VERIFY)} <commit> request.bin claimed.bin proof",
         "env": env, "case_listing_before_run": listing, "result": r, "events": len(events), "footer": footer,
         "execs": [e["resolved"] for e in events if e["syscall"] in ("execve", "execveat")],
         "paths_opened_ok": [p.replace(str(run_dir), "<case>") for p in ok_paths],
@@ -74,8 +88,8 @@ def step_tracectl(work: Path, ot: Path, exe: Path) -> int:
     (d / "model").mkdir(parents=True)
     env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "HOME": str(d), "CUDA_VISIBLE_DEVICES": ""}
     runs = {
-        "write_model": [str(ot), str(d / "write.jsonl"), "--", str(exe), "dump-table", "model/silu_bf16_table.safetensors"],
-        "read_model": [str(ot), str(d / "read.jsonl"), "--", "/bin/sh", "-c", "cat model/silu_bf16_table.safetensors > /dev/null"],
+        "write_model": [str(ot), str(d / "write.jsonl"), "--", str(exe), *DUMP, MODEL],
+        "read_model": [str(ot), str(d / "read.jsonl"), "--", "/bin/sh", "-c", f"cat {MODEL} > /dev/null"],
     }
     out: dict = {}
     ok = True
@@ -88,8 +102,8 @@ def step_tracectl(work: Path, ot: Path, exe: Path) -> int:
         out[name] = {"exit": r["exit"], "weight_like_opens": [h.replace(str(d), "<dir>") for h in hits],
                      "events": len(events) - 1}
         ok &= r["exit"] == 0 and len(hits) == 1
-    out["model_sha256"] = hashlib.sha256((d / "model" / "silu_bf16_table.safetensors").read_bytes()).hexdigest()
-    out["model_sha256_is_pinned"] = out["model_sha256"] == "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146"
+    out["model_sha256"] = hashlib.sha256((d / MODEL).read_bytes()).hexdigest()
+    out["model_sha256_is_pinned"] = out["model_sha256"] == PINNEDS[FN]
     ok &= out["model_sha256_is_pinned"]
     out["pass"] = ok
     write(work, "tracectl", out)

@@ -10,6 +10,11 @@
                                                      reorder, duplicates, zero multiplicities,
                                                      meta.bin field edits, claim/request framing
 
+`--fn exp` or `--fn sigmoid` (before the subcommand; Phase 4, Priority A) runs the same battery on
+`cvf-bf16 verify-fn FN`, with the model from `dump-table-fn FN`, and adds two variants: the proof
+and the command line carrying the SiLU table's commitment (another pinned table). The default,
+`--fn silu`, is the Step 4.1 battery unchanged.
+
 Scoring (CvfBf16.lean header): accept = exit 0 and last stdout line "YES"; reject = exit 1 and
 "NO: ..."; invalid = exit 2 and "INVALID: ..."; anything else is "neither" (itself a finding).
 Stdlib only. Per-call JSONL goes to O (not committed; its SHA-256 is in the summary).
@@ -33,7 +38,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 HARNESS = REPO / "packages" / "zk-research" / "harness"
-PINNED = "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146"
+PINNEDS = {"silu": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+           "exp": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3"}
+FN = "silu"
+PINNED = PINNEDS[FN]
 CODES = 65536
 MAGIC0, MAGIC1 = 0x62667663, 0x01363166
 FILES = ("request.bin", "claimed.bin", "meta.bin", "mult.bin")
@@ -54,7 +63,8 @@ def classify(code: int | None, out: str) -> tuple[str, str]:
 def run_verify(exe: str, commit: str, req: Path, claim: Path, proof: Path, timeout: float = 120) -> dict:
     t0 = time.perf_counter()
     try:
-        p = subprocess.run([exe, "verify", commit, str(req), str(claim), str(proof)], capture_output=True,
+        head = [exe, "verify"] if FN == "silu" else [exe, "verify-fn", FN]
+        p = subprocess.run(head + [commit, str(req), str(claim), str(proof)], capture_output=True,
                            timeout=timeout)
         code, out, err = p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr
     except subprocess.TimeoutExpired as e:
@@ -94,13 +104,15 @@ def make_case(a) -> None:
     sys.path.insert(0, str(HARNESS))
     os.environ["CVF_BF16_EXE"] = a.exe
     import bf16_silu_lookup as hl  # the public harness
+    hl.set_fn(FN)
 
     work = Path(a.work)
     model = work / "model"
     model.mkdir(parents=True, exist_ok=True)
     mf = model / hl.MODEL_FILE
     if not mf.exists():
-        subprocess.run([a.exe, "dump-table", str(mf)], check=True, timeout=600)
+        dump = [a.exe, "dump-table"] if FN == "silu" else [a.exe, "dump-table-fn", FN]
+        subprocess.run(dump + [str(mf)], check=True, timeout=600)
     commit = hl.commitment_of(model)
     assert commit == PINNED, commit
     rng = random.Random(a.seed)
@@ -307,6 +319,8 @@ def families(a) -> None:
         "extend-crlf": meta + b"\r\n", "big-endian-words": b"".join(meta[i:i + 4][::-1] for i in range(0, 16, 4)) + meta[16:],
         "text-meta-of-cvf-lookup": f"cvf-lookup-proof 1\ncommitment {eng.commit}\nn {n}\nentries {d0}\n".encode(),
     }
+    if FN != "silu":  # another pinned table's commitment, in the proof
+        meta_variants["commitment-of-silu-table"] = meta[:16] + bytes.fromhex(PINNEDS["silu"])
     for name, data in meta_variants.items():
         items.append(({"family": "meta-variant", "variant": name}, {"meta.bin": data}))
     # command-line commitment: upper-case hex, other, the perturbed model's
@@ -314,6 +328,9 @@ def families(a) -> None:
                     ("perturbed-model", "de5f6e326aabd255efae59febfd81c86eb35b6e3e5acbb719a705e8a18978139"),
                     ("with-newline", eng.commit + "\n"), ("prefix-0x", "0x" + eng.commit)):
         items.append(({"family": "cli-commitment", "variant": name}, {"commit": c}))
+    if FN != "silu":  # another pinned table's commitment, on the command line and in the proof
+        items.append(({"family": "cli-commitment", "variant": "silu-table"},
+                      {"commit": PINNEDS["silu"], "meta.bin": meta[:16] + bytes.fromhex(PINNEDS["silu"])}))
     # request / claim framing: trailing bytes, truncation, high half of a code word, swapped files
     for fname, data in (("request.bin", req), ("claimed.bin", claim)):
         for k in (1, 2, 3, 4, 8):
@@ -361,7 +378,9 @@ def families(a) -> None:
 
 
 def main() -> None:
+    global FN, PINNED
     ap = argparse.ArgumentParser()
+    ap.add_argument("--fn", choices=sorted(PINNEDS), default="silu")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("case")
     s.add_argument("--exe", required=True)
@@ -379,6 +398,7 @@ def main() -> None:
         s.add_argument("--sample", type=int, default=0)
         s.add_argument("--tag", default="all")
     a = ap.parse_args()
+    FN, PINNED = a.fn, PINNEDS[a.fn]
     if a.cmd != "case":
         Path(a.out).mkdir(parents=True, exist_ok=True)
     {"case": make_case, "flips": flips, "families": families}[a.cmd](a)

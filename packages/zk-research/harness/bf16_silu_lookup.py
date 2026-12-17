@@ -12,6 +12,12 @@ Formats (all little endian, decoded by the proved functions of ZkResearch/Bytes.
   proof/meta.bin             12 u32 words: "cvfb", "f16" + version 1, n, d, the 32 commitment bytes
   proof/mult.bin             d entries (u32 row, u32 multiplicity), rows strictly increasing, mult >= 1
 
+The same runs for the exp and sigmoid tables (Phase 4, Priority A): `--fn exp` or `--fn sigmoid`
+(before the subcommand). The model is then `exp_bf16_table.safetensors` or
+`sigmoid_bf16_table.safetensors` (written by `cvf-bf16 dump-table-fn FN`), and the verifier is
+`cvf-bf16 verify-fn FN`, whose verdict is `ZkResearch.decideBytesExp` or `decideBytesSig`
+(ZkResearch/Bf16FnVerifier.lean). The default, `--fn silu`, is the Step 4.1 behaviour unchanged.
+
 Subcommands (run from anywhere; paths are explicit):
   setup     WORK                write WORK/model, WORK/model-perturbed (checks.controls.perturb_model)
   controls  WORK OUT_JSON       C1-C8 (run_shared_controls) and P1, P2 (prover_side_record)
@@ -51,7 +57,22 @@ from checks.errors import ErrorKind, IProofsError  # noqa: E402
 from hswish_lookup import run_measured  # noqa: E402  (process accounting, unchanged)
 
 CODES = 65536
+FN = "silu"
 MODEL_FILE = "silu_bf16_table.safetensors"
+
+
+def set_fn(fn: str) -> None:
+    global FN, MODEL_FILE
+    FN, MODEL_FILE = fn, f"{fn}_bf16_table.safetensors"
+
+
+def verify_argv(commitment: str, req: Path, out: Path, proof_dir: Path) -> list[str]:
+    head = [str(EXE), "verify"] if FN == "silu" else [str(EXE), "verify-fn", FN]
+    return head + [commitment, str(req), str(out), str(proof_dir)]
+
+
+def dump_argv(path: Path) -> list[str]:
+    return [str(EXE), "dump-table", str(path)] if FN == "silu" else [str(EXE), "dump-table-fn", FN, str(path)]
 MAGIC0, MAGIC1 = 0x62667663, 0x01363166
 EXE = Path(os.environ.get("CVF_BF16_EXE", ZK / ".lake" / "build" / "bin" / ("cvf-bf16.exe" if os.name == "nt" else "cvf-bf16")))
 
@@ -135,6 +156,34 @@ def silu_f32_truncated(c: int) -> int:
     return bits >> 16
 
 
+def fn_f32_truncated(c: int) -> int:
+    """P2's prover for exp and sigmoid: the function in binary32 arithmetic, then bf16 by truncation
+    (round toward zero). Special values as in the committed table."""
+    if FN == "silu":
+        return silu_f32_truncated(c)
+    e, m = (c >> 7) & 0xFF, c & 0x7F
+    if e == 0xFF:
+        if m:
+            return 0x7FC0
+        return (0x7F80 if c == 0x7F80 else 0) if FN == "exp" else (0x3F80 if c == 0x7F80 else 0)
+
+    def f32(v: float) -> float:
+        try:
+            return struct.unpack("<f", struct.pack("<f", v))[0]
+        except OverflowError:
+            return math.copysign(math.inf, v)
+
+    def exp32(v: float) -> float:
+        try:
+            return f32(math.exp(v))
+        except OverflowError:
+            return math.inf
+
+    x = bf16_value(c)
+    y = exp32(x) if FN == "exp" else f32(1.0 / f32(1.0 + exp32(-x)))
+    return struct.unpack("<I", struct.pack("<f", y))[0] >> 16
+
+
 VERDICT = {0: "accept", 1: "reject", 2: "invalid_call"}
 
 
@@ -144,7 +193,7 @@ def verify_call(call: ctl.VerifyCall, scratch: Path) -> ctl.VerifyResult:
     req, out = scratch / f"{tag}.req", scratch / f"{tag}.y"
     write_codes(req, call.request)
     write_codes(out, call.claimed_output)
-    r = run_measured([str(EXE), "verify", call.commitment_id, str(req), str(out), str(call.proof_dir)])
+    r = run_measured(verify_argv(call.commitment_id, req, out, call.proof_dir))
     lines = [ln for ln in r["stdout"].splitlines() if ln.strip()]
     return ctl.VerifyResult(VERDICT.get(r["exit"], "no_verdict"), r["exit"], lines[-1] if lines else "", r["wall_s"])
 
@@ -170,7 +219,7 @@ def setup(work: Path) -> dict:
     if (work / "model-perturbed").exists():
         shutil.rmtree(work / "model-perturbed")
     model.mkdir()
-    r = run_measured([str(EXE), "dump-table", str(model / MODEL_FILE)])
+    r = run_measured(dump_argv(model / MODEL_FILE))
     if r["exit"] != 0:
         raise SystemExit(f"dump-table failed: {r}")
     pert = ctl.perturb_model(model, work / "model-perturbed")
@@ -235,7 +284,7 @@ def run_controls(work: Path, out_json: Path) -> dict:
         # commit to the canonical table, compute the outputs at another precision (binary32 silu,
         # bf16 by truncation); the proof itself is built from the request as an honest one would be
         d = controls_work / "P2"
-        table = [silu_f32_truncated(c) for c in range(CODES)]
+        table = [fn_f32_truncated(c) for c in range(CODES)]
         canon = read_table(work / "model")
         diff = sum(table[x] != canon[x] for x in target.request)
         p2_info.update({"table_entries_differing": sum(a != b for a, b in zip(table, canon)),
@@ -244,13 +293,13 @@ def run_controls(work: Path, out_json: Path) -> dict:
             raise ctl.NotApplicable("the other-precision table agrees with the committed one on every requested code")
         claimed = prove_with_table(table, commit, target.request, d)
         return [ctl.VerifyCall("P2", 0, commit, target.request, claimed, d, tuple(p.name for p in sorted(d.iterdir())),
-                               {"prover": "binary32 silu, bf16 by truncation"})]
+                               {"prover": f"binary32 {FN}, bf16 by truncation"})]
 
     twins = lambda: [ctl.honest_call(target, commit, dirs[target.proof_id])]  # noqa: E731
     records.append(ctl.prover_side_record("P1", ctl.EXPECTED["P1"], "shared", p1_prove, twins, verify))
     records.append(ctl.prover_side_record("P2", ctl.EXPECTED["P2"], "shared", p2_prove, twins, verify))
     doc = ctl.controls_document(
-        "cvf-bf16-silu-lookup", seed, f"cvf-bf16 ({platform.system()} {platform.machine()})", "default",
+        f"cvf-bf16-{FN}-lookup", seed, f"cvf-bf16 ({platform.system()} {platform.machine()})", "default",
         {"commitment_id": perturbed}, records,
     )
     doc["p2_other_precision"] = p2_info
@@ -323,7 +372,7 @@ def run_timing(work: Path, out_json: Path, sizes: tuple[int, ...] = (512, 4096, 
             reqf, outf = work / "timing" / f"n{n}.req", work / "timing" / f"n{n}.y"
             write_codes(reqf, req)
             write_codes(outf, claimed)
-            r = run_measured([str(EXE), "verify", commit, str(reqf), str(outf), str(d)])
+            r = run_measured(verify_argv(commit, reqf, outf, d))
             verifier_cpu.append(r["cpu_s"])
             verifier_wall.append(r["wall_s"])
             peaks.append(r["peak_rss_bytes"])
@@ -359,10 +408,12 @@ def make_case(work: Path, out_dir: Path, n: int = 4096) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--fn", choices=["silu", "exp", "sigmoid"], default="silu")
     ap.add_argument("cmd", choices=["setup", "controls", "tamper", "timing", "case"])
     ap.add_argument("work", type=Path)
     ap.add_argument("out", type=Path, nargs="?")
     a = ap.parse_args()
+    set_fn(a.fn)
     if a.cmd == "setup":
         print(json.dumps(setup(a.work), indent=2))
     elif a.cmd == "case":

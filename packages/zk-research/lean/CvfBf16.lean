@@ -6,6 +6,10 @@ ZkResearch.Bf16, ZkResearch.Bytes, ZkResearch.Bf16Verifier). `MainBf16.lean` onl
       exit 0 + "YES" (accept), 1 + "NO: ..." (reject), 2 + "INVALID: ..." (the request or the
       claimed output is unreadable or not u32 little-endian codes below 2^16)
   cvf-bf16 dump-table OUT_FILE      the canonical table as a safetensors file (BF16, 65536 entries)
+  cvf-bf16 verify-fn FN COMMITMENT REQUEST_FILE CLAIMED_OUTPUT_FILE PROOF_DIR
+  cvf-bf16 dump-table-fn FN OUT_FILE
+      the same for the table of FN = exp (`Bf16.expTable`) or sigmoid (`Bf16.sigTable`); the
+      verdict is `ZkResearch.decideBytesExp` or `ZkResearch.decideBytesSig`
 
 The verdict is `ZkResearch.decideBytes` applied to the bytes of REQUEST_FILE,
 CLAIMED_OUTPUT_FILE, PROOF_DIR/meta.bin and PROOF_DIR/mult.bin and to three challenges drawn from
@@ -18,6 +22,7 @@ The verifier opens only those four files. It recomputes each table row it needs 
 `Bf16.siluTable` and never opens a model file.
 -/
 import ZkResearch.Bf16Verifier
+import ZkResearch.Bf16FnVerifier
 
 open ZkResearch
 
@@ -45,19 +50,23 @@ def readBytes (p : System.FilePath) : IO (Option (List UInt8)) := do
     return some b.data.toList
   catch _ => return none
 
-/-- After a rejection: which check failed (diagnostics only). -/
-def explain (commitArg : String) (xs ys : List Nat) (metaB mult : List UInt8) : IO UInt32 :=
+/-- After a rejection: which check failed (diagnostics only), for the framing `frm`. -/
+def explainWith (frm : String → List Nat → Bytes.Meta → LookupProof → Framing) (commitArg : String)
+    (xs ys : List Nat) (metaB mult : List UInt8) : IO UInt32 :=
   match Bytes.decodeMeta metaB, Bytes.decodeEntries mult with
   | none, _ => no "meta.bin is not 48 bytes in canonical form"
   | _, none => no "mult.bin is not a whole number of 8-byte entries"
   | some m, some prf =>
-    let fr := bf16Framing commitArg xs m prf
+    let fr := frm commitArg xs m prf
     if !fr.commitmentOK then no "commitment is not the canonical table's, or not the proof's"
     else if !fr.sizeOK then no "declared sizes do not match the claim or mult.bin"
     else if !fr.orderOK then no "rows not strictly increasing"
     else if !multsPos prf then no "zero-multiplicity entry (non-canonical proof)"
     else if !hsGuards xs ys then no "claim lengths differ or exceed 2^21"
     else no "lookup check failed"
+
+def explain (commitArg : String) (xs ys : List Nat) (metaB mult : List UInt8) : IO UInt32 :=
+  explainWith bf16Framing commitArg xs ys metaB mult
 
 def verifyCmd (commitArg reqPath claimPath proofDir : String) : IO UInt32 := do
   let some req ← readBytes reqPath | invalid "request file unreadable"
@@ -79,9 +88,41 @@ def verifyCmd (commitArg reqPath claimPath proofDir : String) : IO UInt32 := do
   else
     explain commitArg xs ys metaB mult
 
-/-- The canonical table as a safetensors file: one tensor "table", BF16, 65536 entries, entry c
-being `Bf16.siluTable c` (little-endian u16). -/
-def tableBytes (_ : Unit) : ByteArray := Id.run do
+/-- A table of `verify-fn`: its function, its verdict and its framing (for the diagnostics). -/
+structure FnSpec where
+  table : Nat → Nat
+  decide : String → List UInt8 → List UInt8 → List UInt8 → List UInt8 → List (Fin GP) → Bool
+  framing : String → List Nat → Bytes.Meta → LookupProof → Framing
+
+def fnSpec : String → Option FnSpec
+  | "exp" => some ⟨Bf16.expTable, decideBytesExp, fnFraming expPinnedHex expPinnedWords⟩
+  | "sigmoid" => some ⟨Bf16.sigTable, decideBytesSig, fnFraming sigPinnedHex sigPinnedWords⟩
+  | _ => none
+
+/-- `verify-fn`: as `verifyCmd`, with the verdict `s.decide` (`decideBytesExp` or `decideBytesSig`). -/
+def verifyFnCmd (s : FnSpec) (commitArg reqPath claimPath proofDir : String) : IO UInt32 := do
+  let some req ← readBytes reqPath | invalid "request file unreadable"
+  let some claim ← readBytes claimPath | invalid "claimed output file unreadable"
+  let some xs := Bytes.decodeCodes req
+    | invalid "request is not u32 little-endian codes below 2^16"
+  let some ys := Bytes.decodeCodes claim
+    | invalid "claimed output is not u32 little-endian codes below 2^16"
+  let some metaB ← readBytes (System.FilePath.mk proofDir / "meta.bin")
+    | no "proof part meta.bin missing or unreadable"
+  let some mult ← readBytes (System.FilePath.mk proofDir / "mult.bin")
+    | no "proof part mult.bin missing or unreadable"
+  let a1 ← sampleGF 64
+  let a2 ← sampleGF 64
+  let a3 ← sampleGF 64
+  if s.decide commitArg req claim metaB mult [a1, a2, a3] then
+    IO.println "YES"
+    return 0
+  else
+    explainWith s.framing commitArg xs ys metaB mult
+
+/-- The canonical table of `f` as a safetensors file: one tensor "table", BF16, 65536 entries,
+entry c being `f c` (little-endian u16). -/
+def tableBytesOf (f : Nat → Nat) : ByteArray := Id.run do
   let header := "{\"table\":{\"dtype\":\"BF16\",\"shape\":[65536],\"data_offsets\":[0,131072]}}"
   let padded := header.pushn ' ' ((8 - header.length % 8) % 8)
   let hb := padded.toUTF8
@@ -90,16 +131,28 @@ def tableBytes (_ : Unit) : ByteArray := Id.run do
     out := out.push ((hb.size / 256 ^ i) % 256).toUInt8
   out := out ++ hb
   for u in [0:CODES] do
-    let v := Bf16.siluTable u
+    let v := f u
     out := (out.push (v % 256).toUInt8).push (v / 256).toUInt8
   return out
+
+/-- The canonical SiLU table file. -/
+def tableBytes (_ : Unit) : ByteArray := tableBytesOf Bf16.siluTable
 
 def run (args : List String) : IO UInt32 := do
   match args with
   | ["verify", c, req, claim, dir] => verifyCmd c req claim dir
   | ["dump-table", out] => IO.FS.writeBinFile out (tableBytes ()); return 0
+  | ["verify-fn", fn, c, req, claim, dir] =>
+    match fnSpec fn with
+    | some s => verifyFnCmd s c req claim dir
+    | none => invalid "FN must be exp or sigmoid"
+  | ["dump-table-fn", fn, out] =>
+    match fnSpec fn with
+    | some s => IO.FS.writeBinFile out (tableBytesOf s.table); return 0
+    | none => invalid "FN must be exp or sigmoid"
   | _ =>
-    IO.eprintln "usage: cvf-bf16 verify COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table OUT"
+    IO.eprintln ("usage: cvf-bf16 verify COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table OUT" ++
+      " | verify-fn FN COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table-fn FN OUT (FN: exp, sigmoid)")
     return 2
 
 end CvfBf16

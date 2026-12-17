@@ -60,7 +60,9 @@ def decls(path: Path) -> list[str]:
 def core_block() -> list[str]:
     lines = [MARK]
     for rel in ("lean/ZkResearch/Bf16.lean", "lean/ZkResearch/Bytes.lean", "lean/ZkResearch/TableLookup.lean",
-                "lean/ZkResearch/Bf16Verifier.lean", "lean/CvfBf16.lean"):
+                "lean/ZkResearch/Bf16Verifier.lean", "lean/CvfBf16.lean",
+                # Phase 4, Priority A (exp and sigmoid)
+                "lean/ZkResearch/Bf16Fns.lean", "lean/ZkResearch/Bf16FnVerifier.lean"):
         names = decls(ZK / rel)
         lines.append(f"-- {rel}: {len(names)} declarations")
         lines += [f"#print axioms {n}" for n in names]
@@ -88,7 +90,12 @@ def gen() -> None:
              "Every declaration must depend on no axioms beyond propext, Classical.choice, Quot.sound. -/", ""]
     files = [real / "lean" / "ZkReal" / "Silu.lean", real / "lean" / "ZkReal" / "Theorem.lean",
              real / "lean" / "ZkReal" / "AllCodes.lean",
-             *sorted((real / "lean" / "ZkReal" / "Chunks").glob("C*.lean"))]
+             *sorted((real / "lean" / "ZkReal" / "Chunks").glob("C*.lean")),
+             # Phase 4, Priority A (exp and sigmoid)
+             real / "lean" / "ZkReal" / "ExpSig.lean", real / "lean" / "ZkReal" / "ExpSigTheorem.lean",
+             real / "lean" / "ZkReal" / "AllCodesExp.lean", real / "lean" / "ZkReal" / "AllCodesSig.lean",
+             *sorted((real / "lean" / "ZkReal" / "ChunksExp").glob("C*.lean")),
+             *sorted((real / "lean" / "ZkReal" / "ChunksSig").glob("C*.lean"))]
     for f in files:
         names = decls(f)
         lines.append(f"-- {f.relative_to(real).as_posix()}: {len(names)} declarations")
