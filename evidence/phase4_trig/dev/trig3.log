@@ -1,0 +1,237 @@
+import took 13s
+lean/ZkReal/Trig.lean:31:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:35:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:76:37: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:81:26: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:86:26: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:97:23: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:102:26: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:107:26: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:40:0: error: linter Lean.Linter.constructorNameAsVariable failed: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+lean/ZkReal/Trig.lean:144:71: error: unsolved goals
+a b : ℕ
+hb : 0 < b
+n pc nc ps ns q : ℕ
+h : gtay a b (n + 1) = (pc, nc, ps, ns, q)
+pc' nc' ps' ns' q' : ℕ
+hg : gtay a b n = (pc', nc', ps', ns', q')
+ihq : q' = b ^ n * n.factorial
+ihs :
+  ↑pc' - ↑nc' + (↑ps' - ↑ns') * Complex.I = ↑q' * ∑ m ∈ Finset.range (n + 1), (↑a / ↑b * Complex.I) ^ m / ↑m.factorial
+hb' : ↑b ≠ 0
+ihq' : ↑q' = ↑b ^ n * ↑n.factorial
+T : ℂ := (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+hT : T = (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+hf : ↑n.factorial ≠ 0
+hn1 : ↑n + 1 ≠ 0
+hD0 : ↑b ^ (n + 1) * ((↑n + 1) * ↑n.factorial) ≠ 0
+⊢ ↑a * ↑a ^ n * (↑b)⁻¹ * (↑b)⁻¹ ^ n * Complex.I * Complex.I ^ n * (↑n * ↑n.factorial + ↑n.factorial)⁻¹ =
+    ↑a * ↑a ^ n * Complex.I * Complex.I ^ n * (↑b * ↑b ^ n * ↑n * ↑n.factorial + ↑b * ↑b ^ n * ↑n.factorial)⁻¹
+lean/ZkReal/Trig.lean:323:57: warning: exponent 314 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+lean/ZkReal/Trig.lean:366:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:366:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:368:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:368:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:368:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:370:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:370:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:370:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:387:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:387:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:388:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:388:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:388:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:392:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:392:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:392:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:430:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:431:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:431:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:432:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:432:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:432:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:433:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:433:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:433:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:454:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:457:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:457:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:460:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:460:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:460:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:463:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:463:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:463:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:486:15: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/ZkReal/Trig.lean:486:4: error: `simp` made no progress
+lean/ZkReal/Trig.lean:487:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+lean/ZkReal/Trig.lean:488:32: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/ZkReal/Trig.lean:526:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+type checking took 143s
+lean/ZkReal/Trig.lean:545:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+type checking took 239s
+cumulative profiling times:
+	attribute application 3.42ms
+	compilation (IR) 0.466ms
+	compilation (LCNF base) 4.18ms
+	compilation (LCNF impure) 1.81ms
+	compilation (LCNF mono) 5.27ms
+	congr simp thm 57.7ms
+	declTypeLinter 175ms
+	elaboration 271ms
+	fix level params 6.82ms
+	import 13s
+	initialization 45.3ms
+	instantiate metavars 43.8ms
+	interpretation 2.26s
+	let-to-have transformation 0.78ms
+	linting 675ms
+	module linting 0.0918ms
+	norm_num 890ms
+	parsing 41.9ms
+	process pre-definitions 333ms
+	ring 690ms
+	share common exprs 114ms
+	simp 1.39s
+	tactic execution 1.44s
+	tacticAnalysis 11.4ms
+	type checking 383s
+	typeclass inference 1.71s
+Command exited with non-zero status 1
+maxrss_kb=15413700
+lean exit: 1  wall_s: 405

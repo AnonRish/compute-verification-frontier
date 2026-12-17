@@ -1,0 +1,412 @@
+import took 18.6s
+lean/ZkReal/Trig.lean:29:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:33:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:48:4: error: linarith failed to find a contradiction
+M k RL RH : ℕ
+sr : Bool
+h : trigRed M k = some (sr, RL, RH)
+hk : 0 ≤ ↑k
+h1 : ↑PIL ≤ Real.pi * 2 ^ 180
+a✝ : Real.pi * 2 ^ 313 < ↑PIL * 2 ^ 133
+⊢ False
+failed
+lean/ZkReal/Trig.lean:52:4: error: linarith failed to find a contradiction
+M k RL RH : ℕ
+sr : Bool
+h : trigRed M k = some (sr, RL, RH)
+hk : 0 ≤ ↑k
+hL0 : ↑PIL * 2 ^ 133 ≤ Real.pi * 2 ^ 313
+h1 : Real.pi * 2 ^ 180 ≤ ↑PIH
+a✝ : ↑PIH * 2 ^ 133 < Real.pi * 2 ^ 313
+⊢ False
+failed
+lean/ZkReal/Trig.lean:55:4: warning: exponent 313 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+lean/ZkReal/Trig.lean:60:103: error: unsolved goals
+M k RL RH : ℕ
+sr : Bool
+h : trigRed M k = some (sr, RL, RH)
+hk : 0 ≤ ↑k
+hL0 : ↑PIL * 2 ^ 133 ≤ Real.pi * 2 ^ 313
+hH0 : Real.pi * 2 ^ 313 ≤ ↑PIH * 2 ^ 133
+hL : ↑k * ↑PIL * 2 ^ 133 ≤ ↑k * Real.pi * 2 ^ 313
+hH : ↑k * Real.pi * 2 ^ 313 ≤ ↑k * ↑PIH * 2 ^ 133
+hPP : PIL ≤ PIH
+⊢ ↑M * 2 ^ 314 * (1 / 10889035741470030830827987437816582766592) + ↑k * Real.pi * 2 ^ 314 * (-1 / 2) =
+    ↑M * 3064991081731777716716694054300618367237478244367204352 - ↑k * Real.pi * 2 ^ 313
+lean/ZkReal/Trig.lean:72:43: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:76:22: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:77:22: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:85:43: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:89:22: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:90:22: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:37:0: error: linter Lean.Linter.constructorNameAsVariable failed: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+lean/ZkReal/Trig.lean:118:51: error: unsolved goals
+a b : ℕ
+hb : 0 < b
+n pc nc ps ns q : ℕ
+h : gtay a b (n + 1) = (pc, nc, ps, ns, q)
+pc' nc' ps' ns' q' : ℕ
+hg : gtay a b n = (pc', nc', ps', ns', q')
+ihq : q' = b ^ n * n.factorial
+ihs :
+  ↑pc' - ↑nc' + (↑ps' - ↑ns') * Complex.I = ↑q' * ∑ m ∈ Finset.range (n + 1), (↑a / ↑b * Complex.I) ^ m / ↑m.factorial
+hb' : ↑b ≠ 0
+ihq' : ↑q' = ↑b ^ n * ↑n.factorial
+T : ℂ := (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+hT : T = (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+hf : ↑n.factorial ≠ 0
+hn1 : ↑n + 1 ≠ 0
+⊢ ↑b * ↑b ^ n * ↑a * ↑a ^ n * Complex.I * Complex.I ^ n * (↑b)⁻¹ * (↑b)⁻¹ ^ n = ↑a * ↑a ^ n * Complex.I * Complex.I ^ n
+lean/ZkReal/Trig.lean:157:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.I ^ 2
+in the target expression
+  Complex.I ^ n * Complex.I = Complex.I ^ 3
+
+case neg
+a b : ℕ
+hb : 0 < b
+n pc' nc' ps' ns' q' : ℕ
+hg : gtay a b n = (pc', nc', ps', ns', q')
+ihq : q' = b ^ n * n.factorial
+ihs :
+  ↑pc' - ↑nc' + (↑ps' - ↑ns') * Complex.I = ↑q' * ∑ m ∈ Finset.range (n + 1), (↑a / ↑b * Complex.I) ^ m / ↑m.factorial
+hb' : ↑b ≠ 0
+ihq' : ↑q' = ↑b ^ n * ↑n.factorial
+T : ℂ := (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+hT : T = (↑a / ↑b * Complex.I) ^ (n + 1) / ↑(n + 1).factorial
+key : ↑b ^ n * ↑n.factorial * (↑b * (↑n + 1)) * T = ↑a ^ (n + 1) * Complex.I ^ (n + 1)
+hI : Complex.I ^ n * Complex.I = Complex.I ^ 3
+hq : q' * (b * (n + 1)) = b ^ (n + 1) * (n + 1).factorial
+h0 : ¬(n + 1) % 4 = 0
+h1 : ¬(n + 1) % 4 = 1
+h2 : ¬(n + 1) % 4 = 2
+h3 : (n + 1) % 4 = 3
+⊢ q' * (b * (n + 1)) = b ^ (n + 1) * (n + 1).factorial ∧
+    ↑(pc' * (b * (n + 1))) - ↑(nc' * (b * (n + 1))) +
+        (↑(ps' * (b * (n + 1))) - ↑(ns' * (b * (n + 1)) + a ^ (n + 1))) * Complex.I =
+      ↑(q' * (b * (n + 1))) * ∑ m ∈ Finset.range (n + 1 + 1), (↑a / ↑b * Complex.I) ^ m / ↑m.factorial
+lean/ZkReal/Trig.lean:220:55: error(lean.unknownIdentifier): Unknown constant `Nat.pos_pow_of_pos`
+lean/ZkReal/Trig.lean:265:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(RH - RL)
+in the target expression
+  ↑(RL ^ 16) * ↑17 + ↑((RH - RL) * q) * ↑256 = ↑RL ^ 16 * 17 + (↑RH - ↑RL) * ↑q * 256
+
+RL RH b : ℕ
+hb : 0 < b
+hRL : RL ≤ b
+u : ℝ
+hu2 : u ≤ ↑RH / ↑b
+pc nc ps ns q : ℕ
+hg : gtay RL b 15 = (pc, nc, ps, ns, q)
+hpc : nc * (b * 256) + (RL ^ 16 * 17 + (RH - RL) * q * 256) < pc * (b * 256)
+hpn : ns * (b * 256) + (RL ^ 16 * 17 + (RH - RL) * q * 256) < ps * (b * 256)
+hq : q = b ^ 15 * Nat.factorial 15
+hbR : 0 < ↑b
+hRLH : ↑RL ≤ ↑RH
+hRLH' : RL ≤ RH
+hqpos : 0 < q
+hW : 0 < q * (b * 256)
+S : ℂ := ∑ m ∈ Finset.range (15 + 1), (↑RL / ↑b * Complex.I) ^ m / ↑m.factorial
+hS : ↑pc - ↑nc + (↑ps - ↑ns) * Complex.I = ↑q * S
+hSdef : S = ∑ m ∈ Finset.range (15 + 1), (↑RL / ↑b * Complex.I) ^ m / ↑m.factorial
+hre : ↑pc - ↑nc = ↑q * S.re
+him : ↑ps - ↑ns = ↑q * S.im
+y : ℝ := ↑RL / ↑b
+hu1 : y ≤ u
+hy : y = ↑RL / ↑b
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+hSy : ∑ m ∈ Finset.range 16, (↑y * Complex.I) ^ m / ↑m.factorial = S
+tc : |Real.cos y - S.re| ≤ y ^ 16 * 17 / 334764638208000
+ts : |Real.sin y - S.im| ≤ y ^ 16 * 17 / 334764638208000
+hlip_c : |Real.cos u - Real.cos y| ≤ |u - y|
+hlip_s : |Real.sin u - Real.sin y| ≤ |u - y|
+huy : |u - y| ≤ (↑RH - ↑RL) / ↑b
+hWR : 0 < ↑q * (↑b * 256)
+hqR : ↑q = ↑b ^ 15 * 1307674368000
+hE : y ^ 16 * 17 / 334764638208000 * (↑q * (↑b * 256)) = ↑RL ^ 16 * 17
+hD : (↑RH - ↑RL) / ↑b * (↑q * (↑b * 256)) = (↑RH - ↑RL) * ↑q * 256
+hcR : S.re * (↑q * (↑b * 256)) = (↑pc - ↑nc) * (↑b * 256)
+hsR : S.im * (↑q * (↑b * 256)) = (↑ps - ↑ns) * (↑b * 256)
+bc :
+  -((↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000) ≤ Real.cos u - S.re ∧
+    Real.cos u - S.re ≤ (↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000
+bs :
+  -((↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000) ≤ Real.sin u - S.im ∧
+    Real.sin u - S.im ≤ (↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000
+⊢ ↑(RL ^ 16) * ↑17 + ↑((RH - RL) * q) * ↑256 = ↑RL ^ 16 * 17 + (↑RH - ↑RL) * ↑q * 256
+lean/ZkReal/Trig.lean:270:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(RL ^ 16 * 17 + (RH - RL) * q * 256)
+in the target expression
+  (↑pc * (↑b * 256) - ↑nc * (↑b * 256) - (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256)) / (↑q * (↑b * 256)) ≤ Real.cos u ∧
+    Real.cos u ≤ (↑pc * (↑b * 256) + (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256) - ↑nc * (↑b * 256)) / (↑q * (↑b * 256)) ∧
+      (↑ps * (↑b * 256) - ↑ns * (↑b * 256) - (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256)) / (↑q * (↑b * 256)) ≤ Real.sin u ∧
+        Real.sin u ≤ (↑ps * (↑b * 256) + (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256) - ↑ns * (↑b * 256)) / (↑q * (↑b * 256))
+
+case pos
+RL RH b : ℕ
+hb : 0 < b
+hRL : RL ≤ b
+u : ℝ
+hu2 : u ≤ ↑RH / ↑b
+pc nc ps ns q : ℕ
+hg : gtay RL b 15 = (pc, nc, ps, ns, q)
+hpc : nc * (b * 256) + (RL ^ 16 * 17 + (RH - RL) * q * 256) < pc * (b * 256)
+hpn : ns * (b * 256) + (RL ^ 16 * 17 + (RH - RL) * q * 256) < ps * (b * 256)
+hq : q = b ^ 15 * Nat.factorial 15
+hbR : 0 < ↑b
+hRLH : ↑RL ≤ ↑RH
+hRLH' : RL ≤ RH
+hqpos : 0 < q
+hW : 0 < q * (b * 256)
+S : ℂ := ∑ m ∈ Finset.range (15 + 1), (↑RL / ↑b * Complex.I) ^ m / ↑m.factorial
+hS : ↑pc - ↑nc + (↑ps - ↑ns) * Complex.I = ↑q * S
+hSdef : S = ∑ m ∈ Finset.range (15 + 1), (↑RL / ↑b * Complex.I) ^ m / ↑m.factorial
+hre : ↑pc - ↑nc = ↑q * S.re
+him : ↑ps - ↑ns = ↑q * S.im
+y : ℝ := ↑RL / ↑b
+hu1 : y ≤ u
+hy : y = ↑RL / ↑b
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+hSy : ∑ m ∈ Finset.range 16, (↑y * Complex.I) ^ m / ↑m.factorial = S
+tc : |Real.cos y - S.re| ≤ y ^ 16 * 17 / 334764638208000
+ts : |Real.sin y - S.im| ≤ y ^ 16 * 17 / 334764638208000
+hlip_c : |Real.cos u - Real.cos y| ≤ |u - y|
+hlip_s : |Real.sin u - Real.sin y| ≤ |u - y|
+huy : |u - y| ≤ (↑RH - ↑RL) / ↑b
+hWR : 0 < ↑q * (↑b * 256)
+hqR : ↑q = ↑b ^ 15 * 1307674368000
+hE : y ^ 16 * 17 / 334764638208000 * (↑q * (↑b * 256)) = ↑RL ^ 16 * 17
+hD : (↑RH - ↑RL) / ↑b * (↑q * (↑b * 256)) = (↑RH - ↑RL) * ↑q * 256
+hcR : S.re * (↑q * (↑b * 256)) = (↑pc - ↑nc) * (↑b * 256)
+hsR : S.im * (↑q * (↑b * 256)) = (↑ps - ↑ns) * (↑b * 256)
+bc :
+  -((↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000) ≤ Real.cos u - S.re ∧
+    Real.cos u - S.re ≤ (↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000
+bs :
+  -((↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000) ≤ Real.sin u - S.im ∧
+    Real.sin u - S.im ≤ (↑RH - ↑RL) / ↑b + y ^ 16 * 17 / 334764638208000
+castR : ↑(RL ^ 16 * 17 + (RH - RL) * q * 256) = ↑RL ^ 16 * 17 + (↑RH - ↑RL) * ↑q * 256
+⊢ (↑pc * (↑b * 256) - ↑nc * (↑b * 256) - (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256)) / (↑q * (↑b * 256)) ≤ Real.cos u ∧
+    Real.cos u ≤ (↑pc * (↑b * 256) + (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256) - ↑nc * (↑b * 256)) / (↑q * (↑b * 256)) ∧
+      (↑ps * (↑b * 256) - ↑ns * (↑b * 256) - (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256)) / (↑q * (↑b * 256)) ≤ Real.sin u ∧
+        Real.sin u ≤ (↑ps * (↑b * 256) + (↑RL ^ 16 * 17 + ↑(RH - RL) * ↑q * 256) - ↑ns * (↑b * 256)) / (↑q * (↑b * 256))
+lean/ZkReal/Trig.lean:294:57: warning: exponent 314 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+lean/ZkReal/Trig.lean:336:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+lean/ZkReal/Trig.lean:337:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:337:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:339:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:339:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:339:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:341:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:341:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:341:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:358:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:358:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:359:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:359:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:359:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:363:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:363:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:363:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:404:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:405:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:405:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:406:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:406:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:406:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:408:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:408:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:408:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:390:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+type checking took 194s
+lean/ZkReal/Trig.lean:426:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:435:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:435:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:436:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:436:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:436:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/ZkReal/Trig.lean:436:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bsign (?a != ?b)
+in the target expression
+  0 < W' ∧
+    0 < sl ∧
+      ↑sl / ↑W' ≤
+          (bsign !sr != (sgn c == 1)) *
+            (bsign (sgn c == 1) * ((bsign !sr) * Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|)) ∧
+        (bsign !sr != (sgn c == 1)) *
+            (bsign (sgn c == 1) * ((bsign !sr) * Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|)) ≤
+          ↑sh / ↑W'
+
+case pos
+c : ℕ
+sr : Bool
+RL RH : ℕ
+hr : trigRed (magU c) (trigK (magU c)) = some (sr, RL, RH)
+cl ch sl sh W' : ℕ
+he : trigEncl RL RH = some (cl, ch, sl, sh, W')
+h1 : ↑RL / 2 ^ 314 ≤ |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|
+h2 : |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)| ≤ ↑RH / 2 ^ 314
+hs0 : sr = false → 0 ≤ ↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)
+hs1 : sr = true → ↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2) ≤ 0
+hW : 0 < W'
+hcl0 : 0 < cl
+hsl0 : 0 < sl
+hcl : ↑cl / ↑W' ≤ Real.cos |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|
+hch : Real.cos |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)| ≤ ↑ch / ↑W'
+hsl : ↑sl / ↑W' ≤ Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|
+hsh : Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)| ≤ ↑sh / ↑W'
+hss : bsign (sgn c == 1) * bsign (sgn c == 1) = 1
+q0 : ¬trigK (magU c) % 4 = 0
+q1 : ¬trigK (magU c) % 4 = 1
+q2 : trigK (magU c) % 4 = 2
+⊢ 0 < W' ∧
+    0 < sl ∧
+      ↑sl / ↑W' ≤
+          (bsign !sr != (sgn c == 1)) *
+            (bsign (sgn c == 1) * ((bsign !sr) * Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|)) ∧
+        (bsign !sr != (sgn c == 1)) *
+            (bsign (sgn c == 1) * ((bsign !sr) * Real.sin |↑(magU c) / 2 ^ 133 - ↑(trigK (magU c)) * (Real.pi / 2)|)) ≤
+          ↑sh / ↑W'
+lean/ZkReal/Trig.lean:445:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:445:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:445:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean/ZkReal/Trig.lean:411:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+type checking took 360s
+lean/ZkReal/Trig.lean:459:15: warning: `if_

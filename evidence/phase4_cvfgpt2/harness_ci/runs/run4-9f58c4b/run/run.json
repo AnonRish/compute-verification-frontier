@@ -1,0 +1,1138 @@
+{
+  "adapter_phases": {
+    "commit": {
+      "commit": {
+        "grade": "measured",
+        "null_reason": null,
+        "scope": "primitive",
+        "source": {
+          "kind": "adapter",
+          "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/adapter_phases/commit/commit"
+        },
+        "tier": "reported",
+        "unit": "s",
+        "value": 0.031517483000016
+      }
+    },
+    "prove": {
+      "generation": {
+        "grade": "measured",
+        "null_reason": null,
+        "scope": "primitive",
+        "source": {
+          "kind": "adapter",
+          "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/adapter_phases/prove/generation"
+        },
+        "tier": "reported",
+        "unit": "s",
+        "value": 0.010276505000007319
+      },
+      "load": {
+        "grade": "measured",
+        "null_reason": null,
+        "scope": "primitive",
+        "source": {
+          "kind": "adapter",
+          "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/adapter_phases/prove/load"
+        },
+        "tier": "reported",
+        "unit": "s",
+        "value": 0.0024080529999821465
+      },
+      "proving": {
+        "grade": "measured",
+        "null_reason": null,
+        "scope": "primitive",
+        "source": {
+          "kind": "adapter",
+          "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/adapter_phases/prove/proving"
+        },
+        "tier": "reported",
+        "unit": "s",
+        "value": 0.19220547000000465
+      }
+    }
+  },
+  "claim": null,
+  "control": false,
+  "events": [
+    {
+      "event": "info.start",
+      "mono_ns": 237749285647
+    },
+    {
+      "event": "info.end",
+      "mono_ns": 237987079976
+    },
+    {
+      "event": "setup.start",
+      "mono_ns": 238046587172
+    },
+    {
+      "event": "setup.end",
+      "mono_ns": 238220422248
+    },
+    {
+      "event": "commit.start",
+      "mono_ns": 238245097280
+    },
+    {
+      "event": "commit.end",
+      "mono_ns": 238519008869
+    },
+    {
+      "event": "prove.start",
+      "mono_ns": 238570766402
+    },
+    {
+      "event": "prove.end",
+      "mono_ns": 239011700388
+    },
+    {
+      "event": "proof.released",
+      "mono_ns": 238815334030
+    },
+    {
+      "event": "proof.released",
+      "mono_ns": 238881893137
+    },
+    {
+      "event": "proof.released",
+      "mono_ns": 238950907126
+    }
+  ],
+  "failure": null,
+  "inputs": {
+    "active_parameters_per_token": {
+      "grade": "asserted",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "reference_file",
+        "ref": "workloads/cvf-tiny-ci.yaml#/model/parameters/active_per_token"
+      },
+      "tier": "reported",
+      "unit": "count",
+      "value": 38784
+    },
+    "weight_bits": {
+      "grade": "asserted",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "reference_file",
+        "ref": "workloads/cvf-tiny-ci.yaml#/precision/weight_bits"
+      },
+      "tier": "reported",
+      "unit": "bit/weight",
+      "value": 32.49669966996699
+    }
+  },
+  "marks": [
+    {
+      "mono_ns": 238748634300,
+      "name": "generation.start"
+    },
+    {
+      "mono_ns": 238758688599,
+      "name": "generation.end"
+    }
+  ],
+  "metrics": {
+    "active_param_tokens_per_second_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/rate_prove.session",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-APT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "param_token/s",
+      "value": 3672913.5076830126
+    },
+    "active_param_tokens_per_second_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/rate_prove.steady",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-APT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "param_token/s",
+      "value": 6865786.999509105
+    },
+    "active_param_tokens_per_second_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/rate_whole_wall",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-APT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "param_token/s",
+      "value": 1978187.1957620722
+    },
+    "commit_cpu_seconds": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": "commit",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": null
+    },
+    "commit_gpu_energy": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "J",
+      "value": null
+    },
+    "commit_gpu_memory_peak": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "MiB",
+      "value": null
+    },
+    "commit_gpu_util_mean": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "%",
+      "value": null
+    },
+    "commit_gpu_util_p95": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "%",
+      "value": null
+    },
+    "commit_host_memory_peak_anon": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": null
+    },
+    "commit_host_memory_peak_kernel": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/commit"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": null
+    },
+    "commit_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "commit",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.273911589
+    },
+    "commit_seconds_per_token_h1": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "commit",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/commit_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COMMIT-AMORT-H1@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.02282596575
+    },
+    "commit_seconds_per_token_h1000": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "commit",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/commit_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COMMIT-AMORT-H1000@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 2.282596575e-05
+    },
+    "cost_per_1k_tokens_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_prove.session",
+          "reference/ci.yaml#/cost/price_per_gpu_hour_usd"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-1K-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/1k_token",
+      "value": 0.0
+    },
+    "cost_per_1k_tokens_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_prove.steady",
+          "reference/ci.yaml#/cost/price_per_gpu_hour_usd"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-1K-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/1k_token",
+      "value": 0.0
+    },
+    "cost_per_1k_tokens_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_whole_wall",
+          "reference/ci.yaml#/cost/price_per_gpu_hour_usd"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-1K-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/1k_token",
+      "value": 0.0
+    },
+    "cost_per_request_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/cost_per_1k_tokens_prove.session",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-REQ-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/request",
+      "value": 0.0
+    },
+    "cost_per_request_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/cost_per_1k_tokens_prove.steady",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-REQ-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/request",
+      "value": 0.0
+    },
+    "cost_per_request_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/cost_per_1k_tokens_whole_wall",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-COST-REQ-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "USD/request",
+      "value": 0.0
+    },
+    "info_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "setup",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.237794329
+    },
+    "proof_bytes": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "stats": {
+        "max": 1179808.0,
+        "mean": 1179808.0,
+        "median": 1179808.0,
+        "min": 1179808.0,
+        "n": 3,
+        "n_failed": 0,
+        "stdev": 0.0
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": 1179808.0
+    },
+    "proof_bytes_per_active_weight_bit_token": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/proof_bytes_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/weight_bits"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-BPAB@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "B/bit_token",
+      "value": 0.07800783696406507
+    },
+    "proof_bytes_per_request": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/proof_bytes_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-BPR@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "B/request",
+      "value": 1179808.0
+    },
+    "proof_bytes_per_token": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/proof_bytes_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-BPT@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "B/token",
+      "value": 98317.33333333333
+    },
+    "proof_bytes_total": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": 3539424.0
+    },
+    "proofs_count": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "count",
+      "value": 3
+    },
+    "prove_call_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.440933986
+    },
+    "prove_cpu_seconds": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": "prove.session",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": null
+    },
+    "prove_gpu_energy": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "J",
+      "value": null
+    },
+    "prove_gpu_memory_peak": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "MiB",
+      "value": null
+    },
+    "prove_gpu_util_mean": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "%",
+      "value": null
+    },
+    "prove_gpu_util_p95": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "%",
+      "value": null
+    },
+    "prove_host_memory_peak_anon": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": null
+    },
+    "prove_host_memory_peak_kernel": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/prove"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": null
+    },
+    "prove_session_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.380140724
+    },
+    "prove_steady_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.135573096
+    },
+    "prover_keep_bytes": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": 276890
+    },
+    "rate_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/prove_session_seconds"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-RATE-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "token/s",
+      "value": 94.70177154710738
+    },
+    "rate_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_steady",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/prove_steady_seconds"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-RATE-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "token/s",
+      "value": 177.02627370846497
+    },
+    "rate_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/whole_wall_seconds"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-RATE-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "token/s",
+      "value": 51.00523916465739
+    },
+    "requests_count": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "count",
+      "value": 3
+    },
+    "seconds_per_active_weight_bit_token_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_prove.session",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/weight_bits"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPAB-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/bit_token",
+      "value": 8.37818685220919e-09
+    },
+    "seconds_per_active_weight_bit_token_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_prove.steady",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/weight_bits"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPAB-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/bit_token",
+      "value": 4.481985191438583e-09
+    },
+    "seconds_per_active_weight_bit_token_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/seconds_per_token_whole_wall",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/weight_bits"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPAB-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/bit_token",
+      "value": 1.555583603275558e-08
+    },
+    "seconds_per_token_prove.session": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.session",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/prove_session_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.010559464555555556
+    },
+    "seconds_per_token_prove.steady": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "prove.steady",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/prove_steady_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_steady"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.005648879
+    },
+    "seconds_per_token_whole_wall": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/whole_wall_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-SPT-S@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.019605829055555555
+    },
+    "setup_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "setup",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.173835076
+    },
+    "tokens_covered_output": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "token",
+      "value": 12
+    },
+    "tokens_covered_per_proof": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/proofs_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-TPP@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "token",
+      "value": 12.0
+    },
+    "tokens_covered_per_request": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-TPR@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "token/request",
+      "value": 12.0
+    },
+    "tokens_covered_prompt": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "token",
+      "value": 24
+    },
+    "tokens_covered_steady": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "token",
+      "value": 24
+    },
+    "tokens_covered_total": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "token",
+      "value": 36
+    },
+    "verdicts_accept_count": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "count",
+      "value": 3
+    },
+    "verifier_download_bytes": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": 14897
+    },
+    "verify_host_memory_peak_anon": {
+      "grade": "measured",
+      "null_reason": "not_applicable",
+      "scope": null,
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/raw/verify"
+      },
+      "tier": "reported",
+      "unit": "B",
+      "value": null
+    },
+    "verify_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "verify",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/verifier"
+      },
+      "stats": {
+        "max": 0.280912493,
+        "mean": 0.27577357333333335,
+        "median": 0.278308423,
+        "min": 0.268099804,
+        "n": 3,
+        "n_failed": 0,
+        "stdev": 0.006772026799794161
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.27577357333333335
+    },
+    "verify_seconds_per_active_weight_bit_token": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "verify",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/verify_seconds_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/active_parameters_per_token",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/inputs/weight_bits"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-VSPAB@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/bit_token",
+      "value": 1.8233899030676444e-08
+    },
+    "verify_seconds_per_request": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "verify",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/verify_seconds_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/requests_count"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-VSPR@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/request",
+      "value": 0.27577357333333335
+    },
+    "verify_seconds_per_token": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "verify",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/verify_seconds_total",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/tokens_covered_total"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-VSPT@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.022981131111111112
+    },
+    "verify_seconds_total": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "verify",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/verifier"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.82732072
+    },
+    "verify_single_thread_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "verify.single_thread",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/verifier"
+      },
+      "stats": {
+        "max": 0.277835559,
+        "mean": 0.277835559,
+        "median": 0.277835559,
+        "min": 0.277835559,
+        "n": 1,
+        "n_failed": 0,
+        "stdev": null
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.277835559
+    },
+    "verify_single_thread_seconds_per_token": {
+      "grade": "derived",
+      "null_reason": null,
+      "scope": "verify.single_thread",
+      "source": {
+        "inputs": [
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/metrics/verify_single_thread_seconds",
+          "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/proofs/0/tokens_covered"
+        ],
+        "kind": "derivation",
+        "ref": "derive:D-VSPT-1T@1.0.0"
+      },
+      "tier": "reported",
+      "unit": "s/token",
+      "value": 0.023152963250000002
+    },
+    "whole_wall_seconds": {
+      "grade": "measured",
+      "null_reason": null,
+      "scope": "whole_wall",
+      "source": {
+        "kind": "harness",
+        "ref": "/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/run.json#/events"
+      },
+      "tier": "reported",
+      "unit": "s",
+      "value": 0.705809846
+    }
+  },
+  "profile": "ci-cpu",
+  "proofs": [
+    {
+      "claimed_output": [
+        48,
+        48,
+        48,
+        56
+      ],
+      "proof_id": "req-0",
+      "release_mono_ns": 238815334030,
+      "request_index": 0,
+      "tokens_covered": 12,
+      "verdict": "accept"
+    },
+    {
+      "claimed_output": [
+        50,
+        50,
+        56,
+        23
+      ],
+      "proof_id": "req-1",
+      "release_mono_ns": 238881893137,
+      "request_index": 1,
+      "tokens_covered": 12,
+      "verdict": "accept"
+    },
+    {
+      "claimed_output": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "proof_id": "req-2",
+      "release_mono_ns": 238950907126,
+      "request_index": 2,
+      "tokens_covered": 12,
+      "verdict": "accept"
+    }
+  ],
+  "raw": {},
+  "release": "v0.1",
+  "repetition": 1,
+  "replaces": null,
+  "run_id": "2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1",
+  "schema": "run/1",
+  "status": "completed",
+  "system": "cvf-gpt2-ci",
+  "system_kind": "test",
+  "warnings": [
+    "repetitions_below_minimum",
+    "conformance: PC-OS: ubuntu 26.04, the profile needs ubuntu 24.04",
+    "conformance: PC-KERNEL: kernel '<redacted:ip>-microsoft-standard-WSL2' older than 5.19",
+    "conformance: PC-CGROUP: cgroup vNone with None; the profile needs v2 with 'systemd'",
+    "conformance: PC-RUNTIME: Docker Engine None below 25.0"
+  ],
+  "workload": {
+    "id": "cvf-tiny-ci",
+    "version": 1
+  }
+}

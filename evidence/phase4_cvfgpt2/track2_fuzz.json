@@ -1,0 +1,110 @@
+{
+ "attacks": [
+  {
+   "attack": "range-shift",
+   "defense": "accumulator range check (|acc| <= d_in * 2047 * 127 < p/2)",
+   "forged_last_token": 18,
+   "honest_last_token": 36,
+   "real": "reject: logits: a product is out of range",
+   "shift": "+p",
+   "weakened": "accept"
+  },
+  {
+   "attack": "fs-unbound",
+   "compensated_tokens": 14,
+   "defense": "acts.bin hashed into the transcript before the challenges",
+   "forged_argmax_is_target": true,
+   "forged_last_token": 18,
+   "forged_row_in_range": true,
+   "honest_last_token": 36,
+   "lift": 6781,
+   "max_compensation": 1058,
+   "real": "reject: wte: sum check",
+   "weakened": "accept"
+  },
+  {
+   "attack": "embed-swap",
+   "defense": "embedding check weighted per position (b_v = sum of rho_t, t with token v)",
+   "forged_reply": [
+    11,
+    83,
+    84,
+    44,
+    47,
+    90,
+    83,
+    18,
+    36,
+    84
+   ],
+   "honest_reply": [
+    11,
+    83,
+    84,
+    44,
+    87,
+    18,
+    18,
+    18,
+    18,
+    36
+   ],
+   "real": "reject: wte: sum check",
+   "swapped_positions": [
+    0,
+    1
+   ],
+   "weakened": "accept"
+  }
+ ],
+ "config": {
+  "layer_norm_epsilon": 1e-05,
+  "n_embd": 32,
+  "n_head": 2,
+  "n_layer": 2,
+  "n_positions": 64,
+  "vocab_size": 96
+ },
+ "honest": "accept",
+ "model": "tests/tinymodel.py seed 11 (random weights, GPT-2 architecture)",
+ "pass": true,
+ "prompt": [
+  9,
+  56,
+  26,
+  70,
+  67,
+  80,
+  92,
+  63,
+  60,
+  20,
+  78,
+  32
+ ],
+ "random": {
+  "accepted": [],
+  "flips": 1000,
+  "rewrites": 500,
+  "seed": 20261216,
+  "verdicts": {
+   "acts.bin: reject": 765,
+   "pcs.bin: reject": 735
+  }
+ },
+ "reply": [
+  11,
+  83,
+  84,
+  44,
+  87,
+  18,
+  18,
+  18,
+  18,
+  36
+ ],
+ "schema": "cvf-track2-fuzz/1",
+ "tag": "[MEASURED_CPU]",
+ "wall_s": 189.0
+}

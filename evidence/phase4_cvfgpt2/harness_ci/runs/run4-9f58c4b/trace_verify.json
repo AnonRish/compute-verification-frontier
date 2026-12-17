@@ -1,0 +1,38 @@
+{
+ "model_files": [
+  "config.json",
+  "model.safetensors"
+ ],
+ "pass": true,
+ "prove_positive_control": {
+  "distinct": 237,
+  "gpu_devices": [],
+  "model_file_names": [
+   "<MODELS>/config.json",
+   "<MODELS>/model.safetensors"
+  ],
+  "opens": 251,
+  "under_model_dir": [
+   "<MODELS>",
+   "<MODELS>/config.json",
+   "<MODELS>/model.safetensors"
+  ]
+ },
+ "schema": "cvf-gpt2-verify-trace/1",
+ "verify_opentrace": {
+  "distinct": 221,
+  "gpu_devices": [],
+  "model_file_names": [],
+  "opens": 231,
+  "under_model_dir": [],
+  "verdict": "accept"
+ },
+ "verify_strace": {
+  "distinct": 220,
+  "gpu_devices": [],
+  "model_file_names": [],
+  "opens": 230,
+  "under_model_dir": [],
+  "verdict": "accept"
+ }
+}

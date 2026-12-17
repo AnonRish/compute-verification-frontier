@@ -1,0 +1,6 @@
+⚠ [4588/4589] Built ZkReal.PiBounds (3.2s)
+warning: lean/ZkReal/PiBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4589/4589] Ran ZkReal.PiBounds:irArts
+warning: lean/ZkReal/PiBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (4589 jobs).
+lake build exit: 0  wall_s: 5

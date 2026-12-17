@@ -1,0 +1,13 @@
+✖ [4588/4589] Building ZkReal.PiBounds (18s)
+warning: lean/ZkReal/PiBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/var/tmp/cvf-p4b/zk-research/real/.lake/packages/Cli/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/batteries/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/Qq/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/aesop/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/importGraph/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/plausible/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean /var/tmp/cvf-elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /var/tmp/cvf-p4b/zk-research/real/lean/ZkReal/PiBounds.lean -o /var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean/ZkReal/PiBounds.olean -i /var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean/ZkReal/PiBounds.ilean -c /var/tmp/cvf-p4b/zk-research/real/.lake/build/ir/ZkReal/PiBounds.c --setup /var/tmp/cvf-p4b/zk-research/real/.lake/build/ir/ZkReal/PiBounds.setup.json --json
+error: lean/ZkReal/PiBounds.lean:15:2: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: lean/ZkReal/PiBounds.lean:105:2: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Some required targets logged failures:
+- ZkReal.PiBounds
+error: build failed
+lake build exit: 1  wall_s: 32

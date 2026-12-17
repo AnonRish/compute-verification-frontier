@@ -1,0 +1,58 @@
+ZkReal.Trig rc=0 23s maxrss_kb=2981872
+ZkReal.ChunksCos.C00 rc=0 24s maxrss_kb=920112
+ZkReal.ChunksCos.C01 rc=0 23s maxrss_kb=924928
+ZkReal.ChunksCos.C02 rc=0 24s maxrss_kb=930128
+ZkReal.ChunksCos.C03 rc=0 23s maxrss_kb=938656
+ZkReal.ChunksCos.C04 rc=0 24s maxrss_kb=943252
+ZkReal.ChunksCos.C05 rc=0 24s maxrss_kb=944560
+ZkReal.ChunksCos.C06 rc=0 22s maxrss_kb=946268
+ZkReal.ChunksCos.C07 rc=0 23s maxrss_kb=933792
+ZkReal.ChunksCos.C08 rc=0 23s maxrss_kb=924640
+ZkReal.ChunksCos.C09 rc=0 23s maxrss_kb=925096
+ZkReal.ChunksCos.C10 rc=0 23s maxrss_kb=931424
+ZkReal.ChunksCos.C11 rc=0 24s maxrss_kb=935076
+ZkReal.ChunksCos.C12 rc=0 23s maxrss_kb=944560
+ZkReal.ChunksCos.C13 rc=0 23s maxrss_kb=945872
+ZkReal.ChunksCos.C14 rc=0 23s maxrss_kb=946588
+ZkReal.ChunksCos.C15 rc=0 23s maxrss_kb=936912
+ZkReal.ChunksSin.C00 rc=0 19s maxrss_kb=869892
+ZkReal.ChunksSin.C01 rc=0 19s maxrss_kb=890888
+ZkReal.ChunksSin.C02 rc=0 22s maxrss_kb=910480
+ZkReal.ChunksSin.C03 rc=0 23s maxrss_kb=932784
+ZkReal.ChunksSin.C04 rc=0 24s maxrss_kb=945384
+ZkReal.ChunksSin.C05 rc=0 24s maxrss_kb=950188
+ZkReal.ChunksSin.C06 rc=0 24s maxrss_kb=947824
+ZkReal.ChunksSin.C07 rc=0 23s maxrss_kb=938404
+ZkReal.ChunksSin.C08 rc=0 18s maxrss_kb=871528
+ZkReal.ChunksSin.C09 rc=0 21s maxrss_kb=874020
+ZkReal.ChunksSin.C10 rc=0 22s maxrss_kb=910576
+ZkReal.ChunksSin.C11 rc=0 23s maxrss_kb=934888
+ZkReal.ChunksSin.C12 rc=0 23s maxrss_kb=947756
+ZkReal.ChunksSin.C13 rc=0 24s maxrss_kb=947656
+ZkReal.ChunksSin.C14 rc=0 24s maxrss_kb=949640
+ZkReal.ChunksSin.C15 rc=0 23s maxrss_kb=941936
+ZkReal.AllCodesCos rc=0 1s maxrss_kb=859784
+ZkReal.AllCodesSin rc=0 1s maxrss_kb=857872
+ZkReal.TrigTheorem rc=0 16s maxrss_kb=2893356
+⚠ [4575/4815] Replayed ZkReal.Silu
+⚠ [4576/4815] Ran ZkReal.Silu:irArts
+⚠ [4737/4815] Replayed ZkReal.PiBounds
+⚠ [4738/4815] Ran ZkReal.PiBounds:irArts
+⚠ [4741/4815] Replayed ZkReal.Trig
+warning: lean/ZkReal/Trig.lean:328:57: exponent 314 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [4742/4815] Ran ZkReal.Trig:irArts
+⚠ [4811/4815] Replayed ZkReal.TrigTheorem
+warning: lean/ZkReal/TrigTheorem.lean:56:17: Unused tactic linter: `<;>` can be removed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/ZkReal/TrigTheorem.lean:56:21: Unused tactic linter: `ring` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/ZkReal/TrigTheorem.lean:59:17: Unused tactic linter: `<;>` can be removed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/ZkReal/TrigTheorem.lean:59:21: Unused tactic linter: `ring` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/ZkReal/TrigTheorem.lean:56:21: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: lean/ZkReal/TrigTheorem.lean:59:21: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Build completed successfully (4815 jobs).
+lake build (all) exit: 0  2s; total 771s

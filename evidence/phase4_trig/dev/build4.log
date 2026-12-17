@@ -1,0 +1,27 @@
+ZkReal.Trig rc=1 24s maxrss_kb=2979268
+⚠ [4588/4606] Replayed ZkReal.PiBounds
+warning: lean/ZkReal/PiBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4589/4606] Ran ZkReal.PiBounds:irArts
+warning: lean/ZkReal/PiBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4599/4606] Replayed ZkReal.Silu
+warning: lean/ZkReal/Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4600/4606] Ran ZkReal.Silu:irArts
+warning: lean/ZkReal/Silu.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [4605/4606] Building ZkReal.Trig (17s)
+warning: lean/ZkReal/Trig.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/var/tmp/cvf-p4b/zk-research/real/.lake/packages/Cli/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/batteries/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/Qq/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/aesop/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/importGraph/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/plausible/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean /var/tmp/cvf-elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /var/tmp/cvf-p4b/zk-research/real/lean/ZkReal/Trig.lean -o /var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean/ZkReal/Trig.olean -i /var/tmp/cvf-p4b/zk-research/real/.lake/build/lib/lean/ZkReal/Trig.ilean -c /var/tmp/cvf-p4b/zk-research/real/.lake/build/ir/ZkReal/Trig.c --setup /var/tmp/cvf-p4b/zk-research/real/.lake/build/ir/ZkReal/Trig.setup.json --json
+error: lean/ZkReal/Trig.lean:329:68: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: lean/ZkReal/Trig.lean:330:61: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: lean/ZkReal/Trig.lean:331:8: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Some required targets logged failures:
+- ZkReal.Trig
+error: build failed
+Command exited with non-zero status 1
+maxrss_kb=2979268
+STOPPED after 24s

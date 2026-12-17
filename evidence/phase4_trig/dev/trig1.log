@@ -1,0 +1,81 @@
+hm : c ≠ negInf
+hM : ¬magU c = 0
+he : cosEncl c = none
+h : magU c = 0
+⊢ isFin (cosTable c) = true ∧
+    ↑rd * |bf16val (cosTable c) - Real.cos (bf16val c)| ≤ ↑rn * (|Real.cos (bf16val c)| / 2 ^ 8 + 1 / 2 ^ 120)
+error: lean/ZkReal/Trig.lean:514:47: Application type mismatch: The argument
+  h
+has type
+  (magU c == 0 || checkTrigEntry rn rd (some (neg, lo, hi, W)) (cosTable c)) = true
+but is expected to have type
+  checkTrigEntry rn rd (some (neg, lo, hi, W)) (cosTable c) = true
+in the application
+  checkTrigEntry_sound hρ hlo0 hlo hhi h
+warning: lean/ZkReal/Trig.lean:509:31: This simp argument is unused:
+  hM
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkCos, hfin, Bool.not_true, beq_iff_eq, Bool.false_or, decide_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/ZkReal/Trig.lean:509:50: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkCos, hfin, hM, Bool.not_true, Bool.false_or, decide_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/ZkReal/Trig.lean:509:77: This simp argument is unused:
+  decide_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkCos, hfin, hM, Bool.not_true, beq_iff_eq, Bool.false_or] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: lean/ZkReal/Trig.lean:529:4: unsolved goals
+case neg.none
+rn rd c : ℕ
+hρ : rn ≤ 256 * rd
+hfin : isFin c = true
+hn : isNaN c = false
+hp : c ≠ posInf
+hm : c ≠ negInf
+hM : ¬magU c = 0
+he : sinEncl c = none
+h : magU c = 0
+⊢ isFin (sinTable c) = true ∧
+    ↑rd * |bf16val (sinTable c) - Real.sin (bf16val c)| ≤ ↑rn * (|Real.sin (bf16val c)| / 2 ^ 8 + 1 / 2 ^ 120)
+error: lean/ZkReal/Trig.lean:532:47: Application type mismatch: The argument
+  h
+has type
+  (magU c == 0 || checkTrigEntry rn rd (some (neg, lo, hi, W)) (sinTable c)) = true
+but is expected to have type
+  checkTrigEntry rn rd (some (neg, lo, hi, W)) (sinTable c) = true
+in the application
+  checkTrigEntry_sound hρ hlo0 hlo hhi h
+warning: lean/ZkReal/Trig.lean:527:31: This simp argument is unused:
+  hM
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkSin, hfin, Bool.not_true, beq_iff_eq, Bool.false_or, decide_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/ZkReal/Trig.lean:527:50: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkSin, hfin, hM, Bool.not_true, Bool.false_or, decide_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/ZkReal/Trig.lean:527:77: This simp argument is unused:
+  decide_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkSin, hfin, hM, Bool.not_true, beq_iff_eq, Bool.false_or] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- ZkReal.Trig
+error: build failed
+lake build exit: 1  wall_s: 553

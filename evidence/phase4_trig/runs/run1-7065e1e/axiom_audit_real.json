@@ -1,0 +1,21 @@
+{
+ "audit_file": "packages/zk-research/real/scripts/AxiomAudit.lean",
+ "log": "<OUT>/logs/axiom-audit-real.log",
+ "print_axioms_lines": 2699,
+ "reports": 2699,
+ "missing_reports": [],
+ "declarations_with_other_axioms": {},
+ "axioms_union": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "no_axioms": 1295,
+ "error_lines": [],
+ "allowed": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "pass": true
+}

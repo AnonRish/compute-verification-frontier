@@ -1,0 +1,88 @@
+
+== environment  (11:07:30)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529379328   841527296 14480982016     3645440  1416208384 15687852032
+model name	: Intel(R) Core(TM) 7 240H
+Python 3.14.4
+tar sha256: 9073ab1caf08275d24af33d953d3a5fae37b3c2033f3f4d69a4f7a87de3516ba
+
+== 1. core build (bridge/wsl_lean_build.sh, from the tarball)  (11:07:30)
+-- core build exit: 0
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007bf6bc4be000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007bf6bc4b9000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007bf6bbeda000)
+
+== 2. real/ build (own modules from source; the chunk modules one at a time)  (11:07:45)
+-- real build exit: 0
+Build completed successfully (4815 jobs).
+maxrss_kb=2981088
+lake build exit: 0  wall_s: 1477
+built trig modules: 37
+
+== 3. axiom audits  (11:32:28)
+-- audit core (lean) exit: 0
+-- audit main (lean) exit: 0
+-- audit real (lean) exit: 0
+ "missing": 0
+}
+-- audit core (axiom_audit.py check) exit: 0
+-- audit core (axiom_check.py) exit: 0
+248 declarations listed, 248 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+ "missing": 0
+}
+-- audit mainbf16 (axiom_audit.py check) exit: 0
+-- audit mainbf16 (axiom_check.py) exit: 0
+1 declarations listed, 1 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+ "missing": 0
+}
+-- audit real (axiom_audit.py check) exit: 0
+-- audit real (axiom_check.py) exit: 0
+2699 declarations listed, 2699 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+'ZkReal.cosTable_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.cosTable_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.cosTable_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.sinTable_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.sinTable_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.sinTable_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.pi_gt_cvf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkReal.pi_lt_cvf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== 4. generated sources regenerate byte for byte  (11:32:33)
+-- pi_witnesses.py exit: 0
+-- PiBounds.lean identical exit: 0
+-- pi_witnesses.json identical exit: 0
+-- gen_chunks.py exit: 0
+-- chunk files identical exit: 0
+
+== 5. tables: Lean definitions against the Python port  (11:32:33)
+-- dump_trig.lean exit: 0
+282240e14f9791311017fa9b219a821e4b2f336eba955573991f8fc692e192e3  cos.bin
+134bbae0262fa4323d5739a2bb22f3f33b10be772ea7ff6cb0b74d49eef67b04  sin.bin
+-- trig_reference.py exit: 0
+cos: lean 282240e14f9791311017fa9b219a821e4b2f336eba955573991f8fc692e192e3  python 282240e14f9791311017fa9b219a821e4b2f336eba955573991f8fc692e192e3
+-- cos table, Lean = Python exit: 0
+sin: lean 134bbae0262fa4323d5739a2bb22f3f33b10be772ea7ff6cb0b74d49eef67b04  python 134bbae0262fa4323d5739a2bb22f3f33b10be772ea7ff6cb0b74d49eef67b04
+-- sin table, Lean = Python exit: 0
+  "worst_code": "0x7ec8",
+  "rn": 985802,
+  "attained_rn": 985801,
+  "checker_failures_at_rn": 0,
+  "unsettled_reductions": 0,
+  "worst_code": "0x7c85",
+  "rn": 988299,
+  "attained_rn": 988298,
+  "checker_failures_at_rn": 0,
+  "unsettled_reductions": 0,
+
+== 6. forbidden tokens  (11:35:06)
+-- scan exit: 0
+-- scan positive control exit: 0
+#   build-real.log
+# build-log hits: 0
+
+== done: 0 failing step(s)
+run exit: 0

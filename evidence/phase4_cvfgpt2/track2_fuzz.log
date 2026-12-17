@@ -1,0 +1,4 @@
+head=9f58c4b6f19bfffb741f0c435fa222836f4bab5d tracked_dirty_lines=0 start=2026-12-17T11:37:19Z
+command: python -I benchmarks/inference_proofs/track2_fuzz/track2_fuzz.py evidence/phase4_cvfgpt2/track2_fuzz.json --work <SCRATCH>/fuzz.work --flips 1000 --rewrites 500
+{"honest": "accept", "pass": true, "wall_s": 189.0} [('range-shift', 'reject: logits: a product is out of range', 'accept'), ('fs-unbound', 'reject: wte: sum check', 'accept'), ('embed-swap', 'reject: wte: sum check', 'accept')]
+exit=0 wall_s=189 end=2026-12-17T11:40:28Z head=9f58c4b6f19bfffb741f0c435fa222836f4bab5d tracked_dirty_lines=0

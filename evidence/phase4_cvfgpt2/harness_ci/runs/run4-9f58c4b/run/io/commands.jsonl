@@ -1,0 +1,2 @@
+{"argv": ["cvfgpt2.proof.commit", "/models", "/io/state"], "cwd": "/io", "exit_code": 0, "started_mono_ns": 238423038663}
+{"argv": ["cvfgpt2.proof.prove", "/io/prompts.jsonl", "3"], "cwd": "/io", "exit_code": 0, "started_mono_ns": 238745929963}

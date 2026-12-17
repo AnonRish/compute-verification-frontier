@@ -1,0 +1,248 @@
+'ZkResearch.decision_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.hswish_lookup_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.challenge_space_card' depends on axioms: [propext, Quot.sound]
+'ZkResearch.three_challenges_bound' does not depend on any axioms
+'ZkResearch.verifyAt_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.verifyRep_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.roots_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.count_tuples_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.lookup_sound_GF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.powMod_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.lucas_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.gen_pow_full' depends on axioms: [propext, Quot.sound]
+'ZkResearch.gen_pow_part' depends on axioms: [propext, Quot.sound]
+'ZkResearch.GF_noZeroDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.instFiniteDomainGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.two_not_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.Ext.instCommRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.E3.nrm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.E3.noZeroDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.E3.length_all' depends on axioms: [propext]
+'ZkResearch.instFiniteDomainE3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpChain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpChainFast_eq' does not depend on any axioms
+'ZkResearch.cpChain_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpTie_iff_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpTie_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpTieAcceptFast_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.linprod_agree_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.cpTie_sound_E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.E3_card' depends on axioms: [propext]
+'ZkResearch.not_in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.keySide_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.pwFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decision' depends on axioms: [propext, Quot.sound]
+'ZkResearch.multsPos' does not depend on any axioms
+'ZkResearch.decision_mults_pos' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decision_rejects_zero_mult' depends on axioms: [propext, Quot.sound]
+'ZkResearch.rowMult_cons' depends on axioms: [propext]
+'ZkResearch.rowMult_eq_zero' depends on axioms: [propext]
+'ZkResearch.eq_of_rowMult_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.count_expand' depends on axioms: [propext, Quot.sound]
+'ZkResearch.canonical_unique' depends on axioms: [propext, Quot.sound]
+'ZkResearch.canonical_unique_perm' depends on axioms: [propext, Quot.sound]
+'ZkResearch.hsTable_inj' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decision_indicesOK' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decision_canonical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfMain.increasing_pairwise' depends on axioms: [propext, Quot.sound]
+'CvfMain.accepted_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.length_of_mem_tuples' depends on axioms: [propext, Quot.sound]
+'ZkResearch.prodR_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.zero_mem_of_prodR_eq_zero' does not depend on any axioms
+'ZkResearch.perm_of_prodR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.verifyAt_count_le_of_not_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.verifyRep_count_le_of_not_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.hswish_lookup_sound_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decision_sound_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decision_accepts_some' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decision_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfMain.accepted_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.Bf16.sgn' does not depend on any axioms
+'ZkResearch.Bf16.ef' does not depend on any axioms
+'ZkResearch.Bf16.mf' does not depend on any axioms
+'ZkResearch.Bf16.isNaN' does not depend on any axioms
+'ZkResearch.Bf16.isFin' does not depend on any axioms
+'ZkResearch.Bf16.magU' does not depend on any axioms
+'ZkResearch.Bf16.posInf' does not depend on any axioms
+'ZkResearch.Bf16.negInf' does not depend on any axioms
+'ZkResearch.Bf16.negZero' does not depend on any axioms
+'ZkResearch.Bf16.canonNaN' does not depend on any axioms
+'ZkResearch.Bf16.taylor' does not depend on any axioms
+'ZkResearch.Bf16.DEG' does not depend on any axioms
+'ZkResearch.Bf16.expBounds' does not depend on any axioms
+'ZkResearch.Bf16.expEncl' does not depend on any axioms
+'ZkResearch.Bf16.numK' does not depend on any axioms
+'ZkResearch.Bf16.encl' does not depend on any axioms
+'ZkResearch.Bf16.rne' does not depend on any axioms
+'ZkResearch.Bf16.rnMag' does not depend on any axioms
+'ZkResearch.Bf16.siluTable' does not depend on any axioms
+'ZkResearch.Bf16.siluTable_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bf16.okAt' does not depend on any axioms
+'ZkResearch.Bf16.checkCode' does not depend on any axioms
+'ZkResearch.Bf16.checkFrom' does not depend on any axioms
+'ZkResearch.Bf16.checkFrom_spec' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.le32' does not depend on any axioms
+'ZkResearch.Bytes.enc32' does not depend on any axioms
+'ZkResearch.Bytes.encodeWords' does not depend on any axioms
+'ZkResearch.Bytes.decodeWordsSpec' does not depend on any axioms
+'ZkResearch.Bytes.decodeWordsAux' does not depend on any axioms
+'ZkResearch.Bytes.decodeWords' does not depend on any axioms
+'ZkResearch.Bytes.le32_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.byte_eq' depends on axioms: [propext]
+'ZkResearch.Bytes.enc32_le32' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.le32_enc32' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWordsAux_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWords_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWordsSpec_encode' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWords_encode' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.encode_of_decodeWordsSpec' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.encode_of_decodeWords' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.length_encodeWords' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWords_length' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWordsSpec_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWords_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeWords_none_of_mod' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeCodes' does not depend on any axioms
+'ZkResearch.Bytes.decodeCodes_some' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeCodes_encode' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.encode_of_decodeCodes' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeCodes_length' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeCodes_inj' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.pairsSpec' does not depend on any axioms
+'ZkResearch.Bytes.pairsAux' does not depend on any axioms
+'ZkResearch.Bytes.pairs' does not depend on any axioms
+'ZkResearch.Bytes.unpairs' does not depend on any axioms
+'ZkResearch.Bytes.pairsAux_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.pairs_eq' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.pairsSpec_unpairs' depends on axioms: [propext]
+'ZkResearch.Bytes.pairs_unpairs' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.unpairs_of_pairsSpec' does not depend on any axioms
+'ZkResearch.Bytes.unpairs_of_pairs' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.length_unpairs' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.mem_unpairs' depends on axioms: [propext]
+'ZkResearch.Bytes.decodeEntries' does not depend on any axioms
+'ZkResearch.Bytes.encodeEntries' does not depend on any axioms
+'ZkResearch.Bytes.decodeEntries_some' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeEntries_encode' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.encode_of_decodeEntries' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeEntries_inj' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeEntries_length' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeEntries_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.MAGIC0' does not depend on any axioms
+'ZkResearch.Bytes.MAGIC1' does not depend on any axioms
+'ZkResearch.Bytes.Meta' does not depend on any axioms
+'ZkResearch.Bytes.decodeMeta' depends on axioms: [propext]
+'ZkResearch.Bytes.metaWords' does not depend on any axioms
+'ZkResearch.Bytes.encodeMeta' does not depend on any axioms
+'ZkResearch.Bytes.decodeMeta_some' depends on axioms: [propext]
+'ZkResearch.Bytes.encode_of_decodeMeta' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeMeta_inj' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeMeta_length' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.decodeMeta_encode' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bytes.instDecidableEqMeta' does not depend on any axioms
+'ZkResearch.Bytes.instReprMeta' depends on axioms: [propext]
+'ZkResearch.fTable' does not depend on any axioms
+'ZkResearch.verifyF' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF' depends on axioms: [propext, Quot.sound]
+'ZkResearch.rowsIncreasing' depends on axioms: [propext]
+'ZkResearch.rowsIncreasing_pairwise' depends on axioms: [propext, Quot.sound]
+'ZkResearch.fTable_not_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.fTable_inj' depends on axioms: [propext, Quot.sound]
+'ZkResearch.verifyF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.verifyF_sound_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decisionF_count_le' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decisionF_sound_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decisionF_false_of_length' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_mults_pos' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_rejects_zero_mult' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_indicesOK' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_canonical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decisionF_accepts_some' depends on axioms: [propext, Quot.sound]
+'ZkResearch.decisionF_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.siluTable_code' depends on axioms: [propext, Quot.sound]
+'ZkResearch.bf16PinnedHex' does not depend on any axioms
+'ZkResearch.bf16PinnedWords' does not depend on any axioms
+'ZkResearch.bf16Framing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.ne_map_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_rejects_zero_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytes_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.sampleGF' does not depend on any axioms
+'CvfBf16.no' depends on axioms: [propext]
+'CvfBf16.invalid' depends on axioms: [propext]
+'CvfBf16.readBytes' does not depend on any axioms
+'CvfBf16.explainWith' depends on axioms: [propext]
+'CvfBf16.explain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.verifyCmd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.FnSpec' does not depend on any axioms
+'CvfBf16.fnSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.verifyFnCmd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.tableBytesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.tableBytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CvfBf16.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.Bf16.expEnclV' does not depend on any axioms
+'ZkResearch.Bf16.sigEncl' does not depend on any axioms
+'ZkResearch.Bf16.expTable' does not depend on any axioms
+'ZkResearch.Bf16.sigTable' does not depend on any axioms
+'ZkResearch.Bf16.expTable_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bf16.sigTable_lt' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bf16.ovfOK' does not depend on any axioms
+'ZkResearch.Bf16.checkExp' does not depend on any axioms
+'ZkResearch.Bf16.checkSig' does not depend on any axioms
+'ZkResearch.Bf16.checkFromF' does not depend on any axioms
+'ZkResearch.Bf16.checkFromF_spec' depends on axioms: [propext, Quot.sound]
+'ZkResearch.Bf16.checkFromF_add' depends on axioms: [propext, Quot.sound]
+'ZkResearch.fnFraming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_rejects_zero_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesFn_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.expTable_code' depends on axioms: [propext, Quot.sound]
+'ZkResearch.sigTable_code' depends on axioms: [propext, Quot.sound]
+'ZkResearch.expPinnedHex' does not depend on any axioms
+'ZkResearch.expPinnedWords' does not depend on any axioms
+'ZkResearch.sigPinnedHex' does not depend on any axioms
+'ZkResearch.sigPinnedWords' does not depend on any axioms
+'ZkResearch.decideBytesExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesExp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesExp_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesExp_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesExp_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesExp_rejects_zero_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig_unique_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.decideBytesSig_rejects_zero_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZkResearch.Bf16.PIL' does not depend on any axioms
+'ZkResearch.Bf16.PIH' does not depend on any axioms
+'ZkResearch.Bf16.RB' does not depend on any axioms
+'ZkResearch.Bf16.TDEG' does not depend on any axioms
+'ZkResearch.Bf16.trigK' does not depend on any axioms
+'ZkResearch.Bf16.trigRed' does not depend on any axioms
+'ZkResearch.Bf16.gtay' does not depend on any axioms
+'ZkResearch.Bf16.trigEnclOf' does not depend on any axioms
+'ZkResearch.Bf16.trigEncl' does not depend on any axioms
+'ZkResearch.Bf16.cosEnclOf' does not depend on any axioms
+'ZkResearch.Bf16.cosEncl' does not depend on any axioms
+'ZkResearch.Bf16.sinEnclOf' does not depend on any axioms
+'ZkResearch.Bf16.sinEncl' does not depend on any axioms
+'ZkResearch.Bf16.trigEntry' does not depend on any axioms
+'ZkResearch.Bf16.cosTable' does not depend on any axioms
+'ZkResearch.Bf16.sinTable' does not depend on any axioms
+'ZkResearch.Bf16.checkTrigEntry' does not depend on any axioms
+'ZkResearch.Bf16.checkCos' does not depend on any axioms
+'ZkResearch.Bf16.checkSin' does not depend on any axioms

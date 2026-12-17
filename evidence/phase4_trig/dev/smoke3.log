@@ -1,0 +1,12 @@
+Build completed successfully (7 jobs).
+lake build Bf16Trig exit: 0  wall_s: 3
+(16128, 16130, 16256, 32768, 32704, 32704)
+2173283483574754055
+1855475869220057875
+maxrss_kb=475568
+eval exit: 0  wall_s: 7.098965981
+maxrss_kb=490312
+kcos exit: 0  wall_s: .261740070
+maxrss_kb=492620
+ksin exit: 0  wall_s: .259564208
+smoke exit: 0
