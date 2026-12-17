@@ -1,0 +1,86 @@
+
+== environment  (06:23:54)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529383424   836562944 14488207360     3665920  1412222976 15692820480
+ls: cannot access '/dev/nvidia*': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec 17 01:23 /dev/dxg
+tar sha256: a2cdcbc05fe34d846500a826eca8ef796cef79b14921ee08d48c969e9819ccd7  commit: 79fa1cc893b8cb0fa93bc617adeadbdb0d5b624c
+wheel sha256: 3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8
+
+== 1. uv and the benchmark's environment  (06:23:55)
+-- uv install exit: 0
+uv 0.12.5 (x86_64-unknown-linux-gnu)
+-- make tree exit: 0
+-- uv sync exit: 0
+-- numpy wheel exit: 0
+3.12.14 numpy 2.5.2
+
+== 3. iproofs validate  (06:26:54)
+-- 3a validate systems/cvf-gpt2 as committed exit: 1 (expected non-zero: no image is built)
+iproofs: config: /var/tmp/cvf-hci/tree/systems/cvf-gpt2/system.yaml: /: 'image' is a required property
+-- 3b validate the whole tree, cvf-gpt2 with a placeholder image (scratch tree only) exit: 0
+validate: 0 failures in 0 files
+-- 3e positive control (claim.yaml availability corrupted) exit: 1 (must be non-zero)
+G2 systems/cvf-gpt2/claim.yaml SCHEMA: /var/tmp/cvf-hci/tree/systems/cvf-gpt2/claim.yaml: /availability: 'not-an-availability' is not one of ['available', 'preview', 'research']
+-- 3c validate the twin exit: 0
+validate: 0 failures in 0 files
+-- 3d validate the twin's workload exit: 0
+validate: 0 failures in 0 files
+
+== 4. pytest systems/cvf-gpt2/tests  (06:28:55)
+-- pytest exit: 0
+......................                                                   [100%]
+22 passed in 7.85s
+
+== 5. iproofs run --in-process, then iproofs controls  (06:29:04)
+-- iproofs run --in-process exit: 0
+[rep 1/1] verify   proof 1/3 accept
+[rep 1/1] verify   proof 2/3 accept
+[rep 1/1] verify   proof 3/3 accept
+[rep 1/1] written  completed   00:00:03
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1
+run dir: results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1
+-- iproofs controls exit: 0
+[rep 1/1] controls verify C2 trial 0  00:00:00  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:01  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:01  exit 0  0 s
+[rep 1/1] controls verify C4 trial 0  00:00:01  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify C5 trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify C6 trial 0  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 1  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 2  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 3  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 4  00:00:04  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:04  exit 0  0 s
+[rep 1/1] controls verify C8 trial 0  00:00:04  exit 0  0 s
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/controls.json
+
+== 6. verify without weights, traced  (06:29:16)
+/var/tmp/cvf-hci/tools/opentrace.c: In function ‘resolve.constprop’:
+/var/tmp/cvf-hci/tools/opentrace.c:99:28: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf-hci/tools/opentrace.c:15:
+In function ‘snprintf’,
+    inlined from ‘resolve.constprop’ at /var/tmp/cvf-hci/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+-- gcc opentrace exit: 0
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+{"pass": true, "prove_opens_under_models": 3, "verify_opens": [221, 220]}
+-- trace verify exit: 0
+
+== 0 failing step(s)
+exit=0

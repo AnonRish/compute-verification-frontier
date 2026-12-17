@@ -1,0 +1,36 @@
+{
+  "commitment_id": "cvf-gpt2-2ac91ffc6e365718499898cd021589ba34f060dd02203133bf0df93181095ae6",
+  "contract": "adapter/1",
+  "phases": [
+    {
+      "name": "commit",
+      "seconds": 0.033537488999968446
+    }
+  ],
+  "prover_files": [
+    "/io/state/m000.tree.bin",
+    "/io/state/m001.tree.bin",
+    "/io/state/m002.tree.bin",
+    "/io/state/m003.tree.bin",
+    "/io/state/m004.tree.bin",
+    "/io/state/m005.tree.bin",
+    "/io/state/m006.tree.bin",
+    "/io/state/m007.tree.bin",
+    "/io/state/m008.tree.bin",
+    "/io/state/m009.tree.bin",
+    "/io/state/pk.json",
+    "/io/state/vk.json",
+    "/io/state/vk_params.bin"
+  ],
+  "schema": "adapter-out/1",
+  "sizes": {
+    "prover_bytes": 276890,
+    "verifier_bytes": 14897
+  },
+  "subcommand": "commit",
+  "verifier_files": [
+    "/io/state/vk.json",
+    "/io/state/vk_params.bin"
+  ],
+  "warnings": []
+}

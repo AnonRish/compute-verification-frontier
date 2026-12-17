@@ -1,0 +1,6 @@
+{"argv":["cvfgpt2.proof.commit","/models","/io/state"],"cwd":"/io","exit_code":0,"started_mono_ns":317762111760}
+{"argv":["cvfgpt2.proof.prove","/io/prompts.jsonl","3"],"cwd":"/io","exit_code":0,"started_mono_ns":318039116518}
+{"argv":["cvfgpt2.proof.verify","/io/proof"],"cwd":"/io","exit_code":0,"started_mono_ns":318570913243}
+{"argv":["cvfgpt2.proof.verify","/io/proof"],"cwd":"/io","exit_code":0,"started_mono_ns":318951926044}
+{"argv":["cvfgpt2.proof.verify","/io/proof"],"cwd":"/io","exit_code":0,"started_mono_ns":319339119104}
+{"argv":["cvfgpt2.proof.verify","/io/proof"],"cwd":"/io","exit_code":0,"started_mono_ns":319687090925}

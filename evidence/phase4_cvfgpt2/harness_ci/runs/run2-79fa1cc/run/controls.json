@@ -1,0 +1,300 @@
+{
+  "control_seed": "0x49535d13ffff4538",
+  "controls": [
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C1",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "index": 3,
+            "token": 38
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: reply token 3 is not the greedy token",
+          "seconds": 0.225003261,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C2",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "position": 0,
+            "token": 1
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.27751987,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C3",
+      "note": "no perturbed commitment for this workload",
+      "outcome": "not_applicable",
+      "passed": null,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [],
+      "twin": null
+    },
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C4",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "request_of": "req-1"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: reply token 0 is not the greedy token",
+          "seconds": 0.23177146,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C5",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "bytes": 576112,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: pcs.bin is too short",
+          "seconds": 0.219029946,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C6",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "bit_offset": 19642,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a product is out of range",
+          "seconds": 0.215507167,
+          "seed_index": 0,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 214379,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.26642346,
+          "seed_index": 1,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 31903,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a product is out of range",
+          "seconds": 0.216336043,
+          "seed_index": 2,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 683092,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.216540258,
+          "seed_index": 3,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 16578,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.220086801,
+          "seed_index": 4,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C7",
+      "note": "batch size 1: no two proofs in one batch",
+      "outcome": "not_applicable",
+      "passed": null,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [],
+      "twin": null
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C8",
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "dropped": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: a part is missing",
+          "seconds": 0.216205917,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "prover_failed",
+        "rejected"
+      ],
+      "id": "P1",
+      "note": "no perturbed commitment for this workload",
+      "outcome": "not_applicable",
+      "passed": null,
+      "side": "prover",
+      "source": "shared",
+      "trials": [],
+      "twin": null
+    },
+    {
+      "expected": [
+        "prover_failed",
+        "rejected"
+      ],
+      "id": "P2",
+      "note": "the workload declares one precision",
+      "outcome": "not_applicable",
+      "passed": null,
+      "side": "prover",
+      "source": "shared",
+      "trials": [],
+      "twin": null
+    }
+  ],
+  "disclosure_pending": false,
+  "image": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "perturbed_commitment": null,
+  "run_id": "2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1",
+  "schema": "controls/1",
+  "summary": {
+    "accepted": 0,
+    "error": 0,
+    "invalid_call": 0,
+    "no_verdict": 0,
+    "not_applicable": 4,
+    "passed": 6,
+    "prover_failed": 0,
+    "rejected": 6,
+    "run": 10,
+    "void": 0
+  },
+  "verifier_profile": "ci-cpu"
+}

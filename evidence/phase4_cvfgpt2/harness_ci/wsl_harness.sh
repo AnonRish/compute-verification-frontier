@@ -8,7 +8,8 @@
 #   3. iproofs validate: systems/cvf-gpt2 as committed (no image is built: the `image` rule fails, expected), the same
 #      with a placeholder image in this scratch tree only (to see what else validate finds), the twin, its workload
 #   4. pytest systems/cvf-gpt2/tests (tests/test_dockerfile_rules.py runs: iproofs is importable here)
-#   5. iproofs run --in-process of the twin (--keep-io), then iproofs controls on that run
+#   5. iproofs run --in-process of the twin (--keep-io); the perturbed commitment of C3 and P1
+#      (iproofs controls --prepare-perturbed, in-process); iproofs controls on that run, each control's outcome printed
 #   6. verify without weights, traced (trace_verify.py: opentrace and strace)
 #
 #   bash wsl_harness.sh TAR COMMIT BENCH WHEEL WORK OUT
@@ -74,19 +75,27 @@ step "4. pytest systems/cvf-gpt2/tests"
 rc_of "pytest" $?
 tail -n 3 "$out/logs/pytest.log"
 
-step "5. iproofs run --in-process, then iproofs controls"
+step "5. iproofs run --in-process; the perturbed commitment (C3, P1); iproofs controls"
 iproofs run --system cvf-gpt2-ci --workload cvf-tiny-ci --profile ci-cpu --repetitions 1 \
   --results "$work/results" --in-process --keep-io > "$out/logs/run.log" 2>&1
 rc_of "iproofs run --in-process" $?
 tail -n 5 "$out/logs/run.log"
+iproofs controls --prepare-perturbed cvf-tiny-ci --system cvf-gpt2-ci --profile ci-cpu --in-process \
+  --results "$work/results" > "$out/logs/prepare-perturbed.log" 2>&1
+rc_of "prepare the perturbed commitment" $?
+tail -n 2 "$out/logs/prepare-perturbed.log"
 run_dir=$(find "$work/results" -name run.json -printf '%h\n' 2>/dev/null | head -n 1)
 echo "run dir: ${run_dir#$work/}"
 if [ -n "$run_dir" ]; then
   iproofs controls "$run_dir" > "$out/logs/controls.log" 2>&1; rc_of "iproofs controls" $?
-  tail -n 15 "$out/logs/controls.log"
-  mkdir -p "$out/run"
-  (cd "$run_dir" && find . -maxdepth 2 -type f \( -name '*.json' -o -name '*.jsonl' -o -name '*.txt' \) -size -1M \
-    -exec cp --parents {} "$out/run/" \;)
+  tail -n 3 "$out/logs/controls.log"
+  # each control's outcome against its expected set (RFC-0008); a control that did not pass is a failing step
+  .venv/bin/python -I "$kit/controls_summary.py" "$run_dir/controls.json"; rc_of "every applicable control passed" $?
+  # small files only (GNU find rounds -size up to whole units: -1M would match empty files alone)
+  mkdir -p "$out/run" "$out/perturbed"
+  (cd "$run_dir" && find . -maxdepth 2 -type f \( -name '*.json' -o -name '*.jsonl' -o -name '*.txt' \) \
+    -size -1024k -exec cp --parents {} "$out/run/" \;)
+  find "$work/results" -path '*/_controls/*' -name perturbed.json -exec cp {} "$out/perturbed/" \;
 else
   rc_of "iproofs controls (no run dir)" 1
 fi
