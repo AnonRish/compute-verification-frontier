@@ -1,0 +1,6 @@
+{"threshold_rho": -0.1945445851144197, "test_honest_flagged": {"flagged": 6, "n": 19}, "test_replay_flagged": {"flagged": 1, "n": 19}, "test_swap_flagged": {"flagged": 0, "n": 19}}
+
+real	4m28.047s
+user	0m0.000s
+sys	0m0.000s
+exit=0

@@ -22,6 +22,9 @@ power is a separate, software-reported source and is never derived from the curr
     python fetch.py kimpson --parts replication
     python eval_features.py --data ../../data_cache/simgar_h200 --out ../../evidence/benchmarks/public_h200
     python eval_kimpson.py replication --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
+    python fetch.py kimpson --parts panel,negative     # the panel (23.5 GB, episodes in it) and negative (11.6 GB) tars
+    python eval_kimpson.py monitor --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
+    python eval_kimpson.py cross --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
 
 Every detector here is this repository's own L2 logistic regression baseline. None of them is either paper's
 classifier. Thresholds, folds and the regularisation (lambda = 0.01) were fixed in the code before any result was

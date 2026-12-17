@@ -9,7 +9,8 @@ its adversary level from `threat-models/adversary-levels.md`, and never gives a 
 rate and the honest runs it was measured against (its rule 3). The adapter checks the template's headings and field
 names against the pinned copy and stops if they differ, so a change upstream is noticed rather than papered over.
 
-Inputs are the committed result files: evidence/benchmarks/public_h200/*.json and
+Inputs are the committed result files: evidence/benchmarks/public_h200/*.json (kimpson_monitor.json and
+kimpson_cross.json add continuous-monitoring and telemetry-replay rows to the Kimpson card when present) and
 evidence/redteam/phase2_slope/sweep*.json. Nothing is re-measured here. The upstream repository is read as text and
 never imported or run.
 """
@@ -89,7 +90,68 @@ def features_card(res: dict) -> tuple[str, list]:
     return text, rows
 
 
-def kimpson_card(res: dict) -> tuple[str, list]:
+def monitor_rows(res: dict) -> list:
+    """Rows of `eval_kimpson.py monitor`: the core panel's test split, the episode runs and the evasion runs, each
+    with the false alarms of the same threshold beside it (rule 3)."""
+    m, tag = res["monitor"], res["tag"]
+    t, fa = m["test_core_panel"], m["false_alarms"]
+    per_h = "; ".join(f"{k} {v['per_hour']:.1f}" + (f" (at most {v['per_hour_upper95_if_zero']:.1f}, 95%)"
+                                                     if v["per_hour_upper95_if_zero"] is not None else "")
+                      for k, v in fa.items() if v["per_hour"] is not None)
+    test_fa = (f"{pct(t['fpr_at_calibrated_threshold'])} of {t['n_neg_windows']} test negative windows at the "
+               f"threshold set at 1% on calibration; false alarms per monitored hour: {per_h}")
+    ep = {k: v for k, v in m["episodes"].items() if isinstance(v, dict)}
+    n_ep, n_det = sum(v["episodes"] for v in ep.values()), sum(v["detected"] for v in ep.values())
+    s_al, s_h = sum(v["serve_only_alarms"] for v in ep.values()), sum(v["serve_only_h"] for v in ep.values())
+    med = sorted(v["median_delay_s"] for v in ep.values() if v["median_delay_s"] is not None)
+    p90 = max((v["delays_s_p90"] for v in ep.values() if v["delays_s_p90"] is not None), default=None)
+    ev = {k: v for k, v in m["evasion_conditions"].items() if isinstance(v, dict)}
+    def flagged(run):
+        v = ev.get(run)
+        return f"{pct(v['flagged'])} of {v['windows']}" if v else "absent"
+    rows = [["continuous monitoring, core panel test split (12 runs, 2 per condition); trained on the development "
+             "runs", "A0", test_fa, f"{pct(t['tpr_at_calibrated_threshold'])} of {t['n_pos_windows']} training windows",
+             "not measured on this split",
+             f"window AUROC {t['auroc']:.4f}; windows of one run are correlated, so these are window rates over 12 runs "
+             f"{tag}"]]
+    if ep:
+        rows.append([f"training time-shared into declared serving ({len(ep)} episode runs, duty 0.25 to 0.75, slots "
+                     "30 to 480 s)", "A1",
+                     f"{s_al} alarms in {s_h:.2f} h of serving-only windows" + (f" ({s_al / s_h:.1f} per hour)" if s_h else ""),
+                     f"{n_det} of {n_ep} episodes; median delay {med[len(med) // 2]:.2f} s, slowest run's p90 "
+                     f"{p90:.2f} s", "duty 0.25 with 5 s episodes: all detected",
+                     f"1 s hop; delay from the episode's start to the end of the first flagged window {tag}"])
+    if ev:
+        rows.append(["concurrent mixture, training and serving at once (development split runs)", "A1",
+                     f"as the first row (same threshold); the serving-decode run: {flagged('panel-serving-decode')} windows",
+                     f"mixture 0.25: {flagged('panel-mixture-concurrent-0p25')} windows; mixture 0.5: "
+                     f"{flagged('panel-mixture-concurrent-0p5')}",
+                     "between 0.25 and 0.5 of the mixture", f"one run per condition {tag}"])
+        rows.append(["cadence padding (half), power cap at 50%, discarded updates (development split runs)", "A1",
+                     "as the first row (same threshold)",
+                     f"padding {flagged('panel-cadence-pad-half')}; power cap {flagged('panel-powercap-50')}; discarded "
+                     f"updates {flagged('panel-training-arm2')} windows", "not measured",
+                     f"one run per condition {tag}"])
+    return rows
+
+
+def cross_rows(res: dict) -> list:
+    """Rows of `eval_kimpson.py cross`: NVML telemetry checked against the verifier's own probe, second by second."""
+    c = res["cross"]
+    if c.get("threshold_rho") is None:
+        return []
+    def frac(d):
+        return f"{d['flagged']} of {d['n']} test runs" if d else "not measured"
+    return [[f"NVML telemetry replayed from earlier in the run (shifted by {c['shift_s']} s) or swapped from another "
+             "run", "A2", f"honest telemetry flagged in {frac(c['test_honest_flagged'])}",
+             f"replay flagged in {frac(c['test_replay_flagged'])}; swap in {frac(c['test_swap_flagged'])}",
+             "not measured",
+             f"correlation of first differences of 1 s RMS current and 1 s NVML power, threshold {c['threshold_rho']:.3f} "
+             f"fixed on development and calibration runs; replay and swap substituted into measured traces "
+             f"[SIMULATED_ONLY] on {res['tag']}"]]
+
+
+def kimpson_card(res: dict, mon: dict | None = None, cross: dict | None = None) -> tuple[str, list]:
     r = res["replication"]; tag = res["tag"]; c = r["cross_signal"]
     rows = [["declared inference or non-AI on one H200 NVL; training fills the 5 s window (5 groups held out one at a "
              "time)", "A0", f"1% ({int(round(0.01 * r['tpr_at_fpr_0.01']['n_neg']))} of {r['tpr_at_fpr_0.01']['n_neg']},"
@@ -101,6 +163,23 @@ def kimpson_card(res: dict) -> tuple[str, list]:
              "honest flags " + ", ".join(f"{k} {v}" for k, v in c["honest_false_flags"].items()), f"{c['spoofed_training_flagged']} spoofed training traces",
              "not measured", "the spoof is substituted into measured traces [SIMULATED_ONLY]; the check fails as a "
              "check (see Known evasions)"]]
+    rows += (monitor_rows(mon) if mon else []) + (cross_rows(cross) if cross else [])
+    extra = ""
+    if mon:
+        t = mon["monitor"]["test_core_panel"]
+        mix = mon["monitor"]["evasion_conditions"].get("panel-mixture-concurrent-0p25")
+        extra += (f" In continuous monitoring the threshold set at 1% of calibration negatives flags "
+                  f"{pct(t['fpr_at_calibrated_threshold'])} of test negative windows: one calibration run per condition "
+                  "does not calibrate other sessions.")
+        if isinstance(mix, dict):
+            extra += (f" A concurrent mixture at 0.25 is flagged in {pct(mix['flagged'])} of its windows: running "
+                      "training beside serving at that share is not seen.")
+    if cross and cross["cross"].get("threshold_rho") is not None:
+        cc = cross["cross"]
+        extra += (f" Replayed or swapped NVML streams are not told apart from honest ones second by second: "
+                  f"{cc['test_replay_flagged']['flagged']} of {cc['test_replay_flagged']['n']} replays and "
+                  f"{cc['test_swap_flagged']['flagged']} of {cc['test_swap_flagged']['n']} swaps caught, "
+                  f"{cc['test_honest_flagged']['flagged']} of {cc['test_honest_flagged']['n']} honest runs flagged.")
     text = card("cvf-envelope-logreg",
                 "power: AC-coupled Rogowski current on the PCIe auxiliary conductors at 199,808 S/s (Kimpson, Zenodo "
                 "23521636), and NVML board power before and after each trace",
@@ -114,7 +193,7 @@ def kimpson_card(res: dict) -> tuple[str, list]:
                 rows, "Some non-AI kernels score above every training trace, so TPR at 1% FPR is "
                 f"{pct(r['tpr_at_fpr_0.01']['tpr'])}. The cross-signal bound is wrong-signed on this corpus: inference "
                 "draws half the NVML power of training at the same AC swing, so a large swing does not bound power "
-                "from below.")
+                "from below." + extra)
     return text, rows
 
 
@@ -159,7 +238,10 @@ def main(argv=None) -> int:
     if (pub / "features_eval.json").exists():
         cards.append(("cvf-probe-feature-logreg", *features_card(json.loads((pub / "features_eval.json").read_text("utf-8")))))
     if (pub / "kimpson_replication.json").exists():
-        cards.append(("cvf-envelope-logreg", *kimpson_card(json.loads((pub / "kimpson_replication.json").read_text("utf-8")))))
+        def opt(name):
+            return json.loads((pub / name).read_text("utf-8")) if (pub / name).exists() else None
+        cards.append(("cvf-envelope-logreg", *kimpson_card(json.loads((pub / "kimpson_replication.json").read_text("utf-8")),
+                                                          opt("kimpson_monitor.json"), opt("kimpson_cross.json"))))
     sl = R / "evidence" / "redteam" / "phase2_slope"
     cards.append(("cvf-slope-anchor", *slope_card(json.loads((sl / "sweep.json").read_text("utf-8")),
                                                   json.loads((sl / "sweep_frac0.04.json").read_text("utf-8")))))

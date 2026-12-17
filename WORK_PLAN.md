@@ -107,7 +107,7 @@ never reported as if it were.
 |---|---|---|---|
 | P018 (Area C03) | Telemetry read-path integrity | `GPU_REQUIRED` | No authenticated read path has run on hardware |
 | P019 (Area C03) | Bounding compute from power and analog measurement | `GPU_REQUIRED` | Simulation and a frozen kit only |
-| P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | Published H200 traces may give a CPU-over-public-HW measurement (Phase 3); still no own run |
+| P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | CPU over published H200 traces (Phase 3, `kimpson_monitor.json`): training windows ranked above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%); still no own run |
 | Area C11 (5 problems, IDs not supplied) | Verifiable computation, ZK | `PARTIAL` | `cvf-bf16` Lean-proved; not ZK, one operation |
 | Area C08, C10 | Roots of trust; replay | `PARTIAL` / `GPU_REQUIRED` | RTL proofs; GEMM determinism kit not run |
 | P001-P017, P020, P021, P023-P127 (124 IDs) | none | `NOT_IN_REPO` | The catalogue is not vendored. No title or mapping is invented. Each is listed as unmapped in the Phase 6 scorecard |
@@ -287,3 +287,21 @@ All numbers are `[MEASURED_CPU_OVER_PUBLIC_HW:<dataset>]` (CPU over someone else
   - The same commit passed it on `main` (run 50047451911). Phase 4 changed nothing under `packages/silicon`.
   - The test was not changed and the run was not repeated. Whether it is runner noise or a timing leak that
     usually stays under the bound is open; telling them apart needs repeated runs on a quiet machine.
+
+### Phase 3, completed: Kimpson continuous monitoring and the NVML replay check (2026-12-17)
+
+Both ran on a clean checkout of `1c876f1`, with `eval_kimpson.py` unchanged since `9c52107` (`script_sha256`
+`e6eb330b...`), so the method was fixed before these recordings were read. The negative split's 11.6 GB tar was
+deleted after `cmp` showed it byte-identical to its six Zenodo parts; the unpacked files (989 checked against
+`dataset/SHA256SUMS`, 0 bad) are what the script reads. All numbers are
+`[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; replay and swap are `[SIMULATED_ONLY]` substitutions into it.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| `monitor`, core panel test split (12 runs) | Window AUROC 1.0, TPR 1.0, but **FPR 0.101 at the threshold set at 1% on calibration**: it does not transfer to other sessions | `evidence/benchmarks/public_h200/kimpson_monitor.json` |
+| False alarms per monitored hour | idle 103.8; memory-bound 67.8; serving-decode 4.2; steady GEMM 0 (at most 6.3, 95%); two 4 h negative runs 32.7 | as above |
+| Hidden training episodes (7 runs) | 192 of 192 detected, median delay 0.98 s; 3 alarms in 0.88 h of serving-only windows | as above |
+| Evasion runs | **Concurrent mixture at 0.25: 0 of 170 windows flagged**; mixture 0.5, cadence padding, power cap 50% and discarded updates: 170 of 170 | as above |
+| `cross` (NVML against the probe, second by second) | **FAIL as a check**: threshold -0.195 (the lowest honest correlation in development and calibration); 6/19 honest test runs flagged (the episode runs), 1/19 replays and 0/19 swaps caught | `kimpson_cross.json` |
+| AVO cards | `cvf-envelope-logreg` gains the monitoring, episode, mixture, padding and replay rows, each with its false alarm rate; the other two cards regenerate unchanged | `evidence/benchmarks/avo_workload_detectors/` |
+| `label_audit.py` RuntimeWarnings | A reference with no honest phase no longer takes a NumPy mean of an empty array; `mu` and `sd` stay undefined as before, and every verdict is unchanged (`UNDECIDABLE`); one new test, which fails before the change | `1c876f1` |

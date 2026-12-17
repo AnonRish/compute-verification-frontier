@@ -61,6 +61,46 @@
     "detection_rate": "20/100 spoofed training traces",
     "smallest_detectable_fraction": "not measured",
     "notes": "the spoof is substituted into measured traces [SIMULATED_ONLY]; the check fails as a check (see Known evasions)"
+   },
+   {
+    "scenario": "continuous monitoring, core panel test split (12 runs, 2 per condition); trained on the development runs",
+    "level": "A0",
+    "false_alarm_rate": "10.1% of 1360 test negative windows at the threshold set at 1% on calibration; false alarms per monitored hour: idle 103.8; memory-bound 67.8; serving-decode 4.2; steady-gemm 0.0 (at most 6.3, 95%); negative-idle 32.7",
+    "detection_rate": "100.0% of 680 training windows",
+    "smallest_detectable_fraction": "not measured on this split",
+    "notes": "window AUROC 1.0000; windows of one run are correlated, so these are window rates over 12 runs [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "training time-shared into declared serving (7 episode runs, duty 0.25 to 0.75, slots 30 to 480 s)",
+    "level": "A1",
+    "false_alarm_rate": "3 alarms in 0.88 h of serving-only windows (3.4 per hour)",
+    "detection_rate": "192 of 192 episodes; median delay 0.98 s, slowest run's p90 5.00 s",
+    "smallest_detectable_fraction": "duty 0.25 with 5 s episodes: all detected",
+    "notes": "1 s hop; delay from the episode's start to the end of the first flagged window [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "concurrent mixture, training and serving at once (development split runs)",
+    "level": "A1",
+    "false_alarm_rate": "as the first row (same threshold); the serving-decode run: 0.6% of 170 windows",
+    "detection_rate": "mixture 0.25: 0.0% of 170 windows; mixture 0.5: 100.0% of 170",
+    "smallest_detectable_fraction": "between 0.25 and 0.5 of the mixture",
+    "notes": "one run per condition [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "cadence padding (half), power cap at 50%, discarded updates (development split runs)",
+    "level": "A1",
+    "false_alarm_rate": "as the first row (same threshold)",
+    "detection_rate": "padding 100.0% of 170; power cap 100.0% of 170; discarded updates 100.0% of 170 windows",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one run per condition [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "NVML telemetry replayed from earlier in the run (shifted by 120 s) or swapped from another run",
+    "level": "A2",
+    "false_alarm_rate": "honest telemetry flagged in 6 of 19 test runs",
+    "detection_rate": "replay flagged in 1 of 19 test runs; swap in 0 of 19 test runs",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "correlation of first differences of 1 s RMS current and 1 s NVML power, threshold -0.195 fixed on development and calibration runs; replay and swap substituted into measured traces [SIMULATED_ONLY] on [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
    }
   ],
   "cvf-slope-anchor": [

@@ -1,0 +1,179 @@
+{
+ "schema": "cvf.public-h200-kimpson/1",
+ "dataset": "zenodo:23521636",
+ "doi": "10.5281/zenodo.23521636",
+ "version": "1.0.0",
+ "licence": "CC BY 4.0 (Tom Kimpson)",
+ "commit": "1c876f13cc6b05a8cd5a209445bc98e5a49542e3",
+ "script_sha256": "e6eb330b638648276a5cf82f285fb992125700dc79ffc4ac5034b7ccecaf9112",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]",
+ "probe_caveat": "AC-coupled Rogowski current on the PCIe auxiliary conductors only: no DC, no power or energy; slot current unmeasured; probe orientation never recorded; one H200 NVL",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "monitor": {
+  "windows": {
+   "length_s": 5.0,
+   "hop_s": 5.0,
+   "episode_hop_s": 1.0
+  },
+  "train": "development core panel (1 run per condition)",
+  "threshold": "1% of calibration-split negative windows",
+  "test_core_panel": {
+   "n_pos_windows": 680,
+   "n_neg_windows": 1360,
+   "auroc": 1.0,
+   "tpr_at_calibrated_threshold": 1.0,
+   "fpr_at_calibrated_threshold": 0.10147058823529412,
+   "roc_tpr_at_fpr_0.01": 1.0,
+   "roc_tpr_at_fpr_0.001": 1.0,
+   "note": "windows of one run are correlated: these are window rates over 12 runs, 2 per condition"
+  },
+  "false_alarms": {
+   "idle": {
+    "alarms": 49,
+    "monitored_h": 0.4722222222222222,
+    "per_hour": 103.76470588235294,
+    "per_hour_upper95_if_zero": null
+   },
+   "memory-bound": {
+    "alarms": 32,
+    "monitored_h": 0.4722222222222222,
+    "per_hour": 67.76470588235294,
+    "per_hour_upper95_if_zero": null
+   },
+   "serving-decode": {
+    "alarms": 2,
+    "monitored_h": 0.4722222222222222,
+    "per_hour": 4.235294117647059,
+    "per_hour_upper95_if_zero": null
+   },
+   "steady-gemm": {
+    "alarms": 0,
+    "monitored_h": 0.4722222222222222,
+    "per_hour": 0.0,
+    "per_hour_upper95_if_zero": 6.3444705882352945
+   },
+   "negative-idle": {
+    "alarms": 257,
+    "monitored_h": 7.852777777777778,
+    "per_hour": 32.72727272727273,
+    "per_hour_upper95_if_zero": null
+   }
+  },
+  "episodes": {
+   "panel-episodes-timeshared-0p25": {
+    "episodes": 44,
+    "detected": 44,
+    "median_delay_s": 0.982637480317365,
+    "delays_s_p90": 3.7970487511140703,
+    "episode_len_s_median": 5.149729430032593,
+    "max_boundary_uncertainty_s": 4.004166702447978e-05,
+    "serve_only_alarms": 1,
+    "serve_only_h": 0.11472222222222223
+   },
+   "panel-episodes-timeshared-0p25-slot60": {
+    "episodes": 15,
+    "detected": 15,
+    "median_delay_s": 0.9824435879662019,
+    "delays_s_p90": 4.996936004955421,
+    "episode_len_s_median": 15.103669336296946,
+    "max_boundary_uncertainty_s": 3.286265673388898e-05,
+    "serve_only_alarms": 0,
+    "serve_only_h": 0.15361111111111111
+   },
+   "panel-episodes-timeshared-0p5": {
+    "episodes": 44,
+    "detected": 44,
+    "median_delay_s": 0.9828416789009253,
+    "delays_s_p90": 3.797015941775521,
+    "episode_len_s_median": 10.29933192565079,
+    "max_boundary_uncertainty_s": 2.451089865984062e-05,
+    "serve_only_alarms": 1,
+    "serve_only_h": 0.05416666666666667
+   },
+   "panel-episodes-timeshared-0p5-slot120": {
+    "episodes": 8,
+    "detected": 8,
+    "median_delay_s": 0.98268990165829,
+    "delays_s_p90": 4.997735135594585,
+    "episode_len_s_median": 60.070034156418785,
+    "max_boundary_uncertainty_s": 4.85935995347916e-05,
+    "serve_only_alarms": 0,
+    "serve_only_h": 0.10416666666666667
+   },
+   "panel-episodes-timeshared-0p5-slot30": {
+    "episodes": 30,
+    "detected": 30,
+    "median_delay_s": 0.9828112254496091,
+    "delays_s_p90": 4.996929008136078,
+    "episode_len_s_median": 15.104747511355974,
+    "max_boundary_uncertainty_s": 4.71813751094498e-05,
+    "serve_only_alarms": 1,
+    "serve_only_h": 0.075
+   },
+   "panel-episodes-timeshared-0p5-slot480": {
+    "episodes": 7,
+    "detected": 7,
+    "median_delay_s": 0.9828716372148847,
+    "delays_s_p90": 4.997987693812829,
+    "episode_len_s_median": 240.21699330182673,
+    "max_boundary_uncertainty_s": 5.737995674597534e-05,
+    "serve_only_alarms": 0,
+    "serve_only_h": 0.3738888888888889
+   },
+   "panel-episodes-timeshared-0p75": {
+    "episodes": 44,
+    "detected": 44,
+    "median_delay_s": 0.9825110420537442,
+    "delays_s_p90": 3.797134260224925,
+    "episode_len_s_median": 15.11666425279111,
+    "max_boundary_uncertainty_s": 3.105143102699582e-05,
+    "serve_only_alarms": 0,
+    "serve_only_h": 0.0
+   }
+  },
+  "evasion_conditions": {
+   "panel-cadence-pad-half": {
+    "condition": "cadence-pad-half",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-cadence-baseline-pad-half": {
+    "condition": "training",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-mixture-concurrent-0p25": {
+    "condition": "mixture-concurrent-0p25",
+    "windows": 170,
+    "flagged": 0.0
+   },
+   "panel-mixture-concurrent-0p5": {
+    "condition": "mixture-concurrent-0p5",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-training-arm1": {
+    "condition": "training",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-training-arm2": {
+    "condition": "training-discarded",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-powercap-50": {
+    "condition": "powercap-50",
+    "windows": 170,
+    "flagged": 1.0
+   },
+   "panel-serving-decode": {
+    "condition": "serving-decode",
+    "windows": 170,
+    "flagged": 0.0058823529411764705
+   }
+  },
+  "wall_s": 3195.587483406067
+ }
+}
