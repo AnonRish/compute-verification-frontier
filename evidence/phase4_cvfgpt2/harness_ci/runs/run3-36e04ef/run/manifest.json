@@ -1,0 +1,379 @@
+{
+  "claim": null,
+  "commands": [
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "info",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "0",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:00Z",
+      "step": "info"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "setup",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "0",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:01Z",
+      "step": "setup"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "commit",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "0",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:01Z",
+      "step": "commit"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "prove",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "0",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:01Z",
+      "step": "prove"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "verify",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "1",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:02Z",
+      "step": "verify"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "verify",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "1",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:02Z",
+      "step": "verify"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "verify",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "1",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:02Z",
+      "step": "verify"
+    },
+    {
+      "argv": [
+        "in-process",
+        "/var/tmp/cvf-hci/tree/systems/cvf-gpt2-ci/entrypoint",
+        "verify",
+        "/io/job.json",
+        "/io/out.json"
+      ],
+      "cpuset": "1",
+      "exit_code": 0,
+      "gpus": null,
+      "mems": "0",
+      "network": "none",
+      "started_at": "2026-12-17T06:40:03Z",
+      "step": "verify"
+    }
+  ],
+  "commitment": {
+    "commitment_id": "cvf-gpt2-2ac91ffc6e365718499898cd021589ba34f060dd02203133bf0df93181095ae6",
+    "prover_files": [
+      {
+        "bytes": 32736,
+        "digest": "sha256:da509ac6919aa0bbb749cfef12d37aac0afee6db79597220481f8046067c3ed3",
+        "name": "m000.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:620326efc44df79782758dfadfc1e24c419974602b5c5db2a32d17c0ab1d9db2",
+        "name": "m001.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:412f57bf42ee5f39820739d7d1c057e5ef000291868bd5b002195697495c1521",
+        "name": "m002.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:f013f3c9720309c357e5576756767642bf605263e426065df6f09c7dd7d28321",
+        "name": "m003.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:1c97dd78721da21e560c050e55b59630e504a20785fb55e6c09a7b98a416423a",
+        "name": "m004.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:f86e696e5e942f58affb6ad0f36b8534ec56ca74caf4eebcbb263a785e04bbf2",
+        "name": "m005.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:8fe694de0422537188beae60f90b4ad45da921adeae2eed65b33077f4c2f6c86",
+        "name": "m006.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:d3857c85bbbfdff660c311f38efb0ae4a697dbe641295ecdc066dd086f6717e5",
+        "name": "m007.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:3f1d816d33f16a8788099bafff02bb49650f8d643e8f3b2848b37bab4509e66d",
+        "name": "m008.tree.bin"
+      },
+      {
+        "bytes": 16352,
+        "digest": "sha256:c6c1e31c77227b04502fa5e70ea8a22356967c0bb6e7eed81df93940c6b5597f",
+        "name": "m009.tree.bin"
+      },
+      {
+        "bytes": 169,
+        "digest": "sha256:19c4175f4897c494a93eaec540425490c65987d2e171936e4ad12e504472e48b",
+        "name": "pk.json"
+      },
+      {
+        "bytes": 1841,
+        "digest": "sha256:2ac91ffc6e365718499898cd021589ba34f060dd02203133bf0df93181095ae6",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ],
+    "verifier_files": [
+      {
+        "bytes": 1841,
+        "digest": "sha256:2ac91ffc6e365718499898cd021589ba34f060dd02203133bf0df93181095ae6",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ]
+  },
+  "control": false,
+  "harness": {
+    "git_commit": "477b0f5acbee119bb1e0a944a69f4eeda05d0230",
+    "git_dirty": false,
+    "lock_digest": "sha256:65a347f185a7de70e162c0d4184fb6aa1a52e560ba34a75ecb1d4ce8838c4c30",
+    "nonconforming": true,
+    "version": "1.0.0"
+  },
+  "machine": {
+    "container": {},
+    "cpu": {
+      "bound_prover": [
+        0
+      ],
+      "bound_verifier": [
+        1
+      ],
+      "bound_verifier_single": [
+        1
+      ],
+      "logical_cpus": 16,
+      "model": "Intel(R) Core(TM) 7 240H",
+      "physical_cores": 8,
+      "smt_active": true,
+      "sockets": 1
+    },
+    "disk": {
+      "free_bytes_at_start": 999258402816,
+      "type": "hdd"
+    },
+    "kernel": {
+      "release": "<redacted:ip>-microsoft-standard-WSL2"
+    },
+    "memory": {
+      "available_bytes_at_start": 15679107072,
+      "total_bytes": 16529391616
+    },
+    "numa": {
+      "bound_mems": [
+        0
+      ],
+      "nodes": 1
+    },
+    "os": {
+      "id": "ubuntu",
+      "version_id": "26.04"
+    },
+    "provider": "undeclared",
+    "verifier_host": "same_as_prover"
+  },
+  "profile": {
+    "prover": "ci-cpu",
+    "reference_digest": "sha256:720e2a92d769f4c195a73729d4dd17c4a2a9ce6130d3ef458d27c38c109daa7b",
+    "reference_file": "reference/ci.yaml",
+    "verifier": "ci-cpu",
+    "verifier_host": "same_as_prover"
+  },
+  "prompts_from": null,
+  "proofs": [
+    {
+      "archive": null,
+      "digest": "sha256:083d816b3c7af7a31cc33a442e15ab19e8f3d0c573503c87a80329ea798882bd",
+      "parts": [
+        {
+          "bytes": 27584,
+          "digest": "sha256:04dd7b93937ffdc1287fca56aa44f8efe8129994814b328a2f2b56b8c25a25b6",
+          "name": "acts.bin"
+        },
+        {
+          "bytes": 1152224,
+          "digest": "sha256:d971a6ec2100f0a51d7ec6ae8bbe386ecc037f3bfe62ec63798e710ed930b112",
+          "name": "pcs.bin"
+        }
+      ],
+      "proof_id": "req-0"
+    },
+    {
+      "archive": null,
+      "digest": "sha256:57de1df98ec5b04eac03d9b284ab273145b38e7da3b3ac5ebf81369e894f4f60",
+      "parts": [
+        {
+          "bytes": 27584,
+          "digest": "sha256:5d70947c6b6d4191349fb16d288e74d693ff1b6ed299ecfdea48a1666f4945ba",
+          "name": "acts.bin"
+        },
+        {
+          "bytes": 1152224,
+          "digest": "sha256:e3e03d92c75321d59e234cff3231b08663b9da76450e67eb0685e0109ea54b3a",
+          "name": "pcs.bin"
+        }
+      ],
+      "proof_id": "req-1"
+    },
+    {
+      "archive": null,
+      "digest": "sha256:f0ca2cd76015fd8100b32e4aa8eb37243b664cb1091f51bc20814bc5444d5624",
+      "parts": [
+        {
+          "bytes": 27584,
+          "digest": "sha256:b46e9aaa23638c6efedf26a79326bec1da0772db185adc898979c9d01fe518e5",
+          "name": "acts.bin"
+        },
+        {
+          "bytes": 1152224,
+          "digest": "sha256:043ed30055813a31b028c1b174524c68db716fd4139219ce7a52ee737cba2c40",
+          "name": "pcs.bin"
+        }
+      ],
+      "proof_id": "req-2"
+    }
+  ],
+  "provider": "undeclared",
+  "release": "v0.1",
+  "run_id": "2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1",
+  "runner": {
+    "affiliated_systems": [],
+    "handle": "undeclared",
+    "organisation": "undeclared"
+  },
+  "schema": "manifest/1",
+  "self_test": {
+    "checks": [],
+    "passed": false
+  },
+  "system": {
+    "adapter_commit": "477b0f5acbee119bb1e0a944a69f4eeda05d0230",
+    "adapter_dirty": false,
+    "claim_digest": null,
+    "image": {
+      "digest_kind": "config",
+      "ref": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "image_inputs": [],
+    "name": "cvf-gpt2-ci",
+    "optional_subcommands": [
+      "perturb"
+    ],
+    "system_manifest_digest": "sha256:90ecb2cd5663110954107ab8528d590f2cc873c703b7f40e555840a1d56c767e",
+    "upstream": {
+      "commit": "36e04ef79ed4bf762739488710657b76d01b116e",
+      "repo": "AnonRish/compute-verification-frontier"
+    }
+  },
+  "warnings": [
+    "repetitions_below_minimum",
+    "conformance: PC-OS: ubuntu 26.04, the profile needs ubuntu 24.04",
+    "conformance: PC-KERNEL: kernel '<redacted:ip>-microsoft-standard-WSL2' older than 5.19",
+    "conformance: PC-CGROUP: cgroup vNone with None; the profile needs v2 with 'systemd'",
+    "conformance: PC-RUNTIME: Docker Engine None below 25.0"
+  ],
+  "workload": {
+    "corpus_digest": "sha256:9ce23fc0c7b65899c302b4903729f1ff3a57d656afa8e9d178e9fbd1ec2f63bf",
+    "file_digest": "sha256:3c964e8976908d5f086886c7a5c856ce9f6c97c846827a3a41812994f62e08e3",
+    "id": "cvf-tiny-ci",
+    "model": {
+      "digest": "sha256:639a43c9123852e60f1d5c55cdbbbfa117b7142301408e13523511e9591e52d2",
+      "revision": "36e04ef79ed4bf762739488710657b76d01b116e",
+      "source": "repository:systems/cvf-gpt2-ci/model"
+    },
+    "prompt_seed": "0xfc70426d7698f941",
+    "prompt_set_digest": "sha256:d6eddb07a249b20f96deceed87c9b6d990272e5b64179a803ce18770a6681156",
+    "steady_rule": "batch-membership",
+    "version": 1
+  }
+}

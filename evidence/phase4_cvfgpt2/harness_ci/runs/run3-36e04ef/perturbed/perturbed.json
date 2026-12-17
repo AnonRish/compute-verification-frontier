@@ -1,0 +1,102 @@
+{
+  "commitment": {
+    "commitment_id": "cvf-gpt2-6ef4de8971a6bbab78b29791252db869cfbc3fe79be120b8f26f588752ff02fe",
+    "prover_files": [
+      {
+        "bytes": 32736,
+        "digest": "sha256:da509ac6919aa0bbb749cfef12d37aac0afee6db79597220481f8046067c3ed3",
+        "name": "m000.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:620326efc44df79782758dfadfc1e24c419974602b5c5db2a32d17c0ab1d9db2",
+        "name": "m001.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:412f57bf42ee5f39820739d7d1c057e5ef000291868bd5b002195697495c1521",
+        "name": "m002.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:f013f3c9720309c357e5576756767642bf605263e426065df6f09c7dd7d28321",
+        "name": "m003.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:1c97dd78721da21e560c050e55b59630e504a20785fb55e6c09a7b98a416423a",
+        "name": "m004.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:f86e696e5e942f58affb6ad0f36b8534ec56ca74caf4eebcbb263a785e04bbf2",
+        "name": "m005.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:8fe694de0422537188beae60f90b4ad45da921adeae2eed65b33077f4c2f6c86",
+        "name": "m006.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:d3857c85bbbfdff660c311f38efb0ae4a697dbe641295ecdc066dd086f6717e5",
+        "name": "m007.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:3f1d816d33f16a8788099bafff02bb49650f8d643e8f3b2848b37bab4509e66d",
+        "name": "m008.tree.bin"
+      },
+      {
+        "bytes": 16352,
+        "digest": "sha256:c6c1e31c77227b04502fa5e70ea8a22356967c0bb6e7eed81df93940c6b5597f",
+        "name": "m009.tree.bin"
+      },
+      {
+        "bytes": 169,
+        "digest": "sha256:98c4d8f3550793e57eafd1ff0cee16909bcd766bf82080eebb399f6dc48be415",
+        "name": "pk.json"
+      },
+      {
+        "bytes": 1841,
+        "digest": "sha256:6ef4de8971a6bbab78b29791252db869cfbc3fe79be120b8f26f588752ff02fe",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ],
+    "verifier_files": [
+      {
+        "bytes": 1841,
+        "digest": "sha256:6ef4de8971a6bbab78b29791252db869cfbc3fe79be120b8f26f588752ff02fe",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ]
+  },
+  "harness_version": "1.0.0",
+  "image": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "model_digest": "sha256:90cc90ee1468f894db810e5ad4f691c35f9a033fdf1323684a35ad2320ac4147",
+  "perturbation": {
+    "after": "0100803f",
+    "before": "0000803f",
+    "dtype": "F32",
+    "file": "model.safetensors",
+    "tensor": "h.0.attn.bias"
+  },
+  "release": "v0.1",
+  "schema": "perturbed-commitment/1",
+  "source_model_digest": "sha256:639a43c9123852e60f1d5c55cdbbbfa117b7142301408e13523511e9591e52d2",
+  "system": "cvf-gpt2-ci",
+  "workload": {
+    "id": "cvf-tiny-ci",
+    "version": 1
+  }
+}

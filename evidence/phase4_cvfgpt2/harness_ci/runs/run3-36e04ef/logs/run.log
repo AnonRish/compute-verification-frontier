@@ -1,0 +1,13 @@
+[rep 1/1] resolved running   00:00:00
+[rep 1/1] image_ready running   00:00:00
+[rep 1/1] machine_recorded running   00:00:00
+[rep 1/1] info     running   00:00:00
+[rep 1/1] setup    running   00:00:00
+[rep 1/1] commit   running   00:00:00
+[rep 1/1] prove    running   00:00:00
+[rep 1/1] verify   running   00:00:01
+[rep 1/1] verify   proof 1/3 accept
+[rep 1/1] verify   proof 2/3 accept
+[rep 1/1] verify   proof 3/3 accept
+[rep 1/1] written  completed   00:00:02
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-17-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1
