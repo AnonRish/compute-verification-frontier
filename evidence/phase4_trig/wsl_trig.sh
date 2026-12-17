@@ -2,9 +2,10 @@
 # Phase 4, Priority B (bf16 cos and sin), inside WSL2 Ubuntu. Everything from one `git archive`
 # tarball of the commit under test:
 #   1. clean Linux build of the core package (bridge/wsl_lean_build.sh: private elan in /var/tmp/cvf-elan)
-#   2. clean build of real/ (its own modules from source, the 32 chunk files of cos and sin included;
-#      Mathlib's prebuilt .olean files, hard-linked from MATHLIB_PKGS, a real/.lake/packages that
-#      `lake exe cache get` filled for the same manifest)
+#   2. clean build of real/ (its own modules from source; Mathlib's prebuilt .olean files, hard-linked
+#      from MATHLIB_PKGS, a real/.lake/packages that `lake exe cache get` filled for the same manifest).
+#      The 64 chunk modules (exp, sigmoid, cos, sin) are built one at a time first: about 1 GB each,
+#      too many at once for the VM's memory under lake's default parallelism
 #   3. axiom audits (core, cvf-bf16's main, real), read by axiom_audit.py check and by CI's axiom_check.py
 #   4. the generated sources regenerate byte for byte: PiBounds.lean and pi_witnesses.json
 #      (pi_witnesses.py), the chunk and AllCodes files (gen_chunks.py)
@@ -46,10 +47,17 @@ rc_of "core build" $?
 tail -n 3 "$out/logs/build-core.log"
 zb=$work/b/packages/zk-research
 
-step "2. real/ build (own modules from source)"
+step "2. real/ build (own modules from source; the chunk modules one at a time)"
 mkdir -p "$zb/real/.lake"
 cp -al "$pkgs" "$zb/real/.lake/packages"
-( cd "$zb/real" && s=$(date +%s); /usr/bin/time -f "maxrss_kb=%M" lake build 2>&1
+( cd "$zb/real" && s=$(date +%s); nc=0
+  for tag in Exp Sig Cos Sin; do
+    for f in $(seq -w 0 15); do
+      /usr/bin/time -f "maxrss_kb=%M ZkReal.Chunks$tag.C$f" lake build "ZkReal.Chunks$tag.C$f" 2>&1 || nc=$((nc + 1))
+    done
+  done
+  echo "chunk builds failed: $nc"
+  /usr/bin/time -f "maxrss_kb=%M" lake build 2>&1
   echo "lake build exit: $?  wall_s: $(( $(date +%s) - s ))" ) > "$out/logs/build-real.log" 2>&1
 grep -q "^lake build exit: 0 " "$out/logs/build-real.log"; rc_of "real build" $?
 tail -n 3 "$out/logs/build-real.log"
