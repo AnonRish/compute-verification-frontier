@@ -1,0 +1,14 @@
+head=f88f08ea0bcd15832f49ca26a80595f3c6bf21bf dirty_lines=0 start=2026-12-17T02:45:38Z
+{"step": "commit", "wall_s": 298.62, "cpu_s": 292.3, "peak_rss_mib_so_far": 1540.3, "ok": true}
+{"step": "prover-load", "wall_s": 3.59, "cpu_s": 3.47, "peak_rss_mib_so_far": 1547.8, "ok": true}
+{"step": "generate-0", "wall_s": 208.91, "cpu_s": 322.17, "peak_rss_mib_so_far": 1547.8, "ok": true}
+{"step": "generate-1", "wall_s": 195.39, "cpu_s": 282.86, "peak_rss_mib_so_far": 1547.8, "ok": true}
+{"step": "prove-0", "wall_s": 84.52, "cpu_s": 126.84, "peak_rss_mib_so_far": 3479.9, "ok": true}
+{"step": "prove-1", "wall_s": 77.84, "cpu_s": 129.97, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"step": "verify-0", "wall_s": 67.67, "cpu_s": 0.02, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"step": "verify-1", "wall_s": 68.05, "cpu_s": 0.0, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"step": "C1-last-token", "wall_s": 45.67, "cpu_s": 0.0, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"step": "C6-acts-bit", "wall_s": 66.67, "cpu_s": 0.02, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"step": "fp32-reference", "wall_s": 127.28, "cpu_s": 749.5, "peak_rss_mib_so_far": 3480.2, "ok": true}
+{"pass": true, "fidelity": [{"shared_prefix_with_fp32_greedy": 6, "teacher_forced_top1_agreement": 506, "of": 512}, {"shared_prefix_with_fp32_greedy": 0, "teacher_forced_top1_agreement": 477, "of": 512}]}
+exit=0 end=2026-12-17T03:06:27Z head=f88f08ea0bcd15832f49ca26a80595f3c6bf21bf dirty_lines=0

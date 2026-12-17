@@ -43,7 +43,8 @@ def make(model_dir: Path, seed: int = 7, n_layer: int = 2, n_head: int = 2, d: i
         t[h + "attn.bias"] = np.tril(np.ones((1, 1, n_ctx, n_ctx)))  # GPT-2's causal-mask buffer
     model_dir.mkdir(parents=True, exist_ok=True)
     write_safetensors(model_dir / "model.safetensors", t)
-    (model_dir / "config.json").write_text(json.dumps({"n_layer": n_layer, "n_head": n_head, "n_embd": d,
-                                                       "vocab_size": vocab, "n_positions": n_ctx,
-                                                       "layer_norm_epsilon": 1e-5}))
+    cfg = {"n_layer": n_layer, "n_head": n_head, "n_embd": d, "vocab_size": vocab, "n_positions": n_ctx,
+           "layer_norm_epsilon": 1e-5}  # the benchmark's canonical JSON (iproofs.serialize.dumps; check FMT-1)
+    (model_dir / "config.json").write_bytes(
+        (json.dumps(cfg, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     return model_dir

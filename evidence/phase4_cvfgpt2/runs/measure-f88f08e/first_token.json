@@ -1,0 +1,48 @@
+{
+ "schema": "cvf-gpt2-first-token/1",
+ "measure_commitment_id": "cvf-gpt2-759ace17f664a51c8c03c08a71b5a41b8b6278211bb01c5389cfd9185ee1a582",
+ "rows": [
+  {
+   "prompt": 0,
+   "fp32_top1": 766,
+   "cvf_q_top1": 766,
+   "fp32_margin_logits": 0.0,
+   "fp32_rank_of_cvf_q_token": 0,
+   "fp32_top5": [
+    766,
+    1560,
+    760,
+    467,
+    198
+   ],
+   "fp32_top5_logits": [
+    -154.2175,
+    -154.9033,
+    -155.1024,
+    -155.2835,
+    -155.5353
+   ]
+  },
+  {
+   "prompt": 1,
+   "fp32_top1": 13,
+   "cvf_q_top1": 26,
+   "fp32_margin_logits": 0.7456,
+   "fp32_rank_of_cvf_q_token": 3,
+   "fp32_top5": [
+    13,
+    11,
+    890,
+    26,
+    438
+   ],
+   "fp32_top5_logits": [
+    -76.5608,
+    -76.841,
+    -77.1887,
+    -77.3064,
+    -79.1352
+   ]
+  }
+ ]
+}

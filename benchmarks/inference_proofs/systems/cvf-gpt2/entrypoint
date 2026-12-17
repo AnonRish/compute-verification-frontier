@@ -40,7 +40,7 @@ from cvfgpt2 import proof as Pf
 
 SYSTEM = "cvf-gpt2"
 WORKLOADS = ["l1-gpt2-p512-o512"]
-PROFILE = "ci-cpu"
+PROFILE = "prover-cpu-hosted"  # system.yaml's profile (RFC-0005: info reports it)
 # The commit of compute-verification-frontier whose cvfgpt2/ this image carries (system.yaml names the same one).
 UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "0" * 40)
 INPUTS = Path("/opt/iproofs/inputs.json")

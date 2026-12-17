@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""cvf-gpt2-ci: the cvf-gpt2 adapter under a test system's names, for the benchmark harness's in-process runner
+(`iproofs run --in-process` runs only systems of kind `test`). It loads ../cvf-gpt2/entrypoint unchanged and replaces
+three names that `info` reports (system, workloads, profile); the upstream commit is the one the harness passes to an
+in-process test system (IPROOFS_FAKE_UPSTREAM). Every subcommand is cvf-gpt2's own code."""
+import importlib.machinery
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+REAL = Path(__file__).resolve().parent.parent / "cvf-gpt2" / "entrypoint"
+sys.path.insert(0, str(REAL.parent))
+os.environ.setdefault("IPROOFS_CVF_UPSTREAM", os.environ.get("IPROOFS_FAKE_UPSTREAM", "0" * 40))
+loader = importlib.machinery.SourceFileLoader("cvf_gpt2_entrypoint", str(REAL))
+mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+loader.exec_module(mod)
+mod.SYSTEM, mod.WORKLOADS, mod.PROFILE = "cvf-gpt2-ci", ["cvf-tiny-ci"], "ci-cpu"
+sys.exit(mod.main())
