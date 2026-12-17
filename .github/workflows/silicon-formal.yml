@@ -137,3 +137,47 @@ jobs:
           sudo bpftool prog load "$RUNNER_TEMP/pod_limiter.bpf.o" /sys/fs/bpf/cvf_pod_limiter
           sudo bpftool prog show pinned /sys/fs/bpf/cvf_pod_limiter
           sudo rm -f /sys/fs/bpf/cvf_pod_limiter
+
+  ct-bench-diagnostics:
+    # Records only, never gates: the |t| < 10 check stays in gate 2's pytest
+    # (tests/ext_i_sidechannel/test_constant_time.py). The PUF timing test failed on two runner instances and passed
+    # on others at the same commits (92596b5, 0b9c042); four shards land on several instances, and each records its
+    # CPU model with the t values of puf_reconstruct and of the three controls of `ct-bench ... diag`.
+    name: ct-bench timing diagnostics, shard ${{ matrix.shard }} (records only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Rust ${{ env.RUST_TOOLCHAIN }}
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+
+      - name: Build ct-bench (release)
+        working-directory: packages/silicon/firmware/flexheg
+        run: cargo build --release --quiet --bin ct-bench
+
+      - name: CPU of this runner
+        run: lscpu | grep -E "^(Model name|CPU\(s\)|Thread|Core|Socket|Hypervisor|L1d|L2|L3)" || true
+
+      - name: 40 seeds of `ct-bench 32 20000 64 <seed> diag`
+        working-directory: packages/silicon
+        run: |
+          python tools/ct_bench_diag.py --exe firmware/flexheg/target/release/ct-bench --seeds 1-40 \
+            --label "GitHub ubuntu-latest, shard ${{ matrix.shard }}" --out "$RUNNER_TEMP/ct_bench_diag.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-bench-diag-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ct_bench_diag.json
+          if-no-files-found: warn

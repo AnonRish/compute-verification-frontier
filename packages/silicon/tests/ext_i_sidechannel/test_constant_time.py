@@ -220,7 +220,7 @@ def _ct_bench() -> Path:
     return exe
 
 
-def _t_values(exe: Path, *args: int) -> dict[str, float]:
+def _t_values(exe: Path, *args: int | str) -> dict[str, float]:
     proc = subprocess.run(
         [str(exe), *map(str, args)], capture_output=True, text=True, check=False, timeout=600
     )
@@ -247,3 +247,17 @@ def test_puf_reconstruction_timing_is_noise_bounded_and_the_branchy_control_is_n
         t = _t_values(exe, 32, 20_000, 64, seed)
         assert abs(t["puf_reconstruct"]) < 10, t
         assert abs(t["puf_branchy_control"]) > 10, t  # the method detects a branch per secret bit
+
+
+@pytest.mark.firmware
+def test_ct_bench_diag_mode_only_adds_the_three_controls() -> None:
+    """``diag`` (tools/ct_bench_diag.py) adds the A/A, null and symmetric-source controls and leaves the four
+    default lines; anything else as a fifth argument is refused. No timing bound is checked here."""
+    exe = _ct_bench()
+    plain = _t_values(exe, 32, 200, 64, 31)
+    diag = _t_values(exe, 32, 200, 64, 31, "diag")
+    assert set(plain) == {"ct_eq", "early_exit", "puf_reconstruct", "puf_branchy_control"}
+    assert set(diag) == set(plain) | {"puf_aa_control", "puf_null_control", "puf_symmetric_source"}
+    for bad in (["32", "200", "64", "31", "7"], ["32", "200", "64", "31", "diag", "x"]):
+        proc = subprocess.run([str(exe), *bad], capture_output=True, text=True, check=False, timeout=60)
+        assert proc.returncode == 64, bad

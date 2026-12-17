@@ -17,7 +17,17 @@
 //! `[CALIBRATED_SIMULATION_ONLY]`: host timings on a Windows / WSL2-class machine with scheduler and VM jitter,
 //! not those of the target secure processor. The slowest 10 % of each class is cropped (interrupts).
 //!
-//! usage: `ct-bench <len> <samples> <batch> <seed>`; one `CTBENCH` line per measurement.
+//! usage: `ct-bench <len> <samples> <batch> <seed> [diag]`; one `CTBENCH` line per measurement.
+//!
+//! `diag` adds three controls of the PUF measurement itself, after the four lines above (which it leaves as they
+//! are). They separate the three possible causes of a large `puf_reconstruct` |t|:
+//! * `puf_aa_control`: both classes copy from the fixed seed's one buffer, so the classes differ in nothing.
+//!   Under random interleaving its t is about N(0, 1) whatever the host's noise; a large |t| here would mean the
+//!   statistic itself is broken.
+//! * `puf_null_control`: class 1's 64 sources hold copies of the fixed seed's helper data. The classes then differ
+//!   only in where the untimed copy reads from (one buffer or 64), in nothing secret.
+//! * `puf_symmetric_source`: fixed versus random seeds, as `puf_reconstruct`, but class 0 also copies from 64
+//!   rotating buffers (copies of the fixed seed's helper data). The classes then differ only in the secret.
 
 use std::hint::black_box;
 use std::process::ExitCode;
@@ -135,8 +145,34 @@ fn measure(
     (equal, different)
 }
 
+/// Where the two classes of a PUF measurement copy their helper data from before each timed batch.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Sources {
+    /// Class 0: the fixed seed's one buffer; class 1: 64 random seeds, in rotation (`puf_reconstruct`).
+    Standard,
+    /// Both classes copy from the fixed seed's one buffer (`puf_aa_control`).
+    Same,
+    /// As `Standard`, but class 1's 64 buffers hold the fixed seed's helper data (`puf_null_control`).
+    Null,
+    /// As `Standard`, but class 0 rotates through 64 copies of the fixed seed's helper data
+    /// (`puf_symmetric_source`).
+    Symmetric,
+}
+
 /// Nanoseconds per batch of PUF reconstructions, split by class (0: a fixed seed, 1: a random seed from a pool).
 fn measure_puf(run: Reconstruct, samples: usize, batch: usize, seed: u64) -> (Vec<f64>, Vec<f64>) {
+    measure_puf_from(run, samples, batch, seed, Sources::Standard)
+}
+
+/// `measure_puf` with the class sources of `sources`. The seeds, the pool and the class sequence are drawn as
+/// in `Standard` whatever `sources` is, so the three measurements differ only in what is copied from where.
+fn measure_puf_from(
+    run: Reconstruct,
+    samples: usize,
+    batch: usize,
+    seed: u64,
+    sources: Sources,
+) -> (Vec<f64>, Vec<f64>) {
     let mut puf = SimulatedPuf::new(&[0x11; 32], 0, 1);
     let mut rng = XorShift(seed | 1);
     let mut random_seed = || {
@@ -149,6 +185,13 @@ fn measure_puf(run: Reconstruct, samples: usize, batch: usize, seed: u64) -> (Ve
     // The fixed class is one random-looking seed (not all zeros), reconstructed again and again.
     let fixed = enroll(&mut puf, &random_seed());
     let pool: Vec<HelperData> = (0..64).map(|_| enroll(&mut puf, &random_seed())).collect();
+    let copies: Vec<HelperData> = (0..64).map(|_| fixed).collect();
+    let (from0, from1): (&[HelperData], &[HelperData]) = match sources {
+        Sources::Standard => (std::slice::from_ref(&fixed), &pool),
+        Sources::Same => (std::slice::from_ref(&fixed), std::slice::from_ref(&fixed)),
+        Sources::Null => (std::slice::from_ref(&fixed), &copies),
+        Sources::Symmetric => (&copies, &pool),
+    };
     let mut rng = XorShift(seed.rotate_left(17) | 1);
     let (mut fixed_ns, mut random_ns) = (Vec::with_capacity(samples), Vec::with_capacity(samples));
     // Both classes reconstruct from the same buffer: only the (secret) contents differ, not where they live
@@ -157,9 +200,9 @@ fn measure_puf(run: Reconstruct, samples: usize, batch: usize, seed: u64) -> (Ve
     for sample in 0..samples {
         let class1 = rng.next() & 1 == 1;
         let source = if class1 {
-            &pool[sample % pool.len()]
+            &from1[sample % from1.len()]
         } else {
-            &fixed
+            &from0[sample % from0.len()]
         };
         slot.offset.copy_from_slice(&source.offset);
         slot.check.copy_from_slice(&source.check);
@@ -183,11 +226,16 @@ fn measure_puf(run: Reconstruct, samples: usize, batch: usize, seed: u64) -> (Ve
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    let diag = args.len() == 5 && args[4] == "diag";
     let numbers: Vec<u64> = args.iter().filter_map(|a| a.parse().ok()).collect();
-    let [len, samples, batch, seed] = numbers.as_slice() else {
-        eprintln!("usage: ct-bench <len> <samples> <batch> <seed>");
+    let ([len, samples, batch, seed], 4 | 5) = (numbers.as_slice(), args.len()) else {
+        eprintln!("usage: ct-bench <len> <samples> <batch> <seed> [diag]");
         return ExitCode::from(64);
     };
+    if args.len() == 5 && !diag {
+        eprintln!("usage: ct-bench <len> <samples> <batch> <seed> [diag]");
+        return ExitCode::from(64);
+    }
     let (Ok(len), Ok(samples), Ok(batch)) = (
         usize::try_from(*len),
         usize::try_from(*samples),
@@ -225,6 +273,24 @@ fn main() -> ExitCode {
             median(&fixed),
             median(&random)
         );
+    }
+    if diag {
+        let controls = [
+            ("puf_aa_control", Sources::Same),
+            ("puf_null_control", Sources::Null),
+            ("puf_symmetric_source", Sources::Symmetric),
+        ];
+        for (name, sources) in controls {
+            let (fixed, other) =
+                measure_puf_from(constant_time, puf_samples, puf_batch, *seed, sources);
+            let t = welch_t(&cropped(&fixed), &cropped(&other));
+            println!(
+                "CTBENCH {name} samples={puf_samples} batch={puf_batch} t={t:.3} median_fixed_ns={:.1} \
+                 median_other_ns={:.1}",
+                median(&fixed),
+                median(&other)
+            );
+        }
     }
     ExitCode::SUCCESS
 }
