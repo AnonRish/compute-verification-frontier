@@ -91,8 +91,14 @@ print("wrote", FILES, "chunk files and AllCodes.lean under", root)
 # python gen_chunks.py also writes ../lean/ZkReal/ChunksExp/, ChunksSig/, AllCodesExp.lean and
 # AllCodesSig.lean. Each chunk theorem states `checkFromF (checkExp RN RD) a 256 = true` (resp.
 # checkSig), proved by `decide +kernel`; the AllCodes files join them with `checkFromF_add`.
-FNS = (("Exp", "checkExp", 994159, 1000000), ("Sig", "checkSig", 996104, 1000000))
-for tag, chk, rn, rd in FNS:
+#
+# ---- cos and sin (Phase 4, Priority B): the same scheme for `checkCos` and `checkSin` of
+# ZkResearch.Bf16Trig (ChunksCos/, ChunksSin/, AllCodesCos.lean, AllCodesSin.lean).
+FNS = (("Exp", "checkExp", 994159, 1000000, "ZkResearch.Bf16Fns"),
+       ("Sig", "checkSig", 996104, 1000000, "ZkResearch.Bf16Fns"),
+       ("Cos", "checkCos", 985802, 1000000, "ZkResearch.Bf16Trig"),
+       ("Sin", "checkSin", 988299, 1000000, "ZkResearch.Bf16Trig"))
+for tag, chk, rn, rd, imp in FNS:
     d = root / f"Chunks{tag}"
     d.mkdir(parents=True, exist_ok=True)
     f_chk = f"({chk} {rn} {rd})"
@@ -104,7 +110,7 @@ for tag, chk, rn, rd in FNS:
             f"checker `ZkResearch.Bf16.{chk} {rn} {rd}` on the codes {lo}..{hi}",
             f"({hex(lo)}..{hex(hi)}), in {PER_FILE} blocks of {BLOCK}, by `decide +kernel`.",
             "-/",
-            "import ZkResearch.Bf16Fns",
+            f"import {imp}",
             "",
             f"namespace ZkReal.Chunks{tag}",
             "open ZkResearch.Bf16",

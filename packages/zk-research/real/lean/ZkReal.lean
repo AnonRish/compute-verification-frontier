@@ -5,3 +5,8 @@ import ZkReal.ExpSig
 import ZkReal.AllCodesExp
 import ZkReal.AllCodesSig
 import ZkReal.ExpSigTheorem
+import ZkReal.PiBounds
+import ZkReal.Trig
+import ZkReal.AllCodesCos
+import ZkReal.AllCodesSin
+import ZkReal.TrigTheorem

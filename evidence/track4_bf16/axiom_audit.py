@@ -62,7 +62,9 @@ def core_block() -> list[str]:
     for rel in ("lean/ZkResearch/Bf16.lean", "lean/ZkResearch/Bytes.lean", "lean/ZkResearch/TableLookup.lean",
                 "lean/ZkResearch/Bf16Verifier.lean", "lean/CvfBf16.lean",
                 # Phase 4, Priority A (exp and sigmoid)
-                "lean/ZkResearch/Bf16Fns.lean", "lean/ZkResearch/Bf16FnVerifier.lean"):
+                "lean/ZkResearch/Bf16Fns.lean", "lean/ZkResearch/Bf16FnVerifier.lean",
+                # Phase 4, Priority B (cos and sin)
+                "lean/ZkResearch/Bf16Trig.lean"):
         names = decls(ZK / rel)
         lines.append(f"-- {rel}: {len(names)} declarations")
         lines += [f"#print axioms {n}" for n in names]
@@ -95,7 +97,13 @@ def gen() -> None:
              real / "lean" / "ZkReal" / "ExpSig.lean", real / "lean" / "ZkReal" / "ExpSigTheorem.lean",
              real / "lean" / "ZkReal" / "AllCodesExp.lean", real / "lean" / "ZkReal" / "AllCodesSig.lean",
              *sorted((real / "lean" / "ZkReal" / "ChunksExp").glob("C*.lean")),
-             *sorted((real / "lean" / "ZkReal" / "ChunksSig").glob("C*.lean"))]
+             *sorted((real / "lean" / "ZkReal" / "ChunksSig").glob("C*.lean")),
+             # Phase 4, Priority B (cos and sin)
+             real / "lean" / "ZkReal" / "PiBounds.lean", real / "lean" / "ZkReal" / "Trig.lean",
+             real / "lean" / "ZkReal" / "TrigTheorem.lean",
+             real / "lean" / "ZkReal" / "AllCodesCos.lean", real / "lean" / "ZkReal" / "AllCodesSin.lean",
+             *sorted((real / "lean" / "ZkReal" / "ChunksCos").glob("C*.lean")),
+             *sorted((real / "lean" / "ZkReal" / "ChunksSin").glob("C*.lean"))]
     for f in files:
         names = decls(f)
         lines.append(f"-- {f.relative_to(real).as_posix()}: {len(names)} declarations")

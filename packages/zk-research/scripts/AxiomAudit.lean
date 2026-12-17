@@ -253,3 +253,23 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.decideBytesSig_unique_whp
 #print axioms ZkResearch.decideBytesSig_lengths
 #print axioms ZkResearch.decideBytesSig_rejects_zero_mult
+-- lean/ZkResearch/Bf16Trig.lean: 19 declarations
+#print axioms ZkResearch.Bf16.PIL
+#print axioms ZkResearch.Bf16.PIH
+#print axioms ZkResearch.Bf16.RB
+#print axioms ZkResearch.Bf16.TDEG
+#print axioms ZkResearch.Bf16.trigK
+#print axioms ZkResearch.Bf16.trigRed
+#print axioms ZkResearch.Bf16.gtay
+#print axioms ZkResearch.Bf16.trigEnclOf
+#print axioms ZkResearch.Bf16.trigEncl
+#print axioms ZkResearch.Bf16.cosEnclOf
+#print axioms ZkResearch.Bf16.cosEncl
+#print axioms ZkResearch.Bf16.sinEnclOf
+#print axioms ZkResearch.Bf16.sinEncl
+#print axioms ZkResearch.Bf16.trigEntry
+#print axioms ZkResearch.Bf16.cosTable
+#print axioms ZkResearch.Bf16.sinTable
+#print axioms ZkResearch.Bf16.checkTrigEntry
+#print axioms ZkResearch.Bf16.checkCos
+#print axioms ZkResearch.Bf16.checkSin
