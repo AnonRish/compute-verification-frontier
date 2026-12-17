@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -85,4 +86,12 @@ decoding: {{rule: "greedy"}}
 phase: "both"
 systems: ["cvf-gpt2-ci"]
 ''', newline="\n")
-print(json.dumps({"tree": str(out), "model_digest": digest, "parameters": n_par, "files": files}))
+# The harness records the checkout it runs from (iproofs.provenance.git_state: HEAD and `git status`), and
+# `iproofs validate` lists the files with `git ls-files`: the tree becomes a git checkout of one commit.
+git = ["git", "-C", str(out), "-c", "user.name=cvf-harness-ci", "-c", "user.email=noreply@invalid",
+       "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"]
+subprocess.run([*git, "init", "-q"], check=True)
+subprocess.run([*git, "add", "-A"], check=True)
+subprocess.run([*git, "commit", "-q", "-m", f"scratch tree: benchmark export + cvf-gpt2 at {commit}"], check=True)
+head = subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+print(json.dumps({"tree": str(out), "tree_head": head, "model_digest": digest, "parameters": n_par, "files": files}))

@@ -1,0 +1,4 @@
+Resolved 1 package in 10ms
+Prepared 1 package in 1.18s
+Installed 1 package in 20ms
+ + numpy==2.5.2 (from file://<REPO_ROOT>/data_cache/wheels/numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)

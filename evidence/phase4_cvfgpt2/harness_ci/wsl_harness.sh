@@ -3,7 +3,8 @@
 # test (TAR) and the benchmark export (BENCH, read only):
 #   1. uv 0.12.5 in a venv of its own; the benchmark's Python 3.12 environment (`uv sync`, its lockfile); numpy 2.5.2
 #      from WHEEL, the file inputs.lock names (its sha256 is printed and must be 3cdec01f...)
-#   2. the tree (make_tree.py): the export, systems/cvf-gpt2, the test twin systems/cvf-gpt2-ci, workloads/cvf-tiny-ci
+#   2. the tree (make_tree.py): the export, systems/cvf-gpt2, the test twin systems/cvf-gpt2-ci, workloads/cvf-tiny-ci,
+#      made a git checkout of one commit (the harness reads HEAD and `git status`; validate lists files with git)
 #   3. iproofs validate: systems/cvf-gpt2 as committed (no image is built: the `image` rule fails, expected), the same
 #      with a placeholder image in this scratch tree only (to see what else validate finds), the twin, its workload
 #   4. pytest systems/cvf-gpt2/tests (tests/test_dockerfile_rules.py runs: iproofs is importable here)

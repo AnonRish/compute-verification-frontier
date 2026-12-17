@@ -1,0 +1,70 @@
+
+== environment  (06:13:13)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529383424   816549888 14508208128     3637248  1412059136 15712833536
+ls: cannot access '/dev/nvidia*': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec 17 01:13 /dev/dxg
+tar sha256: 94f87e86311c987bf34593e223c185bafe587db35409af1985ddb529915a1fae  commit: 0acfc724570edda79a14cbda460e6d0cacc99e91
+wheel sha256: 3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8
+
+== 1. uv and the benchmark's environment  (06:13:14)
+-- uv install exit: 0
+uv 0.12.5 (x86_64-unknown-linux-gnu)
+-- make tree exit: 0
+-- uv sync exit: 0
+-- numpy wheel exit: 0
+3.12.14 numpy 2.5.2
+
+== 3. iproofs validate  (06:15:42)
+-- 3a validate systems/cvf-gpt2 as committed exit: 3 (expected non-zero: no image is built)
+iproofs: environment: git ls-files -z --cached --others --exclude-standard failed in /var/tmp/cvf-hci/tree
+-- 3b validate the whole tree, cvf-gpt2 with a placeholder image (scratch tree only) exit: 3
+iproofs: environment: git ls-files -z --cached --others --exclude-standard failed in /var/tmp/cvf-hci/tree
+-- 3e positive control (claim.yaml availability corrupted) exit: 3 (must be non-zero)
+-- 3c validate the twin exit: 3
+iproofs: environment: git ls-files -z --cached --others --exclude-standard failed in /var/tmp/cvf-hci/tree
+-- 3d validate the twin's workload exit: 3
+iproofs: environment: git ls-files -z --cached --others --exclude-standard failed in /var/tmp/cvf-hci/tree
+
+== 4. pytest systems/cvf-gpt2/tests  (06:15:48)
+-- pytest exit: 0
+......................                                                   [100%]
+22 passed in 5.70s
+
+== 5. iproofs run --in-process, then iproofs controls  (06:15:55)
+-- iproofs run --in-process exit: 3
+[rep 1/1] verify   running   00:00:01
+[rep 1/1] verify   proof 1/3 accept
+[rep 1/1] verify   proof 2/3 accept
+[rep 1/1] verify   proof 3/3 accept
+iproofs: environment: /var/tmp/cvf-hci/tree is not a git checkout
+run dir: 
+-- iproofs controls (no run dir) exit: 1
+
+== 6. verify without weights, traced  (06:15:59)
+/var/tmp/cvf-hci/tools/opentrace.c: In function ‘resolve.constprop’:
+/var/tmp/cvf-hci/tools/opentrace.c:99:28: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf-hci/tools/opentrace.c:15:
+In function ‘snprintf’,
+    inlined from ‘resolve.constprop’ at /var/tmp/cvf-hci/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+-- gcc opentrace exit: 0
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+{"pass": true, "prove_opens_under_models": 3, "verify_opens": [221, 220]}
+-- trace verify exit: 0
+
+== 5 failing step(s)
+exit=1
