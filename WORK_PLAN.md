@@ -270,3 +270,20 @@ All numbers are `[MEASURED_CPU_OVER_PUBLIC_HW:<dataset>]` (CPU over someone else
 | Track 2 fuzzer | 3 forgeries, each rejected by the real verifier and accepted with its one defense removed; all 1,500 random mutations rejected `[MEASURED_CPU:9f58c4b]` | `evidence/phase4_cvfgpt2/track2_fuzz.json` |
 | A17 | The `cvf-gpt2` card is pinned to `0acfc72`, with `availability: research` and `reviewed_by: []` | `benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml` |
 | Not done in this phase | Kimpson continuous monitoring and the replay check (Phase 3). The recordings, about 27 GB, are now on disk, but the runs were not made | |
+
+**Phase 4 CI, as it ran on GitHub (2026-12-17), at `92596b5`.**
+
+- **On `main`**, all four workflows passed: Lean proofs, CPU checks, Repository hygiene and Silicon formal.
+  - Lean proofs took 7m31s. Its `real/` job built all 32 cos and sin chunk modules, `PiBounds`, `Trig`, the AllCodes
+    files and `TrigTheorem` from source.
+  - Its audit listed 2,699 declarations: none uses an axiom outside the three, and none uses `sorryAx`.
+- **On `phase4-formal`**, the same commit, Silicon formal **failed** gate 2 (run 50047445549).
+  - One test failed, in `packages/silicon`:
+    `tests/ext_i_sidechannel/test_constant_time.py::test_puf_reconstruction_timing_is_noise_bounded_and_the_branchy_control_is_not`.
+  - It measured |t| = 13.294 for `puf_reconstruct` against its bound of 10. That is a Welch t-statistic over
+    wall-clock timings, taken on a shared runner. `adversarial_1_34` depends on that test, so it failed too.
+  - This is the test's first failure in the workflow's history. The only other failed run (49925397565, Phase 1)
+    stopped at pytest collection.
+  - The same commit passed it on `main` (run 50047451911). Phase 4 changed nothing under `packages/silicon`.
+  - The test was not changed and the run was not repeated. Whether it is runner noise or a timing leak that
+    usually stays under the bound is open; telling them apart needs repeated runs on a quiet machine.
