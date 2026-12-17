@@ -4,7 +4,7 @@
 #   1. clean Linux build of the core package (bridge/wsl_lean_build.sh: private elan in /var/tmp/cvf-elan)
 #   2. clean build of real/ (its own modules from source; Mathlib's prebuilt .olean files, hard-linked
 #      from MATHLIB_PKGS, a real/.lake/packages that `lake exe cache get` filled for the same manifest)
-#   3. axiom audits (core, cvf-bf16's main, real) and their check
+#   3. axiom audits (core, cvf-bf16's main, real), read by axiom_audit.py check and by CI's axiom_check.py
 #   4. the tables: `cvf-bf16 dump-table-fn` hashes and the Python reference against them
 #   5. for exp and sigmoid: harness setup, controls C1-C8 P1 P2, tamper, timing
 #   6. for exp and sigmoid: bit flips and mutation families (t1_bf16_mutate.py)
@@ -13,7 +13,7 @@
 #
 #   bash wsl_expsig.sh TAR WORK MATHLIB_PKGS OUT
 # TAR: git -c core.autocrlf=false -c core.eol=lf archive --format=tar REV packages/zk-research
-#      packages/contracts evidence/track4_bf16 evidence/phase4_expsig
+#      packages/contracts evidence/track4_bf16 evidence/phase4_expsig .github/scripts/axiom_check.py
 # OUT receives logs/ and the JSON results. Each step's exit code is printed; the script goes on after
 # a failing step and exits non-zero at the end if any step failed.
 set -uo pipefail
@@ -62,11 +62,16 @@ step "3. axiom audits"
 ( cd "$zb" && lake env lean scripts/AxiomAudit.lean ) > "$out/logs/axiom-audit-core.log" 2>&1; rc_of "audit core (lean)" $?
 ( cd "$zb" && lake env lean scripts/AxiomAuditMainBf16.lean ) > "$out/logs/axiom-audit-mainbf16.log" 2>&1; rc_of "audit main (lean)" $?
 ( cd "$zb/real" && lake env lean scripts/AxiomAudit.lean ) > "$out/logs/axiom-audit-real.log" 2>&1; rc_of "audit real (lean)" $?
+# Two independent readers of the same output: Step 4.1's axiom_audit.py (it writes the JSON record) and CI's
+# .github/scripts/axiom_check.py. The audit scripts are read from the source tree s0 (the same tarball).
 for k in core:scripts/AxiomAudit.lean mainbf16:scripts/AxiomAuditMainBf16.lean real:real/scripts/AxiomAudit.lean; do
   n=${k%%:*}; f=${k#*:}
-  python3 "$ev/track4_bf16/axiom_audit.py" check "$zb/$f" "$out/logs/axiom-audit-$n.log" "$out/axiom_audit_$n.json" \
+  python3 "$ev/track4_bf16/axiom_audit.py" check "$z/$f" "$out/logs/axiom-audit-$n.log" "$out/axiom_audit_$n.json" \
     | tail -n 2
-  rc_of "audit $n (check)" ${PIPESTATUS[0]}
+  rc_of "audit $n (axiom_audit.py check)" ${PIPESTATUS[0]}
+  python3 "$src/.github/scripts/axiom_check.py" "$out/logs/axiom-audit-$n.log" "$z/$f" > "$out/logs/axiom-check-$n.log" 2>&1
+  rc_of "audit $n (axiom_check.py)" $?
+  tail -n 1 "$out/logs/axiom-check-$n.log"
 done
 
 step "4. tables"
@@ -104,7 +109,7 @@ for fn in exp sigmoid; do
   rc_of "$fn case512" $?
   python3 "$m" --fn "$fn" flips --exe "$exe" --case "$mw/case64" --out "$mw/flips64" --jobs 8 --tag case64-exhaustive \
     > "$out/logs/t1-$fn-flips64.log" 2>&1; rc_of "$fn flips n=64 (exhaustive)" $?
-  python3 "$m" --fn "$fn" flips --exe "$exe" --case "$mw/case512" --out "$mw/flips512" --jobs 8 --sample 4096 \
+  python3 "$m" --fn "$fn" flips --exe "$exe" --case "$mw/case512" --out "$mw/flips512" --jobs 8 --sample 4096 --seed 0xB16F \
     --tag case512-sample4096 > "$out/logs/t1-$fn-flips512.log" 2>&1; rc_of "$fn flips n=512 (4096 sampled)" $?
   python3 "$m" --fn "$fn" families --exe "$exe" --case "$mw/case512" --out "$mw/families" --jobs 8 \
     > "$out/logs/t1-$fn-families.log" 2>&1; rc_of "$fn families" $?
