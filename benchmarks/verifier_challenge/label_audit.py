@@ -174,9 +174,14 @@ def reference_profile(run: Path) -> dict:
             samples.setdefault(key(ph["claimed"]), []).extend(f.values())
             used.append(ph["phase_id"])
     feats = [n for n in FEATURES if all(n in s for v in samples.values() for s in v)]
-    allv = np.array([[_tx(n, s[n]) for n in feats] for v in samples.values() for s in v])
-    mu = allv.mean(axis=0)
-    sd = np.maximum(allv.std(axis=0), np.maximum(SD_FLOOR_REL * np.abs(mu), 1e-6))
+    if not samples:
+        # No honest, non-idle phase has telemetry, so there is no reference class: decide() answers UNDECIDABLE for
+        # every claim before it reads mu or sd. They stay undefined (NaN), as they were, without a mean of nothing.
+        mu = sd = np.float64("nan")
+    else:
+        allv = np.array([[_tx(n, s[n]) for n in feats] for v in samples.values() for s in v])
+        mu = allv.mean(axis=0)
+        sd = np.maximum(allv.std(axis=0), np.maximum(SD_FLOOR_REL * np.abs(mu), 1e-6))
     cents = {k: ((np.array([[_tx(n, s[n]) for n in feats] for s in v]) - mu) / sd).mean(axis=0).tolist()
              for k, v in samples.items()}
     return {"source": run.name, "phases_used": used, "features": feats, "mu": mu.tolist(), "sd": sd.tolist(),

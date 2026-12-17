@@ -320,6 +320,22 @@ def test_label_audit_loho_on_synthetic_runs(tmp_path):
     assert LA.decide(prof, {"op_type": "eval", "model": "m", "phase": "x"}, f)["decision"] == "UNDECIDABLE"
 
 
+def test_a_reference_with_no_honest_phase_profiles_without_warnings(tmp_path):
+    """A reference whose label log is empty has no honest phase. Its profile has no class, so every decision is
+    UNDECIDABLE; building it must not take a NumPy mean of nothing (a RuntimeWarning before the fix)."""
+    import warnings
+    import label_audit as LA
+    ref, test = synth_run(tmp_path, "hostA", 1.0, 1), synth_run(tmp_path, "hostB", 1.04, 2)
+    (ref / "workload_labels.jsonl").write_text("")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        prof = LA.reference_profile(ref)
+        decisions = LA.audit_run(test, prof)
+    assert prof["centroids"] == {} and prof["n_samples"] == {} and prof["phases_used"] == []
+    assert prof["features"] == list(LA.FEATURES)               # unchanged: no sample rules a feature out
+    assert decisions and {d["decision"] for d in decisions} == {"UNDECIDABLE"}
+
+
 # ------------------------------------------------------------------------------------------------ inspector-agents runner
 def test_cvf_inspector_agent_end_to_end(tmp_path):
     import cvf_inspector_agent as A
