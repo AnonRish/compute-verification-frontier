@@ -1,0 +1,161 @@
+{
+ "tag": "case64-exhaustive",
+ "case": {
+  "n": 64,
+  "seed": 6221082,
+  "distinct_rows": 64,
+  "special_codes_in_request": {
+   "nan": 1,
+   "inf": 0,
+   "zero": 0
+  },
+  "bytes": {
+   "request.bin": 256,
+   "claimed.bin": 256,
+   "meta.bin": 48,
+   "mult.bin": 512
+  },
+  "sha256": {
+   "request.bin": "211b8c448caba33f71468b72e33e4551e4776f98ed88cd23d0b64c24bc76c705",
+   "claimed.bin": "30f118d71308b1f2e34b8b66fd653dda5791dc0d9327105a63ee842d324d3a41",
+   "meta.bin": "3d7e8cfc8231d18587fcc1972ae1d08a9648d21535900c1e55623042c118bab5",
+   "mult.bin": "b30ebd01e1f89ea75a413164a8627748ff2f554c1504896fb734cca73bd6188e"
+  },
+  "honest": {
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "stderr_head": "",
+   "wall_s": 0.0072
+  }
+ },
+ "mode": "exhaustive",
+ "population": 8576,
+ "calls": 8576,
+ "wall_s": 40.4,
+ "jobs": 8,
+ "flips_jsonl_sha256": "fc58aea72060b7cc1a6e937931328cb6720c877fb785aa43dda40d8e9154f11c",
+ "regions": {
+  "request.bin": {
+   "bytes": 256,
+   "calls": 2048,
+   "by_word_byte": {
+    "0": {
+     "reject": 512
+    },
+    "1": {
+     "reject": 512
+    },
+    "2": {
+     "invalid": 512
+    },
+    "3": {
+     "invalid": 512
+    }
+   },
+   "by_verdict": {
+    "reject": 1024,
+    "invalid": 1024
+   },
+   "by_reason": {
+    "reject|NO: lookup check failed": 1024,
+    "invalid|INVALID: request is not u32 little-endian codes below 2^16": 1024
+   }
+  },
+  "claimed.bin": {
+   "bytes": 256,
+   "calls": 2048,
+   "by_word_byte": {
+    "0": {
+     "reject": 512
+    },
+    "1": {
+     "reject": 512
+    },
+    "2": {
+     "invalid": 512
+    },
+    "3": {
+     "invalid": 512
+    }
+   },
+   "by_verdict": {
+    "reject": 1024,
+    "invalid": 1024
+   },
+   "by_reason": {
+    "reject|NO: lookup check failed": 1024,
+    "invalid|INVALID: claimed output is not u32 little-endian codes below 2^16": 1024
+   }
+  },
+  "meta.bin": {
+   "bytes": 48,
+   "calls": 384,
+   "by_field": {
+    "commitment": {
+     "reject": 256
+    },
+    "d": {
+     "reject": 32
+    },
+    "magic0": {
+     "reject": 32
+    },
+    "magic1": {
+     "reject": 32
+    },
+    "n": {
+     "reject": 32
+    }
+   },
+   "by_verdict": {
+    "reject": 384
+   },
+   "by_reason": {
+    "reject|NO: meta.bin is not 48 bytes in canonical form": 64,
+    "reject|NO: declared sizes do not match the claim or mult.bin": 64,
+    "reject|NO: commitment is not the canonical table's, or not the proof's": 256
+   }
+  },
+  "mult.bin": {
+   "bytes": 512,
+   "calls": 4096,
+   "by_field": {
+    "mult": {
+     "reject": 2048
+    },
+    "row": {
+     "reject": 2048
+    }
+   },
+   "by_word_byte": {
+    "0": {
+     "reject": 1024
+    },
+    "1": {
+     "reject": 1024
+    },
+    "2": {
+     "reject": 1024
+    },
+    "3": {
+     "reject": 1024
+    }
+   },
+   "by_verdict": {
+    "reject": 4096
+   },
+   "by_reason": {
+    "reject|NO: lookup check failed": 2615,
+    "reject|NO: rows not strictly increasing": 1417,
+    "reject|NO: zero-multiplicity entry (non-canonical proof)": 64
+   }
+  }
+ },
+ "by_verdict": {
+  "reject": 6528,
+  "invalid": 2048
+ },
+ "non_reject": []
+}

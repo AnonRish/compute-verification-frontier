@@ -1,0 +1,13 @@
+{
+  "commitment": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+  "perturbed_commitment": "28b35b83c1688f11c367443de23befdf654adb40aacb854ee3c0ea039b525e01",
+  "perturbation": {
+    "file": "exp_bf16_table.safetensors",
+    "tensor": "table",
+    "dtype": "BF16",
+    "before": "803f",
+    "after": "813f"
+  },
+  "model_bytes": 131152,
+  "dump_table_wall_s": 0.4204388000000563
+}

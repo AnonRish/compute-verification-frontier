@@ -1,3 +1,4 @@
 # RFC-0014 B2: every external input the fetch stage downloads, one per line:
 # <name>	<url>	sha256:<hex>
-# cvf-gpt2 downloads nothing: its inputs are the base image (pinned by digest in the Dockerfile) and its own files.
+# numpy is the only dependency of cvfgpt2/ (the digest is PyPI's for this file, and the downloaded file's).
+numpy-2.5.2-cp312-manylinux-x86_64	https://files.pythonhosted.org/packages/3a/5f/62d28cf019460c7f1394105b4d49d9911a9c444cb77ab0bd95a204c5a6de/numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl	sha256:3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8

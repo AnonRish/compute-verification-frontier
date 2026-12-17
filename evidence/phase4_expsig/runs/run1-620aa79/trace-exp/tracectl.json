@@ -1,0 +1,19 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/exp_bf16_table.safetensors"
+  ],
+  "events": 13
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/exp_bf16_table.safetensors"
+  ],
+  "events": 17
+ },
+ "model_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+ "model_sha256_is_pinned": true,
+ "pass": true
+}

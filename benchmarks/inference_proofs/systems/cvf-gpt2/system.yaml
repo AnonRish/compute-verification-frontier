@@ -1,5 +1,7 @@
-# cvf-gpt2 (RFC-0005). DRAFT, NOT SUBMITTABLE: `prove` is not implemented (no GPT-2 circuit exists in
-# compute-verification-frontier); `commit` is real. See README.md and ../../README.md.
+# cvf-gpt2 (RFC-0005): a transparent CPU prover and verifier for GPT-2 (124M) at 512 + 512 tokens, every reply token
+# checked. The proof system is cvfgpt2/ in this directory of compute-verification-frontier at upstream.commit.
+# README.md has the statement, the soundness argument, what a proof does NOT hide (it is not zero-knowledge) and the
+# measured CPU costs. No image is built or pushed yet (RFC-0014 B7), so `image` is absent.
 schema: "system/1"
 name: "cvf-gpt2"
 kind: "prover"
@@ -7,14 +9,20 @@ contract: "adapter/1"
 upstream:
   repo: "AnonRish/compute-verification-frontier"
   url: "https://github.com/AnonRish/compute-verification-frontier"
-  commit: "8238cc165d713eb35422eb29f9ccaf080f4634f3"
+  commit: "0000000000000000000000000000000000000000"  # pinned to the commit that adds cvfgpt2/ by the next commit
 workloads: ["l1-gpt2-p512-o512"]
-profile: "ci-cpu"
-deterministic_proofs: false   # commit draws fresh salts every call
-incremental_proofs: false
+# The prover and verifier run on CPU (README.md §Costs); the id is the one systems/deepprove proposes for this rung.
+profile: "prover-cpu-hosted"
+deterministic_proofs: true   # no salt and no randomness: a proof is a function of the weights, the request and the reply
+incremental_proofs: true     # every reply is generated first (AD-4 marks), then each proof is released as it is made
 proofs:
   granularity: "request"
   tokens_covered: "prompt_plus_output"
-  steady_boundary: "not_observable"
+  steady_boundary: "first_proof"
   steady_approximate: false
-forbidden_flags: ["--unsound-skip-"]
+  verify_reads: "all"        # verify reads acts.bin and pcs.bin whole
+forbidden_flags: ["--unsound-skip-"]  # the adapter refuses every control flag: cvf-gpt2 has no weakening switch
+p1_refusals:
+  stops: ["weights-not-committed"]
+  source: "https://github.com/AnonRish/compute-verification-frontier/blob/0000000000000000000000000000000000000000/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
+timeouts_s: {commit: 3600, prove: 14400, verify: 3600}

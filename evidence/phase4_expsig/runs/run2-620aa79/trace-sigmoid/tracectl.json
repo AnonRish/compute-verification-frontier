@@ -1,0 +1,19 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/sigmoid_bf16_table.safetensors"
+  ],
+  "events": 14
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/sigmoid_bf16_table.safetensors"
+  ],
+  "events": 17
+ },
+ "model_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+ "model_sha256_is_pinned": true,
+ "pass": true
+}

@@ -1,0 +1,21 @@
+{
+ "audit_file": "packages/zk-research/scripts/AxiomAuditMainBf16.lean",
+ "log": "<OUT>/logs/axiom-audit-mainbf16.log",
+ "print_axioms_lines": 1,
+ "reports": 1,
+ "missing_reports": [],
+ "declarations_with_other_axioms": {},
+ "axioms_union": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "no_axioms": 0,
+ "error_lines": [],
+ "allowed": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "pass": true
+}

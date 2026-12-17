@@ -1,0 +1,303 @@
+{
+ "calls": 8209,
+ "wall_s": 31.0,
+ "seed": 61862,
+ "case": {
+  "n": 512,
+  "seed": 6221082,
+  "distinct_rows": 511,
+  "special_codes_in_request": {
+   "nan": 1,
+   "inf": 0,
+   "zero": 0
+  },
+  "bytes": {
+   "request.bin": 2048,
+   "claimed.bin": 2048,
+   "meta.bin": 48,
+   "mult.bin": 4088
+  },
+  "sha256": {
+   "request.bin": "731de22a10509e529a6bd31841034cc13a5e23ed2dec26d217e67ea3077a70fa",
+   "claimed.bin": "8739d5b13f5cd0391cbb1652eeb38f1848af7faedaf5a6519b49e84854757b06",
+   "meta.bin": "758ba32989b0ce0592fdd88b1ec1ff8b074342e708713dc13822c322d2a3b9b1",
+   "mult.bin": "7d388394e02935918b664a8a5fa9846bf1298e0d4d08654ca2816b3a480f9de4"
+  },
+  "honest": {
+   "exit": 0,
+   "verdict": "accept",
+   "last": "YES",
+   "stderr_bytes": 0,
+   "stderr_head": "",
+   "wall_s": 0.0177
+  }
+ },
+ "families_jsonl_sha256": "64652e53380d15928d30850909ca3585966a521a02d42013890fb069fba8a159",
+ "by_family": {
+  "append-entry-row-2^16": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 1
+   }
+  },
+  "claim-other-nan-payload": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: lookup check failed": 1
+   }
+  },
+  "claim-sign-flip": {
+   "calls": 32,
+   "verdicts": {
+    "reject": 32
+   },
+   "reasons": {
+    "NO: lookup check failed": 32
+   }
+  },
+  "cli-commitment": {
+   "calls": 6,
+   "verdicts": {
+    "reject": 6
+   },
+   "reasons": {
+    "NO: commitment is not the canonical table's, or not the proof's": 6
+   }
+  },
+  "code+2^16-claimed.bin": {
+   "calls": 32,
+   "verdicts": {
+    "invalid": 32
+   },
+   "reasons": {
+    "INVALID: claimed output is not u32 little-endian codes below 2^16": 32
+   }
+  },
+  "code+2^16-request.bin": {
+   "calls": 32,
+   "verdicts": {
+    "invalid": 32
+   },
+   "reasons": {
+    "INVALID: request is not u32 little-endian codes below 2^16": 32
+   }
+  },
+  "drop-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "drop-part": {
+   "calls": 4,
+   "verdicts": {
+    "invalid": 2,
+    "reject": 2
+   },
+   "reasons": {
+    "INVALID: request file unreadable": 1,
+    "NO: proof part meta.bin missing or unreadable": 1,
+    "NO: proof part mult.bin missing or unreadable": 1,
+    "INVALID: claimed output file unreadable": 1
+   }
+  },
+  "duplicate-entry": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 511
+   }
+  },
+  "empty-part": {
+   "calls": 4,
+   "verdicts": {
+    "reject": 4
+   },
+   "reasons": {
+    "NO: meta.bin is not 48 bytes in canonical form": 1,
+    "NO: claim lengths differ or exceed 2^21": 1,
+    "NO: declared sizes do not match the claim or mult.bin": 2
+   }
+  },
+  "extend-claimed.bin": {
+   "calls": 5,
+   "verdicts": {
+    "invalid": 3,
+    "reject": 2
+   },
+   "reasons": {
+    "INVALID: claimed output is not u32 little-endian codes below 2^16": 3,
+    "NO: claim lengths differ or exceed 2^21": 2
+   }
+  },
+  "extend-mult": {
+   "calls": 192,
+   "verdicts": {
+    "reject": 192
+   },
+   "reasons": {
+    "NO: mult.bin is not a whole number of 8-byte entries": 168,
+    "NO: declared sizes do not match the claim or mult.bin": 24
+   }
+  },
+  "extend-request.bin": {
+   "calls": 5,
+   "verdicts": {
+    "invalid": 3,
+    "reject": 2
+   },
+   "reasons": {
+    "INVALID: request is not u32 little-endian codes below 2^16": 3,
+    "NO: declared sizes do not match the claim or mult.bin": 2
+   }
+  },
+  "insert-many-zero-mult": {
+   "calls": 5,
+   "verdicts": {
+    "reject": 5
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 5
+   }
+  },
+  "insert-zero-mult": {
+   "calls": 200,
+   "verdicts": {
+    "reject": 200
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 200
+   }
+  },
+  "meta-variant": {
+   "calls": 16,
+   "verdicts": {
+    "reject": 16
+   },
+   "reasons": {
+    "NO: meta.bin is not 48 bytes in canonical form": 8,
+    "NO: declared sizes do not match the claim or mult.bin": 5,
+    "NO: commitment is not the canonical table's, or not the proof's": 3
+   }
+  },
+  "move-mass-to-neighbour": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 510
+   }
+  },
+  "mult+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: lookup check failed": 511
+   }
+  },
+  "row+2^16": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "row+2^31": {
+   "calls": 511,
+   "verdicts": {
+    "reject": 511
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510,
+    "NO: lookup check failed": 1
+   }
+  },
+  "split-mult-same-row": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 1
+   }
+  },
+  "swap-adjacent": {
+   "calls": 510,
+   "verdicts": {
+    "reject": 510
+   },
+   "reasons": {
+    "NO: rows not strictly increasing": 510
+   }
+  },
+  "swap-request-and-claim": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: lookup check failed": 1
+   }
+  },
+  "truncate-claimed.bin": {
+   "calls": 4,
+   "verdicts": {
+    "invalid": 3,
+    "reject": 1
+   },
+   "reasons": {
+    "INVALID: claimed output is not u32 little-endian codes below 2^16": 3,
+    "NO: claim lengths differ or exceed 2^21": 1
+   }
+  },
+  "truncate-mult": {
+   "calls": 4088,
+   "verdicts": {
+    "reject": 4088
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 511,
+    "NO: mult.bin is not a whole number of 8-byte entries": 3577
+   }
+  },
+  "truncate-request.bin": {
+   "calls": 4,
+   "verdicts": {
+    "reject": 1,
+    "invalid": 3
+   },
+   "reasons": {
+    "NO: declared sizes do not match the claim or mult.bin": 1,
+    "INVALID: request is not u32 little-endian codes below 2^16": 3
+   }
+  },
+  "zero-mult-row-2^16": {
+   "calls": 1,
+   "verdicts": {
+    "reject": 1
+   },
+   "reasons": {
+    "NO: zero-multiplicity entry (non-canonical proof)": 1
+   }
+  }
+ },
+ "accepted": [],
+ "neither": []
+}

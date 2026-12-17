@@ -1,0 +1,91 @@
+{
+ "calls": 8209,
+ "accepted": 0,
+ "neither": 0,
+ "append-entry-row-2^16": {
+  "reject": 1
+ },
+ "claim-other-nan-payload": {
+  "reject": 1
+ },
+ "claim-sign-flip": {
+  "reject": 32
+ },
+ "cli-commitment": {
+  "reject": 6
+ },
+ "code+2^16-claimed.bin": {
+  "invalid": 32
+ },
+ "code+2^16-request.bin": {
+  "invalid": 32
+ },
+ "drop-entry": {
+  "reject": 511
+ },
+ "drop-part": {
+  "invalid": 2,
+  "reject": 2
+ },
+ "duplicate-entry": {
+  "reject": 511
+ },
+ "empty-part": {
+  "reject": 4
+ },
+ "extend-claimed.bin": {
+  "invalid": 3,
+  "reject": 2
+ },
+ "extend-mult": {
+  "reject": 192
+ },
+ "extend-request.bin": {
+  "invalid": 3,
+  "reject": 2
+ },
+ "insert-many-zero-mult": {
+  "reject": 5
+ },
+ "insert-zero-mult": {
+  "reject": 200
+ },
+ "meta-variant": {
+  "reject": 16
+ },
+ "move-mass-to-neighbour": {
+  "reject": 510
+ },
+ "mult+2^31": {
+  "reject": 511
+ },
+ "row+2^16": {
+  "reject": 511
+ },
+ "row+2^31": {
+  "reject": 511
+ },
+ "split-mult-same-row": {
+  "reject": 1
+ },
+ "swap-adjacent": {
+  "reject": 510
+ },
+ "swap-request-and-claim": {
+  "reject": 1
+ },
+ "truncate-claimed.bin": {
+  "invalid": 3,
+  "reject": 1
+ },
+ "truncate-mult": {
+  "reject": 4088
+ },
+ "truncate-request.bin": {
+  "reject": 1,
+  "invalid": 3
+ },
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}

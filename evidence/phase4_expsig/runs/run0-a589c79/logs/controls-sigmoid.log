@@ -1,0 +1,81 @@
+{
+ "summary": {
+  "run": 10,
+  "passed": 10,
+  "rejected": 9,
+  "accepted": 0,
+  "no_verdict": 0,
+  "invalid_call": 0,
+  "void": 0,
+  "not_applicable": 0,
+  "error": 0,
+  "prover_failed": 1
+ },
+ "p2_other_precision": {
+  "table_entries_differing": 3598,
+  "request_positions_differing": 26,
+  "n": 512
+ },
+ "controls": [
+  [
+   "C1",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C2",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C3",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C4",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C5",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C6",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C7",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "C8",
+   "rejected",
+   true,
+   null
+  ],
+  [
+   "P1",
+   "prover_failed",
+   true,
+   "adapter: prove: the model file's SHA-256 is not the commitment | log: model sha256 25561bf764542929a5fb56de7c40d6c7aed20b491e3222772caaf4db07b2525c != commitment 55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3"
+  ],
+  [
+   "P2",
+   "rejected",
+   true,
+   null
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "commitment": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+  "perturbed_commitment": "25561bf764542929a5fb56de7c40d6c7aed20b491e3222772caaf4db07b2525c",
+  "perturbation": {
+    "file": "sigmoid_bf16_table.safetensors",
+    "tensor": "table",
+    "dtype": "BF16",
+    "before": "003f",
+    "after": "013f"
+  },
+  "model_bytes": 131152,
+  "dump_table_wall_s": 0.47873568700003943
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "cvf-bf16-expsig-reference/1",
+ "tag": "[SIMULATED_ONLY]",
+ "decimal_digits": 80,
+ "tables": {
+  "exp": {
+   "port_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+   "lean_file_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+   "entries_differing_from_lean": 0,
+   "finite_codes_with_finite_entry": 49714,
+   "finite_codes_with_inf_entry": 15566,
+   "every_inf_entry_is_at_or_above_2^128-2^119": true,
+   "codes_over_the_bound": 0,
+   "max_error_over_bound": "0.99415836498914476163",
+   "argmax_code": "0x3b7f",
+   "argmax_entry": "0x3f80"
+  },
+  "sigmoid": {
+   "port_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+   "lean_file_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+   "entries_differing_from_lean": 0,
+   "finite_codes_with_finite_entry": 65280,
+   "finite_codes_with_inf_entry": 0,
+   "every_inf_entry_is_at_or_above_2^128-2^119": true,
+   "codes_over_the_bound": 0,
+   "max_error_over_bound": "0.99610390268883045044",
+   "argmax_code": "0x3c00",
+   "argmax_entry": "0x3f00"
+  }
+ },
+ "wall_s": 5.9
+}

@@ -1,0 +1,41 @@
+{
+ "request_seed": "0xb346c90014878dcd",
+ "n": 512,
+ "honest_verdict": "accept",
+ "trials_rejected": 3,
+ "sweep_positions": 512,
+ "sweep_rejected": 512,
+ "sweep_other": {},
+ "trials": [
+  {
+   "trial": 0,
+   "seed": "0x77777322a8a24079",
+   "index": 317,
+   "from": 16256,
+   "to": 16257,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 1,
+   "seed": "0xf99217045b1120df",
+   "index": 55,
+   "from": 16256,
+   "to": 16257,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  },
+  {
+   "trial": 2,
+   "seed": "0x7031ad9ae089eb9f",
+   "index": 92,
+   "from": 16256,
+   "to": 16257,
+   "verdict": "reject",
+   "exit": 1,
+   "last_line": "NO: lookup check failed"
+  }
+ ]
+}

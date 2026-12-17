@@ -1,0 +1,4 @@
+# RFC-0013 POL-3: lines of adapter source that name a forbidden flag, with their guard.
+# Format: <file name><TAB><line content, stripped>. Reviewers check the guard.
+# None: entrypoint names no forbidden flag. prove() refuses every control flag (`if flags:` at its start), so no
+# configuration of cvf-gpt2 weakens its statement.

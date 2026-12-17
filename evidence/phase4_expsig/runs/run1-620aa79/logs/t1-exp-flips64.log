@@ -1,0 +1,30 @@
+{
+ "tag": "case64-exhaustive",
+ "mode": "exhaustive",
+ "population": 8576,
+ "calls": 8576,
+ "wall_s": 41.4,
+ "jobs": 8,
+ "flips_jsonl_sha256": "28c9e9228b24cfb7f8e921ecce47326c47d2b56cb100ecdbf9d78a9f1c73feee",
+ "by_verdict": {
+  "reject": 6528,
+  "invalid": 2048
+ },
+ "non_reject": [],
+ "by_region": {
+  "request.bin": {
+   "reject": 1024,
+   "invalid": 1024
+  },
+  "claimed.bin": {
+   "reject": 1024,
+   "invalid": 1024
+  },
+  "meta.bin": {
+   "reject": 384
+  },
+  "mult.bin": {
+   "reject": 4096
+  }
+ }
+}

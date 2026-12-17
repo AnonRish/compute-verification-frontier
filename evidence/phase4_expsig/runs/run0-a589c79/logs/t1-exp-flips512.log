@@ -1,0 +1,30 @@
+{
+ "tag": "case512-sample4096",
+ "mode": "seeded sample of 4096 (seed 61862)",
+ "population": 65856,
+ "calls": 4096,
+ "wall_s": 19.7,
+ "jobs": 8,
+ "flips_jsonl_sha256": "2797e6622570e52e2667c9db7043beb8fc68da4fae1292841c77cbc70dd4a50b",
+ "by_verdict": {
+  "reject": 3040,
+  "invalid": 1056
+ },
+ "non_reject": [],
+ "by_region": {
+  "request.bin": {
+   "reject": 542,
+   "invalid": 542
+  },
+  "claimed.bin": {
+   "invalid": 514,
+   "reject": 505
+  },
+  "meta.bin": {
+   "reject": 36
+  },
+  "mult.bin": {
+   "reject": 1957
+  }
+ }
+}

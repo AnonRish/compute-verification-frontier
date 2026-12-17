@@ -1,0 +1,150 @@
+
+== environment  (01:49:54)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529387520   806699008 14575828992     3657728  1354280960 15722688512
+model name	: Intel(R) Core(TM) 7 240H
+ls: cannot access '/dev/nvidia*': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec 16 20:49 /dev/dxg
+nvidia-smi: not on PATH (PATH=/var/tmp/cvf-elan/bin:/usr/bin:/bin)
+CUDA_VISIBLE_DEVICES=
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+tar sha256: c371fc300630c3a664036bef21a99da0d8a6518f9017d615276bced2a5aae2fd
+
+== 1. core build (bridge/wsl_lean_build.sh, from the tarball)  (01:49:54)
+-- core build exit: 0
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x000075c5a17ca000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x000075c5a17c5000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000075c5a12da000)
+cvf-bf16 sha256: 45a9326532675688df933d84b53db0baf4ed74b37764884b1eecef39dbb385e2
+
+== 2. real/ build (own modules from source)  (01:50:24)
+-- real build exit: 0
+Build completed successfully (4717 jobs).
+lake build exit: 0  wall_s: 674
+
+== 3. axiom audits  (02:01:43)
+-- audit core (lean) exit: 0
+-- audit main (lean) exit: 0
+-- audit real (lean) exit: 0
+ "missing": 0
+}
+-- audit core (axiom_audit.py check) exit: 0
+-- audit core (axiom_check.py) exit: 0
+229 declarations listed, 229 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+ "missing": 0
+}
+-- audit mainbf16 (axiom_audit.py check) exit: 0
+-- audit mainbf16 (axiom_check.py) exit: 0
+1 declarations listed, 1 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+ "missing": 0
+}
+-- audit real (axiom_audit.py check) exit: 0
+-- audit real (axiom_check.py) exit: 0
+1624 declarations listed, 1624 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+
+== 4. tables  (02:01:48)
+-- dump silu exit: 0
+-- dump exp exit: 0
+-- dump sigmoid exit: 0
+141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146  silu.safetensors
+32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1  exp.safetensors
+55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3  sigmoid.safetensors
+-- python reference exit: 0
+   "port_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+   "lean_file_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
+   "entries_differing_from_lean": 0,
+   "codes_over_the_bound": 0,
+   "max_error_over_bound": "0.99415836498914476163",
+   "argmax_code": "0x3b7f",
+   "port_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+   "lean_file_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+   "entries_differing_from_lean": 0,
+   "codes_over_the_bound": 0,
+   "max_error_over_bound": "0.99610390268883045044",
+   "argmax_code": "0x3c00",
+
+== 5. harness, exp: setup, controls, tamper, timing  (02:01:56)
+-- exp setup exit: 0
+-- exp controls exit: 0
+-- exp tamper exit: 0
+-- exp timing exit: 0
+          "outcome": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+          "outcome": "rejected",
+
+== 5. harness, sigmoid: setup, controls, tamper, timing  (02:02:14)
+-- sigmoid setup exit: 0
+-- sigmoid controls exit: 0
+-- sigmoid tamper exit: 0
+-- sigmoid timing exit: 0
+          "outcome": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+          "outcome": "rejected",
+
+== 6. mutation battery, exp  (02:02:36)
+-- exp case64 exit: 0
+-- exp case512 exit: 0
+-- exp flips n=64 (exhaustive) exit: 0
+-- exp flips n=512 (4096 sampled) exit: 0
+-- exp families exit: 0
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}
+
+== 6. mutation battery, sigmoid  (02:04:13)
+-- sigmoid case64 exit: 0
+-- sigmoid case512 exit: 0
+-- sigmoid flips n=64 (exhaustive) exit: 0
+-- sigmoid flips n=512 (4096 sampled) exit: 0
+-- sigmoid families exit: 0
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}
+
+== 7. no-weights trace (opentrace)  (02:05:56)
+/var/tmp/cvf-expsig-r1/tools/opentrace.c: In function 'resolve.constprop':
+/var/tmp/cvf-expsig-r1/tools/opentrace.c:99:28: warning: '__builtin___snprintf_chk' output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf-expsig-r1/tools/opentrace.c:15:
+In function 'snprintf',
+    inlined from 'resolve.constprop' at /var/tmp/cvf-expsig-r1/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: '__builtin___snprintf_chk' output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+-- gcc opentrace exit: 0
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+-- exp case (no model in it) exit: 0
+weight-like files under the case: 0
+{"command": "opentrace trace.jsonl -- cvf-bf16 verify-fn exp <commit> request.bin claimed.bin proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf-expsig-r1/trace-exp/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.bin", "commit.txt", "proof", "proof/meta.bin", "proof/mult.bin", "request.bin"], "result": {"cmd": "/var/tmp/cvf-expsig-r1/tools/opentrace /var/tmp/cvf-expsig-r1/trace-exp/trace/opentrace.jsonl -- /var/tmp/cvf-expsig-r1/b/packages/zk-research/.lake/build/bin/cvf-bf16 verify-fn exp 32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1 request.bin claimed.bin proof", "exit": 0, "wall_s": 0.1469, "cpu_user_s": 0.1237, "cpu_sys_s": 0.0185, "children_maxrss_kib_so_far": 21028, "last_lines": ["YES"], "stderr_last": [""]}, "events": 19, "footer": {"traced_command_exit": 0, "events": 19, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf-expsig-r1/b/packages/zk-research/.lake/build/bin/cvf-bf16"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "case_files_opened_are_exactly_the_four_inputs": true, "weight_like_paths": [], "gpu_device_or_driver_paths": [], "exe_sha256": "45a9326532675688df933d84b53db0baf4ed74b37764884b1eecef39dbb385e2", "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.14.4", "nproc": 
+-- exp trace exit: 0
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/exp_bf16_table.safetensors"], "events": 13}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/exp_bf16_table.safetensors"], "events": 17}, "model_sha256": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1", "model_sha256_is_pinned": true, "pass": true}
+-- exp tracectl (positive control) exit: 0
+-- sigmoid case (no model in it) exit: 0
+weight-like files under the case: 0
+{"command": "opentrace trace.jsonl -- cvf-bf16 verify-fn sigmoid <commit> request.bin claimed.bin proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf-expsig-r1/trace-sigmoid/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.bin", "commit.txt", "proof", "proof/meta.bin", "proof/mult.bin", "request.bin"], "result": {"cmd": "/var/tmp/cvf-expsig-r1/tools/opentrace /var/tmp/cvf-expsig-r1/trace-sigmoid/trace/opentrace.jsonl -- /var/tmp/cvf-expsig-r1/b/packages/zk-research/.lake/build/bin/cvf-bf16 verify-fn sigmoid 55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3 request.bin claimed.bin proof", "exit": 0, "wall_s": 0.1567, "cpu_user_s": 0.1188, "cpu_sys_s": 0.0185, "children_maxrss_kib_so_far": 19940, "last_lines": ["YES"], "stderr_last": [""]}, "events": 19, "footer": {"traced_command_exit": 0, "events": 19, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf-expsig-r1/b/packages/zk-research/.lake/build/bin/cvf-bf16"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "case_files_opened_are_exactly_the_four_inputs": true, "weight_like_paths": [], "gpu_device_or_driver_paths": [], "exe_sha256": "45a9326532675688df933d84b53db0baf4ed74b37764884b1eecef39dbb385e2", "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.
+-- sigmoid trace exit: 0
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/sigmoid_bf16_table.safetensors"], "events": 14}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/sigmoid_bf16_table.safetensors"], "events": 17}, "model_sha256": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3", "model_sha256_is_pinned": true, "pass": true}
+-- sigmoid tracectl (positive control) exit: 0
+
+== 8. forbidden tokens  (02:05:58)
+-- scan exit: 0
+-- scan positive control exit: 0
+#   build-real.log
+# build-log hits: 0
+
+== done: 0 failing step(s)

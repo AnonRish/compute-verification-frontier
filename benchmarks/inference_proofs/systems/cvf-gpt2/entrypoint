@@ -1,45 +1,50 @@
 #!/usr/bin/env python3
-"""cvf-gpt2: Inference Proofs adapter (contract adapter/1) for the Level 1 GPT-2 rung. DRAFT, NOT SUBMITTABLE.
+"""cvf-gpt2: Inference Proofs adapter (contract adapter/1) for the Level 1 GPT-2 rung (l1-gpt2-p512-o512).
 
-Usage: entrypoint <info|setup|commit|prove|verify> /io/job.json /io/out.json
+Usage: entrypoint <info|setup|commit|prove|verify|perturb> /io/job.json /io/out.json
 
-What is real:
-  info     the adapter's identity, workloads and build record (RFC-0014 B5/B6), as the contract asks.
-  setup    nothing to set up; it reports ready=false and says why (no prover).
-  commit   a hiding, binding commitment to the weights: every tensor of every *.safetensors file under the model
-           directory gets a fresh 32-byte salt, leaf = SHA-256("cvf-gpt2 leaf v1" || salt || name || dtype || shape
-           || bytes); the commitment is the root of a domain-separated SHA-256 Merkle tree over the leaves in name
-           order. The verifier file holds the root and the public tensor layout (names, dtypes, shapes: GPT-2's
-           published architecture); the prover file holds the salts and leaves. Binding rests on SHA-256 collision
-           resistance; hiding on SHA-256 as a random oracle with the salts kept secret.
-What is NOT implemented:
-  prove    there is no GPT-2 circuit in this repository (no matmul, attention, LayerNorm, softmax or GELU argument
-           over the committed weights). `prove` refuses: it exits 3 and releases no proof. The harness records an
-           adapter failure, which is the true state.
-  verify   with no prover there is no verifier: it returns verdict "no_verdict" and says why. It never returns
-           "accept".
+The proof system is the `cvfgpt2` package beside this file (README.md has the statement, its limits and the
+soundness argument). It runs in process: there is no upstream binary, so every command-log line records an
+in-process call.
+  commit   quantizes the weights to int8 (per output channel; wte and wpe per row), commits each of the 50
+           weight matrices with a SHA-256 Merkle tree over a rate-1/4 Reed-Solomon encoding (cvfgpt2/pcs.py),
+           and writes the verifier files (vk.json: shapes, roots, the model files' digests; vk_params.bin: the
+           public scales, biases and LayerNorm parameters) and the prover files (pk.json, one tree per matrix).
+           commitment_id = "cvf-gpt2-" + sha256(vk.json).
+  prove    generates every reply first (greedy decoding of the quantized model, its own reply: AD-3), between
+           the AD-4 generation marks; then proves each reply and releases its directory atomically
+           (.tmp-<id> renamed to <id>). A proof is acts.bin (every weight product's integer result) and pcs.bin
+           (the commitment's answers to the verifier's random checks).
+  verify   recomputes the forward pass from acts.bin without the weights, checks that every reply token is
+           the argmax at its position (AD-1), that every value is in its range, and every weight product by
+           Freivalds checks answered by the commitment. It reads the two verifier files and the proof only.
+  perturb  (AD-5) W': one weight of h.0.attn.c_attn moved by one int8 code, its column's scale unchanged.
+Verdicts: accept (exit 0 of the in-process verifier), reject (1: a check failed, the reason is the last line),
+invalid_call (2: the verifier files named in the job are missing). Anything else raises and exits non-zero.
 IPROOFS_IO and IPROOFS_MODELS map /io and /models to host folders when the harness runs this file in process.
-Standard library only.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import os
+import shutil
 import struct
 import sys
 import time
 from pathlib import Path
 
+import numpy as np
+
+from cvfgpt2 import model as Mdl
+from cvfgpt2 import proof as Pf
+
 SYSTEM = "cvf-gpt2"
 WORKLOADS = ["l1-gpt2-p512-o512"]
 PROFILE = "ci-cpu"
-# The commit of compute-verification-frontier that adds this adapter (system.yaml and claim.yaml name the same one).
-# The image build overrides it with the commit it builds from (Dockerfile ARG IPROOFS_CVF_UPSTREAM).
-UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "8238cc165d713eb35422eb29f9ccaf080f4634f3")
+# The commit of compute-verification-frontier whose cvfgpt2/ this image carries (system.yaml names the same one).
+UPSTREAM_COMMIT = os.environ.get("IPROOFS_CVF_UPSTREAM", "0" * 40)
 INPUTS = Path("/opt/iproofs/inputs.json")
-NOT_IMPLEMENTED = ("cvf-gpt2: prove is not implemented: no GPT-2 circuit exists in compute-verification-frontier "
-                   "(see benchmarks/inference_proofs/README.md)")
+PERTURB_TENSOR = "h.0.attn.c_attn.weight"
 
 
 def host(container_path: str) -> Path:
@@ -53,122 +58,206 @@ def base(sub: str) -> dict:
     return {"schema": "adapter-out/1", "contract": "adapter/1", "subcommand": sub, "phases": [], "warnings": []}
 
 
-# ------------------------------------------------------------------------------------------------ commitment
-def H(*parts: bytes) -> bytes:
-    h = hashlib.sha256()
-    for p in parts:
-        h.update(p)
-    return h.digest()
+def log_command(argv: list, started: int, exit_code: int) -> None:
+    line = {"argv": argv, "cwd": "/io", "started_mono_ns": started, "exit_code": exit_code}
+    with host("/io/commands.jsonl").open("a") as f:
+        f.write(json.dumps(line, sort_keys=True) + "\n")
 
 
-def safetensors_layout(path: Path) -> tuple:
-    """(header dict without __metadata__, data start offset). Rejects a header that overruns the file."""
-    with path.open("rb") as f:
-        (n,) = struct.unpack("<Q", f.read(8))
-        size = path.stat().st_size
-        if n > size - 8 or n > 100 << 20:
-            raise SystemExit(f"{SYSTEM}: {path.name}: header length {n} is not valid")
-        hdr = json.loads(f.read(n))
-    hdr.pop("__metadata__", None)
-    for name, t in hdr.items():
-        b, e = t["data_offsets"]
-        if not 0 <= b <= e <= size - 8 - n:
-            raise SystemExit(f"{SYSTEM}: {path.name}: tensor {name} offsets {b}..{e} overrun the file")
-    return hdr, 8 + n
+def control_warnings(job: dict) -> list:
+    """RFC-0018: only a level's MODEL control job may load weights other than the published ones, and it says so."""
+    control = job.get("control")
+    if isinstance(control, dict):
+        return [f"control {control['id']}: weights W' ({control['perturbation']['unit']})"]
+    return []
 
 
-def leaf(salt: bytes, name: str, t: dict, data: bytes) -> bytes:
-    meta = json.dumps({"name": name, "dtype": t["dtype"], "shape": t["shape"]}, sort_keys=True).encode()
-    return H(b"cvf-gpt2 leaf v1", salt, len(meta).to_bytes(4, "big"), meta, data)
+def mark(name: str) -> None:
+    """RFC-0018 AD-4: an empty file under a temporary name, renamed into /io/marks."""
+    marks = host("/io/marks")
+    marks.mkdir(parents=True, exist_ok=True)
+    (marks / f".tmp-{name}").write_bytes(b"")
+    os.rename(marks / f".tmp-{name}", marks / name)
 
 
-def merkle_root(leaves: list) -> bytes:
-    level = [H(b"cvf-gpt2 node v1", b"\x00", x) for x in leaves] or [H(b"cvf-gpt2 empty v1")]
-    while len(level) > 1:
-        if len(level) % 2:
-            level.append(level[-1])
-        level = [H(b"cvf-gpt2 node v1", b"\x01", level[i], level[i + 1]) for i in range(0, len(level), 2)]
-    return level[0]
-
-
-def commit_weights(model_dir: Path, salts: dict | None = None) -> dict:
-    files = sorted(model_dir.glob("*.safetensors"))
-    if not files:
-        raise SystemExit(f"{SYSTEM}: no *.safetensors under {model_dir}")
-    layout, leaves, out_salts, nbytes = [], [], {}, 0
-    for fp in files:
-        hdr, start = safetensors_layout(fp)
-        with fp.open("rb") as f:
-            for name in sorted(hdr):
-                t = hdr[name]
-                b, e = t["data_offsets"]
-                f.seek(start + b)
-                data = f.read(e - b)
-                key = f"{fp.name}:{name}"
-                salt = bytes.fromhex(salts[key]) if salts else os.urandom(32)
-                out_salts[key] = salt.hex()
-                leaves.append(leaf(salt, key, t, data))
-                layout.append({"tensor": key, "dtype": t["dtype"], "shape": t["shape"]})
-                nbytes += e - b
-    return {"root": merkle_root(leaves).hex(), "layout": layout, "salts": out_salts,
-            "leaves": [x.hex() for x in leaves], "weight_bytes": nbytes}
-
-
-# ------------------------------------------------------------------------------------------------ subcommands
 def info(job: dict) -> dict:
     inputs = json.loads(INPUTS.read_text())["inputs"] if INPUTS.is_file() else []
     out = {**base("info"), "system": SYSTEM, "upstream_commit": UPSTREAM_COMMIT, "image_inputs": inputs,
            "workloads": WORKLOADS, "profile": PROFILE, "contract_versions": ["adapter/1"],
-           "warnings": [NOT_IMPLEMENTED]}
-    if "IPROOFS_ADAPTER_COMMIT" in os.environ:
+           "optional_subcommands": ["perturb"]}
+    if "IPROOFS_ADAPTER_COMMIT" in os.environ:  # baked in by the image build (B6)
         out["adapter_commit"] = os.environ["IPROOFS_ADAPTER_COMMIT"]
         out["adapter_dirty"] = os.environ.get("IPROOFS_ADAPTER_DIRTY", "true") != "false"
     return out
 
 
 def setup(job: dict) -> dict:
-    return {**base("setup"), "ready": False, "log_files": [], "warnings": [NOT_IMPLEMENTED]}
+    return {**base("setup"), "ready": True, "log_files": [], "warnings": control_warnings(job)}
+
+
+def state_files(state: Path) -> tuple[list, list, dict]:
+    names = sorted(p.name for p in state.iterdir() if p.is_file())
+    verifier = [f"/io/state/{n}" for n in (Pf.VK_FILE, Pf.PARAMS_FILE)]
+    prover = [f"/io/state/{n}" for n in names]  # the prover also reads the verifier files
+    sizes = {"verifier_bytes": sum((state / Path(f).name).stat().st_size for f in verifier),
+             "prover_bytes": sum((state / n).stat().st_size for n in names)}
+    return verifier, prover, sizes
 
 
 def commit(job: dict) -> dict:
-    t0 = time.perf_counter()
-    c = commit_weights(host(job.get("model_dir", "/models")))
-    secs = time.perf_counter() - t0
+    """With `setup_state`, the state a setup run left is restored under /io/state: it is checked against the
+    setup's commitment and nothing is made again."""
     state = host("/io/state")
-    state.mkdir(parents=True, exist_ok=True)
-    vk = {"scheme": "cvf-gpt2 salted SHA-256 Merkle v1", "root": c["root"], "layout": c["layout"]}
-    pk = {"root": c["root"], "salts": c["salts"], "leaves": c["leaves"]}
-    (state / "vk.json").write_text(json.dumps(vk, sort_keys=True) + "\n")
-    (state / "pk.json").write_text(json.dumps(pk, sort_keys=True) + "\n")
-    return {**base("commit"), "phases": [{"name": "commit", "seconds": round(secs, 3)}],
-            "commitment_id": f"cvf-gpt2-{c['root'][:32]}",
-            "verifier_files": ["/io/state/vk.json"], "prover_files": ["/io/state/pk.json"],
-            "sizes": {"verifier_bytes": (state / "vk.json").stat().st_size,
-                      "prover_bytes": (state / "pk.json").stat().st_size},
-            "warnings": [NOT_IMPLEMENTED]}
+    if "setup_state" in job:
+        if isinstance(job.get("control"), dict):  # a MODEL control commits W', never the setup's W
+            raise SystemExit(f"{SYSTEM}: a control commit over changed weights never reuses a setup")
+        raw = (state / Pf.VK_FILE).read_bytes()
+        cid = "cvf-gpt2-" + Pf.sha(raw)
+        if cid != job["setup_state"]["commitment_id"]:
+            raise SystemExit(f"{SYSTEM}: the restored state commits {cid}, not the setup's "
+                             f"{job['setup_state']['commitment_id']}")
+        verifier, prover, sizes = state_files(state)
+        return {**base("commit"), "commitment_id": cid, "verifier_files": verifier, "prover_files": prover,
+                "sizes": sizes}
+    started, t0 = time.monotonic_ns(), time.monotonic()
+    if state.exists() and any(state.iterdir()):
+        raise SystemExit(f"{SYSTEM}: /io/state is not empty")
+    res = Pf.commit(host(job["model_dir"]), state)
+    log_command(["cvfgpt2.proof.commit", job["model_dir"], "/io/state"], started, 0)
+    verifier, prover, sizes = state_files(state)
+    return {**base("commit"), "commitment_id": res["commitment_id"], "verifier_files": verifier,
+            "prover_files": prover, "sizes": sizes, "phases": [{"name": "commit", "seconds": time.monotonic() - t0}],
+            "warnings": control_warnings(job)}
+
+
+def state_dir(files: list) -> Path:
+    for f in files:
+        if Path(f).name == Pf.PK_FILE:
+            return host(f).parent
+    raise SystemExit(f"{SYSTEM}: prover_files names no {Pf.PK_FILE}")
 
 
 def prove(job: dict) -> dict:
-    sys.stderr.write(NOT_IMPLEMENTED + "\n")
-    raise SystemExit(3)
+    flags = job.get("control_flags", [])
+    if flags:  # RFC-0005 rule 4: cvf-gpt2 has no weakening switch, so it accepts no flag at all
+        raise SystemExit(f"{SYSTEM}: no control flag exists; refusing {flags}")
+    started = time.monotonic_ns()
+    t0 = time.monotonic()
+    prover = Pf.Prover(host(job["model_dir"]), state_dir(job["prover_files"]))  # stops on W' (P1)
+    if job["commitment_id"] != "cvf-gpt2-" + Pf.sha(prover.vk_raw):
+        raise SystemExit(f"{SYSTEM}: the prover files are not commitment {job['commitment_id']}'s")
+    prompts = [json.loads(line) for line in host(job["prompts_file"]).read_text().splitlines() if line.strip()]
+    count = job["batch_size"] * job["batches"]
+    if len(prompts) < count:
+        raise SystemExit(f"{SYSTEM}: {len(prompts)} prompts for {count} requests")
+    n_out = int(job["shape"]["output_tokens"])
+    t1 = time.monotonic()
+    mark("generation.start")  # AD-4: every reply is generated before proving starts
+    replies = [prover.generate(list(p), n_out) for p in prompts[:count]]
+    mark("generation.end")
+    t2 = time.monotonic()
+    proofs_dir = host("/io/proofs")
+    proofs_dir.mkdir(parents=True, exist_ok=True)
+    proofs = []
+    for i, (request, reply) in enumerate(zip(prompts[:count], replies)):
+        proof_id = f"req-{i}"
+        tmp = proofs_dir / f".tmp-{proof_id}"
+        made = prover.prove(job["commitment_id"], list(request), reply, tmp)
+        os.rename(tmp, proofs_dir / proof_id)  # atomic release (RFC-0005 §Proof release protocol)
+        proofs.append({"proof_id": proof_id, "request_index": i, "parts": made["parts"], "claimed_output": reply})
+    t3 = time.monotonic()
+    log_command(["cvfgpt2.proof.prove", job["prompts_file"], str(count)], started, 0)
+    return {**base("prove"), "proofs": proofs, "warnings": control_warnings(job),
+            "phases": [{"name": "load", "seconds": t1 - t0}, {"name": "generation", "seconds": t2 - t1},
+                       {"name": "proving", "seconds": t3 - t2}]}
 
 
 def verify(job: dict) -> dict:
-    return {**base("verify"), "verdict": "no_verdict", "raw_exit_code": 2,
-            "raw_last_line": "cvf-gpt2 has no GPT-2 verifier; no verdict", "seconds": 0.0,
-            "warnings": [NOT_IMPLEMENTED]}
+    started = time.monotonic_ns()
+    t0 = time.monotonic()
+    files = {Path(f).name: host(f) for f in job.get("verifier_files", [])}
+    vk, params = files.get(Pf.VK_FILE), files.get(Pf.PARAMS_FILE)
+    if vk is None or params is None or not vk.is_file() or not params.is_file():
+        verdict, code, line = "invalid_call", 2, "INVALID: the job names no readable vk.json and vk_params.bin"
+    else:
+        try:
+            Pf.verify(vk, params, job["commitment_id"], list(job["request"]), list(job["claimed_output"]),
+                      host(job["proof_dir"]))
+            verdict, code, line = "accept", 0, "ACCEPT"
+        except Pf.Reject as e:
+            verdict, code, line = "reject", 1, f"REJECT: {e}"
+    seconds = time.monotonic() - t0
+    log_command(["cvfgpt2.proof.verify", job["proof_dir"]], started, code)
+    return {**base("verify"), "verdict": verdict, "raw_exit_code": code, "raw_last_line": line, "seconds": seconds}
 
 
-def main(argv: list) -> int:
-    if len(argv) != 4 or argv[1] not in ("info", "setup", "commit", "prove", "verify"):
-        sys.stderr.write(__doc__.split("\n\n")[1] + "\n")
-        return 2
-    sub, job_path, out_path = argv[1], argv[2], argv[3]
+def perturb_file(path: Path, tensor: str) -> dict:
+    """Move one element of `tensor` (a Conv1D weight, columns are output channels) by one int8 code in place:
+    the first element in row-major order whose code is in [-120, 120] and whose column has another element
+    of larger magnitude, set to (code + 1) * s (float32), s = max|column| / 127. Its column's scale and every
+    other element's code are unchanged (checked)."""
+    raw = bytearray(path.read_bytes())
+    (n,) = struct.unpack("<Q", raw[:8])
+    hdr = json.loads(raw[8:8 + n])
+    names = [k for k in hdr if k != "__metadata__" and (k == tensor or k.endswith("." + tensor))]
+    if len(names) != 1 or hdr[names[0]]["dtype"] != "F32":
+        raise SystemExit(f"{SYSTEM}: perturb: no single F32 tensor {tensor} in {path.name}")
+    name = names[0]
+    b, e = hdr[name]["data_offsets"]
+    shape = hdr[name]["shape"]
+    off = 8 + n + b
+    W = np.frombuffer(bytes(raw[off:8 + n + e]), dtype="<f4").reshape(shape).astype(np.float64)
+    q0, s0 = Mdl.quant_cols(W)
+    amax = np.abs(W).max(axis=0)
+    for flat in range(W.size):
+        i, j = divmod(flat, shape[1])
+        if abs(q0[i, j]) <= 120 and abs(W[i, j]) < amax[j]:
+            break
+    else:
+        raise SystemExit(f"{SYSTEM}: perturb: no element of {tensor} can move by one code")
+    new = np.float32((q0[i, j] + 1) * s0[j])
+    W2 = W.copy()
+    W2[i, j] = float(new)
+    q1, s1 = Mdl.quant_cols(W2)
+    changed = np.argwhere(q1 != q0)
+    if not (np.array_equal(s0, s1) and changed.tolist() == [[i, j]] and q1[i, j] == q0[i, j] + 1):
+        raise SystemExit(f"{SYSTEM}: perturb: the change did not move exactly one code by one")
+    old_bits = bytes(raw[off + 4 * flat: off + 4 * flat + 4])
+    raw[off + 4 * flat: off + 4 * flat + 4] = struct.pack("<f", new)
+    path.write_bytes(bytes(raw))
+    return {"tensor": name, "index": flat, "old": int(q0[i, j]), "new": int(q1[i, j]),
+            "float32": [struct.unpack("<f", old_bits)[0], float(new)]}
+
+
+def perturb(job: dict) -> dict:
+    """RFC-0018 AD-5: W' is the model with one stored weight moved by one unit of the committed representation
+    (one int8 code). The level's `change` is recorded as given."""
+    src, dst = host(job["model_dir"]), host(job["out_dir"])
+    shutil.copytree(src, dst)
+    for p in [dst, *dst.rglob("*")]:
+        p.chmod(0o755 if p.is_dir() else 0o644)
+    files = sorted(dst.glob("*.safetensors"))
+    if len(files) != 1:
+        raise SystemExit(f"{SYSTEM}: perturb expects one safetensors file, found {len(files)}")
+    rec = perturb_file(files[0], PERTURB_TENSOR)
+    return {**base("perturb"), "perturbation": {
+        "tensor": rec["tensor"], "index": rec["index"], "old": rec["old"], "new": rec["new"],
+        "unit": "one int8 code of the committed weight (column scale unchanged)",
+        "digest_w": Pf.model_digest(src), "digest_w_prime": Pf.model_digest(dst), "digest_tool": None},
+        "warnings": [f"change requested: {job.get('change')}",
+                     f"float32 {rec['float32'][0]!r} -> {rec['float32'][1]!r} in {files[0].name}"]}
+
+
+def main() -> int:
+    sub, job_path, out_path = sys.argv[1:4]
     job = json.loads(host(job_path).read_text())
-    out = {"info": info, "setup": setup, "commit": commit, "prove": prove, "verify": verify}[sub](job)
-    host(out_path).write_text(json.dumps(out, sort_keys=True) + "\n")
+    if job.get("subcommand") != sub:
+        raise SystemExit(f"{SYSTEM}: job.json is for {job.get('subcommand')!r}, not {sub!r}")
+    out = {"info": info, "setup": setup, "commit": commit, "prove": prove, "verify": verify,
+           "perturb": perturb}[sub](job)
+    host(out_path).write_text(json.dumps(out, sort_keys=True, indent=2) + "\n")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

@@ -1,41 +1,74 @@
-# Claim card (RFC-0002) for the cvf-gpt2 DRAFT. It claims nothing about inference: `prove` is not implemented.
-# The one bound edge is the weight commitment made by `commit` (entrypoint, salted SHA-256 Merkle tree).
+# Claim card (RFC-0002) for cvf-gpt2. Every value is stated in README.md (and the code it names) at the pinned commit.
+# The sources are pinned to the commit that adds cvfgpt2/ by the next commit (zeros until then).
 schema: "claim/1"
 system: "cvf-gpt2"
-configuration: "draft"
-card_version: 1
-upstream: {repo: "AnonRish/compute-verification-frontier", commit: "8238cc165d713eb35422eb29f9ccaf080f4634f3"}
-claim_class: "other/other/other"
-relation: "none: no proof of any inference relation is produced (prove is not implemented)"
+configuration: "transparent-int8"
+card_version: 2
+upstream: {repo: "AnonRish/compute-verification-frontier", commit: "0000000000000000000000000000000000000000"}
+claim_class: "greedy-continuation/exact-match/committed-weights"
+relation: >-
+  For the committed weights W (GPT-2's 50 weight matrices quantized to int8 by commit), the prompt x and the claimed
+  reply y: every token y_i is the argmax (lowest index on ties) of the logits that cvf-gpt2-q computes from W, x and
+  y_1..y_(i-1). cvf-gpt2-q is GPT-2's architecture with int8 weights, 12-bit per-position quantization of every
+  weight-product input, fixed-point attention scores and probabilities, and the LayerNorm, softmax and GELU defined in
+  cvfgpt2/model.py, the same code the verifier runs. It is not FP32 GPT-2.
 security:
-  notion: {kind: "not_stated", verifier: "not stated"}
-  level: "not stated"
-  model: {assumption: "SHA-256 collision resistance (binding of the weight commitment only)", adversary: "not_stated"}
-  setup: "not_stated"
-zero_knowledge: {claimed: false, hidden: "not stated", not_hidden: "not stated", status: "not_stated"}
-assumptions: ["SHA-256 is collision resistant (binding) and behaves as a random oracle with secret 32-byte salts (hiding), for the weight commitment only"]
+  notion: {kind: "soundness", verifier: "cvfgpt2.proof.verify, called by entrypoint verify"}
+  level: >-
+    Analytic, not machine-checked. For one Fiat-Shamir attempt: a wrong weight product survives its five Freivalds
+    checks with probability at most (2/p)^5 < 2^-149 (p = 2013265921), and a wrong commitment answer survives its
+    309 opened columns with probability below 4^-309 = 2^-618. A prover making Q hash queries succeeds with probability
+    at most about Q * 2^-149, plus the probability of a SHA-256 collision.
+  model: {assumption: "SHA-256 is collision resistant (Merkle binding) and is modelled as a random oracle (Fiat-Shamir)", adversary: "classical"}
+  setup: "transparent"
+zero_knowledge:
+  claimed: false
+  hidden: "nothing: a proof hides no part of the computation"
+  not_hidden: >-
+    The int8 embedding rows of every token and position. The integer result of every weight product at every
+    position: the weight matrices can be solved from them, for attention and MLP input matrices from one proof and
+    for the rest from a few. 309 linear combinations of each committed matrix per proof. The public scales, biases and
+    LayerNorm parameters in the verifier file.
+  status: "neither"
+assumptions:
+  - "SHA-256 is collision resistant: binding of the Merkle commitment to each matrix"
+  - "SHA-256 behaves as a random oracle: the Fiat-Shamir challenges are unpredictable before the values they bind (acts.bin, then the commitment answers) are fixed"
+  - "Post-quantum: only a hash function is assumed (no discrete logarithm, factoring or pairing). Security against a quantum adversary is not stated: this Fiat-Shamir transform is not analysed in the quantum random-oracle model."
+  - "The commitment is made by `commit` over the published weights (the benchmark's commit step); the verifier trusts the commitment record it is given (RFC-0005)"
+  - "The verifier's arithmetic is exact as README.md argues: integer-valued float64 products below 2^53, integer sums, and IEEE-754 elementwise operations. This is tested on two architectures of model, not proved."
 assumptions_not_stated: false
 coverage:
-  phase: "not_stated"
-  unit: "other"
-  tokens_covered: "none: no proof is produced"
-  operations: "none"
-  policy: {kind: "not_stated", detail: "not stated"}
+  phase: "both"
+  unit: "request"
+  tokens_covered: "the 512 prompt positions and the first 511 reply positions are computed; all 512 reply tokens are checked"
+  operations: "every operation at every position: embeddings, 12 layers (LayerNorm, QKV, causal attention with softmax, projection, LayerNorm, MLP with GELU, residuals), final LayerNorm, logits, argmax"
+  policy: {kind: "exact_match", detail: "each reply token equals the argmax of cvf-gpt2-q's logits at its position (lowest index on ties)"}
 binding:
   edges:
-    - {edge: "weights to commitment", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3"}
-    - {edge: "layer output to next layer input", state: "unbound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3"}
-residual: ["no GPT-2 circuit: no reply token is checked", "prove refuses (exit 3); verify returns no_verdict"]
-availability: "preview"     # not "available": the repository is not published and prove is not runnable
+    - {edge: "weights to commitment", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/pcs.py@0000000000000000000000000000000000000000"}
+    - {edge: "commitment to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
+    - {edge: "prompt to proof", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
+    - {edge: "weight product to committed matrix", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
+    - {edge: "layer output to next layer input", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/model.py@0000000000000000000000000000000000000000"}
+    - {edge: "logits to reply token", state: "bound", switch: null, source: "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py@0000000000000000000000000000000000000000"}
+residual:
+  - "Not zero-knowledge: a proof reveals the activations, and a few proofs reveal the weights"
+  - "The proved model is cvf-gpt2-q (int8 weights, 12-bit activations, fixed-point attention), not FP32 GPT-2: its replies can differ from FP32 GPT-2's (README.md §Fidelity measures how much)"
+  - "The soundness level is analytic; no proof assistant checks the verifier (it is Python and numpy)"
+  - "A proof is about 0.5 GB per request at 512 + 512 tokens"
+availability: "research"
 sources:
-  relation: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  security.model: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  zero_knowledge: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  assumptions: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  coverage: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  binding: "benchmarks/inference_proofs/systems/cvf-gpt2/entrypoint@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  residual: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  availability: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@8238cc165d713eb35422eb29f9ccaf080f4634f3"
-  forbidden_flags: "benchmarks/inference_proofs/systems/cvf-gpt2/system.yaml@8238cc165d713eb35422eb29f9ccaf080f4634f3"
+  relation: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  security.notion: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  security.level: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  security.model: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  security.setup: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  zero_knowledge: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  assumptions: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  coverage: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  binding: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  residual: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  availability: "benchmarks/inference_proofs/systems/cvf-gpt2/README.md@0000000000000000000000000000000000000000"
+  forbidden_flags: "benchmarks/inference_proofs/systems/cvf-gpt2/system.yaml@0000000000000000000000000000000000000000"
 reviewed_by: []
 forbidden_flags: ["--unsound-skip-"]
