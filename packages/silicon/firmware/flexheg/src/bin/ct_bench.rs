@@ -13,7 +13,7 @@
 //! copied, untimed, into the one buffer that is reconstructed, and both classes copy from 64 buffers in the same
 //! rotation (class 0's hold copies of the fixed seed's helper data), so the classes differ only in the secret.
 //! (Until commit 1133acf class 0 copied from one buffer: on some CI hosts that alone moved |t| past 10, with no
-//! secret involved; see `puf_null_control` and evidence/phase6_silicon.) `puf_branchy_control` times the same
+//! secret involved; see `puf_null_control` and `evidence/phase6_silicon`.) `puf_branchy_control` times the same
 //! reconstruction, with the same sources, by a decoder that branches on every majority vote (the code LLVM had
 //! once made of a mask-only decoder): it must separate, so that a quiet `puf_reconstruct` is not for want of
 //! sensitivity.
