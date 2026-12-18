@@ -14,7 +14,8 @@
   ``subtle::Choice``.
 * **Noise-bounded microbenchmark** ``[CALIBRATED_SIMULATION_ONLY]``. ``ct-bench`` (dudect-style Welch t on
   randomly interleaved classes, slowest 10 % cropped): ``ct_eq`` on equal versus first-byte-different
-  buffers, and ``puf::reconstruct`` on a fixed versus random enrolled seeds, stay below |t| = 10, while an
+  buffers, and ``puf::reconstruct`` on a fixed versus random enrolled seeds (both classes copied, untimed,
+  from 64 rotating buffers, so that they differ only in the secret), stay below |t| = 10, while an
   early-exit comparison and a reconstruction whose decoder branches on each vote, measured the same way,
   exceed it - the positive controls that the method sees such a leak on this host. The timings come from this
   Windows / WSL2-class machine, with its scheduler and VM jitter, not from the target secure processor.
@@ -251,13 +252,13 @@ def test_puf_reconstruction_timing_is_noise_bounded_and_the_branchy_control_is_n
 
 @pytest.mark.firmware
 def test_ct_bench_diag_mode_only_adds_the_three_controls() -> None:
-    """``diag`` (tools/ct_bench_diag.py) adds the A/A, null and symmetric-source controls and leaves the four
+    """``diag`` (tools/ct_bench_diag.py) adds the A/A, null and single-source controls and leaves the four
     default lines; anything else as a fifth argument is refused. No timing bound is checked here."""
     exe = _ct_bench()
     plain = _t_values(exe, 32, 200, 64, 31)
     diag = _t_values(exe, 32, 200, 64, 31, "diag")
     assert set(plain) == {"ct_eq", "early_exit", "puf_reconstruct", "puf_branchy_control"}
-    assert set(diag) == set(plain) | {"puf_aa_control", "puf_null_control", "puf_symmetric_source"}
+    assert set(diag) == set(plain) | {"puf_aa_control", "puf_null_control", "puf_single_source"}
     for bad in (["32", "200", "64", "31", "7"], ["32", "200", "64", "31", "diag", "x"]):
         proc = subprocess.run([str(exe), *bad], capture_output=True, text=True, check=False, timeout=60)
         assert proc.returncode == 64, bad

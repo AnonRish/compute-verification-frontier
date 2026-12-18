@@ -5,7 +5,7 @@
 
 Each seed runs ``ct-bench 32 20000 64 <seed> diag``, the arguments of
 ``tests/ext_i_sidechannel/test_constant_time.py``. ``diag`` adds ``puf_aa_control``, ``puf_null_control``
-and ``puf_symmetric_source`` (described in ``src/bin/ct_bench.rs``) to the default lines.
+and ``puf_single_source`` (described in ``src/bin/ct_bench.rs``) to the default lines.
 
 This records, it does not judge: it exits 0 whatever the t values are, and it changes nothing in the test,
 whose |t| < 10 bound stays the check. The CPU model and kernel release are recorded because the test failed

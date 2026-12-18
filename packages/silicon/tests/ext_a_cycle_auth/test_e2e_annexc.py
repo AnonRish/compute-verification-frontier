@@ -2,7 +2,9 @@
 
   Python authority signs ACL1  ->  Rust firmware verifies, emits ACG1 (HMAC under K_gate)  ->  RTL guard
   (cycle_guard_top / awic_leased_top) verifies the MAC and enforces the cycles  ->  RTL telemetry emits an
-  RCP1 receipt (HMAC under K_tel)  ->  firmware checks the MAC and countersigns  ->  Python auditor verifies.
+  RCP1 receipt (HMAC under K_tel)  ->  firmware checks the MAC and countersigns  ->  Python auditor verifies
+  ->  the same receipt, in the workspace's ``vcad_hw_telemetry`` envelope, passes ``packages/contracts``'s own
+  checker (``cvf_contracts.rcp1``, standard library only).
 
 Keys reach the RTL through the simulator's key-bus commands (GATEKEY / TELKEY / SESSIONKEY), which model the
 in-enclosure bus; on hardware they are never host-visible.
@@ -10,9 +12,13 @@ in-enclosure bus; on hardware they are never host-visible.
 
 from __future__ import annotations
 
+import importlib
+import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from hwgov.annexc.lease import Receipt, verify_receipt_signature
 from hwgov.annexc.schema import EnforcementMode, KeyProfile, SuspensionArticle, WorkloadClass
@@ -29,6 +35,15 @@ pytestmark = [pytest.mark.rtl, pytest.mark.firmware]
 
 T0 = 1_000
 EXT = int(WorkloadClass.EXTERNAL_INFERENCE)
+CONTRACTS = Path(__file__).resolve().parents[3] / "contracts"
+
+
+def _contract_rcp1() -> Any:
+    """``cvf_contracts.rcp1`` from the workspace's ``packages/contracts`` (not a dependency of this
+    package)."""
+    if str(CONTRACTS) not in sys.path:
+        sys.path.insert(0, str(CONTRACTS))
+    return importlib.import_module("cvf_contracts.rcp1")
 
 
 @pytest.fixture(scope="module")
@@ -130,6 +145,30 @@ def test_signed_lease_to_silicon_to_signed_receipt(guard_library: Path) -> None:
             forged[95] ^= 1
             assert fw.cmd(f"RECEIPT body={bytes(forged).hex()} tag={tag.hex()}") == "ERR BadSignature"
             assert Receipt.parse(body).stalled_cycles > 0
+            # 4. The same receipt meets the workspace contract: envelope schema, body decode with its
+            #    constraints, the K_tel MAC, the device binding, and the countersignature over what the
+            #    contract says is signed.
+            contract = _contract_rcp1()
+            envelope = contract.check_envelope(
+                {
+                    "schema": "cvf.vcad_hw_telemetry.rcp1_receipt/1",
+                    "message": "RCP1",
+                    "body_hex": body.hex(),
+                    "tag_hex": tag.hex(),
+                    "countersignature_hex": sig,
+                    "attest_public_hex": fw.attest_pub.hex(),
+                }
+            )
+            fields = contract.decode_body(bytes.fromhex(envelope["body_hex"]))
+            assert contract.tag_ok(_key(fw, "TELKEY"), body, tag)
+            assert not contract.tag_ok(_key(fw, "TELKEY"), bytes(forged), tag)
+            contract.check_device_binding(fields, fw.attest_pub)
+            Ed25519PublicKey.from_public_bytes(fw.attest_pub).verify(
+                bytes.fromhex(sig), contract.signed_message(body)
+            )
+            assert fields["chip_id"] == receipt.chip_id
+            assert fields["authorization_id"] == receipt.authorization_id
+            assert fields["active_cycles"] == tuple(receipt.active_cycles)
     finally:
         fw.close()
 

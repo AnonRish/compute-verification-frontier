@@ -9,10 +9,14 @@
 //!
 //! `puf_reconstruct` times `puf::reconstruct`, which decodes the secret seed bit by bit: class 0 reconstructs one
 //! fixed enrolled seed, class 1 one of 64 random enrolled seeds (dudect's fixed-versus-random classes, which make
-//! secret-dependent branches mispredict and so show up). Either class is first copied into the one buffer that
-//! is reconstructed, so only its contents differ. `puf_branchy_control` times the same reconstruction with a
-//! decoder that branches on every majority vote (the code LLVM had once made of a mask-only decoder): it must
-//! separate, so that a quiet `puf_reconstruct` is not for want of sensitivity.
+//! secret-dependent branches mispredict and so show up). Before each timed batch the class's helper data is
+//! copied, untimed, into the one buffer that is reconstructed, and both classes copy from 64 buffers in the same
+//! rotation (class 0's hold copies of the fixed seed's helper data), so the classes differ only in the secret.
+//! (Until commit 1133acf class 0 copied from one buffer: on some CI hosts that alone moved |t| past 10, with no
+//! secret involved; see `puf_null_control` and evidence/phase6_silicon.) `puf_branchy_control` times the same
+//! reconstruction, with the same sources, by a decoder that branches on every majority vote (the code LLVM had
+//! once made of a mask-only decoder): it must separate, so that a quiet `puf_reconstruct` is not for want of
+//! sensitivity.
 //!
 //! `[CALIBRATED_SIMULATION_ONLY]`: host timings on a Windows / WSL2-class machine with scheduler and VM jitter,
 //! not those of the target secure processor. The slowest 10 % of each class is cropped (interrupts).
@@ -20,14 +24,14 @@
 //! usage: `ct-bench <len> <samples> <batch> <seed> [diag]`; one `CTBENCH` line per measurement.
 //!
 //! `diag` adds three controls of the PUF measurement itself, after the four lines above (which it leaves as they
-//! are). They separate the three possible causes of a large `puf_reconstruct` |t|:
+//! are). They separate the possible causes of a large `puf_reconstruct` |t|:
 //! * `puf_aa_control`: both classes copy from the fixed seed's one buffer, so the classes differ in nothing.
 //!   Under random interleaving its t is about N(0, 1) whatever the host's noise; a large |t| here would mean the
 //!   statistic itself is broken.
-//! * `puf_null_control`: class 1's 64 sources hold copies of the fixed seed's helper data. The classes then differ
-//!   only in where the untimed copy reads from (one buffer or 64), in nothing secret.
-//! * `puf_symmetric_source`: fixed versus random seeds, as `puf_reconstruct`, but class 0 also copies from 64
-//!   rotating buffers (copies of the fixed seed's helper data). The classes then differ only in the secret.
+//! * `puf_null_control`: class 0 copies from the fixed seed's one buffer, class 1 from 64 copies of it. The
+//!   classes then differ only in where the untimed copy reads from (one buffer or 64), in nothing secret.
+//! * `puf_single_source`: the harness up to commit 1133acf, fixed versus random seeds with class 0 copying from
+//!   the one buffer. It differs from `puf_reconstruct` only in where class 0 copies from.
 
 use std::hint::black_box;
 use std::process::ExitCode;
@@ -148,24 +152,25 @@ fn measure(
 /// Where the two classes of a PUF measurement copy their helper data from before each timed batch.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Sources {
-    /// Class 0: the fixed seed's one buffer; class 1: 64 random seeds, in rotation (`puf_reconstruct`).
-    Standard,
+    /// Class 0: 64 copies of the fixed seed's helper data; class 1: 64 random seeds; both in the same rotation
+    /// (`puf_reconstruct`, `puf_branchy_control`).
+    Rotating,
     /// Both classes copy from the fixed seed's one buffer (`puf_aa_control`).
     Same,
-    /// As `Standard`, but class 1's 64 buffers hold the fixed seed's helper data (`puf_null_control`).
+    /// Class 0: the fixed seed's one buffer; class 1: 64 copies of it (`puf_null_control`).
     Null,
-    /// As `Standard`, but class 0 rotates through 64 copies of the fixed seed's helper data
-    /// (`puf_symmetric_source`).
-    Symmetric,
+    /// Class 0: the fixed seed's one buffer; class 1: 64 random seeds (`puf_single_source`, the harness up to
+    /// commit 1133acf).
+    Single,
 }
 
 /// Nanoseconds per batch of PUF reconstructions, split by class (0: a fixed seed, 1: a random seed from a pool).
 fn measure_puf(run: Reconstruct, samples: usize, batch: usize, seed: u64) -> (Vec<f64>, Vec<f64>) {
-    measure_puf_from(run, samples, batch, seed, Sources::Standard)
+    measure_puf_from(run, samples, batch, seed, Sources::Rotating)
 }
 
-/// `measure_puf` with the class sources of `sources`. The seeds, the pool and the class sequence are drawn as
-/// in `Standard` whatever `sources` is, so the three measurements differ only in what is copied from where.
+/// `measure_puf` with the class sources of `sources`. The seeds, the pool and the class sequence are drawn the
+/// same way whatever `sources` is, so the measurements differ only in what is copied from where.
 fn measure_puf_from(
     run: Reconstruct,
     samples: usize,
@@ -187,10 +192,10 @@ fn measure_puf_from(
     let pool: Vec<HelperData> = (0..64).map(|_| enroll(&mut puf, &random_seed())).collect();
     let copies: Vec<HelperData> = (0..64).map(|_| fixed).collect();
     let (from0, from1): (&[HelperData], &[HelperData]) = match sources {
-        Sources::Standard => (std::slice::from_ref(&fixed), &pool),
+        Sources::Rotating => (&copies, &pool),
         Sources::Same => (std::slice::from_ref(&fixed), std::slice::from_ref(&fixed)),
         Sources::Null => (std::slice::from_ref(&fixed), &copies),
-        Sources::Symmetric => (&copies, &pool),
+        Sources::Single => (std::slice::from_ref(&fixed), &pool),
     };
     let mut rng = XorShift(seed.rotate_left(17) | 1);
     let (mut fixed_ns, mut random_ns) = (Vec::with_capacity(samples), Vec::with_capacity(samples));
@@ -278,7 +283,7 @@ fn main() -> ExitCode {
         let controls = [
             ("puf_aa_control", Sources::Same),
             ("puf_null_control", Sources::Null),
-            ("puf_symmetric_source", Sources::Symmetric),
+            ("puf_single_source", Sources::Single),
         ];
         for (name, sources) in controls {
             let (fixed, other) =
