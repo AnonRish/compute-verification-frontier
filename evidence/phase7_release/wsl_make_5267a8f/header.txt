@@ -1,0 +1,16 @@
+commit 5267a8f530f3111d81cdb0226ef40afa70190779
+status_lines_before 0
+GNU Make 4.4.1
+Python 3.14.4
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+Ubuntu clang version 21.1.8 (6ubuntu1)
+torch 2.13.0+cpu
+lake: absent
+bpftool: absent
+openscad: absent
+kicad-cli: absent
+yosys: <HOME>/oss-cad-suite/bin/yosys
+sby: <HOME>/oss-cad-suite/bin/sby
+uname Linux 6.18.33.2-microsoft-standard-WSL2
+2026-12-18T03:03:22Z
+status_lines_after 0

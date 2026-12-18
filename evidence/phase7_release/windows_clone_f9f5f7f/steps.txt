@@ -1,0 +1,10 @@
+freeze 0 1
+contracts 0 6
+pilot 0 1142
+verifier_challenge 0 81
+inference_proofs 0 17
+arena 1 83
+run_all 0 179
+lean_core 0 5
+lean_audit 0 4
+oracle 0 21

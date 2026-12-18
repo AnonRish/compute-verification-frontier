@@ -1,0 +1,44 @@
+# The Stop hook's run of .claude/hooks/verify_oracle.py on Windows, 2026-12-18 between 02:37:38 and 02:44:33 UTC,
+# at 78a172a with uncommitted documentation edits. Its output, as the hook printed it (truncated by the
+# hook itself to the last 1,000 characters of cargo's output).
+#
+# While it ran, the WSL2 VM was running evidence/phase7_release/tools/wsl_make.sh (pytest and cargo), so this
+# run broke the rule that WSL, cargo and pytest run one at a time.
+
+FAIL: Rust `cargo test` failed:
+_fresh ... ok
+test drsample_small_nodes_reach_every_allowed_length ... ok
+test word_stream_deterministic_and_separated ... ok
+test brg_replace_variant ... ok
+test memory_probe_reports ... FAILED
+test brg_overlay ... ok
+test commitment_binds_kept_set ... ok
+test labels_deterministic_and_seeded ... ok
+test sha256_vectors ... ok
+test drsample_parent_rule ... ok
+test honest_answers_verify ... ok
+test drsample_long_edge_follows_the_spec ... ok
+test below_is_in_range_and_unbiased ... ok
+test precomputed_challenges_do_not_survive_fresh_draw ... ok
+test space_saving_answers_verify_but_recompute ... ok
+
+failures:
+
+---- memory_probe_reports stdout ----
+
+thread 'memory_probe_reports' (62012) panicked at crates\pebbling\tests\pebbling.rs:341:5:
+assertion failed: peak >= now && now > 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    memory_probe_reports
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.19s
+
+
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.03s
+     Running unittests src\lib.rs (target\debug\build\cvf-pebbling/3dde8ba41de3ba77\out\cvf_pebbling-3dde8ba41de3ba77.exe)
+     Running unittests src\bin\pebble_bench.rs (target\debug\build\cvf-pebbling/e34426c8dd774d1e\out\pebble_bench-e34426c8dd774d1e.exe)
+     Running tests\pebbling.rs (target\debug\build\cvf-pebbling/30e8d25af52fa5f4\out\pebbling-30e8d25af52fa5f4.exe)
+error: test failed, to rerun pass `--test pebbling`

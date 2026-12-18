@@ -1,0 +1,15 @@
+...............................ssssssssssssssss......................... [ 71%]
+.............................                                            [100%]
+=========================== short test summary info ===========================
+SKIPPED [4] benchmarks\verification_arena\tests\test_arena_kernels_native.py:63: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:73: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [3] benchmarks\verification_arena\tests\test_arena_kernels_native.py:80: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:88: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:93: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:101: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:105: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:110: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:142: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:164: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:179: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+85 passed, 16 skipped, 2 deselected in 81.34s (0:01:21)

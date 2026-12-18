@@ -1,0 +1,24 @@
+python -B evidence/redteam/regressions/run_all.py | tee <HOME>/cvf-p7/.verify/run_all.txt
+# commit 78a172a34eca4466a350074b17ce933bf093ec6c
+# tree clean
+# utc_start 2026-12-18T02:37:48+00:00
+# command python evidence/redteam/regressions/run_all.py
+# python 3.14.4 (Linux)
+================================================================================
+regression                              status  detail
+--------------------------------------------------------------------------------
+R01_lean_zero_mult_malleability.py      SKIP    R01 lean-zero-mult-malleability: SKIP (lake not on PATH: cannot build cvf-lookup from this checkout (no fallback))
+R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (7615, 145, 621, 703) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+R03_timechannel_calibration_poison.py   PASS    R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+R04_f70_busy_floor_allowlist_omit.py    PASS    R04 f70-busy-floor-allowlist-omit: PASS (reanalyze refused the raw-poisoned bundle: exit 1; baseline floor sum 980.2)
+R05_f76_missing_whole_npz_digest.py     PASS    R05 f76-missing-whole-npz-digest: PASS (verify refused a new trial missing the whole-file raw_npz_sha256) verify exit=1 raw_digest_ok=False raw_digest="the chain records no raw_npz_sha256 that is a valid SHA-256 equal to  (removed whole-file raw_npz_sha256; aud_hid mutated so raw.npz c711ba30c7b4 -> d8a94e286169; re-signed with the trial's OWN key) [MEASURED_CPU:Intel64 Family 6 Model 186]
+R06_f89_null_raw_npz_sha256.py          PASS    R06 f89-null-raw-npz-sha256: PASS (every command refused) exits verify=1 reanalyze=1 pool=2 dcbus-analyze=1 (raw_npz_sha256=null, aud_hs x3, re-signed with the trial's OWN key; plus 0/''/upper/short/other-file values on verify) [MEASURED_CPU:Intel64 Family 6 Model 186]
+R07_f99_zero_storage_deadline.py        PASS    R07 f99-zero-storage-deadline: PASS (a prover storing no labels misses the deadline in every session) default n = 2^16; honest accepted 3/3; zero-label provers rejected on time: plain 10/10, fast 10/10 [MEASURED_CPU:Intel64 Family 6 Model 186]
+R08_timechannel_slope_poison.py         PASS    R08 timechannel-slope-poison: PASS anchored: idle_gated[cov=1.000..1.000 flagged=4/4 refused=0] work_prop[cov=1.000..1.000 flagged=4/4 refused=0] honest[cov=nan..nan flagged=0/4 refused=0] frac=0.2 seeds=101,102 both clock regimes
+RP6b_arena_hex64_newline.py             PASS    RP6b arena-hex64-newline: PASS (non-64-lowercase-hex state_sha256 refused) state_sha256=<hex>+chr(10) len=65 is_64lc_hex=False receive_commitment_problems=["state_sha256 is 'e61f2535590f2a9ddd37ea9bc9290fdd9e002fecedb00ae08cfc1c866251f81c\\n': not 64 lowercase hex"] full_protocol_accept=None [MEASURED_CPU:Intel64 Family 6 Model 186]
+================================================================================
+9 regressions: 0 FAIL, 8 PASS, 1 SKIP
+(FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)
+grep -qE "^[0-9]+ regressions: 0 FAIL, [0-9]+ PASS, 0 SKIP$" <HOME>/cvf-p7/.verify/run_all.txt
+make: *** [Makefile:97: regressions] Error 1
+### exit=2 wall_s=47

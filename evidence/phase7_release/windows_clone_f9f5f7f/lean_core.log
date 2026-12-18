@@ -1,0 +1,7 @@
+✔ [61/67] Built CvfBf16 (1.8s)
+✔ [63/67] Built CvfBf16:c.o (1.6s)
+✔ [64/67] Built MainBf16 (1.7s)
+✔ [66/67] Built MainBf16:c.o (204ms)
+✔ [67/67] Built «cvf-bf16»:exe (673ms)
+Build completed successfully (67 jobs).
+### lean_core exit=0 wall_s=5

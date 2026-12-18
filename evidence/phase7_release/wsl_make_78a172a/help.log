@@ -1,0 +1,23 @@
+One entry point per check. Each recipe runs the same commands as the GitHub Actions workflows
+(.github/workflows/*.yml). A missing tool stops the target with an error: nothing is skipped and reported as passed.
+Linux: a Linux host, WSL2, or the image built from ./Dockerfile. Every log goes under $(OUT).
+
+  make verify          freeze, CPU tests, Lean builds and axiom audits, the Rust pebbling crate, silicon gates 1
+                       and 2, the eBPF compile, the red-team regressions (0 FAIL and 0 SKIP required), the oracle
+  make freeze          the 11 files pinned by evidence/track4_hw/FREEZE_v4.json
+  make cpu             the CPU test suites of cpu-checks.yml (the arena tests fetch the pinned upstream cheater)
+  make lean            both Lean packages and their axiom audits (lean-proofs.yml): lean-core, then lean-real
+                       (real/ needs Mathlib: `lake exe cache get` downloads its build cache)
+  make rust            the pebbling crate: fmt, clippy -D warnings, release tests, Rust 1.100.0
+  make silicon         packages/silicon tools/verify.py --gate 1, then --gate 2 (silicon-formal.yml)
+  make ebpf            compile the netgw program with clang -Werror; make ebpf-load also loads it (needs root)
+  make regressions     evidence/redteam/regressions/run_all.py; fails unless 0 FAIL and 0 SKIP
+  make oracle          the repository gate, .claude/hooks/verify_oracle.py
+  make figures         redraw docs/assets/*.svg from the evidence files
+  make h200-preflight  on the H100/H200 box: the kit's plan and read-only preflight (refuses with exit 3 without
+                       an NVIDIA GPU, 4 if the GPU is not an H100/H200)
+  make h200-run        on the box: the whole preregistered Side Channel Cloud run (about 10 h). Pass options with
+                       H200_ARGS, e.g. make h200-run H200_ARGS="--tier0-profile medium"
+  make h200-arena      on an H200: the VerificationArena session (benchmarks/verification_arena/run_h200_arena.sh)
+  make docker-build    build the image; make docker-verify runs make verify inside it
+### exit=0 wall_s=0

@@ -355,3 +355,26 @@ measurement of the system: it presents results already in `evidence/` and checks
 | `Makefile`, `Dockerfile` | `make verify` and one target per workflow job, with the workflows' commands; `make h200-preflight`, `make h200-run`, `make h200-arena`. The Dockerfile pins the workflows' toolchains; `docker-image.yml` builds it when the Makefile or the image changes. The image was not built on this machine (no Docker build here, by the anti-OOM rule) | `Makefile`, `Dockerfile` |
 | README refresh | Five proved tables, `cvf-gpt2`, the H200 results, silicon at `1133acf` and `70943fa`, regressions 9/9, contracts 210, Verifier Challenge 109 passed and 1 strict xfail (a known break), figures, the policy mapping | `README.md`, `packages/zk-research/README.md`, `evidence/README.md` |
 | ct-bench after the fix, on CI | 0/160 seeds over the bound for `puf_reconstruct` on four CPU models; on the EPYC 7763 runner `ct_eq` crossed its bound in 2 of 40 diagnostic seeds and its positive control in only 9 of 40. Recorded, test unchanged | `evidence/phase6_silicon/README.md` §1 |
+| Clean clone on Windows at `f9f5f7f` | FREEZE 11/11; contracts 210; pilot 595 passed, 24 skipped; Verifier Challenge 109 passed, 1 strict xfail; Inference Proofs 20 passed, 1 skipped; `run_all` 9 PASS, 0 FAIL, 0 SKIP; core Lean build and audit (249 declarations, standard axioms only, no `sorryAx`); gate exit 0. **Arena: 1 failed**, 84 passed: an honest answer was rejected once. Three re-runs pass 85/85, and 5,000 honest sessions give 0 rejections (slowest 1.9 ms against a 50.1 ms deadline). Cause not shown; test unchanged | `evidence/phase7_release/windows_clone_f9f5f7f/` `[MEASURED_CPU:Intel64 Family 6 Model 186:f9f5f7f]` |
+| The gate under load | The Stop hook ran the gate while the WSL check was running, which broke the one-at-a-time rule. The pebbling crate's `memory_probe_reports` failed (`peak >= now`); it passed 3/3 when nothing else was running. Test unchanged | `evidence/phase7_release/windows_gate_hook/` |
+| Makefile in WSL2 at `78a172a` | Two contracts failures under Python 3.14.4: the SAIN hour-24 bug below, and jsonschema 4.19.2's wording | `evidence/phase7_release/wsl_make_78a172a/` |
+| SAIN fix (`5267a8f`) | Python 3.14's `fromisoformat` reads `T24:00:00` as the next midnight, so `check_receipt` accepted an hour RFC 3339 does not allow. `sain.issued()` now refuses it on every Python. jsonschema 4.21 or later is now asked for (README, Dockerfile) | `packages/contracts/cvf_contracts/sain.py` |
+| Makefile in WSL2 at `5267a8f` | `freeze`, `cpu` (contracts 210, pilot 619, Verifier Challenge 109 and 1 xfail, Inference Proofs 20, arena 98), `rust`, `ebpf` (compile), `oracle`, `figures` (byte-identical on Linux) and `h200-preflight` (dry run: a real run refuses, exit 3) pass. `lean-core` fails (no `lake`), and `regressions` fails on R01's SKIP, as the target requires | `evidence/phase7_release/wsl_make_5267a8f/` `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:5267a8f]` |
+| Workflow lint | actionlint 1.7.12 (the CI pin) with shellcheck 0.11.0: 0 problems over all five workflows; check-jsonschema 0.36.0: the workflows validate | `evidence/phase7_release/wsl_env/actionlint_5267a8f.log` |
+| Not done | The Docker image was not built here; `docker-image.yml` builds it on GitHub. No GPU work, and no claim was upgraded | - |
+
+### Where things stand after Phase 7
+
+- **Proved:**
+  - five bf16 tables (SiLU, exp, sigmoid, cos, sin), each within one unit roundoff of the real function on every
+    finite code, with tight constants `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`;
+  - the lookup verifiers' soundness;
+  - 36/36 SymbiYosys tasks `[SBY_PROVED]`.
+- **Measured on CPU:**
+  - the H100 label audit over third-party telemetry (6/6, 0/8);
+  - the H200 detection results, with their false-alarm rates;
+  - `cvf-gpt2` on the Inference Proofs GPT-2 rung;
+  - 9/9 regressions.
+- **Open:** every GPU result. No H100 or H200 has run the frozen kit, TA-BUSY is unmeasured, the arena's CUDA kernels
+  are uncompiled, and no telemetry check yet reads a sensor the prover does not control. `APPLY_FOR_COMPUTE.md` gives
+  the requests and their preregistered stop criteria.

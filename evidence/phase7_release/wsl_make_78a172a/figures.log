@@ -1,0 +1,12 @@
+python docs/assets/make_figures.py
+docs/assets/bf16_error_bounds-light.svg
+docs/assets/bf16_error_bounds-dark.svg
+docs/assets/h200_detection-light.svg
+docs/assets/h200_detection-dark.svg
+docs/assets/calibration_poisoning-light.svg
+docs/assets/calibration_poisoning-dark.svg
+docs/assets/pebbling_ea-light.svg
+docs/assets/pebbling_ea-dark.svg
+docs/assets/covert_overt_matrix-light.svg
+docs/assets/covert_overt_matrix-dark.svg
+### exit=0 wall_s=1

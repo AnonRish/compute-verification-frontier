@@ -1,0 +1,4 @@
+ShellCheck - shell script analysis tool
+version: 0.11.0
+actionlint: 0 problems
+actionlint exit=0

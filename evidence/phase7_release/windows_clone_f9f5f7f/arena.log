@@ -1,0 +1,33 @@
+...............................ssssssssssssssss......................F.. [ 71%]
+.............................                                            [100%]
+================================== FAILURES ===================================
+_____ test_an_honest_answer_has_exactly_the_bytes_of_the_capacity_formula _____
+
+    def test_an_honest_answer_has_exactly_the_bytes_of_the_capacity_formula():
+        v, p = committed(k=8, nc=16)
+        rev = v.reveal()
+        answers = p.answer(rev)
+        raw = 0
+        for a in answers:
+            raw += len(bytes.fromhex(a["label"])) + sum(len(bytes.fromhex(s)) for s in a["path"])
+            for q in a["parents"].values():
+                raw += len(bytes.fromhex(q["label"])) + sum(len(bytes.fromhex(s)) for s in q["path"])
+        assert raw == answer_bytes(8, rev["challenges"], v.graph_seed)
+>       assert v.check(answers)["accept"]
+E       assert False
+
+benchmarks\verification_arena\tests\test_arena_protocol_cpu.py:185: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [4] benchmarks\verification_arena\tests\test_arena_kernels_native.py:63: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:73: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [3] benchmarks\verification_arena\tests\test_arena_kernels_native.py:80: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:88: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:93: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:101: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:105: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:110: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:142: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:164: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+SKIPPED [1] benchmarks\verification_arena\tests\test_arena_kernels_native.py:179: no host C++ compiler on PATH (CI's ubuntu-latest has g++)
+1 failed, 84 passed, 16 skipped, 2 deselected in 80.87s (0:01:20)
+### arena exit=1 wall_s=83

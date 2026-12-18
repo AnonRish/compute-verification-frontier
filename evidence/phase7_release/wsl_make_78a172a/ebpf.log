@@ -1,0 +1,39 @@
+cd packages/silicon/netgw && clang -O2 -g -target bpf -Wall -Werror "-I/usr/include/$(uname -m)-linux-gnu" -c pod_limiter.bpf.c -o <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+llvm-objdump -h <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+
+<HOME>/cvf-p7/.verify/pod_limiter.bpf.o:	file format elf64-bpf
+
+Sections:
+Idx Name                   Size     VMA              Type
+  0                        00000000 0000000000000000 
+  1 .strtab                0000014f 0000000000000000 
+  2 .text                  00000000 0000000000000000 TEXT
+  3 tc                     000005d0 0000000000000000 TEXT
+  4 .reltc                 00000060 0000000000000000 
+  5 license                0000000b 0000000000000000 DATA
+  6 .maps                  00000060 0000000000000000 DATA
+  7 .debug_loclists        00000175 0000000000000000 DEBUG
+  8 .debug_abbrev          0000017c 0000000000000000 DEBUG
+  9 .debug_info            000003d8 0000000000000000 DEBUG
+ 10 .rel.debug_info        00000060 0000000000000000 
+ 11 .debug_rnglists        0000003e 0000000000000000 DEBUG
+ 12 .debug_str_offsets     00000108 0000000000000000 DEBUG
+ 13 .rel.debug_str_offsets 00000400 0000000000000000 
+ 14 .debug_str             000002a1 0000000000000000 DEBUG
+ 15 .debug_addr            00000048 0000000000000000 DEBUG
+ 16 .rel.debug_addr        00000080 0000000000000000 
+ 17 .BTF                   00000a24 0000000000000000 
+ 18 .rel.BTF               00000040 0000000000000000 
+ 19 .BTF.ext               000004c8 0000000000000000 
+ 20 .rel.BTF.ext           000004a0 0000000000000000 
+ 21 .debug_frame           00000040 0000000000000000 DEBUG
+ 22 .rel.debug_frame       00000040 0000000000000000 
+ 23 .debug_line            00000270 0000000000000000 DEBUG
+ 24 .rel.debug_line        00000060 0000000000000000 
+ 25 .debug_line_str        0000005b 0000000000000000 DEBUG
+ 26 .llvm_addrsig          00000006 0000000000000000 
+ 27 .symtab                000001b0 0000000000000000 
+sha256sum <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+63f865a83a9f26340d083406a62d7ae835b922db6021e2e1147c19bc4d919cc8  <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+compiled only; make ebpf-load runs it through the kernel's BPF verifier (root and a bpf mount)
+### exit=0 wall_s=0

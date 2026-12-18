@@ -1,0 +1,2 @@
+echo "{}" | python .claude/hooks/verify_oracle.py
+### exit=0 wall_s=7

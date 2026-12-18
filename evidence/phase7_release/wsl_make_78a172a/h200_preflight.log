@@ -1,0 +1,41 @@
+bash scripts/run_sidechannel_cloud.sh --python python --dry-run
+DRY RUN: nothing below runs on a GPU and nothing is written.
+Side Channel Cloud kit, run 20261218T023845Z-<HOST>
+  repository   <HOME>/cvf-p7
+  python       python
+  run folder   <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>
+  key folder   <HOME>/.cvf-sidechannel-keys/20261218T023845Z-<HOST> (private signing keys are moved here after the run)
+Plan (each step logged under <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/logs with a header; exit codes in steps.jsonl):
+  0 preflight    python scripts/sidechannel/kit.py preflight --root <HOME>/cvf-p7 --gpu 0 --meter-device /dev/ttyACM0 --json-out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/00-preflight/preflight.json
+                 nvidia-smi -q > <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/00-preflight/nvidia-smi-q.txt
+
+  3 dcbus start  if the powersensor module and /dev/ttyACM0 exist: python -m closure.cli meter-log --device /dev/ttyACM0 --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/03-dcbus/meter.dump (background); else NOT_RUN
+  1 tier0        python -m closure.cli tier0 --confirm-hardware --gpu 0 --trial-profile medium --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0
+                 python -m closure.cli criteria --run <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium --json
+  1b busy-idle   python scripts/sidechannel/kit.py busy-idle <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium --smi <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/00-preflight/nvidia-smi-q.txt --json-out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/06-ta-busy/busy_idle.json
+  2 hw-probe     python -m closure.cli hw-probe --confirm-hardware --gpu 0 --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/02-hw-probe/probe.json [--dim D --mem-elems M from <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium/prereg.json]
+  4 determinism  python scripts/sidechannel/gemm_determinism.py --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/04-determinism --gpus all --runs 5 --tag proc1
+                 python scripts/sidechannel/gemm_determinism.py --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/04-determinism --gpus all --runs 5 --tag proc2
+                 python scripts/sidechannel/kit.py compare-determinism <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/04-determinism/compare-proc1-proc2.json ...proc1.json ...proc2.json
+                 python -m closure.cli repro-check --device cuda:0
+  5 attacks      python -m closure.hw.attackload --confirm-hardware --gpus 0 --public-run <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium --out <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/05-attacks/trial [--dim D --mem-elems M --lock-clock-mhz F from <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium/prereg.json]
+                 python -m closure.cli criteria --run <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/05-attacks/trial --json
+                 python -m closure.cli verify <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/05-attacks/trial
+  3 dcbus end    stop meter-log; python -m closure.cli dcbus-analyze --run <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/01-tier0/T1-medium --csv <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/03-dcbus/meter.csv (and --run <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>/05-attacks/trial)
+  - keys         python scripts/sidechannel/kit.py keys <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST> <HOME>/.cvf-sidechannel-keys/20261218T023845Z-<HOST>
+  - finish       python scripts/sidechannel/kit.py finish <HOME>/cvf-p7/evidence/track4_hw/runs/20261218T023845Z-<HOST>   (summary.json, MANIFEST.sha256, manifest.json)
+Not implemented in the repository, so not run: a deterministic training-step replay on GPU (no such command exists);
+calibration poisoning and slope poisoning as GPU loads (closure.hw.attackload has no reference-block attack mode).
+
+preflight (dry run: read-only, CUDA not initialised), 2026-12-18T02:38:45.279748+00:00
+  host <HOST>; Ubuntu 26.04 LTS; kernel 6.18.33.2-microsoft-standard-WSL2; python 3.14.4
+  git: 78a172a34eca4466a350074b17ce933bf093ec6c; clean
+  freeze: matches FREEZE_v4.json
+  GPUs: none (nvidia-smi not found on PATH (no NVIDIA driver))
+  python modules: numpy yes, cryptography yes, torch yes, pynvml no, pytest yes, powersensor no
+  DC-bus meter: device /dev/ttyACM0 absent; powersensor module absent
+  REFUSE (exit 3): no NVIDIA GPU: nvidia-smi not found on PATH (no NVIDIA driver)
+  REFUSE (exit 7): python modules missing: pynvml (pip install -e 'packages/pilot[hw,test]')
+  dry run: a real run would refuse (first reason above)
+dry run finished (exit 0): no GPU work was done and no file was written
+### exit=0 wall_s=2

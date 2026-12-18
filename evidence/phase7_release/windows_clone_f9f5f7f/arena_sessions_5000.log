@@ -1,0 +1,4 @@
+# 2026-12-18T03:20:30Z python -I tools/arena_sessions.py 5000, in the clean clone at f9f5f7f (Windows, nothing else running)
+sessions 5000 rejected 0 worst_elapsed_s 0.0019 wall_s 36.2
+problems {}
+examples []

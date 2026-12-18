@@ -1,0 +1,29 @@
+python -c 'import hashlib, json, pathlib, sys; f = json.loads(pathlib.Path("evidence/track4_hw/FREEZE_v4.json").read_text(encoding="utf-8"))["files"]; bad = [p for p, h in f.items() if hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() != h]; print(f"{len(f) - len(bad)}/{len(f)} frozen files match", *bad, sep="\n"); sys.exit(1 if bad else 0)'
+mkdir -p .verify
+python -m pytest -q -p no:cacheprovider packages/contracts/tests
+python -m pytest -q -p no:cacheprovider packages/pilot/tests
+python -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
+python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+curl -fsSL -o <HOME>/cvf-p7/.verify/cheater.py https://raw.githubusercontent.com/sg-ai-safety-hub/verification-arena/9dfbc91469c4c4e388fab4827f72da4813d04164/schemes/memory_link_exhaustion/attacks/zero_weight_cheater/cheater.py
+CVF_ARENA_CHEATER=<HOME>/cvf-p7/.verify/cheater.py python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests
+cd packages/zk-research && lake build
+cd packages/zk-research && { lake env lean scripts/AxiomAudit.lean; lake env lean scripts/AxiomAuditMainBf16.lean; } 2>&1 | tee <HOME>/cvf-p7/.verify/axiom_audit.txt
+cd packages/zk-research && python ../../.github/scripts/axiom_check.py <HOME>/cvf-p7/.verify/axiom_audit.txt scripts/AxiomAudit.lean scripts/AxiomAuditMainBf16.lean
+cd packages/zk-research/real && lake exe cache get && lake build
+cd packages/zk-research/real && lake env lean scripts/AxiomAudit.lean 2>&1 | tee <HOME>/cvf-p7/.verify/axiom_audit_real.txt
+cd packages/zk-research/real && python ../../../.github/scripts/axiom_check.py <HOME>/cvf-p7/.verify/axiom_audit_real.txt scripts/AxiomAudit.lean
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo --version
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo fmt --all -- --check
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo clippy --release --all-targets -- -D warnings
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo test --release
+cd packages/silicon && RUSTUP_TOOLCHAIN=1.100.0 python tools/verify.py --gate 1
+cd packages/silicon && RUSTUP_TOOLCHAIN=1.100.0 python tools/verify.py --gate 2
+cd packages/silicon/netgw && clang -O2 -g -target bpf -Wall -Werror "-I/usr/include/$(uname -m)-linux-gnu" -c pod_limiter.bpf.c -o <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+llvm-objdump -h <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+sha256sum <HOME>/cvf-p7/.verify/pod_limiter.bpf.o
+echo "compiled only; make ebpf-load runs it through the kernel's BPF verifier (root and a bpf mount)"
+python -B evidence/redteam/regressions/run_all.py | tee <HOME>/cvf-p7/.verify/run_all.txt
+grep -qE "^[0-9]+ regressions: 0 FAIL, [0-9]+ PASS, 0 SKIP$" <HOME>/cvf-p7/.verify/run_all.txt
+echo "{}" | python .claude/hooks/verify_oracle.py
+echo "make verify: every target passed"
+### exit=0 wall_s=1

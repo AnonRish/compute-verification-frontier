@@ -1,0 +1,4 @@
+cd packages/zk-research && lake build
+bash: line 1: lake: command not found
+make: *** [Makefile:64: lean-core] Error 127
+### exit=2 wall_s=1

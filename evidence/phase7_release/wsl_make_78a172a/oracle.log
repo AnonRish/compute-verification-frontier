@@ -1,0 +1,18 @@
+echo "{}" | python .claude/hooks/verify_oracle.py
+FAIL: packages/contracts pytest failed:
+     assert any("issued before" in x for x in S.check_chain(c))
+        for bad in ("2027-02-30T00:00:00Z", "2027-01-01T24:00:00Z"):  # the schema's pattern alone accepts these
+>           assert any("not a real time" in x for x in S.check_receipt(receipt("S1_unplug", ["national_technical_means"],
+                                                                               utc=bad)))
+E           assert False
+E            +  where False = any(<generator object test_issue_times_are_compared_as_times_and_impossible_ones_are_refused.<locals>.<genexpr> at 0x707f940c6cf0>)
+
+packages/contracts/tests/test_sain_contracts.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED packages/contracts/tests/test_iproofs_schemas.py::test_invalid_examples_fail[controls-part/empty-subset.json]
+FAILED packages/contracts/tests/test_sain_contracts.py::test_issue_times_are_compared_as_times_and_impossible_ones_are_refused
+2 failed, 208 passed in 1.10s
+
+
+make: *** [Makefile:100: oracle] Error 2
+### exit=2 wall_s=9

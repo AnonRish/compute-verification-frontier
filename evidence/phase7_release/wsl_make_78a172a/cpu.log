@@ -1,0 +1,44 @@
+mkdir -p .verify
+python -m pytest -q -p no:cacheprovider packages/contracts/tests
+........................................................................ [ 34%]
+....................................F................................... [ 68%]
+...................................F..............................       [100%]
+=================================== FAILURES ===================================
+_________ test_invalid_examples_fail[controls-part/empty-subset.json] __________
+
+example = PosixPath('<HOME>/cvf-p7/packages/contracts/schemas/iproofs/controls-part/examples/invalid/empty-subset.json')
+
+    @pytest.mark.parametrize("example", examples("invalid"), ids=lambda p: f"{p.parents[2].name}/{p.name}")
+    def test_invalid_examples_fail(example):
+        errors = list(validator(example).iter_errors(load(example)))
+        assert errors, f"{example} validated but must fail"
+        reason = example.with_name(example.name + ".reason").read_text(encoding="utf-8").strip()
+        reason = LOADER_REASONS.get(f"{example.parents[2].name}/{example.name}", reason)
+>       assert reason in messages(errors), (reason, messages(errors))
+E       AssertionError: ('/only: [] should be non-empty', '/only: [] is too short')
+E       assert '/only: [] should be non-empty' in '/only: [] is too short'
+E        +  where '/only: [] is too short' = messages([<ValidationError: '[] is too short'>])
+
+packages/contracts/tests/test_iproofs_schemas.py:77: AssertionError
+____ test_issue_times_are_compared_as_times_and_impossible_ones_are_refused ____
+
+    def test_issue_times_are_compared_as_times_and_impossible_ones_are_refused():
+        c = chain(("S1_unplug", ["national_technical_means"]), ("S2_whole_lab_inspection", ["inspection"]))
+        c[0]["issued_utc"], c[1]["issued_utc"] = "2027-01-01T00:00:00Z", "2027-01-01T00:00:00.5Z"
+        c[1]["prev_receipt_sha256"] = S.receipt_sha256(c[0])
+        assert S.check_chain(c) == []                       # as strings, "...00.5Z" sorts before "...00Z"
+        c[1]["issued_utc"] = "2026-12-31T23:59:59.9Z"
+        assert any("issued before" in x for x in S.check_chain(c))
+        for bad in ("2027-02-30T00:00:00Z", "2027-01-01T24:00:00Z"):  # the schema's pattern alone accepts these
+>           assert any("not a real time" in x for x in S.check_receipt(receipt("S1_unplug", ["national_technical_means"],
+                                                                               utc=bad)))
+E           assert False
+E            +  where False = any(<generator object test_issue_times_are_compared_as_times_and_impossible_ones_are_refused.<locals>.<genexpr> at 0x7252a58e7370>)
+
+packages/contracts/tests/test_sain_contracts.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED packages/contracts/tests/test_iproofs_schemas.py::test_invalid_examples_fail[controls-part/empty-subset.json]
+FAILED packages/contracts/tests/test_sain_contracts.py::test_issue_times_are_compared_as_times_and_impossible_ones_are_refused
+2 failed, 208 passed in 1.85s
+make: *** [Makefile:54: cpu] Error 1
+### exit=2 wall_s=2

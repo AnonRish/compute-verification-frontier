@@ -1,0 +1,2 @@
+249 declarations listed, 249 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+### lean_audit exit=0 wall_s=4

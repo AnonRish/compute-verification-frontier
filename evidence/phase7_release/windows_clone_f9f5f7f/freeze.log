@@ -1,0 +1,13 @@
+OK    evidence/track4_hw/PREREGISTRATION_v4.md
+OK    scripts/run_sidechannel_cloud.sh
+OK    scripts/sidechannel/kit.py
+OK    scripts/sidechannel/gemm_determinism.py
+OK    packages/pilot/src/closure/hw/attackload.py
+OK    packages/pilot/src/closure/timechannel.py
+OK    packages/pilot/src/closure/link.py
+OK    packages/pilot/src/closure/trial.py
+OK    packages/pilot/src/closure/cli.py
+OK    packages/pilot/src/closure/criteria.py
+OK    packages/pilot/src/closure/evidence.py
+11/11 frozen files match
+### freeze exit=0 wall_s=1

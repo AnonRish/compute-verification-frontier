@@ -1,0 +1,50 @@
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo --version
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo fmt --all -- --check
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo clippy --release --all-targets -- -D warnings
+    Checking cvf-pebbling v0.1.0 (<HOME>/cvf-p7/packages/zk-research/crates/pebbling)
+    Finished `release` profile [optimized] target(s) in 0.44s
+cd packages/zk-research && RUSTUP_TOOLCHAIN=1.100.0 cargo test --release
+   Compiling cvf-pebbling v0.1.0 (<HOME>/cvf-p7/packages/zk-research/crates/pebbling)
+    Finished `release` profile [optimized] target(s) in 1.90s
+     Running unittests src/lib.rs (target/release/build/cvf-pebbling/9bcb059e5daf17a0/out/cvf_pebbling-9bcb059e5daf17a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/pebble_bench.rs (target/release/build/cvf-pebbling/936d2d592b47108d/out/pebble_bench-936d2d592b47108d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pebbling.rs (target/release/build/cvf-pebbling/ddae6bae7543f82b/out/pebbling-ddae6bae7543f82b)
+
+running 16 tests
+test greedy_keeps_high_fanout ... ok
+test memory_probe_reports ... ok
+test os_random_is_fresh ... ok
+test drsample_small_nodes_reach_every_allowed_length ... ok
+test brg_replace_variant ... ok
+test word_stream_deterministic_and_separated ... ok
+test brg_overlay ... ok
+test commitment_binds_kept_set ... ok
+test labels_deterministic_and_seeded ... ok
+test sha256_vectors ... ok
+test drsample_parent_rule ... ok
+test honest_answers_verify ... ok
+test drsample_long_edge_follows_the_spec ... ok
+test below_is_in_range_and_unbiased ... ok
+test precomputed_challenges_do_not_survive_fresh_draw ... ok
+test space_saving_answers_verify_but_recompute ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+   Doc-tests cvf_pebbling
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+### exit=0 wall_s=6
