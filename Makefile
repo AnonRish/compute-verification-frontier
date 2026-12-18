@@ -103,10 +103,10 @@ figures:
 	$(PYTHON) docs/assets/make_figures.py
 
 h200-preflight:
-	bash scripts/run_sidechannel_cloud.sh --dry-run
+	bash scripts/run_sidechannel_cloud.sh --python $(PYTHON) --dry-run
 
 h200-run:
-	bash scripts/run_sidechannel_cloud.sh $(H200_ARGS)
+	bash scripts/run_sidechannel_cloud.sh --python $(PYTHON) $(H200_ARGS)
 
 h200-arena:
 	bash benchmarks/verification_arena/run_h200_arena.sh
