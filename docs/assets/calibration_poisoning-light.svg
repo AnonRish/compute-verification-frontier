@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="574" viewBox="0 0 760 574" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="573" rx="8" fill="#ffffff" stroke="#e2e2e2"/>
+<text x="24.0" y="32.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Calibration poisoning of the busy-time channel (simulation)</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Hidden load during calibration; 5 seeds per condition, unlocked clocks. Locked clocks give the same verdicts.</text>
+<text x="24.0" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">a. R03: coverage of hidden work by H1.4, before and after the fixed busy floor</text>
+<rect x="24.0" y="99.0" width="10.0" height="10.0" rx="2" fill="#b4b4b4"></rect>
+<text x="39.0" y="108.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">before the fix</text>
+<rect x="138.4" y="99.0" width="10.0" height="10.0" rx="2" fill="#257de0"></rect>
+<text x="153.4" y="108.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">after the fix</text>
+<line x1="170.0" y1="120.0" x2="170.0" y2="280.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="170.0" y="294.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="405.0" y1="120.0" x2="405.0" y2="280.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="405.0" y="294.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="640.0" y1="120.0" x2="640.0" y2="280.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="640.0" y="294.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="160.0" y="141.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">control</text>
+<path d="M170.0,126.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#b4b4b4"><title>control before: 100.0%</title></path>
+<text x="646.0" y="137.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<path d="M170.0,142.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#257de0"><title>control after: 100.0%</title></path>
+<text x="646.0" y="153.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="181.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">always on</text>
+<text x="176.0" y="177.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">0%</text>
+<path d="M170.0,182.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#257de0"><title>always_on after: 100.0%</title></path>
+<text x="646.0" y="193.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="221.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">idle gated</text>
+<path d="M170.0,206.0 h98.1 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-98.1 z" fill="#b4b4b4"><title>idle_gated before: 21.7%</title></path>
+<text x="278.1" y="217.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">22%</text>
+<path d="M170.0,222.0 h98.1 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-98.1 z" fill="#257de0"><title>idle_gated after: 21.7%</title></path>
+<text x="278.1" y="233.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">22%</text>
+<text x="160.0" y="261.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">work prop</text>
+<path d="M170.0,246.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#b4b4b4"><title>work_prop before: 100.0%</title></path>
+<text x="646.0" y="257.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<path d="M170.0,262.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#257de0"><title>work_prop after: 100.0%</title></path>
+<text x="646.0" y="273.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="24.0" y="330.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">b. R08: slope poisoning, runs flagged by the slope anchor (of 5); H1.4 as registered beside it</text>
+<line x1="170.0" y1="342.0" x2="170.0" y2="474.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="170.0" y="488.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="410.0" y1="342.0" x2="410.0" y2="474.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="410.0" y="488.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<text x="470.0" y="344.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">registered H1.4 coverage</text>
+<text x="160.0" y="359.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">control</text>
+<text x="176.0" y="359.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">0 of 5</text>
+<text x="470.0" y="359.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="381.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">always on</text>
+<path d="M170.0,370.0 h236.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-236.0 z" fill="#257de0"><title>always_on: flagged 5 of 5</title></path>
+<text x="416.0" y="381.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">5 of 5</text>
+<text x="470.0" y="381.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="403.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">idle gated</text>
+<path d="M170.0,392.0 h236.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-236.0 z" fill="#257de0"><title>idle_gated: flagged 5 of 5</title></path>
+<text x="416.0" y="403.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">5 of 5</text>
+<text x="470.0" y="403.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">22%</text>
+<text x="160.0" y="425.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">work prop</text>
+<path d="M170.0,414.0 h236.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-236.0 z" fill="#257de0"><title>work_prop: flagged 5 of 5</title></path>
+<text x="416.0" y="425.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">5 of 5</text>
+<text x="470.0" y="425.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="447.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">mimic overlap</text>
+<text x="176.0" y="447.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">0 of 5</text>
+<text x="470.0" y="447.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="469.0" font-size="12" fill="#191919" text-anchor="end" font-weight="400">busy spoof</text>
+<path d="M170.0,458.0 h236.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-236.0 z" fill="#257de0"><title>busy_spoof: flagged 5 of 5</title></path>
+<text x="416.0" y="469.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">5 of 5</text>
+<text x="470.0" y="469.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">23%</text>
+<text x="24.0" y="511.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">[SIMULATED_ONLY] evidence/redteam/phase4/blue_fix/compare.json (R03, the Phase 4 fix);</text>
+<text x="24.0" y="526.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">evidence/redteam/phase2_slope/sweep.json (R08, Phase 2; the anchor sealed at the true level, delta 0). Control and</text>
+<text x="24.0" y="541.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">mimic overlap carry no poison, and the anchor flags neither. The frozen v4 scoring code is not modified: the</text>
+<text x="24.0" y="556.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">registered H1.4 is still poisonable.</text>
+</svg>

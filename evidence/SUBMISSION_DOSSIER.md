@@ -446,3 +446,47 @@ How to read 9.1-9.3 now:
 - That any benchmark entry is ready to submit (`benchmarks/BENCHMARK_READINESS.md`).
 - That the `cvf-gpt2` card's repository is available (K51).
 - Any Canary status change. P018, P019 and P022 stay Blocked, Area C11 stays Started at Area level, and none is Done.
+
+## Phase 7 builder summary (2026-12-18): results since the Phase 6 sign-off, and the policy mapping
+
+**This is the builder's summary, not an audit sign-off.** No auditor has re-derived these figures. Each one is
+copied, with its tag, from the evidence README named in its row. Sections 1-10 stay as written. Phases 2-6 of
+[`WORK_PLAN.md`](../WORK_PLAN.md) give the detail.
+
+### 11.1 Results added since the Phase 6 sign-off
+
+| Result | Tag | Evidence |
+|---|---|---|
+| Five bf16 function tables, each within 2^-8 \|f(x)\| + 2^-120 of the real function on every finite code. The worst error is proved to a 10^-6 interval of that bound: SiLU 0.996103-0.996104, exp 0.994158-0.994159, sigmoid 0.996103-0.996104, cos 0.985801-0.985802, sin 0.988298-0.988299 | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` | [`track4_bf16/`](track4_bf16/README.md), [`phase4_expsig/`](phase4_expsig/README.md), [`phase4_trig/`](phase4_trig/README.md) |
+| `cvf-gpt2`, a transparent (not zero-knowledge) prover and verifier for the Inference Proofs GPT-2 rung, at 512 + 512 tokens on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify without the model folder 67.3 s and 67.7 s (both `ACCEPT`), 513 MB per proof. The benchmark's own `validate` still fails its `image` rule | `[MEASURED_CPU:f88f08e]`; the level's fidelity check `[GPU_REQUIRED_UNRUN]` | [`phase4_cvfgpt2/`](phase4_cvfgpt2/README.md) |
+| Published H200 traces, Gargiulo and Kulp: AUROC 0.9996 [0.9986, 1.0]; TPR 0.980 at the deployed 1% threshold (realised 8/420 = 1.9%); diluted LoRA caught 46.5% (naive) and 61.8% (adversary-aware) | `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]` | [`benchmarks/public_h200/`](benchmarks/public_h200/README.md) |
+| Kimpson H200 corpus: replication AUROC 0.8315 and TPR 0.000 at 1% FPR. Continuous monitor: AUROC 1.0 over 2,040 test windows, but **10.1%** of negative test windows alarm at the threshold set at 1%. 192 of 192 hidden episodes caught (median delay 0.98 s). Training beside serving at 25%: **0 of 170** windows flagged | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` | as above |
+| The NVML replay check and the cross-signal check **fail as checks**: 6/19 honest runs flagged with 1/19 replays caught; 20/100 honest inference flagged with 20/100 spoofed training caught | the same; replay and swap `[SIMULATED_ONLY]` | as above |
+| Arena: the portable C++ core is byte-exact against the Python reference (g++ `-Werror`, MSVC `/W4 /WX`). The CUDA kernels were never compiled | `[MEASURED_CPU:5bf2c6a]`; `[UNCOMPILED_NO_NVCC]` | [`benchmarks/verification_arena/`](benchmarks/verification_arena/README.md), [`WORK_PLAN.md`](../WORK_PLAN.md) Phase 5 |
+| Arena red team E1-E7: the defaults reject 2 of 9 evasions. The counter-configuration (k = 17, 22,181 chained challenges) rejects 9 of 9 and accepts the honest prover 5/5 | `[SIMULATED_ONLY]` | `redteam_cpu.json`; [`../benchmarks/verification_arena/README.md`](../benchmarks/verification_arena/README.md) `redteam/` |
+| Exhaustive attestation (SAIN note 7): memory, link and compute exhaustion for one GPU, as a CPU reference | `[GPU_REQUIRED_UNRUN]` | `cvf_arena_blue/exhaustive.py`; [`WORK_PLAN.md`](../WORK_PLAN.md) Phase 5 |
+| Silicon at `1133acf`, in WSL2: 36/36 SymbiYosys tasks; gate 1 17/19 and gate 2 44/47, every failure a missing tool. On Windows: OpenSCAD 3/3, KiCad ERC 3/3, 20 Lean contract theorems | `[SBY_PROVED]`, `[MEASURED_CPU:1133acf]`, `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` | [`phase6_silicon/`](phase6_silicon/README.md) |
+| Silicon on CI at `70943fa` (run 50199840689): gates 1 and 2 passed, and the eBPF program loaded through the kernel's BPF verifier | `[MEASURED_CPU:70943fa]` on GitHub-hosted runners | the same |
+| ct-bench's PUF timing failure (\|t\| up to 16.3 > 10) was a harness artifact. After the fix: 0/60 seeds over the bound in WSL, and 0/160 on four CI CPU models. The bound and the positive control are unchanged | `[MEASURED_CPU:7c03017]`, `[MEASURED_CPU:70943fa]` | the same |
+| SAIN Plan contracts (Steps 1-4 receipts, census, tit-for-tat escrow, moratorium against regulation): 45 tests | `[MEASURED_CPU:70943fa]` | `packages/contracts/tests/test_sain_contracts.py` |
+| Coverage scorecard: Canary 3 supplied IDs Blocked, 124 not in the repository; 8 RFDs packaged and tested; 114 Hardwired Pause printed numbers re-derived (111 OK, 3 WORDING) | generated at `9fed2c1` | [`COVERAGE_SCORECARD.md`](COVERAGE_SCORECARD.md) |
+
+### 11.2 The policy mapping
+
+**What the mapping is.** It places each programme's own terms next to what this repository has for it. It is
+policy-neutral: it does not say which programme should be adopted, and no programme endorses this work.
+- **SAIN Plan steps.** The status of each step comes from `COVERAGE_SCORECARD.json` (`sain`).
+- **Covert or overt.** A mechanism's kind is fixed in `packages/contracts/cvf_contracts/sain.py`.
+- **The trust boundaries.** [`ASSUMPTIONS.md`](../ASSUMPTIONS.md) §2 separates covert defection from overt defection
+  and physical retrofit.
+
+| Programme | What it asks for, in its own terms | What this repository has | What it does not have |
+|---|---|---|---|
+| **SAIN Plan** (D. Krueger, Evitable, Dec 2026) | Step 1: unplug, verified by national technical means, with **exhaustive attestation** (note 7: fill every resource so that none is left for hidden work). Step 2: chips decommissioned, an on-chip mechanism, or whole-lab inspection. Step 3 (optional): inference-only chips for white-listed models. Step 4: chips destroyed, or moved to internationally monitored facilities. Also a supply-chain census (p. 5), tit-for-tat escrow (p. 8), and moratorium against regulation (p. 2) | <ul><li>A receipt contract for every step, with covert and overt mechanisms kept apart;</li><li>the census and the escrow as contracts;</li><li>the regime model;</li><li>exhaustive attestation as a CPU reference `[GPU_REQUIRED_UNRUN]`;</li><li>inference-only AWIC RTL `[SBY_PROVED]`</li></ul> | <ul><li>No step verified on hardware;</li><li>Steps 1 (unplug), 2 (inspection) and 4 (transition) are `POLICY`;</li><li>decommissioning and destruction are `PHYSICAL`;</li><li>the lithography census has no data</li></ul> |
+| **Hardwired Pause** (*The Feasibility of a Hardwired Pause of Frontier AI Training*) | On-chip enforcement against covert evasion, overt breakout and private evasion | 75 requirements traced (47 to code and tests, 17 outside software, 11 partly); 114 printed numbers re-derived (111 OK, 3 WORDING) | No fabricated chip; TA-BUSY unmeasured |
+| **SAIF** (Safe AI Forum, *US-China Verification of Frontier AI*) | Oversight-, proof- and infrastructure-based mechanisms; voluntary pilots, simulations and red teaming (§5.2, §6.2) | [`SAIF_PILOT_BRIEF.md`](SAIF_PILOT_BRIEF.md): the H100 label audit (6/6 lies flagged, 0/8 honest phases flagged), telemetry integrity, report triage, signed chains | Independent sensors; any GPU pass; workload-shaping tests |
+| **VCAD** (Verified Compute Allocation Disclosures, Pacing AI) | Signed per-chip telemetry receipts that metered compute can be reconciled against | RCP1 receipt from the RTL, countersigned by the firmware and passing `packages/contracts`' checker; 7 VCAD rows tested or proved (`vcad_meter` `[SBY_PROVED]`) | No silicon; the Pedersen layer is `[PROTOTYPE_CRYPTO_REQUIRES_AUDIT]` |
+| **AVO** (AI Verification Observatory: Inference Proofs, workload detectors) | `claim/1` cards for inference proofs; detector cards with false-alarm rates | `cvf-bf16` Claim Cards (d) and (e); the `cvf-gpt2` card, pinned; 3 workload-detector cards, each with a false-alarm rate beside every detection rate | `cvf-gpt2` is not zero-knowledge and fails the benchmark's `image` rule; no card is submitted |
+| **SASH** (SG AI Safety Hub, VerificationArena) | Memory-and-link exhaustion verification, red team against blue team | Capacity bounds B1-B7; the E1-E7 red team; chained challenges; a byte-exact C++ core; an H200 runner script | CUDA kernels uncompiled; no H200 run; at the defaults a prover keeping half the labels passes |
+| **Side Channel Cloud** (Amodo Design) | Bare-metal H100/H200 with an instrumented DC bus | The frozen v4 kit (`scripts/run_sidechannel_cloud.sh`, `make h200-preflight`, `make h200-run`), preregistered, with stop rules | `OPEN_UNTESTED_ON_GPU`: never run on a GPU |
+| **AISTOF** (AI Safety Tactical Opportunities Fund) | Tactical grants from a pooled, multi-donor fund | The requests in [`APPLY_FOR_COMPUTE.md`](APPLY_FOR_COMPUTE.md): GPU hours, a PowerSensor3 meter, researcher time, an OS-isolated external red team | Nothing funded or sent |

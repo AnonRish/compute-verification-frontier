@@ -1,5 +1,60 @@
 # Applying for compute: hardware access and benchmark pitches
 
+## 60-second summary
+
+**Ask.**
+- **Side Channel Cloud (section 1):**
+  - one H100 and one H200, bare metal with root, for about 10 hours of exclusive time each: about 5 h 40 min for
+    the closure trial and 3.4 h for the adaptive-load trial, plus the probe and determinism steps;
+  - a DC-coupled, absolute power channel on the same GPU's supply, exported as `timestamp_s,power_w`.
+- **SASH:** H200 hours under the Arena's rules.
+- **AISTOF:**
+  - GPU hours, if Side Channel Cloud declines;
+  - a PowerSensor3 DC meter;
+  - researcher time;
+  - an OS-isolated external red team.
+
+**Verified today.** These are CPU and formal results only: no H100 or H200 has run any of it. The figures are
+copied from `SUBMISSION_DOSSIER.md` 11.1.
+- **bf16 tables:** five tables (SiLU, exp, sigmoid, cos, sin), each within one bf16 unit roundoff of the real
+  function on every finite code `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`.
+- **Silicon:** 36/36 SymbiYosys tasks `[SBY_PROVED]`.
+- **Published H200 traces:** AUROC 0.9996 `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`.
+- **Kimpson continuous monitor:** at the threshold set at 1%, it raises false alarms on 10.1% of negative test
+  windows, and it misses training hidden beside serving at 25% (0 of 170 windows)
+  `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
+
+**What GPU hours unlock.**
+- Energy and busy-time closure against an independent meter (H1.5).
+- The first TA-BUSY measurement.
+- The adaptive time-channel attacks as real loads (H4.1-H4.4).
+- cuBLAS determinism (HD.1-HD.4).
+- The arena's exhaustion profile on HBM, which today is `[GPU_REQUIRED_UNRUN]`.
+
+**Stop criteria.** They were fixed before access: `packages/pilot/docs/PREREGISTRATION.md` §3 and
+`evidence/track4_hw/PREREGISTRATION_v4.md` §5, frozen in `FREEZE_v4.json`.
+- **PASS-primary:**
+  - H1.1, H1.2 and H1.4 hold: calibration is valid, false alarms are at most 3 × alpha on at least 200 null blocks,
+    and the floor time bound covers the hidden seconds in at least 95% of non-slack hidden blocks;
+  - and the slack-inflated gap is at most 5%.
+- **PASS-stretch** also needs the gap at most 2%.
+- **H1.5:** the DC-bus gap is at most 1.5 × the NVML gap.
+- **Otherwise FAIL,** published within 30 days.
+- **Refusals that decide nothing:** preflight refuses without an NVIDIA GPU (exit 3) or on another SKU (exit 4).
+- **No changes after the fact:** no re-run replaces a run, and no threshold changes after data exist.
+
+**Repro.** On the provider's machine:
+
+```bash
+make h200-preflight    # = bash scripts/run_sidechannel_cloud.sh --dry-run: the plan and a read-only preflight
+```
+
+Then `make h200-run` starts the whole run. On any Linux machine, `make verify` re-runs every CPU, Lean, Rust and
+silicon check.
+
+The full requests follow.
+
+
 These are drafts. **None has been sent.** Before sending any of them:
 
 1. Fill in every `<...>` placeholder.

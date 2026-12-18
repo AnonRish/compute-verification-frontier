@@ -43,6 +43,12 @@ jobs:
       - name: Markdown relative links
         run: python .github/scripts/check_md_links.py
 
+      - name: README figures match the evidence they are drawn from
+        run: |
+          python docs/assets/make_figures.py
+          git status --porcelain -- docs/assets
+          test -z "$(git status --porcelain -- docs/assets)"
+
       - name: actionlint ${{ env.ACTIONLINT_VERSION }} (pinned by SHA-256), with shellcheck
         run: |
           curl -fsSL -o "$RUNNER_TEMP/actionlint.tgz" \

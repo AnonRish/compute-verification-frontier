@@ -1,5 +1,57 @@
 # Pilot discussion brief for the Safe AI Forum (SAIF): checking declared compute use against measurements
 
+## 60-second summary
+
+**Ask.** A partner for the four-step pilot in section 5 (nothing is agreed yet):
+1. re-run our CPU audits on the public H100 data;
+2. red-team the label audit with workload shaping, the evasion of the report's footnote 39;
+3. run the frozen v4 kit on one H100 and one H200, bare metal, with a DC-coupled power meter that does not depend
+   on the GPU;
+4. compare an anonymised ledger excerpt and a meter export with the self-reported allocation.
+
+We need hardware access with an independent meter, a reviewer outside this project, and a named contact.
+
+**Verified today.** These are CPU and formal results only. No GPU run by this project has passed (section 4).
+- **Label audit,** on third-party H100 telemetry, leave-one-host-out: 6/6 label lies flagged, 0/8 honest phases
+  flagged `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over
+  `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. Only two hosts, and the lies change labels, not workloads.
+- **Telemetry integrity,** on the same 28 nvidia-smi streams: each of six re-hashed tampers is caught 28/28, with 0/28
+  honest streams failing. The constants were set on these streams
+  `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]`.
+- **Signed trial chains:** 15/15 binding attacks refused, 0/16 honest folders flagged
+  `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.
+- **What fails:**
+  - with locked clocks, co-running beats the busy-time bound (74.7% coverage against 95%) `[SIMULATED_ONLY]`;
+  - a prover storing half the labels passes the memory challenge `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`;
+  - every telemetry stream is the prover's own.
+
+**What GPU hours unlock.** About 10 hours per GPU runs the whole kit (`scripts/run_sidechannel_cloud.sh`):
+- the first energy and busy-time closure against a meter the prover does not control (H1.5);
+- the first measurement of TA-BUSY (does the busy counter read 0 at idle?);
+- the time-channel attacks as real hidden loads (H4.1-H4.4);
+- GEMM determinism (HD.1-HD.4).
+
+**Stop criteria.** They were fixed before any GPU data existed: `packages/pilot/docs/PREREGISTRATION.md` §3,
+`evidence/track4_hw/PREREGISTRATION_v4.md` §5, with the deciding files pinned in `FREEZE_v4.json`.
+- **PASS-primary** needs all of:
+  - H1.1, calibration valid;
+  - H1.2, false alarms at most 3 × alpha on at least 200 null blocks;
+  - H1.4, the floor time bound covers the hidden seconds in at least 95% of non-slack hidden blocks;
+  - a slack-inflated gap of at most 5%.
+- **PASS-stretch** also needs the gap at most 2%. Anything else is **FAIL**, published in full.
+- **H1.5** holds if the DC-bus closure gap is at most 1.5 × the NVML gap and the DC-bus false-alarm rate meets H1.2.
+- **Runs that decide nothing:** a run not on an H100/H200, or with frozen files changed. No re-run replaces a run.
+
+**Reproduce the H100 label audit** from a clone of this repository (about 25 s, including an 80 MB download into the
+git-ignored `external_bench/`):
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/datasets/jasminexli/verifier-challenge-traces external_bench/vct && git -C external_bench/vct checkout 0f53155 && python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out loho.json
+```
+
+The full brief follows.
+
+
 **Status: ready to send. Not sent as of the commit that holds this file.**
 
 **What this version changes.** It supersedes the version at `7f2ce6e`, which is kept in git history.

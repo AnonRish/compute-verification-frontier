@@ -90,6 +90,33 @@ The firmware's gate 1 checks passed on that export: build, no_std build, fmt, an
 the Python. clippy failed once, on a doc comment that named a path without backticks (`doc_markdown`). It passed
 after `d776c0a` fixed that comment; the re-run is at the end of the log.
 
+**After the fix, on CI** (`70943fa`, run 50199840689, four `ubuntu-latest` shards of 40 seeds;
+[`ci_70943fa_shard1.json`](ct_bench_diag/ci_70943fa_shard1.json) to
+[`ci_70943fa_shard4.json`](ct_bench_diag/ci_70943fa_shard4.json)). Each shard records its own CPU model.
+`[MEASURED_CPU:70943fa]` on GitHub-hosted runners.
+
+| Measurement | Xeon 6975P-C | EPYC 9V45 | EPYC 7763 | EPYC 9V74 |
+|---|---|---|---|---|
+| `puf_reconstruct` (rotating sources) | 0/40 | **0/40** | 0/40 | 0/40 |
+| `puf_branchy_control` (must exceed 10) | 40/40 | 40/40 | 40/40 | 40/40 |
+| `puf_aa_control` | 0/40 | 0/40 | 0/40 | 0/40 |
+| `puf_null_control` (sources still differ) | 0/40 | 1/40 (\|t\| 20.1) | 0/40 | 0/40 |
+| `puf_single_source` (the old harness) | 0/40 | 1/40 (\|t\| 27.7) | 0/40 | 0/40 |
+| `ct_eq` (32 bytes) | 0/40 | 0/40 | **2/40** (\|t\| up to 18.7) | 0/40 |
+| `early_exit` (must exceed 10) | 40/40 | 40/40 | **9/40** | 40/40 |
+
+What this adds:
+- **EPYC 9V45.** This is the CPU model that failed before the fix. With rotating sources, `puf_reconstruct` stayed
+  under the bound on all 40 seeds. The two measurements that still copy their classes from different sources each
+  crossed it once. That is what the diagnosis predicts.
+- **EPYC 7763.** On this runner the method lost power in both directions:
+  - `ct_eq` crossed the bound on 2 of 40 seeds;
+  - its positive control `early_exit` crossed it on only 9 of 40, with a standard deviation of 76.8;
+  - `diag` has no null control for `ct_eq`, so these 2 crossings cannot be told apart from runner noise the way the
+    PUF crossings were.
+- **Status.** This is an open observation. Gate 2's own `ct_eq` test passed in the same workflow
+  run. The test and its bound are unchanged.
+
 ## 2. Silicon gates 1 and 2 at `1133acf`
 
 **Linux (WSL2 Ubuntu).** `python tools/verify.py --gate 1`, then `--gate 2`, on a `git archive` export of

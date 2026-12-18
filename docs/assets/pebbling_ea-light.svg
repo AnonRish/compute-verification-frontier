@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="723" viewBox="0 0 760 723" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="722" rx="8" fill="#ffffff" stroke="#e2e2e2"/>
+<text x="24.0" y="32.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Memory exhaustion: what a cheating prover saves, and what it costs</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">DRSample+BRG labels, VerificationArena adapter (benchmarks/verification_arena).</text>
+<text x="24.0" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">a. Time-space trade-off, exact over 4 seeds (n = 4096 labels)</text>
+<line x1="90.0" y1="300.0" x2="640.0" y2="300.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="304.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="90.0" y1="233.4" x2="640.0" y2="233.4" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="237.4" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="90.0" y1="166.8" x2="640.0" y2="166.8" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="170.8" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1,000</text>
+<line x1="90.0" y1="126.0" x2="640.0" y2="126.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="130.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">4,096</text>
+<line x1="90.0" y1="300.0" x2="90.0" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="90.0" y="318.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="227.5" y1="300.0" x2="227.5" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="227.5" y="318.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<line x1="365.0" y1="300.0" x2="365.0" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="365.0" y="318.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="502.5" y1="300.0" x2="502.5" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="502.5" y="318.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<line x1="640.0" y1="300.0" x2="640.0" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="640.0" y="318.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<line x1="90.0" y1="300.0" x2="640.0" y2="300.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="365.0" y="334.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">label memory reclaimed</text>
+<text x="82.0" y="110.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">sequential labels to answer (worst node), log scale</text>
+<circle cx="365.0" cy="283.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>keep_every_2: 18 labels</title></circle>
+<text x="375.0" y="287.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">keep every 2: 18</text>
+<circle cx="571.2" cy="168.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>keep_every_8: 952 labels</title></circle>
+<text x="561.2" y="172.2" font-size="11" fill="#191919" text-anchor="end" font-weight="400">keep every 8: 952</text>
+<circle cx="95.4" cy="259.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>tail_drop_1pct: 40 labels</title></circle>
+<text x="105.4" y="263.9" font-size="11" fill="#191919" text-anchor="start" font-weight="400">tail drop 1pct: 40</text>
+<circle cx="365.0" cy="146.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>tail_drop_half: 2048 labels</title></circle>
+<text x="375.0" y="150.1" font-size="11" fill="#191919" text-anchor="start" font-weight="400">tail drop half: 2,048</text>
+<circle cx="640.0" cy="126.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>zero_storage: 4096 labels</title></circle>
+<text x="630.0" y="130.0" font-size="11" fill="#191919" text-anchor="end" font-weight="400">zero storage: 4,096</text>
+<text x="24.0" y="376.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">b. Exhaustive attestation (SAIN note 7): slowdown of a pre-training job hidden in what is left</text>
+<rect x="24.0" y="389.0" width="10.0" height="10.0" rx="2" fill="#257de0"></rect>
+<text x="39.0" y="398.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.24 GB/s of link stolen</text>
+<rect x="204.4" y="389.0" width="10.0" height="10.0" rx="2" fill="#f47230"></rect>
+<text x="219.4" y="398.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.12 GB/s of link stolen</text>
+<rect x="384.8" y="389.0" width="10.0" height="10.0" rx="2" fill="#00b894"></rect>
+<text x="399.8" y="398.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.06 GB/s of link stolen</text>
+<line x1="90.0" y1="620.0" x2="640.0" y2="620.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="624.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10x</text>
+<line x1="90.0" y1="553.3" x2="640.0" y2="553.3" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="557.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100x</text>
+<line x1="90.0" y1="486.7" x2="640.0" y2="486.7" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="490.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1,000x</text>
+<line x1="90.0" y1="420.0" x2="640.0" y2="420.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="82.0" y="424.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10,000x</text>
+<text x="90.0" y="636.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">64 MiB</text>
+<text x="355.9" y="636.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">256 MiB</text>
+<text x="488.8" y="636.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">512 MiB</text>
+<text x="640.0" y="636.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.1 GiB</text>
+<text x="365.0" y="650.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">memory the cheater keeps outside the attested region</text>
+<path d="M90.0,499.9 L355.9,540.0 L488.8,560.1 L640.0,582.9" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="499.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>64 MiB, 0.24 GB/s: 634x</title></circle>
+<circle cx="355.9" cy="540.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>256 MiB, 0.24 GB/s: 158x</title></circle>
+<circle cx="488.8" cy="560.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>512 MiB, 0.24 GB/s: 79x</title></circle>
+<circle cx="640.0" cy="582.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1,126 MiB, 0.24 GB/s: 36x</title></circle>
+<text x="98.0" y="492.9" font-size="11" fill="#191919" text-anchor="start" font-weight="400">634x</text>
+<text x="648.0" y="586.9" font-size="11" fill="#191919" text-anchor="start" font-weight="400">36x</text>
+<path d="M90.0,479.8 L355.9,519.9 L488.8,540.0 L640.0,562.8" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="479.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>64 MiB, 0.12 GB/s: 1267x</title></circle>
+<circle cx="355.9" cy="519.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>256 MiB, 0.12 GB/s: 317x</title></circle>
+<circle cx="488.8" cy="540.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>512 MiB, 0.12 GB/s: 158x</title></circle>
+<circle cx="640.0" cy="562.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>1,126 MiB, 0.12 GB/s: 72x</title></circle>
+<text x="98.0" y="472.8" font-size="11" fill="#191919" text-anchor="start" font-weight="400">1,267x</text>
+<text x="648.0" y="566.8" font-size="11" fill="#191919" text-anchor="start" font-weight="400">72x</text>
+<path d="M90.0,459.7 L355.9,499.9 L488.8,519.9 L640.0,542.8" fill="none" stroke="#00b894" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="459.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>64 MiB, 0.06 GB/s: 2534x</title></circle>
+<circle cx="355.9" cy="499.9" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>256 MiB, 0.06 GB/s: 634x</title></circle>
+<circle cx="488.8" cy="519.9" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>512 MiB, 0.06 GB/s: 317x</title></circle>
+<circle cx="640.0" cy="542.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>1,126 MiB, 0.06 GB/s: 144x</title></circle>
+<text x="98.0" y="452.7" font-size="11" fill="#191919" text-anchor="start" font-weight="400">2,534x</text>
+<text x="648.0" y="546.8" font-size="11" fill="#191919" text-anchor="start" font-weight="400">144x</text>
+<text x="24.0" y="675.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">(a) [MEASURED_CPU:5bf2c6a] evidence/benchmarks/verification_arena/capacity.json &#x27;exact&#x27; (computed over the graphs, no</text>
+<text x="24.0" y="690.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">timing). (b) [SIMULATED_ONLY] the B6 model: the arena&#x27;s measured 36x at 1.1 GiB and 0.24 GB/s (Box W, upstream),</text>
+<text x="24.0" y="705.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">scaled as 1 / (memory x link). No GPU run here [GPU_REQUIRED_UNRUN].</text>
+</svg>

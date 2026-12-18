@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="362" viewBox="0 0 760 362" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="361" rx="8" fill="#191919" stroke="#333333"/>
+<text x="24.0" y="32.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">bf16 tables: worst error as a fraction of the proved bound</text>
+<text x="24.0" y="52.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Over every finite bf16 code; bound = |f(x)| x 2^-8 + 2^-120 (one bf16 unit roundoff, relative). 1.0 is the bound.</text>
+<line x1="120.0" y1="76.0" x2="120.0" y2="254.0" stroke="#303030" stroke-width="1"/>
+<text x="120.0" y="270.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0.980</text>
+<line x1="230.0" y1="76.0" x2="230.0" y2="254.0" stroke="#303030" stroke-width="1"/>
+<text x="230.0" y="270.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0.985</text>
+<line x1="340.0" y1="76.0" x2="340.0" y2="254.0" stroke="#303030" stroke-width="1"/>
+<text x="340.0" y="270.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0.990</text>
+<line x1="450.0" y1="76.0" x2="450.0" y2="254.0" stroke="#303030" stroke-width="1"/>
+<text x="450.0" y="270.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0.995</text>
+<line x1="560.0" y1="76.0" x2="560.0" y2="254.0" stroke="#474747" stroke-width="1.5"/>
+<text x="560.0" y="270.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1.000</text>
+<text x="560.0" y="70.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">the bound</text>
+<text x="600.0" y="70.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">proved interval</text>
+<text x="106.0" y="100.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">SiLU</text>
+<line x1="120.0" y1="96.0" x2="474.3" y2="96.0" stroke="#303030" stroke-width="2"/>
+<circle cx="474.3" cy="96.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"><title>SiLU: proved 0.996103 to 0.996104</title></circle>
+<text x="600.0" y="100.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.996103 to 0.996104</text>
+<text x="106.0" y="136.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">exp</text>
+<line x1="120.0" y1="132.0" x2="431.5" y2="132.0" stroke="#303030" stroke-width="2"/>
+<circle cx="431.5" cy="132.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"><title>exp: proved 0.994158 to 0.994159</title></circle>
+<text x="600.0" y="136.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.994158 to 0.994159</text>
+<text x="106.0" y="172.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">sigmoid</text>
+<line x1="120.0" y1="168.0" x2="474.3" y2="168.0" stroke="#303030" stroke-width="2"/>
+<circle cx="474.3" cy="168.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"><title>sigmoid: proved 0.996103 to 0.996104</title></circle>
+<text x="600.0" y="172.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.996103 to 0.996104</text>
+<text x="106.0" y="208.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">cos</text>
+<line x1="120.0" y1="204.0" x2="247.6" y2="204.0" stroke="#303030" stroke-width="2"/>
+<circle cx="247.6" cy="204.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"><title>cos: proved 0.985801 to 0.985802</title></circle>
+<text x="600.0" y="208.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.985801 to 0.985802</text>
+<text x="106.0" y="244.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">sin</text>
+<line x1="120.0" y1="240.0" x2="302.6" y2="240.0" stroke="#303030" stroke-width="2"/>
+<circle cx="302.6" cy="240.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"><title>sin: proved 0.988298 to 0.988299</title></circle>
+<text x="600.0" y="244.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.988298 to 0.988299</text>
+<text x="24.0" y="299.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">[LEAN_PROVED:propext,Classical.choice,Quot.sound] &lt;name&gt;Table_tight and &lt;name&gt;Table_attained in</text>
+<text x="24.0" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">packages/zk-research/real/lean/ZkReal/ (each interval is 1e-6 wide). Each high-precision numeric reference</text>
+<text x="24.0" y="329.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">[SIMULATED_ONLY] (evidence/track4_bf16, phase4_expsig, phase4_trig) lies inside its interval; this script checks that</text>
+<text x="24.0" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">when it draws the figure.</text>
+</svg>

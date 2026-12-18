@@ -7,6 +7,7 @@ target/
 .lake/build/
 .claude/worktrees/
 .pytest_cache/
+.verify/
 
 
 .redteam_blackbox/

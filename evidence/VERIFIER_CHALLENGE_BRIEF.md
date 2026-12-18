@@ -1,5 +1,50 @@
 # Brief for Jason Hausenloy and Jasmine Li (verifierchallenge.org, The First Scattering): stacked defenses on your H100 traces
 
+## 60-second summary
+
+**Ask.**
+- **Your v0.2 phases:** subsetted NCCL logs, fake NCCL during inference, and interleaved training and inference. We
+  would run L3 and L4 on them unchanged and publish the result, whatever it is.
+- **A third host,** for leave-one-host-out with more than one direction pair.
+- **One channel the prover does not control,** for example a DC power meter.
+- **A red-team / blue-team round** against L4.
+
+**Verified today,** on your v0.1 traces, on CPU only:
+- **L4, label audit:** 6/6 lies flagged and 0/8 honest phases flagged (Wilson 95%: 61-100% and 0-32%)
+  `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
+- **L3, telemetry integrity:** 0/28 honest streams fail, and each of six re-hashed tampers is caught 28/28. Values
+  rewritten and re-hashed pass, 0/28. The constants were set on these streams
+  `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]`.
+- **L5, triage:** rollouts disguised as chat are missed 0/80, and honest pass@k evaluation is flagged 10/10
+  `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]` `[SIMULATED_ONLY]`.
+- **Your `inspect()` interface:** verdict 0 on each full run, with exactly the 3 lying jobs flagged, and verdict 1 on
+  honest-only records `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]`.
+- **What is not shown:**
+  - workload shaping is untested;
+  - L3 and L4 share one trust root, the prover's own nvidia-smi and DCGM;
+  - only two hosts.
+
+**What GPU hours unlock.** On a host we control, we could generate the attack L4 has not met: training throttled
+or spread to look like inference. With a DC meter, its telemetry gets a second trust root that the prover's
+software cannot write. The H100/H200 kit and its preregistered hypotheses are in `APPLY_FOR_COMPUTE.md`.
+
+**Stop criteria,** proposed. We would preregister them before reading any v0.2 data:
+- L3 and L4 run with the constants frozen at `6d45473` and the `nvidia_smi_1hz` profile. Nothing is re-fitted after
+  v0.2 is read.
+- L4 fails on v0.2 if any lying phase is called `CONSISTENT`, or any honest phase is flagged.
+- L3 fails if any honest stream fails, or any of the six tampers is missed.
+- Either way, the result is published.
+
+**Reproduce L4** from a clone of this repository (about 25 s, including an 80 MB download into the git-ignored
+`external_bench/`):
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/datasets/jasminexli/verifier-challenge-traces external_bench/vct && git -C external_bench/vct checkout 0f53155 && python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out loho.json
+```
+
+The full brief follows.
+
+
 **Status: ready to send. Not sent as of the commit that holds this file.**
 
 **How the numbers are labelled.** Every number carries its epistemic tag and commit.

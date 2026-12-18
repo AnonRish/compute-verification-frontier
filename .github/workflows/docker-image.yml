@@ -1,0 +1,49 @@
+# Builds ./Dockerfile and runs the quicker Makefile targets inside it. It runs when a push changes the image or the
+# Makefile, and by hand (`gh workflow run docker-image.yml`). The other four workflows run the same checks natively
+# on every push; this one checks that the image can run them too.
+name: Docker image
+
+on:
+  push:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - Makefile
+      - .github/workflows/docker-image.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  image:
+    name: Build the image, then freeze, CPU tests, Rust, regressions, oracle and silicon gate 1 inside it
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: docker build
+        run: docker build -t cvf-verify .
+
+      - name: Tool versions inside the image
+        run: |
+          docker run --rm cvf-verify bash -c '
+            python --version; make --version | head -1; cargo --version; clang --version | head -1
+            (cd packages/zk-research && lake --version)
+            yosys -V; sby --version; z3 --version
+            openscad --version 2>&1 | head -1; kicad-cli version'
+
+      - name: make freeze cpu rust regressions oracle
+        run: docker run --rm cvf-verify make freeze cpu rust regressions oracle
+
+      - name: Silicon gate 1 (OpenSCAD and KiCad included)
+        run: docker run --rm cvf-verify bash -c 'cd packages/silicon && python tools/verify.py --gate 1'

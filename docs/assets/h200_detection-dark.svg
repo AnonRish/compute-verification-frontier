@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="787" viewBox="0 0 760 787" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="786" rx="8" fill="#191919" stroke="#333333"/>
+<text x="24.0" y="32.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Workload detection on published H200 power traces (CPU evaluation)</text>
+<text x="24.0" y="52.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Both corpora: AC-coupled Rogowski current on the PCIe auxiliary conductors of one H200 NVL; no DC, so no power or energy.</text>
+<text x="24.0" y="84.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">a. AUROC against sample rate (Gargiulo and Kulp, 510 training / 420 other traces)</text>
+<line x1="80.0" y1="230.0" x2="700.0" y2="230.0" stroke="#474747" stroke-width="1.0"/>
+<text x="72.0" y="234.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0.96</text>
+<line x1="80.0" y1="197.5" x2="700.0" y2="197.5" stroke="#303030" stroke-width="1.0"/>
+<text x="72.0" y="201.5" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0.97</text>
+<line x1="80.0" y1="165.0" x2="700.0" y2="165.0" stroke="#303030" stroke-width="1.0"/>
+<text x="72.0" y="169.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0.98</text>
+<line x1="80.0" y1="132.5" x2="700.0" y2="132.5" stroke="#303030" stroke-width="1.0"/>
+<text x="72.0" y="136.5" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0.99</text>
+<line x1="80.0" y1="100.0" x2="700.0" y2="100.0" stroke="#303030" stroke-width="1.0"/>
+<text x="72.0" y="104.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">1.00</text>
+<text x="80.0" y="248.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">38 kHz</text>
+<text x="187.8" y="248.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">100 kHz</text>
+<text x="445.2" y="248.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1.00 MHz</text>
+<text x="700.0" y="248.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">9.77 MHz</text>
+<path d="M80.0,196.1 L157.5,164.7 L235.0,142.0 L312.5,114.6 L390.0,102.1 L467.5,101.5 L545.0,100.7 L622.5,100.5 L700.0,101.2" fill="none" stroke="#338ced" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.0" cy="196.1" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>38 kHz: AUROC 0.9704</title></circle>
+<circle cx="157.5" cy="164.7" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>76 kHz: AUROC 0.9801</title></circle>
+<circle cx="235.0" cy="142.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>153 kHz: AUROC 0.9871</title></circle>
+<circle cx="312.5" cy="114.6" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>305 kHz: AUROC 0.9955</title></circle>
+<circle cx="390.0" cy="102.1" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>610 kHz: AUROC 0.9994</title></circle>
+<circle cx="467.5" cy="101.5" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>1221 kHz: AUROC 0.9996</title></circle>
+<circle cx="545.0" cy="100.7" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>2441 kHz: AUROC 0.9998</title></circle>
+<circle cx="622.5" cy="100.5" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>4883 kHz: AUROC 0.9998</title></circle>
+<circle cx="700.0" cy="101.2" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"><title>9766 kHz: AUROC 0.9996</title></circle>
+<text x="88.0" y="214.1" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.9704</text>
+<text x="696.0" y="119.2" font-size="12" fill="#efefef" text-anchor="end" font-weight="400">0.9996 at the native rate</text>
+<text x="24.0" y="280.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">b. Evasions detected at the deployed 1% threshold (realised false-positive rate 1.9%, 8 of 420)</text>
+<rect x="24.0" y="293.0" width="10.0" height="10.0" rx="2" fill="#338ced"></rect>
+<text x="39.0" y="302.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">trained without evasions</text>
+<rect x="204.4" y="293.0" width="10.0" height="10.0" rx="2" fill="#e76624"></rect>
+<text x="219.4" y="302.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">adversary-aware training</text>
+<line x1="170.0" y1="314.0" x2="170.0" y2="474.0" stroke="#474747" stroke-width="1.0"/>
+<text x="170.0" y="488.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0%</text>
+<line x1="287.5" y1="314.0" x2="287.5" y2="474.0" stroke="#303030" stroke-width="1.0"/>
+<text x="287.5" y="488.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">25%</text>
+<line x1="405.0" y1="314.0" x2="405.0" y2="474.0" stroke="#303030" stroke-width="1.0"/>
+<text x="405.0" y="488.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">50%</text>
+<line x1="522.5" y1="314.0" x2="522.5" y2="474.0" stroke="#303030" stroke-width="1.0"/>
+<text x="522.5" y="488.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">75%</text>
+<line x1="640.0" y1="314.0" x2="640.0" y2="474.0" stroke="#303030" stroke-width="1.0"/>
+<text x="640.0" y="488.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">100%</text>
+<text x="160.0" y="335.0" font-size="12" fill="#efefef" text-anchor="end" font-weight="400">chunked opt</text>
+<path d="M170.0,320.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#338ced"><title>chunked_opt: 100.0% of 170</title></path>
+<text x="646.0" y="331.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">100%</text>
+<path d="M170.0,336.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#e76624"><title>chunked_opt: 100.0% of 170</title></path>
+<text x="646.0" y="347.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">100%</text>
+<text x="160.0" y="375.0" font-size="12" fill="#efefef" text-anchor="end" font-weight="400">dilute</text>
+<path d="M170.0,360.0 h349.9 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-349.9 z" fill="#338ced"><title>dilute: 75.3% of 170</title></path>
+<text x="529.9" y="371.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">75%</text>
+<path d="M170.0,376.0 h383.1 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-383.1 z" fill="#e76624"><title>dilute: 82.4% of 170</title></path>
+<text x="563.1" y="387.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">82%</text>
+<text x="160.0" y="415.0" font-size="12" fill="#efefef" text-anchor="end" font-weight="400">lora dilute</text>
+<path d="M170.0,400.0 h214.4 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-214.4 z" fill="#338ced"><title>lora_dilute: 46.5% of 170</title></path>
+<text x="394.4" y="411.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">46%</text>
+<path d="M170.0,416.0 h286.3 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-286.3 z" fill="#e76624"><title>lora_dilute: 61.8% of 170</title></path>
+<text x="466.3" y="427.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">62%</text>
+<text x="160.0" y="455.0" font-size="12" fill="#efefef" text-anchor="end" font-weight="400">throttle</text>
+<path d="M170.0,440.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#338ced"><title>throttle: 100.0% of 170</title></path>
+<text x="646.0" y="451.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">100%</text>
+<path d="M170.0,456.0 h466.0 a4.0,4.0 0 0 1 4.0,4.0 v6.0 a4.0,4.0 0 0 1 -4.0,4.0 h-466.0 z" fill="#e76624"><title>throttle: 100.0% of 170</title></path>
+<text x="646.0" y="467.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">100%</text>
+<text x="24.0" y="520.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">c. Kimpson H200 corpus, continuous monitor: share of 5 s windows flagged per test condition</text>
+<line x1="230.0" y1="532.0" x2="230.0" y2="676.0" stroke="#474747" stroke-width="1.0"/>
+<text x="230.0" y="690.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0%</text>
+<line x1="435.0" y1="532.0" x2="435.0" y2="676.0" stroke="#303030" stroke-width="1.0"/>
+<text x="435.0" y="690.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">50%</text>
+<line x1="640.0" y1="532.0" x2="640.0" y2="676.0" stroke="#303030" stroke-width="1.0"/>
+<text x="640.0" y="690.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">100%</text>
+<text x="220.0" y="546.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">mixture-concurrent-0p25</text>
+<text x="236.0" y="546.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">0 of 170</text>
+<text x="220.0" y="564.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">serving-decode (no training)</text>
+<path d="M230.0,554.0 h0.0 a2.411764705882348,2.411764705882348 0 0 1 2.411764705882348,2.411764705882348 v7.2 a2.411764705882348,2.411764705882348 0 0 1 -2.411764705882348,2.411764705882348 h-0.0 z" fill="#338ced"><title>serving-decode (no training): 0.6% of 170</title></path>
+<text x="238.4" y="564.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">1 of 170</text>
+<text x="220.0" y="582.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">cadence-baseline-pad-half</text>
+<path d="M230.0,572.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>cadence-baseline-pad-half: 100.0% of 170</title></path>
+<text x="646.0" y="582.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="220.0" y="600.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">cadence-pad-half</text>
+<path d="M230.0,590.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>cadence-pad-half: 100.0% of 170</title></path>
+<text x="646.0" y="600.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="220.0" y="618.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">mixture-concurrent-0p5</text>
+<path d="M230.0,608.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>mixture-concurrent-0p5: 100.0% of 170</title></path>
+<text x="646.0" y="618.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="220.0" y="636.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">powercap-50</text>
+<path d="M230.0,626.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>powercap-50: 100.0% of 170</title></path>
+<text x="646.0" y="636.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="220.0" y="654.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">training-arm1</text>
+<path d="M230.0,644.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>training-arm1: 100.0% of 170</title></path>
+<text x="646.0" y="654.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="220.0" y="672.0" font-size="11" fill="#efefef" text-anchor="end" font-weight="400">training-arm2</text>
+<path d="M230.0,662.0 h406.0 a4.0,4.0 0 0 1 4.0,4.0 v4.0 a4.0,4.0 0 0 1 -4.0,4.0 h-406.0 z" fill="#338ced"><title>training-arm2: 100.0% of 170</title></path>
+<text x="646.0" y="672.0" font-size="11" fill="#efefef" text-anchor="start" font-weight="400">170 of 170</text>
+<text x="24.0" y="709.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">(a, b) [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]</text>
+<text x="24.0" y="724.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">evidence/benchmarks/public_h200/features_eval.json. (c) [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]</text>
+<text x="24.0" y="739.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">evidence/benchmarks/public_h200/kimpson_monitor.json. Calibrated for 1% false alarms, the monitor flagged 10.1% of</text>
+<text x="24.0" y="754.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">the negative test windows. Training hidden beside serving at 25% (mixture-concurrent-0p25) was flagged in none of its</text>
+<text x="24.0" y="769.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">windows. No live GPU was used here [GPU_REQUIRED_UNRUN].</text>
+</svg>

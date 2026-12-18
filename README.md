@@ -10,7 +10,7 @@
 [![Repository hygiene status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
+[What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Figures](#figures) · [Policy mapping](#policy-mapping) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
 
 </div>
 
@@ -46,7 +46,8 @@ Shared wire formats and signed-receipt schemas live in [`packages/contracts`](pa
 | Look at the memory-exhaustion challenge | [`benchmarks/verification_arena/`](benchmarks/verification_arena/) | SG AI Safety Hub (VerificationArena) |
 | Review chip-level governance designs | [`packages/silicon/`](packages/silicon/) | Hardware-governance researchers |
 | Break something | [Report a break](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose) and the [regression tests](evidence/redteam/regressions/) | Red teamers |
-| Read the full audit trail | The [guide to `evidence/`](evidence/README.md) | Auditors |
+| Read the full audit trail | The [guide to `evidence/`](evidence/README.md) and the [index of every evidence folder](evidence/INDEX.md) | Auditors |
+| See what each result assumes: signature schemes, quantum status, covert against overt defection | [`ASSUMPTIONS.md`](ASSUMPTIONS.md) | Reviewers, policy readers |
 
 ## How the pieces fit together
 
@@ -87,11 +88,12 @@ Each row says what has been established, how, and the largest gap that remains. 
 
 | Area | Established | How | Largest open gap |
 |---|---|---|---|
-| Proof-checked verifiers | Soundness and the bf16 SiLU error bound are machine-checked using only Lean's standard axioms; no false accept in the CPU test battery | `LEAN_PROVED`, `MEASURED_CPU` | Covers one operation's decision function, not file I/O, the compiler or a whole model; not zero-knowledge |
+| Proof-checked verifiers | Soundness, and the error bounds of five bf16 tables (SiLU, exp, sigmoid, cos, sin), are machine-checked using only Lean's standard axioms; no false accept in the CPU test battery | `LEAN_PROVED`, `MEASURED_CPU` | Covers single operations' decision functions, not file I/O, the compiler or a whole model; not zero-knowledge |
 | Telemetry audit | On a published two-host H100 dataset, every label lie flagged and no honest phase flagged; dropped, cut, injected and reordered samples caught | `MEASURED_CPU` over third-party `MEASURED_HW` | The lies changed labels, not workloads; rewritten values pass; every check reads the prover's own telemetry |
+| Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold the continuous monitor alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks |
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
-| Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication, the eBPF program never loaded |
+| Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes; CI loads the eBPF program through the kernel's verifier | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication |
 | Red-team regressions | Every confirmed break has a standalone regression test, and all pass | `MEASURED_CPU` | The red teams are AI agents isolated by instruction only; the newest fixes have not been re-attacked |
 
 <details>
@@ -99,17 +101,18 @@ Each row says what has been established, how, and the largest gap that remains. 
 
 **Shown**
 - `cvf-bf16`'s SiLU table is within 2^-8 · |silu(x)| + 2^-120 of the real function silu(x) = x / (1 + e^-x) for every finite bf16 code, proved against Mathlib's `Real.exp`; NaN and ±Inf map to fixed outputs. The bound is nearly tight: the largest error is 0.996103 to 0.996104 of it. `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `1e45a37`
+- The same bound, 2^-8 · |f(x)| + 2^-120 on every finite code, is proved for four more tables, each also nearly tight: exp (0.994158 to 0.994159 of the bound), sigmoid (0.996103 to 0.996104), cos (0.985801 to 0.985802) and sin (0.988298 to 0.988299). `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `620aa79` (exp, sigmoid) and `7065e1e` (cos, sin)
 - On raw bytes, a claim that differs from the table's output is accepted on at most a 2^-128 fraction of the challenge triples (`decideBytes_sound`, `decideBytes_true_silu`). `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`
 - The u32 decoders round-trip, rows must be strictly increasing, and accepted proofs are unique at the byte level with high probability (`decideBytes_unique_whp`). `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`
-- The axiom audit covers 184 core, 1 `main` and 558 `real/` declarations, and finds only `propext`, `Classical.choice` and `Quot.sound`. `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` A scan of the 41 `.lean` files finds no `sorry` or `admit`.
+- The axiom audit covers 248 core, 1 `MainBf16` and 2,699 `real/` declarations, and finds only `propext`, `Classical.choice` and `Quot.sound` `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `7065e1e`. A scan of the 120 Lean sources, scripts and lakefiles finds no `sorry`, `admit`, `native_decide` or axiom declaration, and the build logs contain no `sorry` warning.
 - CPU battery: controls C1-C8, P1 and P2 10/10 as expected; 512/512 single-position claim mutations rejected; 8,576 exhaustive bit flips and 8,207 mutation-family calls with 0 accepted. `[MEASURED_CPU:Intel64 Family 6 Model 186:1e45a37]`
 
 **Not shown**
 - The proofs cover the pure decision function, not file I/O, the operating system's random source or the Lean compiler.
 - The verifier reads inputs and outputs in the clear: it is not zero-knowledge and not succinct, and it covers one operation, not a model. The earlier `cvf-lookup` verifier proves hard-SiLU (h-swish), not true SiLU.
-- `cvf-gpt2`, the Inference Proofs adapter, can commit but cannot prove, so it is not submittable.
+- `cvf-gpt2` proves and verifies the Inference Proofs GPT-2 rung (512 + 512 tokens) on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify 67.3 s and 67.7 s without the model folder, 513 MB per proof `[MEASURED_CPU:f88f08e]`. It is transparent, not zero-knowledge; the proved model is `cvf-gpt2-q` (GPT-2 with int8 weights, 12-bit activations and fixed-point attention), not FP32 GPT-2; its soundness level is analytic, not machine-checked; and the benchmark's own `validate` still fails its `image` rule.
 
-**Evidence:** [`track4_bf16/README.md`](evidence/track4_bf16/README.md), Claim Cards (d) and (e) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md), [`BENCHMARK_READINESS.md`](evidence/benchmarks/BENCHMARK_READINESS.md)
+**Evidence:** [`track4_bf16/README.md`](evidence/track4_bf16/README.md), [`phase4_expsig/`](evidence/phase4_expsig/README.md), [`phase4_trig/`](evidence/phase4_trig/README.md), [`phase4_cvfgpt2/`](evidence/phase4_cvfgpt2/README.md), Claim Cards (d) and (e) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md), [`BENCHMARK_READINESS.md`](evidence/benchmarks/BENCHMARK_READINESS.md)
 
 </details>
 
@@ -119,7 +122,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 **Shown**
 - Declared-workload audit (`label_audit.py`), leave-one-host-out on the third-party Verifier Challenge Traces v0.1 (two hosts with 2 × H100 each): 6/6 label lies flagged and 0/8 honest phases flagged (Wilson 95%: 61-100% and 0-32%). `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`
 - Telemetry integrity (`inspector.py`, cadence profile `nvidia_smi_1hz`): 0/28 honest streams fail, and each of six re-hashed tampers (10% of rows dropped, a 60 s block dropped, one row dropped, the last 10 s cut, one sample injected, two rows swapped) is caught 28/28. `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`
-- `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its 83 unit tests pass `[SIMULATED_ONLY]`, and CI re-runs them.
+- `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its suite, with the Phase 3 red-team tests, gives 109 passed and 1 expected failure: a known break (a tampered reference plus omitted honest jobs) kept as a strict `xfail` ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md), Phase 3 addendum) `[SIMULATED_ONLY]`. CI re-runs it.
 
 **Not shown**
 - The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested.
@@ -128,6 +131,22 @@ Each row says what has been established, how, and the largest gap that remains. 
 - A prover that leaves a job, or a busy GPU, out of its records still passes. This is open by design decision.
 
 **Evidence:** [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md), [`benchmarks/verifier_challenge/README.md`](evidence/benchmarks/verifier_challenge/README.md), [`redteam/phase7_agent/REPORT.md`](evidence/redteam/phase7_agent/REPORT.md)
+
+</details>
+
+<details>
+<summary><b>Power-trace workload detection</b>: figures, tags and evidence</summary>
+
+**Shown**
+- Gargiulo and Kulp corpus (one H200 NVL, 10 MHz): AUROC 0.9996 [0.9986, 1.0]; at the deployed 1% threshold, TPR 0.980 with a realised false-alarm rate of 8/420 = 1.9%. Diluted LoRA training is caught 46.5% (naive) and 61.8% (adversary-aware) of the time. `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`
+- Kimpson corpus: the continuous monitor reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
+
+**Not shown**
+- At the threshold set for 1%, the monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. The replication of the paper's classifier gives TPR 0.000 at 1% FPR.
+- The NVML replay check (6/19 honest runs flagged, 1/19 replays caught) and the cross-signal check (20/100 honest flagged, 20/100 spoofed caught) fail as checks; their replays and swaps are `[SIMULATED_ONLY]`.
+- Both corpora are AC-coupled current on one GPU's auxiliary conductors: no DC, so no power or energy, and this project captured none of it (`[GPU_REQUIRED_UNRUN]`).
+
+**Evidence:** [`benchmarks/public_h200/README.md`](evidence/benchmarks/public_h200/README.md)
 
 </details>
 
@@ -171,12 +190,14 @@ Each row says what has been established, how, and the largest gap that remains. 
 **Shown**
 - 36/36 SymbiYosys tasks (18 prove, 17 cover, 1 prove_rate) `[SBY_PROVED]` at `68e1c8d`, with the crypto stubbed; 20 Lean contract theorems `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` (Lean 4.33.1); SMT contracts 21/21 and RTL-vs-netlist equivalence with 4/4 planted netlist edits rejected, both tool-verified.
 - Tests at `68e1c8d`: pytest 657 passed and 6 failed (CAD tools absent; the failures are kept); Rust firmware 34, gatesim 5 and zk_vcad 21 passed; the eBPF program compiles under `clang -Werror`. `[MEASURED_CPU:Intel64 Family 6 Model 186:68e1c8d]`
+- At `1133acf`, gates 1 and 2 pass between WSL2 (17/19 and 44/47, every failure a missing tool) and Windows (OpenSCAD 3/3 models render as valid solids, KiCad ERC 3/3 with 0 violations, 20 Lean contract theorems), and pass whole on CI, which also loads the `netgw` eBPF program through the kernel's BPF verifier. `[MEASURED_CPU:1133acf]`
+- The PUF timing failure on some CI runners (|t| = 16.333 > 10) came from the test harness, not the firmware: class 0 copied its helper data from one buffer and class 1 from 64 rotating buffers, and a null control with identical content in both classes failed as often. Both classes now copy from 64 buffers in the same rotation. Since then 0 of 160 seeds cross the bound on four CI CPU models, with the bound and the positive control unchanged. `[MEASURED_CPU:70943fa]`
 
 **Not shown**
 - Anything physical (`[REQUIRES_FOUNDRY_AND_PHYSICAL_LAB]`). The proofs do not cover MAC or hash security, production widths where the files reduce them, or the telemetry observer in the composed design.
-- The eBPF program has not been loaded into a kernel, and the CAD drafts have not been rendered or rule-checked.
+- The eBPF program is loaded only in CI's VM, not attached to traffic; the CAD drafts are rendered and rule-checked, not built. One noisy CI runner (EPYC 7763) put the `ct_eq` timing statistic over its bound in 2 of 40 diagnostic seeds; this is recorded, not acted on.
 
-**Evidence:** [`track4_silicon_posix/README.md`](evidence/track4_silicon_posix/README.md), [`packages/silicon/VERIFICATION_REPORT.md`](packages/silicon/VERIFICATION_REPORT.md), Claim Card (f) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md)
+**Evidence:** [`track4_silicon_posix/README.md`](evidence/track4_silicon_posix/README.md), [`phase6_silicon/README.md`](evidence/phase6_silicon/README.md), [`packages/silicon/VERIFICATION_REPORT.md`](packages/silicon/VERIFICATION_REPORT.md), Claim Card (f) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md)
 
 </details>
 
@@ -184,12 +205,12 @@ Each row says what has been established, how, and the largest gap that remains. 
 <summary><b>Red-team regressions</b>: figures, tags and evidence</summary>
 
 **Shown**
-- One standalone test per confirmed break, each asserting the secure behaviour: R01-R07 and RP6b, 8/8 PASS. `[MEASURED_CPU:Intel64 Family 6 Model 186:8643a1f]`
+- One standalone test per confirmed break, each asserting the secure behaviour: R01-R08 and RP6b, 9/9 PASS. `[MEASURED_CPU:Intel64 Family 6 Model 186:b175a99]`
 
 **Not shown**
 - The red teams are AI agents run by the author, isolated by instruction only and not at the operating-system level, and the newest fixes have not been attacked again.
 
-**Evidence:** [`redteam/regressions/README.md`](evidence/redteam/regressions/README.md), [`run_all.8643a1f.log`](evidence/redteam/regressions/run_all.8643a1f.log), [`redteam/RESIDUALS.md`](evidence/redteam/RESIDUALS.md)
+**Evidence:** [`redteam/regressions/README.md`](evidence/redteam/regressions/README.md), [`runs/run_all.b175a99.log`](evidence/redteam/regressions/runs/run_all.b175a99.log), [`redteam/RESIDUALS.md`](evidence/redteam/RESIDUALS.md)
 
 </details>
 
@@ -198,6 +219,56 @@ Each row says what has been established, how, and the largest gap that remains. 
 2. **Every telemetry check reads the prover's own counters.** None uses an independent sensor yet.
 3. **The audits and red teams are AI agents**, and nothing has had independent human review yet ([how this repository is built](#how-this-repository-is-built)).
 4. **The samples are small**: two hosts for the H100 audit, and some thresholds were set on the same data they are scored on.
+
+## Figures
+
+[`docs/assets/make_figures.py`](docs/assets/make_figures.py) draws each figure from the committed evidence files
+named in its footer. It reads the Lean bounds from the theorem statements themselves. CI redraws every figure on each
+push and fails if any differs from the committed SVG (`repo-hygiene.yml`). Each figure has a light and a dark version,
+and GitHub shows the one that matches your theme.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bf16_error_bounds-dark.svg">
+  <img src="docs/assets/bf16_error_bounds-light.svg" width="760" alt="Dot plot: for each of the five proved bf16 tables (SiLU, exp, sigmoid, cos, sin), the worst error as a fraction of the proved bound, between 0.9858 and 0.9961, with the high-precision reference inside each proved interval.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/h200_detection-dark.svg">
+  <img src="docs/assets/h200_detection-light.svg" width="760" alt="Three panels on published H200 traces: AUROC against sample rate, from 0.9996 at 9.77 MHz down to 0.9704 at 38 kHz; evasions caught at the deployed 1% threshold, naive against adversary-aware; and the Kimpson continuous monitor's flagged share per condition, with training beside serving flagged in none of its windows.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/calibration_poisoning-dark.svg">
+  <img src="docs/assets/calibration_poisoning-light.svg" width="760" alt="Two panels, simulation only: busy-time coverage under calibration poisoning (R03) before and after the fix, and the anchored slope-poisoning check (R08) with the registered 95% coverage line.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pebbling_ea-dark.svg">
+  <img src="docs/assets/pebbling_ea-light.svg" width="760" alt="Two panels: in the pebbling crate, the fraction of memory a cheating prover reclaims against the longest chain of labels it must recompute, on a log scale; and, in the exhaustive-attestation model, the slowdown of hidden work against the memory left over, for three stolen link speeds.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/covert_overt_matrix-dark.svg">
+  <img src="docs/assets/covert_overt_matrix-light.svg" width="960" alt="Matrix of the four SAIN Plan steps: for each, the covert and the overt mechanisms a receipt must carry, as encoded in packages/contracts, and the evidence status of each step in this repository.">
+</picture>
+
+## Policy mapping
+
+The same work, placed against each programme's own terms. The mapping is policy-neutral: it does not recommend
+any programme, and no programme endorses this work. The full table, with what is missing for each, is
+[`SUBMISSION_DOSSIER.md` §11.2](evidence/SUBMISSION_DOSSIER.md#112-the-policy-mapping).
+[`ASSUMPTIONS.md`](ASSUMPTIONS.md) separates the covert-defection and overt-defection trust boundaries.
+
+| Programme | What this repository has for it | Status |
+|---|---|---|
+| **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; exhaustive attestation as a CPU reference | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
+| ***Hardwired Pause*** | 75 requirements traced; 114 printed numbers re-derived; inference-only and cycle-licence RTL | `SBY_PROVED` RTL; no chip |
+| **SAIF** | A four-step verification pilot ([brief](evidence/SAIF_PILOT_BRIEF.md)) | CPU results over third-party H100 data; no partner yet |
+| **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |
+| **AVO** (Inference Proofs) | `cvf-bf16` and `cvf-gpt2` Claim Cards; workload-detector cards with false-alarm rates | Not submitted; `cvf-gpt2` not zero-knowledge |
+| **SASH** (VerificationArena) | Memory and link exhaustion, red team E1-E7, a byte-exact C++ core | `UNCOMPILED_NO_NVCC`; no H200 run |
+| **Side Channel Cloud** | The frozen, preregistered H100/H200 kit: `make h200-preflight`, `make h200-run` | `OPEN_UNTESTED_ON_GPU` |
+| **AISTOF** | Requests for GPU hours, a DC meter and an isolated red team ([brief](evidence/APPLY_FOR_COMPUTE.md)) | Not sent |
 
 ## Run the checks yourself
 
@@ -211,7 +282,7 @@ cd compute-verification-frontier
 python3 -m venv .venv && . .venv/bin/activate
 pip install numpy cryptography pytest jsonschema pyyaml
 
-python evidence/redteam/regressions/run_all.py            # 8 regression tests
+python evidence/redteam/regressions/run_all.py            # 9 regression tests
 python -m pytest -q benchmarks/verifier_challenge/tests   # telemetry audit and agent
 python -m pytest -q packages/contracts/tests              # shared formats and controls
 ```
@@ -235,11 +306,11 @@ python -m venv .venv
 
 | Command | Expected result | Time |
 |---|---|---|
-| `run_all.py` | `0 FAIL`, exit code 0. With Lean and Rust: `8 PASS, 0 SKIP`. With Rust only: `7 PASS, 1 SKIP` (R01). With neither: `6 PASS, 2 SKIP` (R01, R02) | under a minute |
-| Verifier Challenge tests | `83 passed` | about 10 s |
-| Contracts tests | `144 passed` | about 1 s |
+| `run_all.py` | `0 FAIL`, exit code 0. With Lean and Rust: `9 PASS, 0 SKIP`. With Rust only: `8 PASS, 1 SKIP` (R01). With neither: `7 PASS, 2 SKIP` (R01, R02) | under a minute |
+| Verifier Challenge tests | `109 passed, 1 xfailed` (the known break above, kept as a strict expected failure) | about 3 minutes |
+| Contracts tests | `210 passed` | about 10 s |
 
-These were checked on a fresh clone on Linux with Python 3.11, 3.12 and 3.13.
+CI checks these on a fresh clone with Python 3.12 on every push. The Phase 7 clean-clone run is logged in [`evidence/phase7_release/`](evidence/phase7_release/README.md).
 
 <details>
 <summary><b>Going further</b>: the Lean proofs, the full pilot suite and the hardware kit</summary>
@@ -254,7 +325,8 @@ These were checked on a fresh clone on Linux with Python 3.11, 3.12 and 3.13.
 - **Closure pilot test suite** (about 5 minutes on Linux, longer on Windows): `python -m pytest -q packages/pilot/tests`. Without `torch`, its torch tests are skipped
 - **Memory-challenge arena tests** need CPU PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`, then `python -m pytest -q benchmarks/verification_arena/tests`
 - **The repository's own gate**, also the check its AI agents must pass before stopping: `echo "{}" | python .claude/hooks/verify_oracle.py` (exit code 0 means pass)
-- **The H100/H200 kit** (Linux with an NVIDIA GPU, about 10 hours): see [`scripts/README.md`](scripts/README.md). On a machine without a GPU it refuses to run, with exit code 3.
+- **The H100/H200 kit** (Linux with an NVIDIA GPU, about 10 hours): see [`scripts/README.md`](scripts/README.md). On a machine without a GPU it refuses to run, with exit code 3. On the GPU box, `make h200-preflight` shows the plan and runs the read-only preflight, and `make h200-run` starts the run.
+- **Everything at once, on Linux:** `make verify` runs the freeze check, the CPU suites, both Lean packages with their axiom audits, the Rust crate, silicon gates 1 and 2, the eBPF compile, the regressions (requiring 0 FAIL and 0 SKIP) and the gate. It needs the tools CI installs. The [`Dockerfile`](Dockerfile) installs the same pinned versions: `make docker-build`, then `make docker-verify`. `make help` lists every target.
 
 </details>
 

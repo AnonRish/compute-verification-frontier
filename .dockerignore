@@ -1,0 +1,18 @@
+# Build context for ./Dockerfile: the tracked tree. Keep .git (the gate and the kit read the commit and the tree's
+# status); leave out downloads, upstream clones, build output and local environments (all git-ignored). No pattern
+# here may match a tracked file: `git ls-files` must be unchanged inside the image.
+external_bench/
+data_cache/
+plan-a-closure/
+ai-hardware-governance/
+.claude/worktrees/
+.redteam_blackbox/
+.verify/
+.venv/
+**/.venv/
+**/target/
+**/.lake/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
