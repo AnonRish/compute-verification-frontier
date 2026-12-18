@@ -1,0 +1,3610 @@
+{
+ "schema": "cvf.coverage-scorecard/1",
+ "header": {
+  "commit": "9fed2c16184823932909095b13de06d268175142",
+  "tree": "clean",
+  "utc": "2026-12-18T01:14:06+00:00",
+  "python": "3.12.10",
+  "traceability_commit": "0216b504bd626f7290c2335fbcda3397c250dfea",
+  "traceability_tree": "modified"
+ },
+ "canary": {
+  "n": 127,
+  "counts": {
+   "NOT_IN_REPO": 124,
+   "Blocked": 3
+  },
+  "rows": [
+   {
+    "id": "P001",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P002",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P003",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P004",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P005",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P006",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P007",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P008",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P009",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P010",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P011",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P012",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P013",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P014",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P015",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P016",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P017",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P018",
+    "area": "C03",
+    "title_as_supplied": "Telemetry read-path integrity and accuracy",
+    "canary_status": "Analyzed",
+    "workspace_status": "Blocked",
+    "plan_status": "GPU_REQUIRED",
+    "note": "No authenticated power or clock read path has run on hardware. RTL telemetry proofs exist, but the composed proof runs without the telemetry observer (W5).",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P019",
+    "area": "C03",
+    "title_as_supplied": "Bounding compute from power and analog measurement",
+    "canary_status": "Started",
+    "workspace_status": "Blocked",
+    "plan_status": "GPU_REQUIRED",
+    "note": "Simulation and a frozen H100/H200 kit only; the time-channel results are [SIMULATED_ONLY].",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P020",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P021",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P022",
+    "area": "C03",
+    "title_as_supplied": "Training-run power signature",
+    "canary_status": "Started",
+    "workspace_status": "Blocked",
+    "plan_status": "GPU_REQUIRED",
+    "note": "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%) [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636].",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P023",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P024",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P025",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P026",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P027",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P028",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P029",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P030",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P031",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P032",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P033",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P034",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P035",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P036",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P037",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P038",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P039",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P040",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P041",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P042",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P043",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P044",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P045",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P046",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P047",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P048",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P049",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P050",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P051",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P052",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P053",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P054",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P055",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P056",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P057",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P058",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P059",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P060",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P061",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P062",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P063",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P064",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P065",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P066",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P067",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P068",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P069",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P070",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P071",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P072",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P073",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P074",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P075",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P076",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P077",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P078",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P079",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P080",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P081",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P082",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P083",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P084",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P085",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P086",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P087",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P088",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P089",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P090",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P091",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P092",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P093",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P094",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P095",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P096",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P097",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P098",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P099",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P100",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P101",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P102",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P103",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P104",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P105",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P106",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P107",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P108",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P109",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P110",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P111",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P112",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P113",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P114",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P115",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P116",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P117",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P118",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P119",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P120",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P121",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P122",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P123",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P124",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P125",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P126",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "P127",
+    "area": null,
+    "title_as_supplied": null,
+    "canary_status": null,
+    "workspace_status": "NOT_IN_REPO",
+    "plan_status": "NOT_IN_REPO",
+    "note": "catalogue not vendored: no title or mapping is invented",
+    "source": "evidence/CANARY_MATRIX.md"
+   }
+  ],
+  "areas": [
+   {
+    "id": "C03",
+    "title_as_supplied": "Power and telemetry (P018, P019, P022)",
+    "workspace_status": "Blocked",
+    "note": "Blocked on hardware for all three problems.",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "C08",
+    "title_as_supplied": "Roots of trust / TEEs",
+    "workspace_status": "Started",
+    "note": "RTL level: SBY proofs, Lean contracts and firmware tests; nothing on an FPGA or silicon.",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "C10",
+    "title_as_supplied": "Replay / determinism",
+    "workspace_status": "Blocked",
+    "note": "The GEMM determinism step of the frozen kit has not run (no GPU).",
+    "source": "evidence/CANARY_MATRIX.md"
+   },
+   {
+    "id": "C11",
+    "title_as_supplied": "Verifiable computation, ZK",
+    "workspace_status": "Started",
+    "note": "Lean-proved bf16 lookup verifiers; not zero-knowledge, not a model-level relation. Problem IDs inside C11 were not supplied.",
+    "source": "evidence/CANARY_MATRIX.md"
+   }
+  ]
+ },
+ "rfds": {
+  "n": 42,
+  "counts": {
+   "PACKAGE_TESTED": 8,
+   "BY_TITLE": 18,
+   "NOT_ADDRESSED": 9,
+   "PHYSICAL_DRAFT": 3,
+   "SELF_CITED": 4
+  },
+  "rows": [
+   {
+    "rfd": 1,
+    "title": "Side-Channel Leakage from LLM Inference",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_001_side_channel_llm_leakage"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 2,
+    "title": "MoE Expert Fingerprinting",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_002_moe_expert_fingerprinting"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 3,
+    "title": "Trained Covert Communication via Side-Channels",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/pilot/external/covert-timing-warden"
+    ],
+    "note": "timing covert channels in a tapped inference cluster; not channels trained into a model"
+   },
+   {
+    "rfd": 4,
+    "title": "Functional Invariants for Side-Channel Defense",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   },
+   {
+    "rfd": 5,
+    "title": "Network Tap for Compute Verification",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/pilot/external/tap-logger-rtl",
+     "packages/pilot/external/fides",
+     "packages/pilot/external/packet-forge"
+    ],
+    "note": "hash-chain frame logger RTL, packet-hashing tap, adversarial TCP reassembly"
+   },
+   {
+    "rfd": 6,
+    "title": "Secure Enclosure (SCIF) for AI Clusters",
+    "status": "PHYSICAL_DRAFT",
+    "paths": [
+     "packages/silicon/cad/openscad/pod_faraday_rack.scad"
+    ],
+    "note": "an OpenSCAD draft only"
+   },
+   {
+    "rfd": 7,
+    "title": "Mutually Trusted Cluster for Log Verification",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/src/hwgov/recompute.py"
+    ],
+    "note": "secure recomputation verifier; the enclave is modelled, not a real TEE"
+   },
+   {
+    "rfd": 8,
+    "title": "Attested Logging with Existing Hardware",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/src/hwgov/tee_chain.py"
+    ],
+    "note": "a TEE attestation chain as a protocol model; no COTS TEE or TPM is used (the plan-a-toolkit README lists RFD 008 as not covered there)"
+   },
+   {
+    "rfd": 9,
+    "title": "Zero-Maintenance Compute for Tamper Evidence",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   },
+   {
+    "rfd": 10,
+    "title": "Trusted Kernel-Logging IP Block",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   },
+   {
+    "rfd": 11,
+    "title": "Nonconfidential Verification (Red Team/Blue Team)",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/verification_arena",
+     "benchmarks/verifier_challenge"
+    ],
+    "note": "red and blue entries against public challenges, CPU and simulated time"
+   },
+   {
+    "rfd": 12,
+    "title": "Analog Sensors for Compute Verification",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/public_h200",
+     "packages/pilot/src/closure/dcbus.py"
+    ],
+    "note": "published H200 probe traces read on CPU; no own sensor run"
+   },
+   {
+    "rfd": 13,
+    "title": "Network Exhaustion Protocol",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/verification_arena/cvf_arena_blue/exhaustive.py",
+     "benchmarks/verification_arena/kernels/cvf_arena_cuda.cu"
+    ],
+    "note": "link noise: CPU reference tested; the CUDA link saturation is [UNCOMPILED_NO_NVCC]"
+   },
+   {
+    "rfd": 14,
+    "title": "Memory Exhaustion Protocol",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/verification_arena/cvf_arena_blue/protocol.py",
+     "packages/zk-research/crates/pebbling"
+    ],
+    "note": "DRSample+BRG memory challenge; red team in simulated time; no GPU run"
+   },
+   {
+    "rfd": 15,
+    "title": "Hardware Verification Lab",
+    "status": "BY_TITLE",
+    "paths": [
+     "scripts/run_sidechannel_cloud.sh"
+    ],
+    "note": "a frozen H100/H200 kit, refused without a GPU"
+   },
+   {
+    "rfd": 16,
+    "title": "Zero-Knowledge Proofs for LLM Inference",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/zk-research/lean",
+     "benchmarks/inference_proofs",
+     "packages/silicon/tools/zk_vcad"
+    ],
+    "note": "Lean-proved bf16 lookup verifiers and a transparent GPT-2 prover; not zero-knowledge for a forward pass"
+   },
+   {
+    "rfd": 17,
+    "title": "Inference-Only Verification Package",
+    "status": "SELF_CITED",
+    "paths": [
+     "packages/pilot/src/closure/gateway.py",
+     "packages/pilot/external/fides",
+     "packages/pilot/external/weight-diode"
+    ],
+    "note": "closure/coverage.py cites RFD 017 for the gateway protocol; the gateway device itself is hardware"
+   },
+   {
+    "rfd": 18,
+    "title": "Granular AI Workload Verification",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/verifier_challenge",
+     "benchmarks/public_h200"
+    ],
+    "note": "workload classification on published traces"
+   },
+   {
+    "rfd": 19,
+    "title": "Guarantee Processor Design",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/firmware/flexheg",
+     "packages/silicon/rtl/flexheg"
+    ],
+    "note": "FlexHEG RTL (SBY proofs) and no_std firmware; no FPGA or silicon"
+   },
+   {
+    "rfd": 20,
+    "title": "Tamper-Evident Secure Enclosure for Accelerators",
+    "status": "PHYSICAL_DRAFT",
+    "paths": [
+     "packages/silicon/cad/openscad/flexheg_enclosure.scad"
+    ],
+    "note": "an OpenSCAD draft only"
+   },
+   {
+    "rfd": 21,
+    "title": "Interlock-Based Verification Architecture",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": "aisecurity-rfds common/channel.py cites RFD 021 only for AES-GCM nonce discipline"
+   },
+   {
+    "rfd": 22,
+    "title": "NIC Repurposing for Guarantee Processor",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/netgw"
+    ],
+    "note": "eBPF pod limiter: compiled and loaded through the kernel verifier in CI; not on a NIC"
+   },
+   {
+    "rfd": 23,
+    "title": "Compute Graph Declaration Protocol",
+    "status": "SELF_CITED",
+    "paths": [
+     "packages/pilot/external/ai-2040-plan-a-toolkit/compute_accounting/compute_graph.py"
+    ],
+    "note": "the toolkit's compute-graph declaration"
+   },
+   {
+    "rfd": 24,
+    "title": "Distributed FLOP Counting",
+    "status": "SELF_CITED",
+    "paths": [
+     "packages/pilot/external/ai-2040-plan-a-toolkit/compute_accounting/cluster.py"
+    ],
+    "note": "the toolkit's FLOP counting with spot-check audits"
+   },
+   {
+    "rfd": 25,
+    "title": "k-of-n Guarantee Update Mechanism",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/src/hwgov/annexc/lease.py"
+    ],
+    "note": "t-of-n multi-party quorum on leases"
+   },
+   {
+    "rfd": 26,
+    "title": "Location Verification for AI Compute",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/src/hwgov/location.py",
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_031_chip_registry/location.py"
+    ],
+    "note": "latency-bound location; no field measurement"
+   },
+   {
+    "rfd": 27,
+    "title": "Training vs Inference Workload Discrimination",
+    "status": "SELF_CITED",
+    "paths": [
+     "packages/pilot/external/ai-2040-plan-a-toolkit/workload_discriminator",
+     "benchmarks/public_h200/eval_kimpson.py"
+    ],
+    "note": "network-traffic classifier (toolkit, self-cited) and power-trace detection over published H200 traces"
+   },
+   {
+    "rfd": 28,
+    "title": "Retrofittable Tamper Detection System",
+    "status": "PHYSICAL_DRAFT",
+    "paths": [
+     "packages/silicon/cad/kicad/tamper_mesh_monitor"
+    ],
+    "note": "a KiCad schematic draft only"
+   },
+   {
+    "rfd": 29,
+    "title": "NIC-Based Bandwidth Limiting & Interconnect Verification",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/netgw/pod_limiter.bpf.c"
+    ],
+    "note": "bandwidth limiting in eBPF; see also RFD 033"
+   },
+   {
+    "rfd": 30,
+    "title": "Verification Research Testbed & Dataset",
+    "status": "BY_TITLE",
+    "paths": [
+     "benchmarks/public_h200"
+    ],
+    "note": "fetch and evaluation of published GPU trace corpora"
+   },
+   {
+    "rfd": 31,
+    "title": "Chip Registry for AI Governance",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_031_chip_registry"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 32,
+    "title": "Offline Licensing for Compute Rationing",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_032_offline_licensing"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 33,
+    "title": "Fixed Set Cluster Size Limiting",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_033_fixed_set_cluster_limit"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 34,
+    "title": "License Replay Prevention",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_034_license_replay_prevention"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 35,
+    "title": "Performance Counter Integrity Protection",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_035_perf_counter_integrity"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 36,
+    "title": "Tamper-Respondent PUF Enclosures",
+    "status": "BY_TITLE",
+    "paths": [
+     "packages/silicon/firmware/flexheg/src/puf.rs",
+     "packages/silicon/formal/flexheg_zeroize_fsm.sby"
+    ],
+    "note": "a simulated PUF and a proved zeroize state machine; the enclosure is physical"
+   },
+   {
+    "rfd": 37,
+    "title": "Secure Chip Binning and Feature Lockout",
+    "status": "PACKAGE_TESTED",
+    "paths": [
+     "packages/pilot/external/aisecurity-rfds/src/aisecurity_rfds/rfd_037_secure_chip_binning"
+    ],
+    "note": "aisecurity-rfds suite: 1443 passed, 0 failed (TRACEABILITY.json)"
+   },
+   {
+    "rfd": 38,
+    "title": "Containerized Data Centers for Mobile/Military AI",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   },
+   {
+    "rfd": 39,
+    "title": "Model Fingerprint Attestation",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": "the plan-a-toolkit README lists RFD 039 as not covered"
+   },
+   {
+    "rfd": 40,
+    "title": "Model Tenancy Ledger Attestation",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": "the plan-a-toolkit README lists RFD 040 as not covered"
+   },
+   {
+    "rfd": 41,
+    "title": "Device-Model Mating for AI-Enabled Weapons",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   },
+   {
+    "rfd": 42,
+    "title": "On-Device Logging for AI Weapons Verification",
+    "status": "NOT_ADDRESSED",
+    "paths": [],
+    "note": ""
+   }
+  ]
+ },
+ "plan_a": {
+  "n": 79,
+  "status_counts": {
+   "implemented": 27,
+   "hardware-gated": 22,
+   "policy": 7,
+   "physical": 12,
+   "partial": 11
+  },
+  "verdicts": {
+   "traced": 49,
+   "outside software": 19,
+   "partial: cited tests pass": 11
+  },
+  "rows": [
+   {
+    "id": "VP-0.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-0.2",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-0.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-1.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-1.2",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-1.3",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-IO.1",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-IO.1b",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "VP-IO.2",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-IO.2b",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "VP-IO.3",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-IO.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-IO.5",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-IO.6a",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-IO.6b",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-IO.6c",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-IO.7",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-IO.8a",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-IO.8b",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "VP-IO.8c",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-T.2028",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.2",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-2.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.5",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-2.6",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-2.7",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.8",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 4,
+    "tests_passed": 4
+   },
+   {
+    "id": "VP-2.9",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-2.10",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.11",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.12",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.13",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.14",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "VP-2.15",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-2.16",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.1",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.2",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-3.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-3.5",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.6",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-3.7",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.8",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "VP-3.9",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "VP-3.10",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "VP-A.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-A.2",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-A.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "VP-A.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-WS-01",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "GI-WS-02",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-WS-03",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 5,
+    "tests_passed": 5
+   },
+   {
+    "id": "GI-WS-04",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-WS-05",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-WS-06",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-WS-07",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-WS-08",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 5,
+    "tests_passed": 5
+   },
+   {
+    "id": "GI-WS-09",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-WS-10",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-WS-11",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-WS-12",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-WS-13",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-WS-14",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "GI-WS-15",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-WS-16",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-WS-17",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-T1",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "GI-T2",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-T3",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-T4",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-OP.1",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-OP.2",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-OP.3",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-OP.4",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "GI-OP.5",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "GI-OP.6",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "GI-OP.7",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   }
+  ]
+ },
+ "hardwired_pause": {
+  "n": 75,
+  "status_counts": {
+   "implemented": 40,
+   "partial": 11,
+   "policy": 14,
+   "hardware-gated": 7,
+   "physical": 3
+  },
+  "verdicts": {
+   "traced": 47,
+   "partial: cited tests pass": 11,
+   "outside software": 17
+  },
+  "rows": [
+   {
+    "id": "HP-1.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-1.2",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-1.3",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-1.4a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-1.4b",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-1.5",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-2.3a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-2.3b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-2.3c",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-2.2",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.2.1a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.2.1b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.2.2a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.2.2b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.2.3a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.2.3b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.2.4a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.2.4b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.2.4c",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.3.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.2a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.2b",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.2c",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.2d",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.3.3a",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 5,
+    "tests_passed": 5
+   },
+   {
+    "id": "HP-3.3.2e",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.3.3b",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.3.3c",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.3.3d",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.3e",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.3f",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.3.3g",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.3h",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-3.3.4a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.4b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.3.4c",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.4d",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.4e",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.3.5",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.4.1",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.4.2",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.4.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-3.4.4",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-3.5",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-3.6",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-4.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-4.2",
+    "status": "hardware-gated",
+    "verdict": "traced",
+    "tests": 5,
+    "tests_passed": 5
+   },
+   {
+    "id": "HP-4.3",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-4.5",
+    "status": "physical",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-4.4a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-4.4b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-5.2",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-5.4a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-5.4b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-5.5a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-5.5b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-5.5c",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-6.2.3",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-6.2.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-6.3",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-6.4",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-6.5a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-6.5b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   },
+   {
+    "id": "HP-6.5c",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-6.5d",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-7.1",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-7.2",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-7.3a",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 3,
+    "tests_passed": 3
+   },
+   {
+    "id": "HP-7.3b",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-7.4",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-7.5",
+    "status": "partial",
+    "verdict": "partial: cited tests pass",
+    "tests": 1,
+    "tests_passed": 1
+   },
+   {
+    "id": "HP-7.6",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-8",
+    "status": "policy",
+    "verdict": "outside software",
+    "tests": 0,
+    "tests_passed": 0
+   },
+   {
+    "id": "HP-R.1",
+    "status": "implemented",
+    "verdict": "traced",
+    "tests": 2,
+    "tests_passed": 2
+   }
+  ]
+ },
+ "hardwired_pause_printed_numbers": {
+  "n": 114,
+  "counts": {
+   "OK": 111,
+   "WORDING": 3
+  },
+  "rows": [
+   {
+    "id": "HP.T31.CT",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T31.NT",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T31.CE",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T31.FE",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T31.FB",
+    "status": "OK",
+    "note": "printed to two figures from 175.7M"
+   },
+   {
+    "id": "HP.62.rhoF",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.rhoP",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.rhoE",
+    "status": "OK",
+    "note": "10.6, printed 11"
+   },
+   {
+    "id": "HP.62.rhoB",
+    "status": "OK",
+    "note": "11.7, printed 12"
+   },
+   {
+    "id": "HP.62.UF",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FE.printed",
+    "status": "WORDING",
+    "note": "true only with unrounded intermediates (rho_E = 10.6, U_F = 0.2128), as footnote 50 states; the rounded values printed beside the formula give 6.7M"
+   },
+   {
+    "id": "HP.62.FP",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FP.stress",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FE.2027",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.CF.2027",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.CB.2028",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.beta.2028",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FB.2028",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FB.2028.T1",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.FB.T1",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.arrival",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.step.months",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.growth18",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.chinchilla",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.overtrain",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.rl.share",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.gpt6.low",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.gpt6.high",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.62.gpt6.full",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.63.ho.20000",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.63.ho.five",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.63.gundlach",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.patel5",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.moore",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.decade",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.half",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.53.detect95",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.53.poisson",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.54.cost",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.54.buyback",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.site",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.mu.on",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.mu.off",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.mu.inf",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.diverted",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.offbooks",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.informal.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.55.informal.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.KM.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.KM.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.fm.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.fm.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.failed.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.failed.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.stock.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.T51.stock.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.trans.us.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.trans.cn.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.trans.us.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.trans.cn.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.hc.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.hc.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.lc.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.lc.cn",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.lc.us.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.lc.cn.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.nc.us",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.dark.nc.cn",
+    "status": "OK",
+    "note": "15.65%, printed 16%"
+   },
+   {
+    "id": "HP.64.dark.nc.cn.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.million",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.inf.share",
+    "status": "OK",
+    "note": "31.3M, printed 'roughly 31M'"
+   },
+   {
+    "id": "HP.64.inf.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.inf.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.cons.K0",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.cons.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.cons.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.elcap.K0",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.elcap.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.elcap.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.elcap.E25",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.allow.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.allow.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.two.E",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.two.B",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.trans53",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.sixfold",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65.lc.oom",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.hc.two.line",
+    "status": "OK",
+    "note": "binding line 2.24 orders of magnitude"
+   },
+   {
+    "id": "HP.64.hc.two.sum",
+    "status": "WORDING",
+    "note": "1.91 orders of magnitude when the lines are added: the authors' supplement reads lines separately (the supplement says the lines are not added, since they apply at different dates), so this holds line by line"
+   },
+   {
+    "id": "HP.61.below025",
+    "status": "OK",
+    "note": "covert 0.195%, overt 0.247%"
+   },
+   {
+    "id": "HP.61.twin",
+    "status": "WORDING",
+    "note": "exactly 2.0 for a twin term on its own; adding the other lines (0.20% covert) leaves 1.75"
+   },
+   {
+    "id": "HP.41.token",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.41.machines",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.31.phi",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.43.speed",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.65f.ord",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.phi.rate",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.serve.01",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.64.serve.001",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.42.attn",
+    "status": "OK",
+    "note": "n/(6d+n); 8% at 2k context, 84% at 128k"
+   },
+   {
+    "id": "HP.44.phase1",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.44.phase2",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.price.r1",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.price.llama",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.x120",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.stranded",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.breakeven",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.util",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.replace.lo",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.73.replace.hi",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.71.mpc",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.23.pd",
+    "status": "OK",
+    "note": "the only pure equilibrium is both racing"
+   },
+   {
+    "id": "HP.23.sh",
+    "status": "OK",
+    "note": ""
+   },
+   {
+    "id": "HP.23.folk",
+    "status": "OK",
+    "note": ""
+   }
+  ]
+ },
+ "vcad": {
+  "n": 7,
+  "rows": [
+   {
+    "spec": "packages/silicon/specs/vcad_attacks.json",
+    "what": "8 attacks, 17 measures and 2 scenarios of the Pacing AI supplements, with their aggregate tables",
+    "tests": [
+     "tests/ext_d_vcad/test_auditing.py"
+    ],
+    "outcomes": {
+     "passed": 6
+    },
+    "status": "TESTED"
+   },
+   {
+    "spec": "packages/silicon/specs/vcad_policy_params.json",
+    "what": "36 policy parameters with provenance",
+    "tests": [
+     "tests/ext_d_vcad/test_pacing.py",
+     "tests/ext_d_vcad/test_accounting.py"
+    ],
+    "outcomes": {
+     "passed": 21
+    },
+    "status": "TESTED"
+   },
+   {
+    "spec": "packages/silicon/specs/vcad_disclosure.schema.json",
+    "what": "the disclosure schema",
+    "tests": [
+     "tests/ext_d_vcad/test_disclosure.py"
+    ],
+    "outcomes": {
+     "passed": 27
+    },
+    "status": "TESTED"
+   },
+   {
+    "spec": "packages/silicon/src/hwgov/vcad/classifier.py",
+    "what": "capabilities classifier",
+    "tests": [
+     "tests/ext_d_vcad/test_classifier.py"
+    ],
+    "outcomes": {
+     "passed": 32
+    },
+    "status": "TESTED"
+   },
+   {
+    "spec": "packages/silicon/src/hwgov/vcad/zk_vcad.py",
+    "what": "zk-vcad prover bridge [PROTOTYPE_CRYPTO_REQUIRES_AUDIT]",
+    "tests": [
+     "tests/ext_h_zk"
+    ],
+    "outcomes": {
+     "passed": 7
+    },
+    "status": "TESTED"
+   },
+   {
+    "spec": "packages/silicon/formal/vcad_meter.sby",
+    "what": "telemetry meter RTL",
+    "tests": [
+     "sby_vcad_meter_cover",
+     "sby_vcad_meter_prove"
+    ],
+    "outcomes": {
+     "sby_vcad_meter_prove": "PASS",
+     "sby_vcad_meter_cover": "PASS"
+    },
+    "status": "SBY_PROVED"
+   },
+   {
+    "spec": "packages/contracts/schemas/vcad_hw_telemetry",
+    "what": "signed RCP1 receipt contract (the RTL-to-contract round trip is step 4 of packages/silicon/tests/ext_a_cycle_auth/test_e2e_annexc.py)",
+    "tests": [
+     "packages/contracts/tests/test_rcp1_contract.py"
+    ],
+    "outcomes": {
+     "passed": 10
+    },
+    "status": "TESTED"
+   }
+  ],
+  "source": "silicon gate 2 JUnit and gate2.json given by --silicon; contracts tests run by this script"
+ },
+ "sain": {
+  "steps": [
+   {
+    "step": "S1_unplug",
+    "what": "Step 1: unplug, verified by national technical means",
+    "tag": "POLICY",
+    "paths": [],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S1_exhaustive_attestation",
+    "what": "Step 1, note 7: exhaustive attestation",
+    "tag": "GPU_REQUIRED_UNRUN",
+    "paths": [
+     "benchmarks/verification_arena/cvf_arena_blue/exhaustive.py",
+     "benchmarks/verification_arena/kernels"
+    ],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S2_decommissioned",
+    "what": "Step 2: chips decommissioned",
+    "tag": "PHYSICAL",
+    "paths": [],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S2_on_chip_mechanism",
+    "what": "Step 2: on-chip mechanisms",
+    "tag": "SBY_PROVED for the RTL; firmware tested in simulation",
+    "paths": [
+     "packages/silicon/rtl/flexheg",
+     "packages/silicon/firmware/flexheg"
+    ],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S2_whole_lab_inspection",
+    "what": "Step 2: whole-lab inspection",
+    "tag": "POLICY",
+    "paths": [],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S3_inference_only",
+    "what": "Step 3 (optional): inference-only chips for white-listed models",
+    "tag": "SBY_PROVED for the AWIC RTL; no silicon",
+    "paths": [
+     "packages/silicon/rtl/awic",
+     "packages/pilot/external/weight-diode"
+    ],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S4_destroyed",
+    "what": "Step 4: tested and destroyed",
+    "tag": "PHYSICAL",
+    "paths": [],
+    "receipt_contract": "TESTED"
+   },
+   {
+    "step": "S4_transitioned",
+    "what": "Step 4: internationally monitored facilities",
+    "tag": "POLICY",
+    "paths": [],
+    "receipt_contract": "TESTED"
+   }
+  ],
+  "primitives": [
+   {
+    "primitive": "receipt chain",
+    "what": "cvf_contracts.sain: Steps 1-4 state machine, hash-linked receipts, schema",
+    "paths": [
+     "packages/contracts/cvf_contracts/sain.py",
+     "packages/contracts/schemas/sain/sain_receipt.schema.json"
+    ],
+    "status": "TESTED"
+   },
+   {
+    "primitive": "covert / overt separation",
+    "what": "cvf_contracts.sain.MECHANISMS and defection_report",
+    "paths": [
+     "packages/contracts/cvf_contracts/sain.py"
+    ],
+    "status": "TESTED"
+   },
+   {
+    "primitive": "supply-chain census",
+    "what": "cvf_contracts.census.estimate and declaration_consistent; compute-ledger reconcile",
+    "paths": [
+     "packages/contracts/cvf_contracts/census.py",
+     "packages/pilot/external/compute-ledger"
+    ],
+    "status": "TESTED"
+   },
+   {
+    "primitive": "tit-for-tat escrow",
+    "what": "cvf_contracts.census.check_escrow (W1-W4)",
+    "paths": [
+     "packages/contracts/cvf_contracts/census.py"
+    ],
+    "status": "TESTED"
+   },
+   {
+    "primitive": "moratorium versus regulation",
+    "what": "cvf_contracts.regime, with the Kimpson 0/170 bound as its one measured input",
+    "paths": [
+     "packages/contracts/cvf_contracts/regime.py"
+    ],
+    "status": "TESTED"
+   },
+   {
+    "primitive": "lithography census",
+    "what": "no lithography data or model in the repository (census.estimate is the generic interval step such a census would use)",
+    "paths": [],
+    "status": "NOT_ADDRESSED"
+   }
+  ],
+  "contracts_tests": {
+   "returncode": 0,
+   "outcomes": {
+    "passed": 45
+   }
+  },
+  "source": "D. Krueger, The SAIN Plan, Dec 2026 (cited in packages/silicon/docs/SOURCES.md)"
+ }
+}
