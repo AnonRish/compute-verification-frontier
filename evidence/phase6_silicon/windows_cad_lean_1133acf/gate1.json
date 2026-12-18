@@ -1,0 +1,79 @@
+{
+  "gate": 1,
+  "generated_utc": "2026-12-18T01:03:34+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  },
+  "checks": [
+    {
+      "gate": 1,
+      "name": "openscad",
+      "command": "openscad --hardwarnings -o <model>.stl + STL validator",
+      "status": "PASS",
+      "summary": "3/3 models render cleanly as valid solids",
+      "seconds": 68.9,
+      "started_utc": "2026-12-18T01:02:21+00:00",
+      "details": {
+        "models": [
+          {
+            "model": "flexheg_enclosure",
+            "returncode": 0,
+            "warnings": 0,
+            "shells": 2
+          },
+          {
+            "model": "pod_faraday_rack",
+            "returncode": 0,
+            "warnings": 0,
+            "shells": 5
+          },
+          {
+            "model": "bandwidth_switch",
+            "returncode": 0,
+            "warnings": 0,
+            "shells": 2
+          }
+        ]
+      },
+      "log": "reports/logs/gate1_openscad.log"
+    },
+    {
+      "gate": 1,
+      "name": "kicad_erc",
+      "command": "kicad-cli sch erc --severity-all + netlist export/compare",
+      "status": "PASS",
+      "summary": "3/3 schematics clean, 0 ERC violations",
+      "seconds": 5.0,
+      "started_utc": "2026-12-18T01:03:30+00:00",
+      "details": {
+        "designs": [
+          {
+            "design": "compliance_bus_opto",
+            "returncode": 0,
+            "violations": 0,
+            "nets": 10,
+            "netlist_ok": true
+          },
+          {
+            "design": "power_isolation_guard",
+            "returncode": 0,
+            "violations": 0,
+            "nets": 12,
+            "netlist_ok": true
+          },
+          {
+            "design": "tamper_mesh_monitor",
+            "returncode": 0,
+            "violations": 0,
+            "nets": 11,
+            "netlist_ok": true
+          }
+        ]
+      },
+      "log": "reports/logs/gate1_kicad_erc.log"
+    }
+  ]
+}

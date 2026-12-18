@@ -1,0 +1,15 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/engine_0/trace0.vcd
+summary:   reached cover statement act_tile._witness_.cover_act_tile_sv_282_cover_418 at act_tile.sv:282.7-282.42 step 1
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/engine_0/trace1.vcd
+summary:   reached cover statement act_tile._witness_.cover_act_tile_sv_289_cover_439 at act_tile.sv:289.7-289.20 step 1
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/engine_0/trace2.vcd
+summary:   reached cover statement act_tile._witness_.cover_act_tile_sv_284_cover_424 at act_tile.sv:284.7-284.43 step 1
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/engine_0/trace3.vcd
+summary:   reached cover statement act_tile._witness_.cover_act_tile_sv_285_cover_427 at act_tile.sv:285.7-285.41 step 1
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/engine_0/trace4.vcd
+summary:   reached cover statement act_tile._witness_.cover_act_tile_sv_283_cover_421 at act_tile.sv:283.7-283.42 step 1
+summary: and 5 further traces
+summary: see <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/act_tile_cover/PASS for a complete summary

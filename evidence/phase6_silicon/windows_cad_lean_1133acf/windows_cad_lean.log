@@ -1,0 +1,13 @@
+# Windows checks WSL could not run, on git archive 1133acf (packages/silicon), 2026-12-18T00:55:55Z
+# Python 3.12.10; OpenSCAD version 2021.01; kicad-cli 10.0.8; info: Version 4.5.0 of elan is available! Use `elan self update` to update.
+[gate 1] openscad                     PASS  3/3 models render cleanly as valid solids
+[gate 1] kicad_erc                    PASS  3/3 schematics clean, 0 ERC violations
+gate 1: 2/2 checks PASS
+gate1-cad exit=0 seconds=75
+[gate 2] lean_contracts PASS 20 root theorems, standard axioms only
+axioms: {'Gov.C1_bypass_immunity': ['propext', 'Classical.choice', 'Quot.sound'], 'Gov.C1_mmio_noninterference': ['propext'], 'Gov.C2_erasure_before_reallocation': ['propext', 'Classical.choice', 'Quot.sound'], 'Gov.C3_tamper_dominance': ['propext'], 'Gov.Gate.cap_needs_quota': ['propext'], 'Gov.Gate.compute_safe': ['propext'], 'Gov.Gate.fused_mono': ['propext'], 'Gov.Gate.inv_step': ['propext', 'Quot.sound'], 'Gov.Log.egress_logged': ['propext'], 'Gov.Log.inv_step': ['propext', 'Classical.choice', 'Quot.sound'], 'Gov.Log.tamper_quiet': ['propext'], 'Gov.Region.assign_clean': ['propext'], 'Gov.Region.grant_owner': ['propext', 'Quot.sound'], 'Gov.Region.inv_step': ['propext', 'Quot.sound'], 'Gov.Sys.reach_inv': ['propext', 'Classical.choice', 'Quot.sound'], 'Gov.cover_computed': ['propext'], 'Gov.cover_frame_logged_then_released': ['propext'], 'Gov.cover_reassigned_clean': ['propext'], 'Gov.cover_renewed': ['propext'], 'Gov.cover_written_by_first_tenant': ['propext']}
+problems: []
+lean exit=0 seconds=55
+............                                                             [100%]
+12 passed in 72.40s (0:01:12)
+pytest-cad exit=0 seconds=74

@@ -1,0 +1,7 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/cycle_auth_gate_cover/engine_0/trace0.vcd
+summary:   reached cover statement cycle_auth_gate._witness_.cover_cycle_auth_gate_sv_196_cover_19 at cycle_auth_gate.sv:196.7-196.81 step 3
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/cycle_auth_gate_cover/engine_0/trace1.vcd
+summary:   reached cover statement cycle_auth_gate._witness_.cover_cycle_auth_gate_sv_197_cover_25 at cycle_auth_gate.sv:197.7-197.65 step 4

@@ -1,0 +1,7 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/awic_weight_auth_cover/engine_0/trace0.vcd
+summary:   reached cover statement awic_weight_auth._witness_.cover_awic_weight_auth_sv_192_cover_205 at awic_weight_auth.sv:192.7-192.35 step 6
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/awic_weight_auth_cover/engine_0/trace1.vcd
+summary:   reached cover statement awic_weight_auth._witness_.cover_awic_weight_auth_sv_191_cover_203 at awic_weight_auth.sv:191.7-191.34 step 8

@@ -1,0 +1,7 @@
+summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+summary: engine_0 (smtbmc z3) returned pass
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/monotonic_counter_cover/engine_0/trace0.vcd
+summary:   reached cover statement monotonic_counter._witness_.cover_monotonic_counter_sv_103_cover_295 at monotonic_counter.sv:103.5-103.19 step 2
+summary: cover trace: <HOME>/cvf-silicon-1133acf/packages/silicon/build/formal/monotonic_counter_cover/engine_0/trace1.vcd
+summary:   reached cover statement monotonic_counter._witness_.cover_monotonic_counter_sv_104_cover_296 at monotonic_counter.sv:104.5-104.19 step 2

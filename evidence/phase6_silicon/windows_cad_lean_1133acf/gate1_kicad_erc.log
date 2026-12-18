@@ -1,0 +1,11 @@
+== compliance_bus_opto
+Found 0 violations
+Saved ERC Report to <HOME>/AppData/Local/Temp/claude/s/107729908804/scratchpad/win_silicon_1133acf/packages/silicon/build/kicad/compliance_bus_opto_erc.json
+
+== power_isolation_guard
+Found 0 violations
+Saved ERC Report to <HOME>/AppData/Local/Temp/claude/s/107729908804/scratchpad/win_silicon_1133acf/packages/silicon/build/kicad/power_isolation_guard_erc.json
+
+== tamper_mesh_monitor
+Found 0 violations
+Saved ERC Report to <HOME>/AppData/Local/Temp/claude/s/107729908804/scratchpad/win_silicon_1133acf/packages/silicon/build/kicad/tamper_mesh_monitor_erc.json

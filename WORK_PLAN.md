@@ -110,14 +110,14 @@ never reported as if it were.
 | P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | CPU over published H200 traces (Phase 3, `kimpson_monitor.json`): training windows ranked above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%); still no own run |
 | Area C11 (5 problems, IDs not supplied) | Verifiable computation, ZK | `PARTIAL` | `cvf-bf16` Lean-proved; not ZK, one operation |
 | Area C08, C10 | Roots of trust; replay | `PARTIAL` / `GPU_REQUIRED` | RTL proofs; GEMM determinism kit not run |
-| P001-P017, P020, P021, P023-P127 (124 IDs) | none | `NOT_IN_REPO` | The catalogue is not vendored. No title or mapping is invented. Each is listed as unmapped in the Phase 6 scorecard |
+| P001-P017, P020, P021, P023-P127 (124 IDs) | none | `NOT_IN_REPO` | The catalogue is not vendored. No title or mapping is invented. Each is listed `NOT_IN_REPO` in [`evidence/COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
 
 ### AI Security Forum RFDs (`packages/pilot/external/aisecurity-rfds/docs/STATUS.md`)
 
 | Item | Plan status | Note |
 |---|---|---|
 | RFDs 001, 002, 031, 032, 033, 034, 035, 037 (8 packages) | `PASS` (recorded upstream run: 1,443 passed, 68 skipped, Linux, 2026-11-07) | Re-run in Phase 2 |
-| The other 34 RFDs | `CPU_FIXABLE` in part / `PHYSICAL` in part | Phase 6 maps which other packages in this repository already address each (for example RFD 014 and the pebbling crate, RFD 016 and `cvf-bf16`). No new RFD package is claimed without tests |
+| The other 34 RFDs | `PARTIAL` / `PHYSICAL` / `NOT_ADDRESSED` | Phase 6 scorecard ([`evidence/COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md)): 4 are cited by a component that names the RFD itself (017, 023, 024, 027), 18 are mapped by title only (the RFD texts are not in the repository), 3 have a CAD draft only (006, 020, 028), 9 are not addressed (004, 009, 010, 021, 038-042). Every cited path is checked to exist. No new RFD package is claimed |
 | Missing `LICENSE` upstream | `OWNER_DECISION` | Both `aisecurity-rfds` and `cuda-guard` are the owner's own repositories with no licence file |
 
 ### Policy sources
@@ -129,7 +129,7 @@ never reported as if it were.
 | MIRI ASI Agreement and FLI Draft Articles | `AGREEMENTS_COVERAGE.md` (99 rows) | software rows 61: implemented 49, hardware-gated 8, partial 4 | `PARTIAL` | 6 |
 | RAND mechanisms, AI 2027, VCAD / *Pacing AI* | `TREATY_COVERAGE.md`, `packages/silicon` (`hwgov.vcad`), `packages/contracts` (`vcad_hw_telemetry`) | code and tests per row | `PARTIAL` | 6 |
 | Draft bill (`bill.pdf`, a ControlAI discussion draft) | PDF only; "not one of the seven sources and is not used" (`packages/silicon/ARCHITECTURE.md:31`) | none | `NOT_IN_REPO` after the PDF is removed (cited in `SOURCES.md`) | 1, 6 |
-| *The SAIN Plan* (sain-plan.ai) | not in the tree | none | `NOT_IN_REPO`. Its text must be read before any schema cites it, and is cited, not committed | 1 (citation), 6 |
+| *The SAIN Plan* (sain-plan.ai) | cited in `packages/silicon/docs/SOURCES.md` (PDF not committed); contracts in `packages/contracts/cvf_contracts/` (`sain`, `census`, `regime`) and `schemas/sain/` | Steps 1-4 receipts with covert and overt mechanisms kept apart, the census and tit-for-tat escrow, moratorium versus regulation (45 tests); note 7 exhaustive attestation in `benchmarks/verification_arena` (Phase 5) | `PARTIAL`: contracts tested on invented counts; the mechanisms behind the steps are RTL-proved, simulated, physical or policy (scorecard) | 1 (citation), 6 |
 
 ### Vendored packages (`packages/pilot/external/`, all from the owner's own GitHub account)
 
@@ -148,10 +148,10 @@ and `frontier-verify`.
 
 | Part | Status today | Plan status | Phase |
 |---|---|---|---|
-| SymbiYosys | 36/36 tasks `[SBY_PROVED]` at `68e1c8d` (WSL) | `PASS`; not in CI | 1 (CI), 6 (re-run) |
-| RTL simulation, gatesim, zk_vcad, FlexHEG firmware | pytest 657 passed, 6 failed (CAD tools absent); Rust 34 + 5 + 21 passed at `68e1c8d` | `PARTIAL` | 6 |
-| `netgw` eBPF | compiles under `clang -Werror`; never loaded into a kernel | `PARTIAL` (loading needs root and a kernel with BPF) | 1 (CI compile), 6 |
-| OpenSCAD / KiCad drafts | not rendered or rule-checked | `PARTIAL` | 6 |
+| SymbiYosys | 36/36 tasks `[SBY_PROVED]` at `1133acf` (WSL, oss-cad-suite 20261204) and in CI | `PASS` | 1 (CI), 6 (re-run: [`phase6_silicon`](evidence/phase6_silicon/README.md)) |
+| RTL simulation, gatesim, zk_vcad, FlexHEG firmware | at `1133acf`: pytest 658 passed in WSL, the 6 CAD tests failing there only for want of the tools and passing on Windows; Rust 34 + 5 + 21 passed. The ct-bench PUF timing failure on some CI runners was a harness artifact, fixed in Phase 6 | `PASS` | 6 |
+| `netgw` eBPF | compiled and loaded through the kernel's BPF verifier in CI (job `ebpf`); never attached to a NIC | `PARTIAL` (no NIC, no traffic) | 1 (CI), 6 |
+| OpenSCAD / KiCad drafts | 3/3 models render as valid solids, 3/3 schematics ERC-clean (Windows and CI, `1133acf`); drafts, never built | `PARTIAL` (drafts only) | 6 |
 | Lean contracts (`formal/contracts`) | 20 theorems, Lean 4.33.1 | `PASS` | 1 (CI) |
 
 ### External benchmarks and partners
@@ -167,7 +167,7 @@ and `frontier-verify`.
 | VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | Phase 5: kernels, chained challenges, bounds B1-B7, an exhaustive-attestation profile and a red team. The defaults stop 2 of 9 evasions; the derived counter-configuration stops 9 of 9 `[SIMULATED_ONLY]` | Half storage: closed in simulation only. B7 (scattered reclaim with a cheap label) is refused, not solved. CUDA `[UNCOMPILED_NO_NVCC]`; timings and HBM `GPU_REQUIRED` | 5 |
 | Apart AI Verification Grand Challenge, tracks 1-4 | spread over the above | no track-specific suite | `CPU_FIXABLE` (tracks 2 and 4 fuzzers and inspector red team) | 3, 4 |
 | SAIF, Side Channel Cloud, AISTOF | `evidence/*_BRIEF.md`, `APPLY_FOR_COMPUTE.md`, `scripts/` | briefs signed off with residuals; kit frozen, not run | `GPU_REQUIRED` | 7 |
-| Evitable / SAIN | none | none | `NOT_IN_REPO` | 6, 7 |
+| Evitable / SAIN | `packages/contracts` (`sain`, `census`, `regime`); `benchmarks/verification_arena` (exhaustive attestation) | contracts and the CPU reference tested; nothing on hardware | `PARTIAL` | 6, 7 |
 
 ### Hygiene, legal and operational security
 
@@ -323,3 +323,19 @@ and `evidence/benchmarks/verification_arena/README.md`.
 | B7, found by the red team | with a label of a few lookups, a scattered reclaim of a few per cent is invisible to timing. `counter_config` refuses such a device (24 of 45 sweep points) | as above |
 | Label time on this CPU | 0.84-1.14 us per label with a kept parent table; 2.0-2.6 us with parents computed (two runs, one core) | `logs/core_selftest_bench.run1_5bf2c6a.log` `[MEASURED_CPU:5bf2c6a]` |
 | H200 runner (`redteam/run_h200_redteam.sh`) | one command: build, GPU tests, measure the device, red team at the measured timings, serving with and without attestation | not run `[GPU_REQUIRED_UNRUN]` |
+
+### Phase 6: silicon checks, the ct-bench diagnosis, SAIN contracts, coverage scorecard (2026-12-18)
+
+Details: [`evidence/phase6_silicon/README.md`](evidence/phase6_silicon/README.md),
+[`evidence/COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md).
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| Silicon gates 1 and 2 at `1133acf`, WSL2 Ubuntu | gate 1 17/19, gate 2 44/47. Every failure is a tool missing from this WSL: OpenSCAD and KiCad (gate 1, and 6 pytest cases), `lake` (Lean contracts), and the adversarial item that cites the Lean build. 36/36 SymbiYosys tasks `[SBY_PROVED]`; gate-level equivalence; Rust 34 + 5 + 21 | `evidence/phase6_silicon/wsl_gates_1133acf/` `[MEASURED_CPU:1133acf]` |
+| The same checks on Windows | OpenSCAD 3/3, KiCad ERC 3/3, the CAD tests 12/12, Lean contracts 20 theorems with standard axioms only | `evidence/phase6_silicon/windows_cad_lean_1133acf/` `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+| ct-bench PUF timing failure in CI (\|t\| = 13.3 and 16.3 > 10) | **A harness artifact**: class 0 copied its helper data from one buffer, class 1 from 64. On the one CI host that failed (AMD EPYC 9V45), the null control (identical content, different sources) failed as often (7/40) as the test (6/40); the symmetric-source control never did (0/40; 0/280 on 5 CPU models) | `evidence/phase6_silicon/ct_bench_diag/` |
+| ct-bench fix | both classes copy from 64 rotating sources. The bound (\|t\| < 10), seeds and positive control (\|t\| > 10) are unchanged. After the fix: 0/60 over the bound, branchy control 60/60 over it; the old harness stays observable as `diag`'s `puf_single_source` | `1d0b68d`, `wsl_postfix_7c03017.log` `[MEASURED_CPU:7c03017]` |
+| RCP1 round trip | the receipt the RTL emits and the firmware countersigns passes `packages/contracts`' own checker (schema, decode, MAC, device binding, countersignature) | `tests/ext_a_cycle_auth/test_e2e_annexc.py` step 4 |
+| SAIN Plan contracts | Steps 1-4 receipts, covert and overt mechanisms kept apart, census and tit-for-tat escrow, moratorium versus regulation (monitored or inference-only); 45 tests, contracts suite 210/210 | `packages/contracts/cvf_contracts/{sain,census,regime}.py` |
+| Coverage scorecard | Canary: 3 supplied IDs Blocked, 124 `NOT_IN_REPO`. RFDs: 8 packaged and tested, 4 cited by a component, 18 by title only, 3 CAD drafts, 9 not addressed. Plan A 79 and Hardwired Pause 75 from `TRACEABILITY.json`; 114 printed numbers re-derived (111 OK, 3 WORDING); VCAD 7 rows tested or proved; SAIN 8 steps, 6 primitives (lithography census: no data, not addressed) | `evidence/COVERAGE_SCORECARD.{md,json}` |
+| Not done | No new RFD package and no new defence for an unaddressed RFD; the Canary catalogue is still not in the repository; `TRACEABILITY.json` is the Phase 2 run (`0216b50`), not re-run | - |
