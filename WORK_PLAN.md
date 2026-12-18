@@ -339,3 +339,19 @@ Details: [`evidence/phase6_silicon/README.md`](evidence/phase6_silicon/README.md
 | SAIN Plan contracts | Steps 1-4 receipts, covert and overt mechanisms kept apart, census and tit-for-tat escrow, moratorium versus regulation (monitored or inference-only); 45 tests, contracts suite 210/210 | `packages/contracts/cvf_contracts/{sain,census,regime}.py` |
 | Coverage scorecard | Canary: 3 supplied IDs Blocked, 124 `NOT_IN_REPO`. RFDs: 8 packaged and tested, 4 cited by a component, 18 by title only, 3 CAD drafts, 9 not addressed. Plan A 79 and Hardwired Pause 75 from `TRACEABILITY.json`; 114 printed numbers re-derived (111 OK, 3 WORDING); VCAD 7 rows tested or proved; SAIN 8 steps, 6 primitives (lithography census: no data, not addressed) | `evidence/COVERAGE_SCORECARD.{md,json}` |
 | Not done | No new RFD package and no new defence for an unaddressed RFD; the Canary catalogue is still not in the repository; `TRACEABILITY.json` is the Phase 2 run (`0216b50`), not re-run | - |
+
+### Phase 7: summaries, assumptions, figures, one-command checks, release checks (2026-12-18)
+
+Details: [`evidence/phase7_release/README.md`](evidence/phase7_release/README.md). Nothing in this phase adds a
+measurement of the system: it presents results already in `evidence/` and checks that they reproduce.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| 60-second summaries | At the top of `SAIF_PILOT_BRIEF.md` (489 words), `VERIFIER_CHALLENGE_BRIEF.md` (402) and `APPLY_FOR_COMPUTE.md` (411): the ask, what is verified today with tags, what GPU hours unlock, the stop criteria, a one-line repro. The Verifier Challenge's stop criteria are labelled as proposed, to be preregistered | the briefs |
+| Dossier section 11 | The results since the Phase 6 sign-off, each copied with its tag from the README named in its row (a builder summary, not an audit), and the policy-neutral mapping: SAIN Plan (exhaustive attestation, Steps 1-4), Hardwired Pause, SAIF, VCAD, AVO, SASH, Side Channel Cloud, AISTOF | `evidence/SUBMISSION_DOSSIER.md` §11 |
+| `ASSUMPTIONS.md` | The repository's own signature, MAC and hash primitives with versions and quantum status; NVIDIA's P-384 attestation chain (not verified here); P-256, BLAKE3 and SipHash only in vendored code; no post-quantum signature and no hash-based IOP. Covert defection against overt defection and physical retrofit, with the trust roots and open gaps of each | `ASSUMPTIONS.md` |
+| `evidence/INDEX.md` | Every evidence folder, with a link and a starting file | `evidence/INDEX.md` |
+| Figures | Five, light and dark: bf16 bounds (read from the theorem statements, each reference checked inside its interval), H200 detection, calibration and slope poisoning (R03, R08), pebbling and exhaustive attestation, the SAIN covert/overt matrix (from `sain.py`). `repo-hygiene.yml` redraws them on every push and fails on any difference | `docs/assets/` |
+| `Makefile`, `Dockerfile` | `make verify` and one target per workflow job, with the workflows' commands; `make h200-preflight`, `make h200-run`, `make h200-arena`. The Dockerfile pins the workflows' toolchains; `docker-image.yml` builds it when the Makefile or the image changes. The image was not built on this machine (no Docker build here, by the anti-OOM rule) | `Makefile`, `Dockerfile` |
+| README refresh | Five proved tables, `cvf-gpt2`, the H200 results, silicon at `1133acf` and `70943fa`, regressions 9/9, contracts 210, Verifier Challenge 109 passed and 1 strict xfail (a known break), figures, the policy mapping | `README.md`, `packages/zk-research/README.md`, `evidence/README.md` |
+| ct-bench after the fix, on CI | 0/160 seeds over the bound for `puf_reconstruct` on four CPU models; on the EPYC 7763 runner `ct_eq` crossed its bound in 2 of 40 diagnostic seeds and its positive control in only 9 of 40. Recorded, test unchanged | `evidence/phase6_silicon/README.md` §1 |

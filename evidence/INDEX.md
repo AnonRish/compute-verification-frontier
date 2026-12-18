@@ -80,6 +80,7 @@ This page links every folder under `evidence/`.
 | [`work_plan/`](work_plan/) | The scripted inventory of the tracked tree behind `WORK_PLAN.md` | [`inventory.py`](work_plan/inventory.py) |
 | [`phase4/`](phase4/) | Gate logs (`verify_oracle.py`, `run_all.py`) at each Phase 4 merge, and the tools that wrote them | [`tools/`](phase4/tools/) |
 | [`phase1_logs/`](phase1_logs/) | Test logs from the first merge | [`oracle_run.log`](phase1_logs/oracle_run.log) |
+| [`phase7_release/`](phase7_release/) | The Phase 7 release checks: a clean clone on Windows, the Makefile's targets in WSL2, and the CI runs on the final `main` | [README](phase7_release/README.md) |
 
 ## Figures
 

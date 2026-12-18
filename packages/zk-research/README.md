@@ -26,8 +26,9 @@ Two lookup verifiers whose decision functions are proved sound in Lean 4, a brid
 | On raw bytes, a claim that is not the table's output is accepted on at most a 2^-128 fraction of challenge triples (`decideBytes_sound`, `ZkReal.decideBytes_true_silu`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
 | The u32 decoders round-trip, rows must be strictly increasing with positive multiplicities, and accepted proofs are unique at the byte level with high probability (`decideBytes_unique_whp`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
 | `cvf-lookup`: soundness for hard-SiLU, rejection of zero-multiplicity entries (the R01 fix), and uniqueness of accepted canonical proofs | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
+| Four more bf16 tables meet the same bound, 2^-8 · \|f(x)\| + 2^-120 on every finite code, each with its `_tight` and `_attained` pair: exp and sigmoid (`ZkReal.ExpSigTheorem`; worst error 0.994158 to 0.994159 and 0.996103 to 0.996104 of the bound), cos and sin (`ZkReal.TrigTheorem`; 0.985801 to 0.985802 and 0.988298 to 0.988299). `cvf-bf16 verify-fn exp|sigmoid` checks lookup claims against the exp and sigmoid tables (`ZkResearch.Bf16FnVerifier`, the same soundness statements as for SiLU); no executable uses the cos and sin tables yet | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `620aa79` and `7065e1e` |
 
-The axiom audit covers 184 core, 1 `main` and 558 `real/` declarations. Figures, logs and the CPU test battery are in [`evidence/track4_bf16/`](../../evidence/track4_bf16/README.md) and [`evidence/track2_zk/`](../../evidence/track2_zk/README.md).
+The axiom audit covers 248 core, 1 `MainBf16` and 2,699 `real/` declarations at `7065e1e` (it covered 184, 1 and 558 at `1e45a37`, before the four new tables). Figures, logs and the CPU test battery are in [`evidence/track4_bf16/`](../../evidence/track4_bf16/README.md), [`evidence/phase4_expsig/`](../../evidence/phase4_expsig/README.md), [`evidence/phase4_trig/`](../../evidence/phase4_trig/README.md) and [`evidence/track2_zk/`](../../evidence/track2_zk/README.md).
 
 ## What is not proved
 

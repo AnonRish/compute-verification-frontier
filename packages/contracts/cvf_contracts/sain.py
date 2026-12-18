@@ -67,8 +67,13 @@ UTC = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z")
 
 
 def issued(r: dict) -> datetime:
-    """issued_utc as a time (compared as times, not strings: "...00.5Z" is after "...00Z")."""
-    return datetime.fromisoformat(r["issued_utc"].replace("Z", "+00:00"))
+    """issued_utc as a time (compared as times, not strings: "...00.5Z" is after "...00Z"). RFC 3339 hours run
+    00-23. Hour 24 is refused here because `fromisoformat` disagrees across versions: Python 3.12 refuses
+    "T24:00:00", and Python 3.14 reads it as the next day's midnight."""
+    s = r["issued_utc"]
+    if s[11:13] == "24":
+        raise ValueError(f"hour 24 in {s!r}")
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
 def canon(obj) -> bytes:

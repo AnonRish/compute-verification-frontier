@@ -262,7 +262,7 @@ any programme, and no programme endorses this work. The full table, with what is
 | Programme | What this repository has for it | Status |
 |---|---|---|
 | **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; exhaustive attestation as a CPU reference | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
-| ***Hardwired Pause*** | 75 requirements traced; 114 printed numbers re-derived; inference-only and cycle-licence RTL | `SBY_PROVED` RTL; no chip |
+| ***Hardwired Pause*** | Of 75 requirements, 47 traced to code and tests, 11 partly, 17 outside software; 114 printed numbers re-derived (111 OK, 3 WORDING); inference-only and cycle-licence RTL | `SBY_PROVED` RTL; no chip |
 | **SAIF** | A four-step verification pilot ([brief](evidence/SAIF_PILOT_BRIEF.md)) | CPU results over third-party H100 data; no partner yet |
 | **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |
 | **AVO** (Inference Proofs) | `cvf-bf16` and `cvf-gpt2` Claim Cards; workload-detector cards with false-alarm rates | Not submitted; `cvf-gpt2` not zero-knowledge |
@@ -280,7 +280,7 @@ You need Git and Python 3.11 or newer. No GPU is needed, and the run takes about
 git clone -c core.autocrlf=false https://github.com/AnonRish/compute-verification-frontier
 cd compute-verification-frontier
 python3 -m venv .venv && . .venv/bin/activate
-pip install numpy cryptography pytest jsonschema pyyaml
+pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml
 
 python evidence/redteam/regressions/run_all.py            # 9 regression tests
 python -m pytest -q benchmarks/verifier_challenge/tests   # telemetry audit and agent
@@ -293,7 +293,7 @@ python -m pytest -q packages/contracts/tests              # shared formats and c
 git clone -c core.autocrlf=false https://github.com/AnonRish/compute-verification-frontier
 cd compute-verification-frontier
 python -m venv .venv
-.\.venv\Scripts\python -m pip install numpy cryptography pytest jsonschema pyyaml
+.\.venv\Scripts\python -m pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml
 
 .\.venv\Scripts\python evidence\redteam\regressions\run_all.py
 .\.venv\Scripts\python -m pytest -q benchmarks\verifier_challenge\tests
@@ -301,6 +301,8 @@ python -m venv .venv
 ```
 
 `core.autocrlf=false` keeps every file byte-identical to the commit, so the SHA-256 hashes pinned in `evidence/` also match on Windows.
+
+jsonschema 4.21 or later is needed: one contracts test checks the error message for an empty list, which older versions word differently (4.19.2 fails that test).
 
 **What you should see**
 

@@ -45,7 +45,7 @@ WORKDIR /work
 COPY . /work
 
 # cpu-checks.yml's packages, CPU torch for the arena tests, and packages/silicon with silicon-formal.yml's pins.
-RUN pip install --no-cache-dir -q numpy cryptography pytest jsonschema pyyaml \
+RUN pip install --no-cache-dir -q numpy cryptography pytest "jsonschema>=4.21" pyyaml \
  && pip install --no-cache-dir -q torch --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir -q -e packages/silicon \
       "pyslang==12.1.0" "z3-solver==5.3.2.0" "pytest>=8" "mypy>=1.10" "ruff>=0.5" "networkx>=3"

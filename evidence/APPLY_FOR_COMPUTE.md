@@ -46,7 +46,7 @@ copied from `SUBMISSION_DOSSIER.md` 11.1.
 **Repro.** On the provider's machine:
 
 ```bash
-make h200-preflight    # = bash scripts/run_sidechannel_cloud.sh --dry-run: the plan and a read-only preflight
+make h200-preflight    # the kit's --dry-run (scripts/run_sidechannel_cloud.sh): the plan and a read-only preflight
 ```
 
 Then `make h200-run` starts the whole run. On any Linux machine, `make verify` re-runs every CPU, Lean, Rust and

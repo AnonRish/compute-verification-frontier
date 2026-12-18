@@ -42,8 +42,8 @@ We need hardware access with an independent meter, a reviewer outside this proje
 - **H1.5** holds if the DC-bus closure gap is at most 1.5 × the NVML gap and the DC-bus false-alarm rate meets H1.2.
 - **Runs that decide nothing:** a run not on an H100/H200, or with frozen files changed. No re-run replaces a run.
 
-**Reproduce the H100 label audit** from a clone of this repository (about 25 s, including an 80 MB download into the
-git-ignored `external_bench/`):
+**Reproduce the H100 label audit** from a clone of this repository. It took 22 s in our run, including the dataset clone (about
+81 MB on disk, into the git-ignored `external_bench/`):
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/datasets/jasminexli/verifier-challenge-traces external_bench/vct && git -C external_bench/vct checkout 0f53155 && python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out loho.json

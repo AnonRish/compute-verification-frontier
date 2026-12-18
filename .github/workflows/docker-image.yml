@@ -31,6 +31,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Free disk space (the image holds KiCad, oss-cad-suite, CPU torch and two Lean toolchains)
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
       - name: docker build
         run: docker build -t cvf-verify .
 

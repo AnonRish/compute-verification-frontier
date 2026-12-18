@@ -35,8 +35,8 @@ software cannot write. The H100/H200 kit and its preregistered hypotheses are in
 - L3 fails if any honest stream fails, or any of the six tampers is missed.
 - Either way, the result is published.
 
-**Reproduce L4** from a clone of this repository (about 25 s, including an 80 MB download into the git-ignored
-`external_bench/`):
+**Reproduce L4** from a clone of this repository. It took 22 s in our run, including the dataset clone (about
+81 MB on disk, into the git-ignored `external_bench/`):
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/datasets/jasminexli/verifier-challenge-traces external_bench/vct && git -C external_bench/vct checkout 0f53155 && python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out loho.json
