@@ -128,7 +128,9 @@ Each row maps to one of the report's paradigms.
 5. **Red-team isolation is by instruction only** (AUDIT_REPORT A8). It is not enforced by the OS.
 6. **TA-BUSY is unmeasured on any GPU.** It assumes the busy counter reads 0 with no kernel running, and that this reading can be attested.
 7. **Locked clocks.** With clocks locked, co-running evades the busy-time bound: pooled coverage 109/146 = 74.7% against the 95% required `[SIMULATED_ONLY]` (code at `ec2cddb`; `track4_timechannel/README.md:69`).
-8. **Slope poisoning** of the busy-time bound is open `[SIMULATED_ONLY]`.
+8. **Slope poisoning** still defeats the registered `FREEZE_v4` test (H1.4, in the frozen `link.py`, `trial.py` and
+   `criteria.py`). The separate `slope_anchor` check, a secondary analysis outside the pre-registration, closes it in
+   simulation only, under the trust assumption TA-SLOPE, which no GPU has measured `[SIMULATED_ONLY]`.
 9. **Public repository:** https://github.com/AnonRish/compute-verification-frontier. Every result above is pinned to the commit in its tag.
 10. **The Phase 6 red team's results exist only as the builder's transcription.** Its "not broken" rows are statements, not evidence.
 11. **Status.** The Canary problems this work targets (P018, P019, P022) remain **Blocked** on hardware.

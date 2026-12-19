@@ -208,7 +208,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 
 **Not shown**
 - Any run on an H100 or H200, or against an independent DC power meter. The pilot's eight Tesla T4 shakedowns (Colab and Kaggle, 8-12 November 2026, the GPU's own NVML counters only, before the pilot was merged here) all fell short: run 1 stopped at its self-test, run 2's bundle was lost, runs 3-5 were underpowered and runs 6-8 failed. `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]` (pre-merge commits, mapped in [`COMMIT_HISTORY.md`](packages/pilot/docs/COMMIT_HISTORY.md))
-- With clocks locked, a co-running hidden load (`mimic_overlap`) beats the busy-time bound: coverage 109/146 = 74.7% against the 95% required. `[SIMULATED_ONLY]` Slope poisoning is also open, and the assumption that the busy counter reads 0 at idle (TA-BUSY) has never been measured.
+- With clocks locked, a co-running hidden load (`mimic_overlap`) beats the busy-time bound: coverage 109/146 = 74.7% against the 95% required. `[SIMULATED_ONLY]` Slope poisoning still defeats the registered `FREEZE_v4` test (H1.4); the separate `slope_anchor` check, a secondary analysis outside the pre-registration, closes it in simulation only, under TA-SLOPE `[SIMULATED_ONLY]`. The assumption that the busy counter reads 0 at idle (TA-BUSY) has never been measured.
 - `closure verify` checks a new trial against the key in its own folder; it does not authenticate who signed it.
 
 **Evidence:** [`SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md), [`runs_t4/README.md`](evidence/runs_t4/README.md), [`track4_timechannel/README.md`](evidence/track4_timechannel/README.md), [`redteam/RESIDUALS.md`](evidence/redteam/RESIDUALS.md)

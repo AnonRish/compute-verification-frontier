@@ -7,9 +7,16 @@
   no Mathlib, no network).
 - **Biggest limitation.** The theorems are about the Lean model of the checks. No theorem ties FlashProve's CUDA and
   C++ binaries to that model, and BLAKE2b as a random oracle is a heuristic (section 4).
+- **Version.** This map describes FlashProve 0.16.0: commit `9e2bdd8` (30 October 2026), tagged `v0.16.0`, whose
+  message reads "Initial public release (FlashProve 0.16.0-rc.26)". That is no longer upstream's latest. Upstream
+  committed FlashProve 2, version 0.20.0, as `cb71ef0` (18 December 2026, 00:04 UTC) and merged it into `main` as
+  `c0b9013` (16:02 UTC, the same tree). The following was read from GitHub on 2026-12-19, and the new code is
+  otherwise unexamined. In 0.20.0, `lean/THEOREM.md` and `lean/Cm/Rel2Idle.lean`, which this map cites, are absent,
+  and `lean/GAPS.md` (41 lines) no longer mentions scale files. Nothing below has been checked against 0.20.0.
 
 What this repository adds about three gaps that FlashProve itself names, at FlashProve commit `9e2bdd8`
-(`external_bench/FlashProve`, the clone that `evidence/track2_zk/README.md` builds from; its HEAD equals upstream's). FlashProve's sources: `lean/THEOREM.md` ("Look first at four
+(`external_bench/FlashProve`, the clone that `evidence/track2_zk/README.md` builds from; its HEAD equalled upstream's
+until 18 December 2026). FlashProve's sources: `lean/THEOREM.md` ("Look first at four
 things"), `lean/GAPS.md` 54 (e), `lean/Cm/Rel2Idle.lean` (`wIdle`, `sIdle`), `guide/known-limits.md` ("The provider
 chooses the model"). Every statement below carries one tag:
 - `[LEAN_PROVED:{propext, Classical.choice, Quot.sound}]`: core Lean 4.36.0, no Mathlib, no `native_decide`; axiom

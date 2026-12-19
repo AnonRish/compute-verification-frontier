@@ -6,8 +6,9 @@
 - **Check it.** `cd benchmarks/public_h200 && python fetch.py simgar && python eval_features.py --data
   ../../data_cache/simgar_h200 --out <dir>` (every command is in the
   [benchmark README](../../../benchmarks/public_h200/README.md)).
-- **Biggest limitation.** One H200 NVL and an AC-coupled probe: no DC, so no power or energy. At its 1% threshold the
-  continuous monitor alarms on 10.1% of negative windows, and diluted LoRA stays open (Phase 8, below).
+- **Biggest limitation.** One H200 NVL and an AC-coupled probe: no DC, so no power or energy. At its 1% threshold
+  this repository's logistic-regression monitor (not Kimpson's own detector) alarms on 10.1% of negative windows, and
+  diluted LoRA stays open (Phase 8, below).
 
 Written by `benchmarks/public_h200/` (method, caveats and the evasion map are in
 [its README](../../../benchmarks/public_h200/README.md)). Raw data was read from `data_cache/` (git-ignored) and is
@@ -67,6 +68,19 @@ So: on held-out sessions of the same GPU the score still ranks every training wi
 the threshold calibrated on one session per condition does not transfer, and idle recordings are where it fails
 most. Training run concurrently at a quarter share is not seen at all. Nothing here was re-fitted after the test
 split was read.
+
+**This is not Kimpson's detector.** The 10.1% false-alarm rate and the 0 of 170 concurrent windows belong to this
+repository's baseline: a supervised logistic regression, trained on labelled training windows. Kimpson's own paper on
+this corpus (arXiv:2611.29982 v1) uses a one-class check fitted only to declared work. With a complete reference
+(decode, prefill and idle in the fit), its section 3.1 reports test false-positive rates of 0.6% on decode and 0.1%
+on idle, 100% of co-location windows detected (development data) and all 188 scored episodes of the test day.
+Section 3.2 shows it failing silently when the reference is incomplete or corrupt:
+- with a decode-only fit and idle in the threshold set, it detects 0% of co-location and misses all 188 episodes,
+  with no alarm on declared decode;
+- at alpha = 5%, adding 18 training windows to the 340 calibration windows takes its detection of the unthrottled
+  run to zero.
+
+This repository has not run that detector. These figures are the paper's, read on 2026-12-19.
 
 ## NVML replay check (`cross`)
 
@@ -150,6 +164,14 @@ for 1%. CUSUM's last column also gives the median number of windows before the a
   windows.
 - **Caveat.** The 10 captures of a label are independent runs, each with a fresh model load, not consecutive windows
   of one session. Pooling them is therefore an optimistic model of continuous monitoring.
+- **The paper's own rescue rule, not run here.** Gargiulo and Kulp (arXiv:2609.00309 v2, Appendix A.1) relabel a
+  recording as training when the dip depth of its 0.5 ms RMS envelope (the lowest 20 ms rolling mean against the
+  median) passes a threshold tau and more than half of that 20 ms window's spectral power lies below 10 kHz. Their
+  Table 1 gives diluted LoRA detection with the rule of 90-100% (genuine detector), 98-100% (unseen strategy) and
+  100% (unseen model), against 30-74%, 48-88% and 86-100% without it. With tau calibrated out of fold, the rule adds
+  0.6, 2.5 and 1.4 percentage points of false alarms. This repository reads only the two published feature tables,
+  which do not hold the raw current the rule needs, so it has neither run nor checked the rule. These figures are
+  the paper's, read on 2026-12-19.
 
     cd benchmarks/public_h200 && python -I eval_dilute.py --data ../../data_cache/simgar_h200 --out <dir> --baseline ../../evidence/benchmarks/public_h200/features_eval.json
 
