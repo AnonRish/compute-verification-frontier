@@ -156,7 +156,14 @@ The Phase 4 harness (`evidence/phase4_cvfgpt2/harness_ci/wsl_harness.sh`, unchan
 - **At `99f47ad`: PASS** (`g9/g9_scan_99f47ad.json`), after rewording the citations, with 0 hits in the 76 files
   changed since `d86f789`. The 2,087 hits in older files are listed apart, since history is not rewritten
   (`OPSEC_NOTES.md`).
-- **The final commit was scanned again before the merge** (`g9/`).
+- **At `fe1cd0d`, the commit that added the harness's logs: FAIL** (`g9/g9_scan_fe1cd0d.FAIL_4_hits.json`). There
+  were 4 hits in those raw logs and none is an address: the WSL kernel version `uname` printed (SEC-5, twice) and
+  gcc's source locations in a compiler warning (SEC-6, twice).
+- **The benchmark's own redactor was then applied** to the two logs (`iproofs.log.redact.Redactor`, patterns only,
+  the redaction its observability spec prescribes for logs). It changed only those strings and one more gcc
+  location, each to `<redacted:ip>`. The kernel is the WSL2 kernel of the environment step; the warning is about
+  `opentrace.c`'s `snprintf` truncation, and the trace step passed.
+- **At the commit after that redaction:** see `g9/` (the last scan file there) and the merge commit's CI.
 - The JSON files were passed through `cvf_contracts.redact` before they were committed: file names under
   `evidence/track4_hw/runs/` carry a machine name.
 

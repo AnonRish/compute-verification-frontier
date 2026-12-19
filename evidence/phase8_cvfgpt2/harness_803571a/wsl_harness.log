@@ -1,6 +1,6 @@
 
 == environment  (03:28:47)
-Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+Linux <redacted:ip>-microsoft-standard-WSL2 x86_64
 PRETTY_NAME="Ubuntu 26.04 LTS"
 VERSION_ID="26.04"
 nproc: 16
@@ -65,14 +65,14 @@ summary {"accepted": 0, "error": 0, "invalid_call": 0, "no_verdict": 0, "not_app
 
 == 6. verify without weights, traced  (03:39:18)
 /var/tmp/cvf-hci/tools/opentrace.c: In function ‘resolve.constprop’:
-/var/tmp/cvf-hci/tools/opentrace.c:99:28: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+/var/tmp/cvf-hci/tools/opentrace.<redacted:ip> warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
    99 |   snprintf(out, max, "%s/%s", base, path);
       |                            ^
 In file included from /usr/include/stdio.h:974,
                  from /var/tmp/cvf-hci/tools/opentrace.c:15:
 In function ‘snprintf’,
-    inlined from ‘resolve.constprop’ at /var/tmp/cvf-hci/tools/opentrace.c:99:3:
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
+    inlined from ‘resolve.constprop’ at /var/tmp/cvf-hci/tools/opentrace.<redacted:ip>
+/usr/include/x86_64-linux-gnu/bits/stdio2.h<redacted:ip> note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
    68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    69 |                                    __glibc_objsize (__s), __fmt,

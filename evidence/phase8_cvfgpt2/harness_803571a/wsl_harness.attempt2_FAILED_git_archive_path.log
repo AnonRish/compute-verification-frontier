@@ -1,6 +1,6 @@
 
 == environment  (03:27:34)
-Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+Linux <redacted:ip>-microsoft-standard-WSL2 x86_64
 PRETTY_NAME="Ubuntu 26.04 LTS"
 VERSION_ID="26.04"
 nproc: 16
