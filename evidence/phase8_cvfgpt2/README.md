@@ -163,7 +163,8 @@ The Phase 4 harness (`evidence/phase4_cvfgpt2/harness_ci/wsl_harness.sh`, unchan
   the redaction its observability spec prescribes for logs). It changed only those strings and one more gcc
   location, each to `<redacted:ip>`. The kernel is the WSL2 kernel of the environment step; the warning is about
   `opentrace.c`'s `snprintf` truncation, and the trace step passed.
-- **At the commit after that redaction:** see `g9/` (the last scan file there) and the merge commit's CI.
+- **At `757aff4`, after that redaction: PASS** (`g9/g9_scan_757aff4.json`), with 0 hits in the 126 files changed
+  since `d86f789`.
 - The JSON files were passed through `cvf_contracts.redact` before they were committed: file names under
   `evidence/track4_hw/runs/` carry a machine name.
 
