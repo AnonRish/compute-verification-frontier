@@ -1,5 +1,11 @@
 # Pilot discussion brief for the Safe AI Forum (SAIF): checking declared compute use against measurements
 
+- **Problem.** Checking an operator's declared compute use against measurements that the operator cannot rewrite.
+- **Check it.** `python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out
+  loho.json`, after the one-line dataset clone at the end of the summary below (22 s in our run).
+- **Biggest limitation.** Every result is from a CPU, and every telemetry stream used is the prover's own
+  (nvidia-smi, DCGM). No independent meter has been read, and only two hosts were available.
+
 ## 60-second summary
 
 **Ask.** A partner for the four-step pilot in section 5 (nothing is agreed yet):

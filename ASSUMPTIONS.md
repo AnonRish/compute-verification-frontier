@@ -3,7 +3,8 @@
 This file lists what every check in this repository assumes and cannot prove. It has two parts:
 - the cryptography the checks rest on, before and after a quantum computer that can run Shor's algorithm;
 - the two trust boundaries that the SAIN Plan (Evitable, Dec 2026, pp. 4 and 6) and the Hardwired Pause paper
-  (§3.1.1, §6.2) keep apart: **covert defection** and **overt defection / physical retrofit**.
+  (§3.1.1, §6.2) keep apart: **covert defection** and **overt defection / physical retrofit**;
+- which input controls a measurement could check, and which it could not (section 3).
 
 The adversary is the one in [`packages/silicon/THREAT_MODEL_AND_ASSUMPTIONS.md`](packages/silicon/THREAT_MODEL_AND_ASSUMPTIONS.md)
 §1: a treaty party acting as the operator, an OC5-class state with root on every host and physical access to the
@@ -91,3 +92,16 @@ Each number in the table carries its tag and source in
 [`evidence/SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md),
 [`evidence/redteam/RESIDUALS.md`](evidence/redteam/RESIDUALS.md) or
 [`evidence/benchmarks/public_h200/README.md`](evidence/benchmarks/public_h200/README.md).
+
+## 3. Input controls: what a measurement can check
+
+California SB 27 (`SB27`) and a December 2026 LessWrong post on input controls (`INPUTS`) discuss two input controls:
+a cap on the share of compute used for covered R&D, and a deployment lag. Both sources are cited in
+[`packages/silicon/docs/SOURCES.md`](packages/silicon/docs/SOURCES.md). The bill is a draft with blanks, described
+here only from secondary sources. Nothing below is a position on it.
+
+| Control | Mechanically verifiable? | What this repository has |
+|---|---|---|
+| Deployment lag: only weights admitted at least the lag earlier may run | Yes, as a check of the weight hash against the date it was admitted | `DeploymentLagWhitelistCheck` ([`auditor_triage.py`](benchmarks/verifier_challenge/auditor_triage.py)) binds independently metered GPU-seconds to whitelisted weight commitments with pinned evidence, and reports the unverified residual. `weight-diode` ([`packages/pilot/external/weight-diode/`](packages/pilot/external/weight-diode/README.md)) admits weights one way, against an allowlist. Neither records when a commitment was admitted, so the age itself is not checked yet. Synthetic ledgers only `[SIMULATED_ONLY]` |
+| The total compute that a cap is a share of | Yes, in principle: energy and busy-time closure bound the total work, and memory-hard challenges bound the HBM left for hidden work | The closure pilot (`packages/pilot`, `OPEN_UNTESTED_ON_GPU`), and the pebbling and VerificationArena challenges on CPU, with the open gaps of section 2. Every telemetry stream used is the prover's own |
+| Which part is "safety" R&D and which "capabilities" R&D | No: the same kernels serve both, and the split is a statement about purpose, not a physical quantity | Nothing. The label audit checks a workload's class (training or inference) against telemetry, not its purpose |

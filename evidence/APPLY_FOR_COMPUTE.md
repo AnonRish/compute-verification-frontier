@@ -1,5 +1,12 @@
 # Applying for compute: hardware access and benchmark pitches
 
+- **Problem.** No hardware claim in this repository has been tested on a GPU. This file says what each request would
+  run, for how long, and the stop criteria fixed before any GPU data exist.
+- **Check the kit.** `bash scripts/run_sidechannel_cloud.sh --dry-run` (the plan and a read-only preflight; nothing
+  runs on the GPU). The Lucid kits take `--dry-run` too.
+- **Biggest ask.** One H100 and one H200, bare metal, with a DC-coupled power channel that the GPU does not control
+  (section 1). No H100 or H200 has run any kit yet.
+
 ## 60-second summary
 
 **Ask.**

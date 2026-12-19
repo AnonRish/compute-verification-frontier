@@ -1,4 +1,11 @@
-# Brief for Jason Hausenloy and Jasmine Li (verifierchallenge.org, The First Scattering): stacked defenses on your H100 traces
+# Brief for the Verifier Challenge organisers (verifierchallenge.org, The First Scattering): stacked defenses on your H100 traces
+
+- **Problem.** Whether stacked checks (L3 telemetry integrity, L4 label audit, L5 triage) catch lies about the
+  workload on your H100 traces, using only the records the prover supplies.
+- **Check it.** `python -I benchmarks/verifier_challenge/label_audit.py loho --dataset external_bench/vct --out
+  loho.json`, after the one-line clone under "Reproduce L4" below (22 s in our run).
+- **Biggest limitation.** L3 and L4 share one trust root, the prover's own nvidia-smi and DCGM. Workload shaping is
+  untested, and there are only two hosts.
 
 ## 60-second summary
 
@@ -19,6 +26,10 @@
   `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]` `[SIMULATED_ONLY]`.
 - **Your `inspect()` interface:** verdict 0 on each full run, with exactly the 3 lying jobs flagged, and verdict 1 on
   honest-only records `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]`.
+  - Update (Phase 8, `803571a`): when the capture still holds the omitted lying jobs' telemetry, the honest-only
+    records now get verdict 0 (`capture_time_coverage`: busy GPU-seconds outside every declared window)
+    `[MEASURED_CPU:Intel64 Family 6 Model 186:803571a]` ([run 8](benchmarks/verifier_challenge/README.md)). A phase
+    folder deleted from the capture without a capture key is still not seen.
 - **What is not shown:**
   - workload shaping is untested;
   - L3 and L4 share one trust root, the prover's own nvidia-smi and DCGM;

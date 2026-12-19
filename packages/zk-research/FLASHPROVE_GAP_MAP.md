@@ -1,5 +1,13 @@
 # FlashProve gap map (Phase 8)
 
+- **Problem.** FlashProve's verifier leaves some checks to its caller: whether a scale file switches the model's
+  blocks off, and the caller's four duties at entry. Separately, `cvf-bf16`'s verifier must stay bound to its pinned
+  table commitment. This map proves each in Lean, measures it on CPU, or marks it out of reach.
+- **Check it.** `cd packages/zk-research && lake build && lake env lean scripts/AxiomAudit.lean` (core Lean 4.36.0,
+  no Mathlib, no network).
+- **Biggest limitation.** The theorems are about the Lean model of the checks. No theorem ties FlashProve's CUDA and
+  C++ binaries to that model, and BLAKE2b as a random oracle is a heuristic (section 4).
+
 What this repository adds about three gaps that FlashProve itself names, at FlashProve commit `9e2bdd8`
 (`external_bench/FlashProve`, the clone that `evidence/track2_zk/README.md` builds from; its HEAD equals upstream's). FlashProve's sources: `lean/THEOREM.md` ("Look first at four
 things"), `lean/GAPS.md` 54 (e), `lean/Cm/Rel2Idle.lean` (`wIdle`, `sIdle`), `guide/known-limits.md` ("The provider

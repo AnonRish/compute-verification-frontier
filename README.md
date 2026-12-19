@@ -8,6 +8,7 @@
 [![Lean proofs status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml)
 [![Silicon formal status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/silicon-formal.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/silicon-formal.yml)
 [![Repository hygiene status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml)
+[![Docker image status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/docker-image.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/docker-image.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 [What is new](#what-is-uniquely-new-here) · [What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Figures](#figures) · [Policy mapping](#policy-mapping) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
@@ -15,7 +16,9 @@
 </div>
 
 > [!IMPORTANT]
-> **Status: research prototype.** Machine-checked proofs and CPU tests back the results below, and CI re-runs the CPU tests and the core Lean proofs on every push. Nothing here has run on an H100 or H200 yet, and no GPU run by this project has passed. Every result below says how it was established ([tags](#how-results-are-labelled)).
+> **Status: research prototype. Nothing here has run on an H100 or H200 yet, and no GPU run by this project has passed.** Machine-checked proofs and CPU tests back the results below. Every result says how it was established ([tags](#how-results-are-labelled)).
+>
+> Five GitHub Actions workflows re-run them: **CPU checks** (the freeze hashes, the test suites, the regressions and the gate); **Lean proofs** (the core package, the Mathlib half in `real/` and the pebbling crate); **Silicon formal** (SymbiYosys gates 1 and 2, and an eBPF kernel-verifier load); **Repository hygiene** (links, the figures against their evidence, workflow lint and a leak scan); and the **Docker image**, which re-runs the checks inside the pinned image. The first four run on every push; the Docker image runs when its `Dockerfile`, `Makefile` or workflow changes.
 
 ## What is uniquely new here
 
@@ -78,19 +81,19 @@ Shared wire formats and signed-receipt schemas live in [`packages/contracts`](pa
 
 ## Start here
 
-| If you want to… | Start with | Most relevant to |
+| You are | Start with | Then |
 |---|---|---|
-| See what is established, in five minutes | [What is shown today](#what-is-shown-today), then [`SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md) (newest sign-off at the end) | Everyone |
-| Re-run the checks on your own machine | [Run the checks yourself](#run-the-checks-yourself) | Readers of AI 2040 *Plan A* and the *Hardwired Pause* paper |
-| Assess the telemetry audit on the published H100 traces | [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md), then [`benchmarks/verifier_challenge/`](benchmarks/verifier_challenge/) | The Verifier Challenge |
-| Discuss a verification pilot | [`SAIF_PILOT_BRIEF.md`](evidence/SAIF_PILOT_BRIEF.md) | Safe AI Forum (SAIF) |
-| Offer H100/H200 time or a DC power meter | [`APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md), then the [hardware kit](scripts/) | Side Channel Cloud, AISTOF, compute funders |
-| Check the formal proofs | [`packages/zk-research/`](packages/zk-research/) | AI Verification Observatory (Inference Proofs) |
-| Look at the memory-exhaustion challenge | [`benchmarks/verification_arena/`](benchmarks/verification_arena/) | SG AI Safety Hub (VerificationArena) |
-| Review chip-level governance designs | [`packages/silicon/`](packages/silicon/) | Hardware-governance researchers |
-| Break something | [Report a break](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose) and the [regression tests](evidence/redteam/regressions/) | Red teamers |
-| Read the full audit trail | The [guide to `evidence/`](evidence/README.md) and the [index of every evidence folder](evidence/INDEX.md) | Auditors |
-| See what each result assumes: signature schemes, quantum status, covert against overt defection | [`ASSUMPTIONS.md`](ASSUMPTIONS.md) | Reviewers, policy readers |
+| Anyone, with five minutes | [What is shown today](#what-is-shown-today) | [`SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md) (newest sign-off at the end); [Run the checks yourself](#run-the-checks-yourself) |
+| AVO or FlashProve: the formal proofs | [`FLASHPROVE_GAP_MAP.md`](packages/zk-research/FLASHPROVE_GAP_MAP.md) | [`packages/zk-research/README.md`](packages/zk-research/README.md) |
+| AVO `workload-detectors`, or researching H200 power traces | [`evidence/benchmarks/public_h200/README.md`](evidence/benchmarks/public_h200/README.md) | [`evidence/benchmarks/avo_workload_detectors/`](evidence/benchmarks/avo_workload_detectors/) |
+| The Verifier Challenge | [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md) | [`benchmarks/verifier_challenge/`](benchmarks/verifier_challenge/) |
+| Lucid Computing: VCF Research Access (8 GPUs, confidential computing on), Lab Access (4 GPUs, wall meters, TAPs), TPoW-v1 | [`benchmarks/lucid_studio/README.md`](benchmarks/lucid_studio/README.md) | [`run_lucid_studio.sh`](scripts/run_lucid_studio.sh), [`run_lucid_lab.sh`](scripts/run_lucid_lab.sh); the [Lucid sections of `APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md#phase-8-update-2026-12-18-lucid-computing-and-what-changed-for-the-others) |
+| Side Channel Cloud, AISTOF, or another compute funder | [`APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md) | [`scripts/run_sidechannel_cloud.sh`](scripts/run_sidechannel_cloud.sh) and the [kit's README](scripts/README.md) |
+| SG AI Safety Hub: VerificationArena | [`benchmarks/verification_arena/README.md`](benchmarks/verification_arena/README.md) | |
+| SAIF, or planning a verification pilot | [`SAIF_PILOT_BRIEF.md`](evidence/SAIF_PILOT_BRIEF.md) | |
+| Hardware-governance or chip researcher | [`packages/silicon/README.md`](packages/silicon/README.md) | |
+| Policy, input-control or agreement reader (*Plan A*, *Hardwired Pause*, SAIN, VCAD, SB 27) | [Policy mapping](#policy-mapping) | [`ASSUMPTIONS.md`](ASSUMPTIONS.md) |
+| Red teamer or auditor | [`RESIDUALS.md`](evidence/redteam/RESIDUALS.md) | the [regression tests](evidence/redteam/regressions/), the [index of every evidence folder](evidence/INDEX.md), [report a break](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose) |
 
 ## How the pieces fit together
 
@@ -165,7 +168,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 **Shown**
 - Declared-workload audit (`label_audit.py`), leave-one-host-out on the third-party Verifier Challenge Traces v0.1 (two hosts with 2 × H100 each): 6/6 label lies flagged and 0/8 honest phases flagged (Wilson 95%: 61-100% and 0-32%). `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`
 - Telemetry integrity (`inspector.py`, cadence profile `nvidia_smi_1hz`): 0/28 honest streams fail, and each of six re-hashed tampers (10% of rows dropped, a 60 s block dropped, one row dropped, the last 10 s cut, one sample injected, two rows swapped) is caught 28/28. `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`
-- `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its suite, with the Phase 3 red-team tests, gives 109 passed and 1 expected failure: a known break (a tampered reference plus omitted honest jobs) kept as a strict `xfail` ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md), Phase 3 addendum) `[SIMULATED_ONLY]`. CI re-runs it.
+- `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its suite, with the red-team tests, gives 122 passed and 1 expected failure at `803571a`. The Phase 3 break (a tampered reference plus omitted honest jobs) is closed in software by Phase 8's signed reference and whole-capture coverage check. The remaining strict `xfail` is a phase folder deleted without a capture key ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md), Phase 8 addendum) `[SIMULATED_ONLY]`. CI re-runs it.
 
 **Not shown**
 - The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested.
@@ -353,7 +356,7 @@ jsonschema 4.21 or later is needed: one contracts test checks the error message 
 | Command | Expected result | Time |
 |---|---|---|
 | `run_all.py` | `0 FAIL`, exit code 0. With Lean and Rust: `9 PASS, 0 SKIP`. With Rust only: `8 PASS, 1 SKIP` (R01). With neither: `7 PASS, 2 SKIP` (R01, R02) | under a minute |
-| Verifier Challenge tests | `109 passed, 1 xfailed` (the known break above, kept as a strict expected failure) | 30 s to 3 minutes |
+| Verifier Challenge tests | `122 passed, 1 xfailed` (the A27 residual above: a phase folder deleted without a capture key, kept as a strict expected failure) | about 3 minutes |
 | Contracts tests | `210 passed` | about 10 s |
 
 CI checks these on a fresh clone with Python 3.12 on every push. The Phase 7 clean-clone run is logged in [`evidence/phase7_release/`](evidence/phase7_release/README.md).
@@ -420,7 +423,7 @@ The working rules behind them:
 - **The audits** in `evidence/` are written by an AI auditor agent, not by a human reviewer. They re-derive figures from logs at pinned commits and correct earlier text without deleting it.
 - **The red teams** are AI agents isolated from the builders by instruction only, not at the operating-system level.
 - **Federated history.** `packages/pilot` and `packages/silicon` were merged in from the author's earlier repositories `plan-a-closure` and `ai-hardware-governance`; the pilot's pre-merge history is mapped in [`COMMIT_HISTORY.md`](packages/pilot/docs/COMMIT_HISTORY.md).
-- **CI.** GitHub Actions re-runs on every push ([workflows](.github/workflows/)): the freeze check, the CPU test suites and the regressions (`cpu-checks.yml`); both Lean packages, including the Mathlib half in `real/`, with their axiom audits, and the pebbling crate's fmt, clippy and tests (`lean-proofs.yml`); the silicon package's gates 1 and 2 with SymbiYosys, and an eBPF compile and kernel-verifier load (`silicon-formal.yml`); links, workflow lint, schemas, the citation file and a leak scan (`repo-hygiene.yml`).
+- **CI.** GitHub Actions re-runs on every push ([workflows](.github/workflows/)): the freeze check, the CPU test suites and the regressions (`cpu-checks.yml`); both Lean packages, including the Mathlib half in `real/`, with their axiom audits, and the pebbling crate's fmt, clippy and tests (`lean-proofs.yml`); the silicon package's gates 1 and 2 with SymbiYosys, and an eBPF compile and kernel-verifier load (`silicon-formal.yml`); links, the figures against their evidence, workflow lint, schemas, the citation file and a leak scan (`repo-hygiene.yml`); and, when the `Dockerfile`, `Makefile` or its workflow changes, the image build with the freeze check, the CPU tests, the Rust crate, the regressions, the gate and silicon gate 1 inside it (`docker-image.yml`).
 
 Independent human review is one of the things this project is asking for.
 

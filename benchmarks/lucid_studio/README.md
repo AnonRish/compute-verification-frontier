@@ -1,5 +1,14 @@
 # lucid_studio/: TPoW-v1 with a memory commitment, for Lucid Computing's programmes
 
+- **Problem.** TPoW-v1 shows that a GPU's tensor cores were busy in a window, not that its memory was: model weights
+  can stay parked in HBM between filler epochs (`INTEGRATION.md` section 10). This folder adds a memory commitment to
+  the same epoch.
+- **Check it.** `python -I benchmarks/lucid_studio/tpow_v1.py check --out tpow.json` (bit-exact against Lucid's two
+  vector files, under a minute), then `python -m pytest -q benchmarks/lucid_studio/tests`.
+- **Biggest limitation.** CPU only. No GPU has run the joint epoch or either kit, and the memory part's answer
+  deadline, which needs the GPU's own label time, is unmeasured. The request is in
+  [`APPLY_FOR_COMPUTE.md`](../../evidence/APPLY_FOR_COMPUTE.md), sections 6 and 7.
+
 **Status.** CPU reference only. No GPU has run any of it (`[GPU_REQUIRED_UNRUN]`). The results are in
 [`evidence/phase8_lucid/`](../../evidence/phase8_lucid/README.md).
 

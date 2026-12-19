@@ -1,5 +1,14 @@
 # Workload detection on published H200 traces: results
 
+- **Problem.** Can a current probe on an H200's auxiliary power conductors tell hidden training from declared
+  inference or non-AI work, including training shaped to evade? Two published corpora, re-analysed on CPU inside
+  held-out folds.
+- **Check it.** `cd benchmarks/public_h200 && python fetch.py simgar && python eval_features.py --data
+  ../../data_cache/simgar_h200 --out <dir>` (every command is in the
+  [benchmark README](../../../benchmarks/public_h200/README.md)).
+- **Biggest limitation.** One H200 NVL and an AC-coupled probe: no DC, so no power or energy. At its 1% threshold the
+  continuous monitor alarms on 10.1% of negative windows, and diluted LoRA stays open (Phase 8, below).
+
 Written by `benchmarks/public_h200/` (method, caveats and the evasion map are in
 [its README](../../../benchmarks/public_h200/README.md)). Raw data was read from `data_cache/` (git-ignored) and is
 not in this repository. Each JSON pins the dataset revision, the code commit and the SHA-256 of the script that
