@@ -1,0 +1,61 @@
+{
+ "schema": "cvf.lucid-studio.tpow-vectors/1",
+ "pins": {
+  "upstream": "Lucid-Computing/autoresearch-challenge-tpow",
+  "commit": "7a440d132bea5e488c805c4e508d90baf5c7266e",
+  "licence": "Apache-2.0",
+  "spec_sha256": "dba4216f146efb003555af67454a19de72cf08553991f957c2576361bd86ee56",
+  "files": {
+   "tpow-v1.json": {
+    "upstream_path": "tests/vectors/tpow-v1.json",
+    "sha256": "38aa9dada9ad764913a0cc85928318b151ba8c650fd68542f2af56a3f02b0eda"
+   },
+   "tpow-tiny.json": {
+    "upstream_path": "tests/vectors/tpow-tiny.json",
+    "sha256": "c996b0ad1a7f2843b2aa94bc1895b8ef7a6c19ba6fc0f25fc28c22d9971918a3"
+   }
+  }
+ },
+ "results": {
+  "tpow-tiny.json": {
+   "params": true,
+   "layer0": true,
+   "layer1": true,
+   "layer2": true,
+   "layer3": true,
+   "x_prg_block0": true,
+   "unit0_row0_x0": true,
+   "unit0_row0_activations_first16": true,
+   "unit0_y": true,
+   "digests": true,
+   "digest_count": 8,
+   "rejects_u_max": true
+  },
+  "tpow-v1.json": {
+   "params": true,
+   "layer0": true,
+   "layer1": true,
+   "layer2": true,
+   "layer3": true,
+   "layer4": true,
+   "layer5": true,
+   "x_prg_block0": true,
+   "unit0_row0_x0": true,
+   "unit0_row0_activations_first16": true,
+   "unit0_y": true,
+   "digests": true,
+   "digest_count": 8,
+   "rejects_u_max": true
+  }
+ },
+ "commit": "803571a6eafaf2417c0195cb4d45798b0518607d",
+ "working_tree_dirty": false,
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:803571a]",
+ "all_bit_exact": true,
+ "platform": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "script_sha256": "e1b05583f0371bc92dc7c587f9bbd4d58f537b29093afc01cb6f558b99d04cb1",
+ "wall_s": 27.0
+}

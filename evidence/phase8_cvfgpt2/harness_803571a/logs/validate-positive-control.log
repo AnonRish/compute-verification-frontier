@@ -1,0 +1,2 @@
+validate: 1 failures in 1 files
+G2 systems/cvf-gpt2/claim.yaml SCHEMA: /var/tmp/cvf-hci/tree/systems/cvf-gpt2/claim.yaml: /availability: 'not-an-availability' is not one of ['available', 'preview', 'research']

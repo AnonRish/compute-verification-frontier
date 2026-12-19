@@ -45,7 +45,7 @@ This page links every folder under `evidence/`.
 | [`phase4_trig/`](phase4_trig/) | bf16 cos and sin tables proved over every code; development builds in [`dev/`](phase4_trig/dev/README.md) | [README](phase4_trig/README.md) |
 | [`phase4_cvfgpt2/`](phase4_cvfgpt2/) | `cvf-gpt2` on the real GPT-2, and the benchmark's own CI harness (`harness_ci/`) | [README](phase4_cvfgpt2/README.md) |
 | [`phase8_flashprove/`](phase8_flashprove/) | FlashProve's scale-file, entry and table-binding gaps: the axiom audit, the scale-file activity run and the sparse table corruption run | [README](phase8_flashprove/README.md) |
-| [`phase8_cvfgpt2/`](phase8_cvfgpt2/) | Why `cvf-gpt2-q`'s greedy reply drifts from FP32 GPT-2: ablations by approximation, by weight group and by output-head width | [README](phase8_cvfgpt2/README.md) |
+| [`phase8_cvfgpt2/`](phase8_cvfgpt2/) | Why `cvf-gpt2-q`'s greedy reply drifts from FP32 GPT-2: ablations by approximation, by weight group and by output-head width; the benchmark's harness (`iproofs validate`, controls, verify without weights) and Gate G9 at the Phase 8 commits | [README](phase8_cvfgpt2/README.md) |
 
 ## Silicon
 

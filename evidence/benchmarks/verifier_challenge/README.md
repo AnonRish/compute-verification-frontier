@@ -367,6 +367,12 @@ code was not yet committed) over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f5
 | True labels, one record edited after hashing | 0 / 0 | `hash_chain_intact` |
 | True labels, one power cell of the signed reference doubled | 0 / 0 | `reference_bundle_binding` |
 
+**Run 8:** `inspector_agent_loho.run8.json`, clean tree at `803571a` (the Phase 8 code committed),
+`[MEASURED_CPU:Intel64 Family 6 Model 186:803571a]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. It
+equals run 7 case by case (verdict, rule id and rationale of all 10 cases); only the per-run reference key differs.
+Its console output is `evidence/phase8_verifier/logs/loho_run8_803571a.log`. Both suites at the same commit: 122
+passed and 1 xfailed (`evidence/phase8_verifier/logs/verifier_challenge_803571a.log`).
+
 Not closed: a reference already wrong when signed; rows forged to read idle (the telemetry is the prover's own); a
 deleted phase folder without a capture key; Ed25519 against a quantum adversary (`evidence/redteam/RESIDUALS.md`,
 Phase 8 addendum).

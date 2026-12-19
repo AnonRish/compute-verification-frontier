@@ -1,0 +1,28 @@
+commit 803571a6eafaf2417c0195cb4d45798b0518607d  start 2026-12-19T03:20:47Z
+== loho  03:20:47
+exit 0
+== tpow  03:22:30
+exit 0
+== lucid-tests  03:22:58
+exit 0
+== verifier-tests  03:23:14
+exit 0
+== harness  03:26:28
+exit 127
+== g9  03:26:45
+exit 127
+end 2026-12-19T03:26:46Z
+== harness (attempt 2)  03:27:22
+exit 1
+== g9 (attempt 2)  03:27:47
+exit 127
+end 2026-12-19T03:27:48Z
+== harness (attempt 3)  03:28:34
+exit 0
+== g9 (attempt 3)  03:39:25
+exit 1
+end 2026-12-19T03:39:52Z
+== lucid tests at 99f47ad3bcd19a7817351e693e6c6e3d1e76a3e1 03:44:53
+exit 0
+== g9 at 99f47ad3bcd19a7817351e693e6c6e3d1e76a3e1 03:45:16
+exit 0

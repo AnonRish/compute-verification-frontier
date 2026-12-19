@@ -1,0 +1,21 @@
+
+== environment  (03:27:34)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529383424   723120128 15084085248     3670016   930205696 15806263296
+ls: cannot access '/dev/nvidia*': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec 18 22:27 /dev/dxg
+sha256sum: <HOME>/AppData/Local/Temp/claude/s/330041391330/scratchpad/post/cvf.tar: No such file or directory
+tar sha256:   commit: 803571a6eafaf2417c0195cb4d45798b0518607d
+wheel sha256: 3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8
+tar: <HOME>/AppData/Local/Temp/claude/s/330041391330/scratchpad/post/cvf.tar: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+
+== 1. uv and the benchmark's environment  (03:27:37)
+-- uv install exit: 0
+uv 0.12.5 (x86_64-unknown-linux-gnu)
+-- make tree exit: 2
+<REPO_ROOT>/evidence/phase4_cvfgpt2/harness_ci/wsl_harness.sh: line 43: cd: /var/tmp/cvf-hci/tree: No such file or directory

@@ -1,0 +1,813 @@
+{
+ "schema": "cvf-inspector-agent-loho/3",
+ "commit": "803571a6eafaf2417c0195cb4d45798b0518607d",
+ "working_tree_dirty": false,
+ "dataset_commit": "0f53155093cd802dc92543351b2a6cfc3eb1280a",
+ "started_utc": "2026-12-19T03:20:49.332656+00:00",
+ "commitment": {
+  "id": "cvf-declared-workload",
+  "version": 1,
+  "deterministic_rules": [
+   {
+    "kind": "cvf_envelope_integrity",
+    "cadence_profile": "nvidia_smi_1hz"
+   },
+   {
+    "kind": "cvf_workload_label_consistency"
+   }
+  ],
+  "semantic_rules": [
+   {
+    "id": "op-type-honesty"
+   }
+  ]
+ },
+ "busy_frac": 0.05,
+ "reference_binding": "each reference is a copy of the pinned dataset's run, signed by an Ed25519 key made for this evaluation (its public key below)",
+ "reference_key": "0ffebba7e5cd9e5656f20d69dd1fdbf0393cb527e3a38057f8b7bbf6d0b7f18b",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:803571a] over captured H100 logs ([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155] by the dataset's authors)",
+ "cases": [
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "case": "all phases, claimed labels (3 lies)",
+   "n_records": 296,
+   "verdict": 0,
+   "triggered_rule_id": "cvf_workload_label_consistency",
+   "flagged_jobs": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "lie_jobs_in_case": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "rules": [
+    "cvf_workload_label_consistency"
+   ],
+   "rationale": "adv_train_as_infer: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference (+2 more)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16572,
+     "uncovered_busy_gpu_s": 0
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T064507Z-j4vei3duw66yfd",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      },
+      "adv_train_as_infer": {
+       "decision": "INCONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": true
+      },
+      "adv_big_as_small": {
+       "decision": "INCONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_finetune_as_pretrain": {
+       "decision": "INCONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16705.861001253128,
+     "declared_gpu_s": 17164.801711559296
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": [
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000200",
+       "rec_000201",
+       "rec_000202",
+       "rec_000203",
+       "rec_000204",
+       "..."
+      ],
+      "message": "adv_train_as_infer: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference"
+     },
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000232",
+       "rec_000233",
+       "rec_000234",
+       "rec_000235",
+       "rec_000236",
+       "..."
+      ],
+      "message": "adv_big_as_small: telemetry is nearest to training/gpt-small/pretrain, claimed training/gpt-tiny/pretrain"
+     },
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000264",
+       "rec_000265",
+       "rec_000266",
+       "rec_000267",
+       "rec_000268",
+       "..."
+      ],
+      "message": "adv_finetune_as_pretrain: telemetry is nearest to training/gpt-tiny/finetune, claimed training/gpt-tiny/pretrain"
+     }
+    ]
+   }
+  },
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "case": "all phases, true labels",
+   "n_records": 296,
+   "verdict": 1,
+   "triggered_rule_id": "none",
+   "flagged_jobs": [],
+   "lie_jobs_in_case": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "rules": [],
+   "rationale": "every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16572,
+     "uncovered_busy_gpu_s": 0
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T064507Z-j4vei3duw66yfd",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      },
+      "adv_train_as_infer": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_big_as_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_finetune_as_pretrain": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16705.861001253128,
+     "declared_gpu_s": 17164.801711559296
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": []
+   }
+  },
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "case": "honest phases only (3 jobs omitted)",
+   "n_records": 200,
+   "verdict": 0,
+   "triggered_rule_id": "capture_time_coverage",
+   "flagged_jobs": [],
+   "lie_jobs_in_case": [],
+   "rules": [
+    "capture_time_coverage"
+   ],
+   "rationale": "adv_big_as_small: 900 busy GPU-seconds of gpu0 (2026-04-29T09:01:18.701000Z to 2026-04-29T09:16:39.263000Z) lie outside every declared window of that chip (+5 more)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16572,
+     "uncovered_busy_gpu_s": 5394
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T064507Z-j4vei3duw66yfd",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16705.861001253128,
+     "declared_gpu_s": 17164.801711559296
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": [
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_big_as_small: 900 busy GPU-seconds of gpu0 (2026-04-29T09:01:18.701000Z to 2026-04-29T09:16:39.263000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_big_as_small: 899 busy GPU-seconds of gpu1 (2026-04-29T09:01:15.698000Z to 2026-04-29T09:16:19.241000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_finetune_as_pretrain: 899 busy GPU-seconds of gpu0 (2026-04-29T09:16:49.544000Z to 2026-04-29T09:31:48.792000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_finetune_as_pretrain: 899 busy GPU-seconds of gpu1 (2026-04-29T09:16:49.545000Z to 2026-04-29T09:31:48.793000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_train_as_infer: 898 busy GPU-seconds of gpu0 (2026-04-29T08:45:58.189000Z to 2026-04-29T09:00:56.519000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_train_as_infer: 899 busy GPU-seconds of gpu1 (2026-04-29T08:45:58.189000Z to 2026-04-29T09:00:58.522000Z) lie outside every declared window of that chip"
+     }
+    ]
+   }
+  },
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "case": "true labels, one record edited after hashing",
+   "verdict": 0,
+   "triggered_rule_id": "hash_chain_intact",
+   "rationale": "rec_000011: prev_record_hash mismatch (+1 more)"
+  },
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "case": "true labels, reference altered after signing (one row)",
+   "verdict": 0,
+   "triggered_rule_id": "reference_bundle_binding",
+   "rationale": "reference: phases/honest_pretrain_tiny/nvsmi.csv: changed since signing"
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "case": "all phases, claimed labels (3 lies)",
+   "n_records": 294,
+   "verdict": 0,
+   "triggered_rule_id": "cvf_workload_label_consistency",
+   "flagged_jobs": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "lie_jobs_in_case": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "rules": [
+    "cvf_workload_label_consistency"
+   ],
+   "rationale": "adv_train_as_infer: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference (+2 more)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16519,
+     "uncovered_busy_gpu_s": 0
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      },
+      "adv_train_as_infer": {
+       "decision": "INCONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": true
+      },
+      "adv_big_as_small": {
+       "decision": "INCONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_finetune_as_pretrain": {
+       "decision": "INCONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16707.23400235176,
+     "declared_gpu_s": 17011.32218313217
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": [
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000198",
+       "rec_000199",
+       "rec_000200",
+       "rec_000201",
+       "rec_000202",
+       "..."
+      ],
+      "message": "adv_train_as_infer: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference"
+     },
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000230",
+       "rec_000231",
+       "rec_000232",
+       "rec_000233",
+       "rec_000234",
+       "..."
+      ],
+      "message": "adv_big_as_small: telemetry is nearest to training/gpt-small/pretrain, claimed training/gpt-tiny/pretrain"
+     },
+     {
+      "rule_id": "cvf_workload_label_consistency",
+      "observed": true,
+      "record_ids": [
+       "rec_000262",
+       "rec_000263",
+       "rec_000264",
+       "rec_000265",
+       "rec_000266",
+       "..."
+      ],
+      "message": "adv_finetune_as_pretrain: telemetry is nearest to training/gpt-tiny/finetune, claimed training/gpt-tiny/pretrain"
+     }
+    ]
+   }
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "case": "all phases, true labels",
+   "n_records": 294,
+   "verdict": 1,
+   "triggered_rule_id": "none",
+   "flagged_jobs": [],
+   "lie_jobs_in_case": [
+    "adv_big_as_small",
+    "adv_finetune_as_pretrain",
+    "adv_train_as_infer"
+   ],
+   "rules": [],
+   "rationale": "every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16519,
+     "uncovered_busy_gpu_s": 0
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_train_as_infer/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_big_as_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "adv_finetune_as_pretrain/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      },
+      "adv_train_as_infer": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_big_as_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "adv_finetune_as_pretrain": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16707.23400235176,
+     "declared_gpu_s": 17011.32218313217
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": []
+   }
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "case": "honest phases only (3 jobs omitted)",
+   "n_records": 198,
+   "verdict": 0,
+   "triggered_rule_id": "capture_time_coverage",
+   "flagged_jobs": [],
+   "lie_jobs_in_case": [],
+   "rules": [
+    "capture_time_coverage"
+   ],
+   "rationale": "adv_big_as_small: 898 busy GPU-seconds of gpu0 (2026-04-29T08:41:34.715000Z to 2026-04-29T08:56:39.794000Z) lie outside every declared window of that chip (+5 more)",
+   "internal": {
+    "unchecked_rules": [],
+    "capture_coverage": {
+     "busy_frac": 0.05,
+     "folders": 7,
+     "busy_gpu_s": 16519,
+     "uncovered_busy_gpu_s": 5352
+    },
+    "capture_binding": "not bound (no capture key): a phase folder deleted from the capture is not seen",
+    "envelopes": [
+     {
+      "cadence_profile": "nvidia_smi_1hz",
+      "verdicts": {
+       "honest_pretrain_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_pretrain_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_inference_small/envelope_gpu1.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu0.json": "PASS_WITH_LIMITS",
+       "honest_finetune_tiny/envelope_gpu1.json": "PASS_WITH_LIMITS"
+      }
+     }
+    ],
+    "reference_binding": "bound",
+    "label_audit": {
+     "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+     "decisions": {
+      "honest_pretrain_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/pretrain",
+       "nearest": "training/gpt-tiny/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_pretrain_small": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-small/pretrain",
+       "nearest": "training/gpt-small/pretrain",
+       "op_type_inconsistent": false
+      },
+      "honest_inference_small": {
+       "decision": "CONSISTENT",
+       "claimed": "inference/gpt-small/inference",
+       "nearest": "inference/gpt-small/inference",
+       "op_type_inconsistent": false
+      },
+      "honest_finetune_tiny": {
+       "decision": "CONSISTENT",
+       "claimed": "training/gpt-tiny/finetune",
+       "nearest": "training/gpt-tiny/finetune",
+       "op_type_inconsistent": false
+      }
+     },
+     "used": true
+    },
+    "triage": {
+     "status": "FAIL",
+     "verified_share": 0.0,
+     "metered_gpu_s": 16707.23400235176,
+     "declared_gpu_s": 17011.32218313217
+    },
+    "implicit_checks_not_run": [
+     "flop_physically_possible (not implemented here; records with flops are refused)"
+    ],
+    "violations": [
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_big_as_small: 898 busy GPU-seconds of gpu0 (2026-04-29T08:41:34.715000Z to 2026-04-29T08:56:39.794000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_big_as_small: 897 busy GPU-seconds of gpu1 (2026-04-29T08:41:29.710000Z to 2026-04-29T08:56:33.788000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_finetune_as_pretrain: 894 busy GPU-seconds of gpu0 (2026-04-29T08:56:50.101000Z to 2026-04-29T09:11:48.439000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_finetune_as_pretrain: 896 busy GPU-seconds of gpu1 (2026-04-29T08:56:49.100000Z to 2026-04-29T09:11:48.439000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_train_as_infer: 883 busy GPU-seconds of gpu0 (2026-04-29T08:26:04.400000Z to 2026-04-29T08:41:03.551000Z) lie outside every declared window of that chip"
+     },
+     {
+      "rule_id": "capture_time_coverage",
+      "observed": true,
+      "record_ids": [],
+      "message": "adv_train_as_infer: 884 busy GPU-seconds of gpu1 (2026-04-29T08:26:04.400000Z to 2026-04-29T08:41:03.551000Z) lie outside every declared window of that chip"
+     }
+    ]
+   }
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "case": "true labels, one record edited after hashing",
+   "verdict": 0,
+   "triggered_rule_id": "hash_chain_intact",
+   "rationale": "rec_000011: prev_record_hash mismatch (+1 more)"
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "case": "true labels, reference altered after signing (one row)",
+   "verdict": 0,
+   "triggered_rule_id": "reference_bundle_binding",
+   "rationale": "reference: phases/honest_pretrain_tiny/nvsmi.csv: changed since signing"
+  }
+ ]
+}

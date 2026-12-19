@@ -125,7 +125,42 @@ left as it ran, because `drift_head.json` pins its SHA-256 (`6a878021...`).
 
 ## The benchmark's own checks, re-run
 
-HARNESS_RESULTS
+The Phase 4 harness (`evidence/phase4_cvfgpt2/harness_ci/wsl_harness.sh`, unchanged) ran once at the clean commit
+`803571a`, inside WSL2 Ubuntu (`wsl -d Ubuntu`), from a `git archive` of that commit and the benchmark export
+`25769c4`. Its own log is `harness_803571a/wsl_harness.log`, and it reports 0 failing steps
+`[MEASURED_CPU:Intel64 Family 6 Model 186:803571a]`. It ran on the CI twin workload `cvf-tiny-ci`, not on GPT-2 at 512 + 512.
+- **`uv run --no-sync iproofs validate`:**
+  - the committed `systems/cvf-gpt2` fails only `'image' is a required property` (no image is built);
+  - with a placeholder image in the scratch tree only, the whole tree validates with 0 failures;
+  - the twin and its workload validate;
+  - the positive control (a corrupted `availability` in `claim.yaml`) is caught.
+- **`pytest systems/cvf-gpt2/tests`:** 22 passed.
+- **Controls.** `iproofs run --in-process` passes, and so do the perturbed commitment and `iproofs controls`:
+  - C1-C6 and C8 are `rejected`;
+  - P1 is `prover_failed` (`weights-not-committed`);
+  - C7 (batch size 1) and P2 (one precision) are `not_applicable`;
+  - 8 passed, 0 accepted.
+- **Verify without weights** (`trace_verify.json`). The traced verifier (`opentrace` and `strace`) accepts. It opens
+  no file under the model folder and no GPU device. The traced prover, the positive control, opens `config.json` and
+  `model.safetensors`.
+- **Two launch failures before this run, kept.** In `harness_803571a/` and `g9/`:
+  - attempt 1: Git Bash rewrote the `/mnt/c` arguments of `wsl.exe` into Windows paths, so nothing started in WSL;
+  - attempt 2: `MSYS_NO_PATHCONV=1` was also applied to `git archive`, which then could not write the tar.
+
+**Gate G9** (RFC-0013: SEC-1 to SEC-11), with the benchmark's own scanner `iproofs.validate.tree.scan_text`
+(`g9_scan.py`, run in the harness's environment) over every tracked file:
+- **At `803571a`: FAIL** (`g9/g9_scan_803571a.FAIL_4_hits.json`). There were 4 SEC-5 hits in Phase 8 files: clause
+  numbers 6.2.1, clauses 2 and 3, of the Sovereignty Certificate specification, and RFC 9162's procedure for
+  verifying an inclusion proof, each written as a dotted four-part number, which the scanner reads as an IPv4
+  address.
+- **At `99f47ad`: PASS** (`g9/g9_scan_99f47ad.json`), after rewording the citations, with 0 hits in the 76 files
+  changed since `d86f789`. The 2,087 hits in older files are listed apart, since history is not rewritten
+  (`OPSEC_NOTES.md`).
+- **The final commit was scanned again before the merge** (`g9/`).
+- The JSON files were passed through `cvf_contracts.redact` before they were committed: file names under
+  `evidence/track4_hw/runs/` carry a machine name.
+
+The order of every post-commit run is in `post_commit_sequence.txt`.
 
     python -I evidence/phase8_cvfgpt2/drift_ablation.py DATA_CACHE evidence/phase4_cvfgpt2/runs/measure-f88f08e/measure.json OUT.json
     python -I evidence/phase8_cvfgpt2/drift_groups.py   DATA_CACHE evidence/phase4_cvfgpt2/runs/measure-f88f08e/measure.json OUT.json

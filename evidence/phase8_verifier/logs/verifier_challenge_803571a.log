@@ -1,0 +1,25 @@
+.................................x...................................... [ 58%]
+...................................................                      [100%]
+================================== XFAILURES ==================================
+________ test_without_a_capture_key_a_deleted_phase_folder_is_not_seen ________
+
+runs = (WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-189/t40/runs/hostA'), WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-189/t40/runs/hostB'))
+tmp_path = WindowsPath('<HOME>/AppData/Local/Temp/pytest-of-<USER>/pytest-189/test_without_a_capture_key_a_d0')
+
+    @pytest.mark.xfail(strict=True, reason="residual of A27 (RESIDUALS.md, Phase 8 addendum): without a capture key the "
+                       "coverage check reads only the capture it is given, so a phase folder the prover deleted from its "
+                       "own capture is not seen")
+    def test_without_a_capture_key_a_deleted_phase_folder_is_not_seen(runs, tmp_path):
+        ref, run = runs[0], _copy(runs[1], tmp_path, "hostB")
+        shutil.rmtree(run / "phases" / "adv_y")
+        lab = run / "workload_labels.jsonl"
+        lab.write_text("".join(x + "\n" for x in lab.read_text().splitlines() if '"adv_y"' not in x))
+        recs = A.to_records(run, label=lambda ph: ph["truth"])
+        v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref, reference_key=KEY_HEX)
+>       assert v["verdict"] == 0                                     # fails: no rule sees the deleted job
+E       assert 1 == 0
+
+benchmarks\verifier_challenge\tests\test_track4_redteam.py:398: AssertionError
+=========================== short test summary info ===========================
+XFAIL benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_without_a_capture_key_a_deleted_phase_folder_is_not_seen - residual of A27 (RESIDUALS.md, Phase 8 addendum): without a capture key the coverage check reads only the capture it is given, so a phase folder the prover deleted from its own capture is not seen
+122 passed, 1 xfailed in 190.97s (0:03:10)

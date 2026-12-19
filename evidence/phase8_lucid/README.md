@@ -6,7 +6,8 @@ No GPU has run any of it.
 | File | What it is |
 |---|---|
 | `tpow_vectors.json` | `python -I benchmarks/lucid_studio/tpow_v1.py check --out ...`: every field of Lucid's `tpow-tiny.json` and `tpow-v1.json` (`autoresearch-challenge-tpow` `7a440d1`, SHA-256 pinned in `benchmarks/lucid_studio/vectors/pins.json`) recomputed from the specification. The file records its own commit, tag and script SHA-256 |
-| `logs/pytest_lucid_studio.log` | `python -m pytest -v -p no:cacheprovider benchmarks/lucid_studio/tests` |
+| `logs/pytest_lucid_studio.log` | `python -m pytest -v -p no:cacheprovider benchmarks/lucid_studio/tests` at `99f47ad`: 51 passed. `logs/pytest_lucid_studio_803571a.log` is the same at `803571a` (51 passed), before the citation rewording of `99f47ad` |
+| `logs/tpow_vectors.log` | The console output of the vector check at `803571a`: both files PASS (`tpow_v1.py` is unchanged since) |
 | `runs/` | Where `scripts/run_lucid_studio.sh` and `scripts/run_lucid_lab.sh` write by default, one folder per run (`studio-<UTC>-<host>`, `lab-<UTC>-<host>`). It holds only its README: neither kit has run |
 
 **What the tests cover.**

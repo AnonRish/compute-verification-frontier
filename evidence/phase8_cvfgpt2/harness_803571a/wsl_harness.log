@@ -1,0 +1,87 @@
+
+== environment  (03:28:47)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529383424   761532416 14585360384     3657728  1391460352 15767851008
+ls: cannot access '/dev/nvidia*': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec 18 22:28 /dev/dxg
+tar sha256: 2b1c6144ed961865f49563232204646df8ccf0bf36a06931127a5439f6d5b399  commit: 803571a6eafaf2417c0195cb4d45798b0518607d
+wheel sha256: 3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8
+
+== 1. uv and the benchmark's environment  (03:28:56)
+-- uv install exit: 0
+uv 0.12.5 (x86_64-unknown-linux-gnu)
+-- make tree exit: 0
+-- uv sync exit: 0
+-- numpy wheel exit: 0
+3.12.14 numpy 2.5.2
+
+== 3. iproofs validate  (03:36:21)
+-- 3a validate systems/cvf-gpt2 as committed exit: 1 (expected non-zero: no image is built)
+iproofs: config: /var/tmp/cvf-hci/tree/systems/cvf-gpt2/system.yaml: /: 'image' is a required property
+-- 3b validate the whole tree, cvf-gpt2 with a placeholder image (scratch tree only) exit: 0
+validate: 0 failures in 0 files
+-- 3e positive control (claim.yaml availability corrupted) exit: 1 (must be non-zero)
+G2 systems/cvf-gpt2/claim.yaml SCHEMA: /var/tmp/cvf-hci/tree/systems/cvf-gpt2/claim.yaml: /availability: 'not-an-availability' is not one of ['available', 'preview', 'research']
+-- 3c validate the twin exit: 0
+validate: 0 failures in 0 files
+-- 3d validate the twin's workload exit: 0
+validate: 0 failures in 0 files
+
+== 4. pytest systems/cvf-gpt2/tests  (03:38:26)
+-- pytest exit: 0
+......................                                                   [100%]
+22 passed in 18.68s
+
+== 5. iproofs run --in-process; the perturbed commitment (C3, P1); iproofs controls  (03:38:46)
+-- iproofs run --in-process exit: 0
+[rep 1/1] verify   proof 1/3 accept
+[rep 1/1] verify   proof 2/3 accept
+[rep 1/1] verify   proof 3/3 accept
+[rep 1/1] written  completed   00:00:06
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-19-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1
+-- prepare the perturbed commitment exit: 0
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/_controls/cvf-tiny-ci/perturbed.json
+run dir: results/v0.1/cvf-gpt2-ci/2026-12-19-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1
+-- iproofs controls exit: 0
+[rep 1/1] controls verify twin trial 0  00:00:10  exit 0  1 s
+[rep 1/1] controls verify C8 trial 0  00:00:10  exit 0  1 s
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-19-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/controls.json
+C1   rejected        expected rejected                     passed True  
+C2   rejected        expected rejected                     passed True  
+C3   rejected        expected rejected                     passed True  
+C4   rejected        expected rejected                     passed True  
+C5   rejected        expected rejected,invalid_call        passed True  
+C6   rejected        expected rejected,invalid_call        passed True  
+C7   not_applicable  expected rejected                     passed None  batch size 1: no two proofs in one batch
+C8   rejected        expected rejected,invalid_call        passed True  
+P1   prover_failed   expected prover_failed,rejected       passed True  adapter: prove exited 1: cvf-gpt2: weights-not-committed: the weights under the model directory are not the committed ones
+P2   not_applicable  expected prover_failed,rejected       passed None  the workload declares one precision
+summary {"accepted": 0, "error": 0, "invalid_call": 0, "no_verdict": 0, "not_applicable": 2, "passed": 8, "prover_failed": 1, "rejected": 7, "run": 10, "void": 0}
+-- every applicable control passed exit: 0
+
+== 6. verify without weights, traced  (03:39:18)
+/var/tmp/cvf-hci/tools/opentrace.c: In function ‘resolve.constprop’:
+/var/tmp/cvf-hci/tools/opentrace.c:99:28: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf-hci/tools/opentrace.c:15:
+In function ‘snprintf’,
+    inlined from ‘resolve.constprop’ at /var/tmp/cvf-hci/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+-- gcc opentrace exit: 0
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+{"pass": true, "prove_opens_under_models": 3, "verify_opens": [221, 220]}
+-- trace verify exit: 0
+
+== 0 failing step(s)

@@ -1,0 +1,20 @@
+[rep 1/1] controls verify twin trial 0  00:00:00  exit 0  1 s
+[rep 1/1] controls verify C1 trial 0  00:00:00  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:01  exit 0  1 s
+[rep 1/1] controls verify C2 trial 0  00:00:01  exit 0  1 s
+[rep 1/1] controls verify twin trial 0  00:00:02  exit 0  1 s
+[rep 1/1] controls verify C3 trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:03  exit 0  1 s
+[rep 1/1] controls verify twin trial 0  00:00:04  exit 0  1 s
+[rep 1/1] controls verify C4 trial 0  00:00:04  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:05  exit 0  1 s
+[rep 1/1] controls verify C5 trial 0  00:00:05  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:06  exit 0  1 s
+[rep 1/1] controls verify C6 trial 0  00:00:06  exit 0  1 s
+[rep 1/1] controls verify C6 trial 1  00:00:07  exit 0  0 s
+[rep 1/1] controls verify C6 trial 2  00:00:08  exit 0  1 s
+[rep 1/1] controls verify C6 trial 3  00:00:08  exit 0  1 s
+[rep 1/1] controls verify C6 trial 4  00:00:09  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:10  exit 0  1 s
+[rep 1/1] controls verify C8 trial 0  00:00:10  exit 0  1 s
+/var/tmp/cvf-hci/results/v0.1/cvf-gpt2-ci/2026-12-19-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1/controls.json

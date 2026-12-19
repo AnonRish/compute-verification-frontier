@@ -1,0 +1,10 @@
+ref w66yfd test ndppqx | all phases, claimed labels (3 lies)           verdict=0 rule=cvf_workload_label_consistency   flagged=['adv_big_as_small', 'adv_finetune_as_pretrain', 'adv_train_as_infer']
+ref w66yfd test ndppqx | all phases, true labels                       verdict=1 rule=none                             flagged=[]
+ref w66yfd test ndppqx | honest phases only (3 jobs omitted)           verdict=0 rule=capture_time_coverage            flagged=[]
+ref w66yfd test ndppqx | true labels, one record edited after hashing  verdict=0 rule=hash_chain_intact                flagged=-
+ref w66yfd test ndppqx | true labels, reference altered after signing (one row) verdict=0 rule=reference_bundle_binding         flagged=-
+ref ndppqx test w66yfd | all phases, claimed labels (3 lies)           verdict=0 rule=cvf_workload_label_consistency   flagged=['adv_big_as_small', 'adv_finetune_as_pretrain', 'adv_train_as_infer']
+ref ndppqx test w66yfd | all phases, true labels                       verdict=1 rule=none                             flagged=[]
+ref ndppqx test w66yfd | honest phases only (3 jobs omitted)           verdict=0 rule=capture_time_coverage            flagged=[]
+ref ndppqx test w66yfd | true labels, one record edited after hashing  verdict=0 rule=hash_chain_intact                flagged=-
+ref ndppqx test w66yfd | true labels, reference altered after signing (one row) verdict=0 rule=reference_bundle_binding         flagged=-
