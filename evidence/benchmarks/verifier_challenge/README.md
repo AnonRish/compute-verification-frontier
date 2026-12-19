@@ -330,9 +330,46 @@ All six give the same verdicts.
 | Honest phases only | 1 / 1 (confidence 0.5, from the code's pass branch; the LOHO JSONs do not record confidence) | none | none |
 | Honest, one record edited after hashing | 0 / 0 | `hash_chain_intact` | - |
 
-The honest-only record set is also what a prover that leaves its 3 lying jobs out of its records would submit; their telemetry is still in the run. No rule kind sees the omission: E1/E2 and the label rule judge declared jobs only, and the triage reads the labels file, not the records (audit K88). It is not closed. The red team (A27, residual 6) argues that a coverage check over the whole capture, requiring every busy GPU-second to fall inside some declared job, would close it; that changes what the agent judges, from declared jobs to the whole run, and is left as a design decision.
+The honest-only record set is also what a prover that leaves its 3 lying jobs out of its records would submit; their telemetry is still in the run. No rule kind sees the omission: E1/E2 and the label rule judge declared jobs only, and the triage reads the labels file, not the records (audit K88). It is not closed. The red team (A27, residual 6) argues that a coverage check over the whole capture, requiring every busy GPU-second to fall inside some declared job, would close it; that changes what the agent judges, from declared jobs to the whole run, and is left as a design decision. (Closed in software in Phase 8: next section.)
 
 These verdicts repackage `label_audit`'s decisions, so they are not independent evidence (audit F117).
+
+## Phase 8: reference binding (TA-REF) and whole-capture coverage (A27)
+
+**What changed** in `cvf_inspector_agent.py` (branch `phase8`, base `d86f789`); the docstring lists the rules:
+- **`reference_bundle_binding`.** The label rule and op-type-honesty need `reference_key`, the verifier's pinned
+  Ed25519 public key. The reference run must carry `cvf_bundle.json` (`cvf.run-bundle/1`): the SHA-256 of every file,
+  role `reference` and the folder name, signed by that key (`keygen`, `sign`). Tampering is an observed violation;
+  a missing key or bundle or another signer is a refusal. An unbound reference decides nothing: the label audit runs
+  for the internal record only (`label_audit.used`).
+- **`capture_time_coverage`**, always run: every nvidia-smi row above 5 % utilization, in every phase folder of the
+  capture, must lie in a declared window of its chip. The 5 % was chosen after reading the 28 streams
+  (`evidence/phase8_verifier/busy_frac_read.json`: 93.15-99.5 % of each job's rows above it), so it is in-sample.
+- **`capture_bundle_binding`**, optional (`--capture-key`): the capture's own signed bundle, so that a deleted phase
+  folder is seen.
+
+**Tests** `[SIMULATED_ONLY]`: 109 passed and 1 xfailed in a clean worktree at `d86f789`; 122 passed and 1 xfailed
+after (`evidence/phase8_verifier/logs/`). The former xfail (a poisoned reference plus omitted honest jobs pass a lie)
+passes; the new strict xfail records that without a capture key a deleted phase folder is not seen. On the first
+run after the change one test failed: a poisoned reference re-signed with another key was refused, but a label
+finding against the honest prover, made from that unbound reference, was listed first. The code was changed (an
+unbound reference is not used), not the test.
+
+**Run 7:** `inspector_agent_loho.run7_d86f789.DIRTY_uncommitted_phase8_code.json` (schema `/3`, an Ed25519 key made
+for the run signs a copy of each reference), `[MEASURED_CPU:Intel64 Family 6 Model 186:d86f789]` (dirty: the Phase 8
+code was not yet committed) over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`:
+
+| Case (each direction) | Verdict | Rule |
+|---|---|---|
+| All 7 phases, claimed labels (3 lie) | 0 / 0 | `cvf_workload_label_consistency`, exactly the 3 lies |
+| All 7 phases, true labels | 1 / 1 | none |
+| Honest phases only (3 jobs omitted) | 0 / 0 (was 1 / 1 in run 6) | `capture_time_coverage`: 5,394 and 5,352 busy GPU-seconds outside every declared window |
+| True labels, one record edited after hashing | 0 / 0 | `hash_chain_intact` |
+| True labels, one power cell of the signed reference doubled | 0 / 0 | `reference_bundle_binding` |
+
+Not closed: a reference already wrong when signed; rows forged to read idle (the telemetry is the prover's own); a
+deleted phase folder without a capture key; Ed25519 against a quantum adversary (`evidence/redteam/RESIDUALS.md`,
+Phase 8 addendum).
 
 ## Commands
 

@@ -1,0 +1,226 @@
+{
+ "schema": "cvf-scale-activity/1",
+ "tables": {
+  "Ts_128": 20,
+  "Ts_64": 9,
+  "Sig_0": 32768,
+  "eg": 8,
+  "smax": 4095,
+  "assumed_by_ref_layer_active": {
+   "Ts_128": 20,
+   "Ts_64": 9,
+   "Sig_0": 32768
+  },
+  "match": true
+ },
+ "examples": {
+  "accepted-proof": {
+   "kl_sha256": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+   "layers": 8,
+   "mixture_layers": 4,
+   "dims": {
+    "dh": 128,
+    "f": 1024,
+    "fe": 512
+   },
+   "eps1": 1,
+   "policy_C_theta_cap": [
+    256,
+    256,
+    0
+   ],
+   "layers_active": 8,
+   "failing_layers": [],
+   "attention_off_by_theorem": 0,
+   "feed_forward_off_by_theorem": 0,
+   "allBlocksActive": true
+  },
+  "accepted-proof-clipped-gap": {
+   "kl_sha256": "eba3bc773c63d9dd69d3373170778db9643d835d99de84cd542139bee1b8ea3c",
+   "layers": 8,
+   "mixture_layers": 4,
+   "dims": {
+    "dh": 128,
+    "f": 1024,
+    "fe": 512
+   },
+   "eps1": 1,
+   "policy_C_theta_cap": [
+    9244130,
+    323343,
+    1
+   ],
+   "layers_active": 8,
+   "failing_layers": [],
+   "attention_off_by_theorem": 0,
+   "feed_forward_off_by_theorem": 0,
+   "allBlocksActive": true
+  },
+  "full-size": {
+   "kl_sha256": "1c3191164c5113fd04d5108a469d7b3d17f4ccb3256e8a676d15bdc94435b919",
+   "layers": 48,
+   "mixture_layers": 24,
+   "dims": {
+    "dh": 128,
+    "f": 16384,
+    "fe": 8192
+   },
+   "eps1": 53687,
+   "policy_C_theta_cap": [
+    256,
+    256,
+    0
+   ],
+   "layers_active": 48,
+   "failing_layers": [],
+   "attention_off_by_theorem": 0,
+   "feed_forward_off_by_theorem": 0,
+   "allBlocksActive": true
+  },
+  "full-size-clipped-gap": {
+   "kl_sha256": "1c3191164c5113fd04d5108a469d7b3d17f4ccb3256e8a676d15bdc94435b919",
+   "layers": 48,
+   "mixture_layers": 24,
+   "dims": {
+    "dh": 128,
+    "f": 16384,
+    "fe": 8192
+   },
+   "eps1": 53687,
+   "policy_C_theta_cap": [
+    25856,
+    512,
+    1
+   ],
+   "layers_active": 48,
+   "failing_layers": [],
+   "attention_off_by_theorem": 0,
+   "feed_forward_off_by_theorem": 0,
+   "allBlocksActive": true
+  }
+ },
+ "wIdle_48_layers": {
+  "layers_active": 0,
+  "attention_off_by_theorem": 48,
+  "allBlocksActive": false
+ },
+ "census_attention": {
+  "words": 96672,
+  "check_passes": 77368,
+  "off_by_theorem": 1634,
+  "neither": 17670,
+  "both": 0,
+  "by_delta_words_pass_off_neither": {
+   "0": [
+    4104,
+    2052,
+    855,
+    1197
+   ],
+   "1": [
+    4560,
+    2470,
+    570,
+    1520
+   ],
+   "2": [
+    5016,
+    2926,
+    209,
+    1881
+   ],
+   "3": [
+    5472,
+    3420,
+    0,
+    2052
+   ],
+   "4": [
+    5928,
+    3952,
+    0,
+    1976
+   ],
+   "5": [
+    6384,
+    4522,
+    0,
+    1862
+   ],
+   "6": [
+    6840,
+    5130,
+    0,
+    1710
+   ],
+   "7": [
+    7296,
+    5776,
+    0,
+    1520
+   ],
+   "8": [
+    7296,
+    6080,
+    0,
+    1216
+   ],
+   "9": [
+    7296,
+    6384,
+    0,
+    912
+   ],
+   "10": [
+    7296,
+    6688,
+    0,
+    608
+   ],
+   "11": [
+    7296,
+    6992,
+    0,
+    304
+   ],
+   "12": [
+    7296,
+    6992,
+    0,
+    304
+   ],
+   "13": [
+    7296,
+    6992,
+    0,
+    304
+   ],
+   "14": [
+    7296,
+    6992,
+    0,
+    304
+   ]
+  }
+ },
+ "lean_differential": {
+  "cases": 3004,
+  "seed": 8,
+  "lean_exit": 0,
+  "lean_lines": 3004,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "stderr_tail": "",
+  "lean_wall_s": 130.2,
+  "agree": true,
+  "fields_compared": "ffKey, rtKey at Sig 0, attnActive, ffActive, rtActive, layerActive, attnValue at 4095, ffUp at 4095, quotW of the first norm"
+ },
+ "commit": "d86f789daf956fed65587c04834e97fe5f577475",
+ "working_tree_dirty": true,
+ "python": "3.12.10",
+ "platform": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "script_sha256": "7df3647470c854a7266690fbd1985a19b859573884f8096196f16e9d48b43d9e",
+ "lean_file_sha256": "e7571dc1988a3cd506c4e675e8f9f101805e805ff6040f0846016bd226e90274",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:d86f789]",
+ "wall_s": 177.1
+}

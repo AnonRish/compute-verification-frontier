@@ -55,6 +55,7 @@ cpu: | $(OUT)
 	$(PYTEST) packages/pilot/tests
 	$(PYTEST) benchmarks/verifier_challenge/tests
 	$(PYTEST) benchmarks/inference_proofs/systems/cvf-gpt2/tests
+	$(PYTEST) benchmarks/lucid_studio/tests
 	curl -fsSL -o $(OUT_ABS)/cheater.py $(ARENA_CHEATER_URL)
 	CVF_ARENA_CHEATER=$(OUT_ABS)/cheater.py $(PYTEST) -rs benchmarks/verification_arena/tests
 

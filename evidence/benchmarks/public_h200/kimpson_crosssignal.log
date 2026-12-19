@@ -1,0 +1,6 @@
+rms              honest {'training': '0/100', 'inference': '20/100', 'non-ai': '0/100'} spoof {'lighter-half': '20/100', 'inference': '15/100'}
+rms+crest        honest {'training': '0/100', 'inference': '20/100', 'non-ai': '0/100'} spoof {'lighter-half': '11/100', 'inference': '19/100'}
+rms+bands        honest {'training': '40/100', 'inference': '44/100', 'non-ai': '35/100'} spoof {'lighter-half': '100/100', 'inference': '100/100'}
+rms+crest+bands  honest {'training': '40/100', 'inference': '46/100', 'non-ai': '40/100'} spoof {'lighter-half': '100/100', 'inference': '100/100'}
+110.9 s
+EXIT 0

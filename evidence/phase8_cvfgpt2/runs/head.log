@@ -1,0 +1,7 @@
+int8_committed 500 6
+int8_committed 500 0
+int10 507 2
+int10 509 26
+float32 509 5
+float32 509 29
+EXIT 0

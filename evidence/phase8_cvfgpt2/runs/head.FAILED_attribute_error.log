@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<HOME>\dev\compute-verification-frontier\evidence\phase8_cvfgpt2\drift_head.py", line 125, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "<HOME>\dev\compute-verification-frontier\evidence\phase8_cvfgpt2\drift_head.py", line 86, in main
+    assert cfg.d_model * Mdl.ACT_B * 511 < (P - 1) // 2 < cfg.d_model * Mdl.ACT_B * 1023
+           ^^^^^^^^^^^
+AttributeError: 'Config' object has no attribute 'd_model'
+EXIT 1

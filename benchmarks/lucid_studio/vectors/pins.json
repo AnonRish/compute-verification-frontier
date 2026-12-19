@@ -1,0 +1,16 @@
+{
+ "upstream": "Lucid-Computing/autoresearch-challenge-tpow",
+ "commit": "7a440d132bea5e488c805c4e508d90baf5c7266e",
+ "licence": "Apache-2.0",
+ "spec_sha256": "dba4216f146efb003555af67454a19de72cf08553991f957c2576361bd86ee56",
+ "files": {
+  "tpow-v1.json": {
+   "upstream_path": "tests/vectors/tpow-v1.json",
+   "sha256": "38aa9dada9ad764913a0cc85928318b151ba8c650fd68542f2af56a3f02b0eda"
+  },
+  "tpow-tiny.json": {
+   "upstream_path": "tests/vectors/tpow-tiny.json",
+   "sha256": "c996b0ad1a7f2843b2aa94bc1895b8ef7a6c19ba6fc0f25fc28c22d9971918a3"
+  }
+ }
+}

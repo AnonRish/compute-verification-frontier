@@ -10,12 +10,52 @@
 [![Repository hygiene status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/repo-hygiene.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Figures](#figures) · [Policy mapping](#policy-mapping) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
+[What is new](#what-is-uniquely-new-here) · [What this is](#what-this-is) · [Start here](#start-here) · [What is shown today](#what-is-shown-today) · [Figures](#figures) · [Policy mapping](#policy-mapping) · [Run the checks](#run-the-checks-yourself) · [Repository map](#repository-map) · [Help wanted](#help-wanted)
 
 </div>
 
 > [!IMPORTANT]
 > **Status: research prototype.** Machine-checked proofs and CPU tests back the results below, and CI re-runs the CPU tests and the core Lean proofs on every push. Nothing here has run on an H100 or H200 yet, and no GPU run by this project has passed. Every result below says how it was established ([tags](#how-results-are-labelled)).
+
+## What is uniquely new here
+
+Three lines of work, in the order to read them. Each result is tagged with how it was established, and none has run
+on an H100 or H200 by this project.
+
+1. **Lean 4 proofs of bf16 lookup tables, and of the checks FlashProve leaves to its caller.**
+   - Five bf16 tables (SiLU, exp, sigmoid, cos, sin) are each within 2^-8 · |f(x)| + 2^-120 of the real function on
+     every finite code. On raw bytes, a wrong claim is accepted on at most 2^-128 of the challenges
+     `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`.
+   - New in Phase 8, for three gaps FlashProve names itself
+     ([gap map](packages/zk-research/FLASHPROVE_GAP_MAP.md), 106 new declarations
+     `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`):
+     - a scale-file check, `allBlocksActive`, that FlashProve's idle scale file fails and its reference words pass;
+     - a hardened entry predicate in which none of its four checks is implied by the others;
+     - binding of the verifier to the pinned table commitment.
+   - Tables corrupted at 1, 16 and 256 entries are rejected whenever a request touches a corrupted entry
+     `[MEASURED_CPU:Intel64 Family 6 Model 186:d86f789]` (Phase 8 code not yet committed at the run).
+   - Not covered: FlashProve's CUDA and C++ binaries, and BLAKE2b as a random oracle.
+2. **Poisoning fixes with their limits stated, and negative results on published H200 traces.**
+   - R03: calibration poisoning, closed in simulation under the trust assumption TA-BUSY `[SIMULATED_ONLY]`.
+   - R08: slope poisoning, closed in simulation under TA-SLOPE `[SIMULATED_ONLY]`.
+   - T4-ECHO: refused values echoed into the verdict, closed in software.
+   - TA-REF and A27: a signed reference bundle and a check that the telemetry covers the whole capture. These are
+     closed in software for a reference changed after signing and for the capture given
+     ([residuals](evidence/redteam/RESIDUALS.md)). A reference that is wrong when signed is still open, as is a phase
+     folder deleted without a capture key.
+   - None of these is "unpoisonable": each closure names what it trusts.
+   - On the published H200 corpora, the continuous monitor alarms on 10.1% of negative windows at its 1% threshold.
+     Crest and band normalisation do not rescue the Kimpson cross-signal check: bands catch every spoof, but they
+     also flag 119 of 300 honest traces `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
+     ([public_h200](evidence/benchmarks/public_h200/README.md)).
+3. **A memory-occupancy companion to Lucid Computing's TPoW-v1, with kits for physical telemetry.**
+   - TPoW-v1 is restated from its specification and matches Lucid's known-answer vectors bit for bit on CPU.
+   - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. This answers the memory
+     gap that `INTEGRATION.md` section 10 names ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)).
+   - Two kits are written but not run (`[GPU_REQUIRED_UNRUN]`):
+     - 8 GPUs with confidential computing on;
+     - 4 GPUs with wall power meters and 100G network TAPs.
+   - The memory part's answer deadline needs the GPU's own label time, which is not measured.
 
 ## What this is
 
@@ -268,7 +308,8 @@ any programme, and no programme endorses this work. The full table, with what is
 | **AVO** (Inference Proofs) | `cvf-bf16` and `cvf-gpt2` Claim Cards; workload-detector cards with false-alarm rates | Not submitted; `cvf-gpt2` not zero-knowledge |
 | **SASH** (VerificationArena) | Memory and link exhaustion, red team E1-E7, a byte-exact C++ core | `UNCOMPILED_NO_NVCC`; no H200 run |
 | **Side Channel Cloud** | The frozen, preregistered H100/H200 kit: `make h200-preflight`, `make h200-run` | `OPEN_UNTESTED_ON_GPU` |
-| **AISTOF** | Requests for GPU hours, a DC meter and an isolated red team ([brief](evidence/APPLY_FOR_COMPUTE.md)) | Not sent |
+| **Lucid Computing** (VCF Research Access, Lab Access) | TPoW-v1 bit-exact on CPU; a joint TPoW + memory-commitment epoch; kits for 8 GPUs with confidential computing and for 4 GPUs with wall meters and TAPs ([`lucid_studio`](benchmarks/lucid_studio/README.md)) | `MEASURED_CPU`; kits `OPEN_UNTESTED_ON_GPU`; not sent |
+| **AISTOF** | Requests narrowed to multi-node NVLink or InfiniBand runs and extra H200 hours ([brief](evidence/APPLY_FOR_COMPUTE.md), Phase 8 update) | Not sent |
 
 ## Run the checks yourself
 

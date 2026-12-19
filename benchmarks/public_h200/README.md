@@ -16,6 +16,8 @@ power is a separate, software-reported source and is never derived from the curr
 | `fetch.py` | Downloads into `data_cache/` and checks every byte. Hugging Face files are checked against the Git LFS SHA-256 of a pinned revision; Zenodo tars against the API's MD5, then every unpacked file against the archive's own `dataset/SHA256SUMS`. `--select` fetches only some runs out of a split tar, by HTTP range requests, and checks each against the same list. Standard library only |
 | `eval_features.py` | Gargiulo and Kulp feature tables: training against not-training, with folds that hold out one model family at a time, evasion strategies and rate sweep |
 | `eval_kimpson.py` | Kimpson corpus. `replication`: the 300 five-second traces, with this script's own features and a cross-signal check. `monitor`: continuous monitoring, giving detection delay on hidden training episodes and false alarms per monitored hour. `cross`: whether NVML power moves second by second with the probe, and whether replayed or swapped NVML streams can be told apart |
+| `eval_dilute.py` | Phase 8, Gargiulo and Kulp: nonlinear (degree-2) and three-class detectors beside the linear baseline, and the pooling of the 10 captures of a label (Fisher and CUSUM), all inside the held-out folds. Its linear naive and aware runs must equal `features_eval.json`, or it stops |
+| `eval_crosssignal.py` | Phase 8, Kimpson: the cross-signal bound with crest-factor and band-share covariates; its `rms` set must equal `kimpson_replication.json`'s check |
 | `requirements.txt` | numpy, scipy and pyarrow (pyarrow only for the parquet tables) |
 
     python fetch.py simgar
@@ -25,6 +27,8 @@ power is a separate, software-reported source and is never derived from the curr
     python fetch.py kimpson --parts panel,negative     # the panel (23.5 GB, episodes in it) and negative (11.6 GB) tars
     python eval_kimpson.py monitor --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
     python eval_kimpson.py cross --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
+    python eval_dilute.py --data ../../data_cache/simgar_h200 --out ../../evidence/benchmarks/public_h200        # Phase 8
+    python eval_crosssignal.py --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200  # Phase 8
 
 Every detector here is this repository's own L2 logistic regression baseline. None of them is either paper's
 classifier. Thresholds, folds and the regularisation (lambda = 0.01) were fixed in the code before any result was

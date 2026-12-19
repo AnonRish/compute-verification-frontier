@@ -1,0 +1,29 @@
+prompt 0 all-on     agree 500/512 max|dlogit| 106.324 mean 3.4645 first 766 gap 0.0000
+prompt 0 all-off    agree 512/512 max|dlogit| 0.003 mean 0.0001 first 766 gap 0.0000
+prompt 0 wq-off     agree 511/512 max|dlogit| 26.995 mean 0.6032 first 766 gap 0.0000
+prompt 0 only-wq    agree 498/512 max|dlogit| 106.796 mean 3.5458 first 766 gap 0.0000
+prompt 0 aq-off     agree 498/512 max|dlogit| 106.291 mean 3.5420 first 766 gap 0.0000
+prompt 0 only-aq    agree 511/512 max|dlogit| 16.463 mean 0.4379 first 766 gap 0.0000
+prompt 0 attn-off   agree 500/512 max|dlogit| 105.630 mean 3.7172 first 766 gap 0.0000
+prompt 0 only-attn  agree 512/512 max|dlogit| 1.818 mean 0.0425 first 766 gap 0.0000
+prompt 0 ln-off     agree 500/512 max|dlogit| 123.692 mean 3.5803 first 766 gap 0.0000
+prompt 0 only-ln    agree 512/512 max|dlogit| 0.020 mean 0.0005 first 766 gap 0.0000
+prompt 0 all-on     greedy matched prefix 6
+prompt 0 all-off    greedy matched prefix 512
+prompt 0 aq-off     greedy matched prefix 4
+prompt 0 only-aq    greedy matched prefix 16
+prompt 1 all-on     agree 500/512 max|dlogit| 239.021 mean 3.6996 first 26 gap 0.7456
+prompt 1 all-off    agree 512/512 max|dlogit| 0.006 mean 0.0001 first 13 gap 0.0000
+prompt 1 wq-off     agree 508/512 max|dlogit| 16.455 mean 0.4305 first 13 gap 0.0000
+prompt 1 only-wq    agree 504/512 max|dlogit| 231.492 mean 3.6664 first 26 gap 0.7456
+prompt 1 aq-off     agree 504/512 max|dlogit| 232.747 mean 3.6683 first 26 gap 0.7456
+prompt 1 only-aq    agree 508/512 max|dlogit| 8.279 mean 0.2873 first 13 gap 0.0000
+prompt 1 attn-off   agree 501/512 max|dlogit| 242.557 mean 3.7628 first 26 gap 0.7456
+prompt 1 only-attn  agree 512/512 max|dlogit| 3.422 mean 0.0260 first 13 gap 0.0000
+prompt 1 ln-off     agree 500/512 max|dlogit| 235.462 mean 3.6256 first 26 gap 0.7456
+prompt 1 only-ln    agree 512/512 max|dlogit| 0.013 mean 0.0004 first 13 gap 0.0000
+prompt 1 all-on     greedy matched prefix 0
+prompt 1 all-off    greedy matched prefix 512
+prompt 1 aq-off     greedy matched prefix 0
+prompt 1 only-aq    greedy matched prefix 29
+EXIT 0

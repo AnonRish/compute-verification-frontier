@@ -56,6 +56,9 @@ jobs:
       - name: Verifier Challenge tests (benchmarks/verifier_challenge)
         run: python -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
 
+      - name: Lucid studio tests (benchmarks/lucid_studio: TPoW-v1 vectors, joint profile, attestation map)
+        run: python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
+
       - name: Inference Proofs adapter tests (benchmarks/inference_proofs)
         run: python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
 

@@ -76,3 +76,40 @@ one replayed stream and every swapped stream lie above it. The episode runs corr
 the NVML stream does not follow the probe second by second, so the statistic cannot tell honest telemetry from
 replayed telemetry. One possible cause is that NVML reports power averaged with a delay. That is an untested
 hypothesis: choosing a lag after reading these runs would be fitting to them, and was not done.
+
+## Phase 8: cross-signal bound with crest and band covariates (`kimpson_crosssignal`)
+
+`benchmarks/public_h200/eval_crosssignal.py`, run on the same 300 replication traces and the same five
+leave-one-group-out folds as Phase 3. It ran in 111 s on a working tree on top of `d86f789`, with the Phase 8 scripts
+not yet committed (`working_tree_dirty: true`; the script is pinned by `script_sha256`).
+`[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; the spoofs are `[SIMULATED_ONLY]` substitutions into measured traces.
+
+**Post hoc.** The covariate sets were chosen after Phase 3's cross-signal failure had been read on these traces, so
+nothing below is a pre-registered test.
+
+The bound predicts NVML power from the probe's log RMS current plus the covariates. It uses ridge regression,
+with a penalty of 0.01 · n on every coefficient but the intercept, on the training folds only. A trace is flagged
+when its reported power falls below the prediction plus the 1% quantile of the training residuals. The `rms` set, with lambda = 0, is the control: it reproduces Phase 3's
+`kimpson_replication.json` exactly (`control_equals_kimpson_replication: true`). The spoofs are Phase 3's own draws:
+- **lighter-half:** each training trace's NVML power replaced by a draw from the lighter half of the training
+  folds' honest inference and non-AI powers;
+- **inference:** each training trace's NVML power replaced by a draw from the training folds' honest inference powers
+  (the operator declares inference).
+
+| Covariates | Honest traces flagged (training, inference, non-AI) | Spoofed training caught (lighter-half, inference) | Out-of-fold mean abs error, W (training, inference, non-AI) |
+|---|---|---|---|
+| `rms` (control) | 20/300 (0, 20, 0) | 20/100, 15/100 | 83, 119, 75 |
+| `rms+crest` | 20/300 (0, 20, 0) | 11/100, 19/100 | 84, 117, 98 |
+| `rms+bands` | **119/300** (40, 44, 35) | 100/100, 100/100 | 60, 99, **238** |
+| `rms+crest+bands` | **126/300** (40, 46, 40) | 100/100, 100/100 | 57, 100, **254** |
+
+**Both normalisations fail as checks.**
+- **Crest factor.** It changes nothing: the same 20 honest inference traces are flagged, and fewer lighter-half spoofs
+  are caught.
+- **Band shares.** They catch every spoof only because the bound moves up for everything. Two in five honest traces
+  are flagged, and the non-AI error triples, to 238 W. That suggests the fit tracks the workload mix of its training
+  folds rather than a physical floor.
+- **Not tested.** Whether a probe with DC response would give an honest-trace bound was not tested: this corpus has no
+  DC channel.
+
+    python -I benchmarks/public_h200/eval_crosssignal.py --data data_cache/kimpson_h200/x --out evidence/benchmarks/public_h200

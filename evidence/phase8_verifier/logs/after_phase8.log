@@ -1,0 +1,6 @@
+# after: working tree on phase8 (base d86f789), 2026-12-18T06:15:30Z
+benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_a_poisoned_reference_and_omitted_honest_jobs_do_not_pass_a_lie PASSED [100%]
+============================== 1 passed in 3.96s ==============================
+=========================== short test summary info ===========================
+XFAIL benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_without_a_capture_key_a_deleted_phase_folder_is_not_seen - residual of A27 (RESIDUALS.md, Phase 8 addendum): without a capture key the coverage check reads only the capture it is given, so a phase folder the prover deleted from its own capture is not seen
+122 passed, 1 xfailed in 183.31s (0:03:03)

@@ -8,11 +8,11 @@
     the closure trial and 3.4 h for the adaptive-load trial, plus the probe and determinism steps;
   - a DC-coupled, absolute power channel on the same GPU's supply, exported as `timestamp_s,power_w`.
 - **SASH:** H200 hours under the Arena's rules.
-- **AISTOF:**
-  - GPU hours, if Side Channel Cloud declines;
-  - a PowerSensor3 DC meter;
-  - researcher time;
-  - an OS-isolated external red team.
+- **Lucid Computing (Phase 8, sections 6 and 7 at the end):**
+  - Research Access: one node of 8 H200 or H100 with confidential computing on;
+  - Lab Access: 4 H100 or RTX PRO 6000 with wall power meters and 100G TAPs.
+- **AISTOF (narrowed in Phase 8):** only multi-node NVLink or InfiniBand runs, and H200 hours beyond the other
+  allocations. The DC meter, researcher time and red-team asks are withdrawn from it.
 
 **Verified today.** These are CPU and formal results only: no H100 or H200 has run any of it. The figures are
 copied from `SUBMISSION_DOSSIER.md` 11.1.
@@ -503,3 +503,157 @@ A 1-2 page discussion brief that uses these dates is in `SAIF_PILOT_BRIEF.md` (n
 | AISTOF | not sent | As in the Phase 4 send log. An OS-isolated red team (A8), an attested TA-BUSY measurement and an H200 arena run are work items it could fund |
 | SAIF (pilot discussion) | not sent | `SAIF_PILOT_BRIEF.md` is a draft. Placeholders; a public repo |
 | Coefficient Giving / Tailwind | not sent | As in the Phase 4 send log |
+
+---
+
+## Phase 8 update (2026-12-18): Lucid Computing, and what changed for the others
+
+**None of these drafts has been sent.** The two Lucid programmes are described below as the Phase 8 brief
+describes them: their names, the hardware and confidential computing. Nothing was read from Lucid about their terms,
+their selection or their reporting duties. Check the programme pages before sending, and change the asks to match.
+The earlier sections stand except where this one says otherwise. The frozen kit (`FREEZE_v4.json`, 11 files) is
+unchanged.
+
+### 6. Lucid VCF Research Access (one node, 8 H200 or H100, confidential computing on)
+
+**What it is for.**
+- TPoW-v1 (Lucid's `autoresearch-challenge-tpow` at `7a440d1`) measures how much of a GPU's tensor-core capacity an
+  epoch occupied. Its own `INTEGRATION.md` section 10 says that memory is not covered: "model weights can stay parked
+  in the rest of HBM between filler epochs".
+- `benchmarks/lucid_studio/` adds a memory commitment over this repository's DRSample+BRG labels to the same signed
+  epoch claim.
+- On CPU (`[MEASURED_CPU]`, at the commit of the Phase 8 run):
+  - our TPoW-v1, restated from the specification alone, matches Lucid's vectors in every field;
+  - the joint epoch's verifier refuses faked units, dropped instances, edited openings and openings from another
+    epoch (51 tests).
+
+**What the kit runs.** `scripts/run_lucid_studio.sh` (never run; `--dry-run` refuses without a GPU, exit 3):
+1. **Preflight.** It records `nvidia-smi -q`, `topo -m`, and `conf-compute -f` and `-grs`. It refuses with exit 8
+   when confidential computing is not ON, unless `--allow-cc-off` is given, which is recorded.
+2. **CPU checks.** The vectors and the tests, on the rented machine.
+3. **Telemetry.** nvidia-smi at 1 Hz for the whole run.
+4. **TPoW.** Lucid's own harness on every GPU (`./benchmark.sh --track h200-sxm` or `h100-sxm`), unmodified, at the
+   pinned commit.
+5. **Memory.** On H200, the VerificationArena session (`benchmarks/verification_arena/run_h200_arena.sh`). On H100
+   the step is NOT_RUN: the arena is an H200 setup.
+6. **Attestation.** NVIDIA GPU attestation through `nv-attestation-sdk`, when installed (`scripts/lucid_attest.py`).
+   The token's claims are recorded, not judged.
+7. **Joint epoch.** Recorded as NOT_IMPLEMENTED. No GPU code runs TPoW units and the pebbling fill in one epoch yet.
+   That code is the first work item once the hardware exists.
+
+**What it would decide.** Nothing is pre-registered for this kit, so its numbers are descriptive. Before a run
+counts for anything, a pre-registration must name:
+- the honest-operator `rho_compute`;
+- the memory part's answer deadline, set from the measured label time;
+- the contention between the fill and the solver.
+
+**Public report outline.**
+1. **Setup.** Hardware identity, from `nvidia-smi -q` with serials redacted; CC state; driver; the repository commit
+   and Lucid's commit.
+2. **TPoW on every GPU.** Upstream's own output, unedited, and the units per second per GPU.
+3. **Memory.** The arena session on H200: label time, fill time and the capacity bound at the measured deadline
+   (`capacity.py`).
+4. **Attestation.** The claims, compared with `benchmarks/lucid_studio/attestation_map.json`.
+5. **Not run or failed.** Every NOT_RUN and failing step from `steps.jsonl`.
+6. **What it does not show.** No joint epoch, no adversary, one node.
+7. **Data.** The run folder and its `MANIFEST.sha256`, published within 30 days whatever they show.
+
+### 7. Lucid Lab Access (4 H100 or RTX PRO 6000, wall power meters, 100G TAPs, no NVLink or InfiniBand)
+
+**What it is for.** These are physical signals that the operator's own software does not write:
+- wall power, read alongside NVML;
+- the network traffic seen by a TAP rather than by the host.
+
+Both bear on the open trust assumptions of the telemetry audit. Every check there reads the prover's own nvidia-smi
+and DCGM data (`README.md`, "Telemetry audit"). The TAP is also where an interactive memory challenger would sit,
+because the beacon's one round (3 s) is far longer than the memory check's answer room
+(`benchmarks/lucid_studio/README.md`).
+
+**What the kit runs.** `scripts/run_lucid_lab.sh` (never run). It needs `--tap-iface` and `--meter-cmd`: this
+repository has no driver for the lab's meters, so the lab names the command.
+1. **Preflight.** It refuses with exit 9 when NVLink (`NV#` in `topo -m`) or an InfiniBand device is present, and
+   with exit 10 when the TAP interface, tcpdump or the meter is missing.
+2. **CPU checks.** As in the studio kit.
+3. **Recorders.** nvidia-smi at 1 Hz, the meter, and a header-only TAP capture (snaplen 128), all for the whole run.
+4. **TPoW.** Upstream's harness on every GPU. On RTX PRO 6000 that is its unofficial `local-gpu` track, which
+   builds the H100 solver for the GPU's own architecture and runs no hardware or power checks. Its numbers
+   have no leaderboard `R_max`, and whether the solver builds on Blackwell is not known: a failed build is
+   recorded.
+5. **Idle baseline.** A 120 s idle period with every recorder on.
+
+**Public report outline.**
+1. **Setup.** The meter model and its rated accuracy, as the lab states them; the TAP's position in the network;
+   and the no-NVLink, no-InfiniBand check.
+2. **Wall power against NVML.** Both, per GPU, over idle and the TPoW runs, with their offset and lag. No energy
+   closure is claimed: wall power includes the host.
+3. **TAP.** Packet counts by flow, idle against the run, from headers only.
+4. **Not run or failed.**
+5. **What it does not show.** No adversary; on RTX PRO 6000, no official TPoW result and no `R_max`; the meter's
+   accuracy is the lab's.
+6. **Data,** as for section 6.
+
+### Side Channel Cloud (update to section 1)
+
+- The request, the kit and the stop criteria are unchanged and still frozen.
+- Phase 8 adds no step to the kit and changes nothing that it scores.
+- Disclose instead of the TA-REF and A27 lines of the Phase 6 sign-off: TA-REF and A27 are now closed in software in
+  `cvf_inspector_agent.py`, for a reference changed after signing and for the capture given
+  (`evidence/redteam/RESIDUALS.md`, Phase 8 addendum). Two cases stay open: a reference that is wrong when signed,
+  and a phase folder deleted without a capture key.
+- **Public report outline** (as promised in section 1):
+  1. the pre-registration and `FREEZE_v4.json`, verified on the box;
+  2. H1.1-H1.5 as registered, each PASS or FAIL;
+  3. the descriptive steps;
+  4. every failed or refused run;
+  5. the bundles.
+
+### AVO (update to section 3)
+
+- **The earlier offer stands.** The `cvf-bf16` cards and the RFC-0008 controls; `cvf-gpt2` only as a draft adapter.
+- **New, if wanted.** `packages/zk-research/FLASHPROVE_GAP_MAP.md` gives Lean statements for three of FlashProve's
+  own gaps:
+  - scale files that switch blocks off;
+  - the caller's four duties as one predicate;
+  - binding the verifier to the table commitment.
+- **`cvf-gpt2`'s drift is now explained** (`evidence/phase8_cvfgpt2/README.md`):
+  - with every approximation off, the CPU model matches FP32 GPT-2 on all 512 teacher-forced positions;
+  - the int8 tied output head carries most of the logit error;
+  - no defect was found in the code.
+  - The fidelity job, which is priced on H200, is still unrun: `[GPU_REQUIRED_UNRUN]`.
+- **The workload-detector cards** (`evidence/benchmarks/avo_workload_detectors/`) gain the diluted-LoRA and Kimpson
+  cross-signal results, with their failures.
+- **Public report outline** (if AVO hosts a run):
+  1. the card;
+  2. `iproofs validate` and the controls, as the benchmark prints them;
+  3. what the card does not claim.
+
+### AISTOF (narrowed; replaces the asks of section 5 and the Phase 4 update)
+
+From Phase 8 the AISTOF request covers only what no other route here offers:
+1. **Multi-node runs with NVLink or InfiniBand.** These are for the link half of memory-and-link exhaustion, and for
+   the joint epoch across nodes. Lucid Lab Access excludes NVLink and InfiniBand by design, and the Research Access
+   node is one machine.
+2. **H200 hours beyond the other allocations,** for example a second arena session or a repeat of a failed
+   registered run.
+
+The earlier asks are withdrawn from this request: a DC meter, researcher time, and an OS-isolated red team. They
+stay listed as open work items in `SUBMISSION_DOSSIER.md` 7.2.
+
+**Public report outline.**
+1. Setup: the nodes, the fabric (`nvidia-smi topo -m`, `ibstat`) and the commits.
+2. The link-exhaustion and multi-node results, each tagged.
+3. Every failed or refused run.
+4. What it does not show.
+5. The run folders and manifests, within 30 days.
+
+### Send log (Phase 8; the tables above are kept as the records of the earlier phases)
+
+| Target | Sent | Blocking before sending (Phase 8) |
+|---|---|---|
+| Lucid VCF Research Access | not sent | Read the programme's terms; placeholders; a public repo at a pinned commit; a pre-registration for any number that is to decide something |
+| Lucid Lab Access | not sent | As above, plus ask which meter and TAP the lab provides, and the command that reads the meter |
+| Side Channel Cloud | not sent | As in the Phase 6 send log, with the TA-REF and A27 disclosure above |
+| AVO | not sent | As before. Do not offer `cvf-gpt2` as a prover |
+| SASH | not sent | As in the Phase 6 send log |
+| AISTOF | not sent | Narrowed as above. Check the current application route |
+| Modal, SAIF, Coefficient Giving / Tailwind | not sent | As in the Phase 6 send log |

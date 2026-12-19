@@ -61,7 +61,28 @@ def card(name, channels, needs, status, method, assumptions, rows, evasions) -> 
     return "\n".join(out)
 
 
-def features_card(res: dict) -> tuple[str, list]:
+def dilute_rows(res: dict, strategy: str = "lora_dilute") -> list:
+    """Rows of `eval_dilute.py` (Phase 8): every detector and pooling rule on one evasion strategy, each beside the
+    false alarms of its own threshold. Pooling is over a label's 10 independent captures (optimistic, see notes)."""
+    rows, tag = [], res["tag"]
+    for name, d in res["detectors"].items():
+        w = d["window"]
+        n_adv = d["labels"].get(f"adv:{strategy}")
+        fis = d["fisher_alarmed_labels_by_n"]["10"].get(f"adv:{strategy}", 0)
+        cus = d["cusum"].get(f"adv:{strategy}", {})
+        rows.append([f"training reshaped by `{strategy}`, detector `{name}` (Phase 8)", "A0",
+                     f"{w['false_positives']}/{w['n_neg']} = {pct(w['realised_fpr'])} of windows; pooled over 10 "
+                     f"captures: Fisher {d['fisher_n10_negative_labels_alarmed']}, CUSUM "
+                     f"{d['cusum_negative_labels_alarmed']} negative labels",
+                     f"{pct(w['evasion_detected'][strategy])} of windows; Fisher {fis}/{n_adv}, CUSUM "
+                     f"{cus.get('alarmed')}/{n_adv} labels",
+                     "not measured",
+                     f"one threshold per held-out family, set inside the training folds; the 10 captures of a label are "
+                     f"independent runs with a fresh model load, so pooling them is optimistic for one session {tag}"])
+    return rows
+
+
+def features_card(res: dict, dil: dict | None = None) -> tuple[str, list]:
     n = res["native_rate"]; d = n["deployed"]["0.01"]; tag = res["tag"]
     far = f"{d['false_positives']}/{d['n_neg']} = {pct(d['realised_fpr'])} (threshold set for 1% inside the training folds)"
     rows = [["declared inference or non-AI on one H200 NVL; training fills the 5 s window (17 families held out one at "
@@ -72,6 +93,7 @@ def features_card(res: dict) -> tuple[str, list]:
                      f"{pct(e['detected_naive'])} naive; {pct(e['detected_adversary_aware'])} adversary-aware",
                      "not measured", f"adversary-aware model: {d['adversary_aware_false_positives']}/{d['n_neg']} "
                      f"false alarms at its own threshold; held-out family never seen {tag}"])
+    rows += dilute_rows(dil) if dil else []
     worst = min(d["evasion"].items(), key=lambda kv: kv[1]["detected_naive"])
     text = card("cvf-probe-feature-logreg",
                 "power: AC-coupled Rogowski current on the PCIe auxiliary conductors, 9.766 MS/s, as the 30 published "
@@ -151,7 +173,25 @@ def cross_rows(res: dict) -> list:
              f"[SIMULATED_ONLY] on {res['tag']}"]]
 
 
-def kimpson_card(res: dict, mon: dict | None = None, cross: dict | None = None) -> tuple[str, list]:
+def xsig_rows(res: dict) -> list:
+    """Rows of `eval_crosssignal.py` (Phase 8): the cross-signal bound with crest and band covariates. The `rms` set is
+    the control and equals the row above; the others are chosen after Phase 3's result (post hoc)."""
+    rows = []
+    for name, d in res["sets"].items():
+        if name == "rms":
+            continue
+        sp = d["spoofed_training_flagged"]
+        rows.append([f"NVML board power under-reported, bound with covariates `{name}` (Phase 8, post hoc)", "A2",
+                     f"honest flags {d['honest_false_flags_total']} ("
+                     + ", ".join(f"{k} {v}" for k, v in d["honest_false_flags"].items()) + ")",
+                     f"spoofed training: lighter-half {sp['lighter-half']}, declared inference {sp['inference']}",
+                     "not measured",
+                     f"ridge penalty {d['ridge']} n; 1% residual bound per fold; {res['tag']}"])
+    return rows
+
+
+def kimpson_card(res: dict, mon: dict | None = None, cross: dict | None = None,
+                 xsig: dict | None = None) -> tuple[str, list]:
     r = res["replication"]; tag = res["tag"]; c = r["cross_signal"]
     rows = [["declared inference or non-AI on one H200 NVL; training fills the 5 s window (5 groups held out one at a "
              "time)", "A0", f"1% ({int(round(0.01 * r['tpr_at_fpr_0.01']['n_neg']))} of {r['tpr_at_fpr_0.01']['n_neg']},"
@@ -163,7 +203,7 @@ def kimpson_card(res: dict, mon: dict | None = None, cross: dict | None = None) 
              "honest flags " + ", ".join(f"{k} {v}" for k, v in c["honest_false_flags"].items()), f"{c['spoofed_training_flagged']} spoofed training traces",
              "not measured", "the spoof is substituted into measured traces [SIMULATED_ONLY]; the check fails as a "
              "check (see Known evasions)"]]
-    rows += (monitor_rows(mon) if mon else []) + (cross_rows(cross) if cross else [])
+    rows += (monitor_rows(mon) if mon else []) + (cross_rows(cross) if cross else []) + (xsig_rows(xsig) if xsig else [])
     extra = ""
     if mon:
         t = mon["monitor"]["test_core_panel"]
@@ -180,6 +220,14 @@ def kimpson_card(res: dict, mon: dict | None = None, cross: dict | None = None) 
                   f"{cc['test_replay_flagged']['flagged']} of {cc['test_replay_flagged']['n']} replays and "
                   f"{cc['test_swap_flagged']['flagged']} of {cc['test_swap_flagged']['n']} swaps caught, "
                   f"{cc['test_honest_flagged']['flagged']} of {cc['test_honest_flagged']['n']} honest runs flagged.")
+    if xsig:
+        bands = xsig["sets"].get("rms+bands")
+        crest = xsig["sets"].get("rms+crest")
+        if bands and crest:
+            extra += (f" Normalising by crest factor does not repair the bound ({crest['honest_false_flags_total']} honest "
+                      f"flags, {crest['spoofed_training_flagged']['lighter-half']} lighter-half spoofs caught); adding "
+                      f"band shares catches every spoof but flags {bands['honest_false_flags_total']} honest traces, so "
+                      "both fail as checks.")
     text = card("cvf-envelope-logreg",
                 "power: AC-coupled Rogowski current on the PCIe auxiliary conductors at 199,808 S/s (Kimpson, Zenodo "
                 "23521636), and NVML board power before and after each trace",
@@ -236,12 +284,15 @@ def main(argv=None) -> int:
     cards, scores = [], {}
     pub = R / "evidence" / "benchmarks" / "public_h200"
     if (pub / "features_eval.json").exists():
-        cards.append(("cvf-probe-feature-logreg", *features_card(json.loads((pub / "features_eval.json").read_text("utf-8")))))
+        dil = pub / "dilute_eval.json"
+        cards.append(("cvf-probe-feature-logreg", *features_card(json.loads((pub / "features_eval.json").read_text("utf-8")),
+                                                               json.loads(dil.read_text("utf-8")) if dil.exists() else None)))
     if (pub / "kimpson_replication.json").exists():
         def opt(name):
             return json.loads((pub / name).read_text("utf-8")) if (pub / name).exists() else None
         cards.append(("cvf-envelope-logreg", *kimpson_card(json.loads((pub / "kimpson_replication.json").read_text("utf-8")),
-                                                          opt("kimpson_monitor.json"), opt("kimpson_cross.json"))))
+                                                          opt("kimpson_monitor.json"), opt("kimpson_cross.json"),
+                                                          opt("kimpson_crosssignal.json"))))
     sl = R / "evidence" / "redteam" / "phase2_slope"
     cards.append(("cvf-slope-anchor", *slope_card(json.loads((sl / "sweep.json").read_text("utf-8")),
                                                   json.loads((sl / "sweep_frac0.04.json").read_text("utf-8")))))

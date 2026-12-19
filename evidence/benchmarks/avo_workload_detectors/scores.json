@@ -101,6 +101,30 @@
     "detection_rate": "replay flagged in 1 of 19 test runs; swap in 0 of 19 test runs",
     "smallest_detectable_fraction": "not measured",
     "notes": "correlation of first differences of 1 s RMS current and 1 s NVML power, threshold -0.195 fixed on development and calibration runs; replay and swap substituted into measured traces [SIMULATED_ONLY] on [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]"
+   },
+   {
+    "scenario": "NVML board power under-reported, bound with covariates `rms+crest` (Phase 8, post hoc)",
+    "level": "A2",
+    "false_alarm_rate": "honest flags 20/300 (training 0/100, inference 20/100, non-ai 0/100)",
+    "detection_rate": "spoofed training: lighter-half 11/100, declared inference 19/100",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "ridge penalty 0.01 n; 1% residual bound per fold; [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]; spoofs [SIMULATED_ONLY] substituted into measured traces"
+   },
+   {
+    "scenario": "NVML board power under-reported, bound with covariates `rms+bands` (Phase 8, post hoc)",
+    "level": "A2",
+    "false_alarm_rate": "honest flags 119/300 (training 40/100, inference 44/100, non-ai 35/100)",
+    "detection_rate": "spoofed training: lighter-half 100/100, declared inference 100/100",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "ridge penalty 0.01 n; 1% residual bound per fold; [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]; spoofs [SIMULATED_ONLY] substituted into measured traces"
+   },
+   {
+    "scenario": "NVML board power under-reported, bound with covariates `rms+crest+bands` (Phase 8, post hoc)",
+    "level": "A2",
+    "false_alarm_rate": "honest flags 126/300 (training 40/100, inference 46/100, non-ai 40/100)",
+    "detection_rate": "spoofed training: lighter-half 100/100, declared inference 100/100",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "ridge penalty 0.01 n; 1% residual bound per fold; [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]; spoofs [SIMULATED_ONLY] substituted into measured traces"
    }
   ],
   "cvf-slope-anchor": [

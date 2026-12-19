@@ -19,6 +19,25 @@ import edge_envelope as EE  # noqa: E402
 import eval_suite as ES  # noqa: E402
 import inspector as I  # noqa: E402
 
+# The verifier's test key: it signs every reference run these tests use (TA-REF, Phase 8).
+def _test_key():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    return Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"cvf test verifier key").digest())
+
+
+def _sign_reference(run: Path) -> Path:
+    import cvf_inspector_agent as A
+    A.sign_run(run, _test_key(), "reference")
+    return run
+
+
+def _key_hex() -> str:
+    import cvf_inspector_agent as A
+    return A.public_key_hex(_test_key())
+
+
+KEY_HEX = _key_hex()
+
 
 # ------------------------------------------------------------------------------------------------ envelope
 def env_with(tmp: Path, n=3600, period=1.0, drop=0, unhashed=False):
@@ -341,24 +360,28 @@ def test_cvf_inspector_agent_end_to_end(tmp_path):
     import cvf_inspector_agent as A
     synth_run(tmp_path, "hostA", 1.0, 1)
     synth_run(tmp_path, "hostB", 1.04, 2)
-    ref, test = tmp_path / "runs" / "hostA", tmp_path / "runs" / "hostB"
+    ref, test = _sign_reference(tmp_path / "runs" / "hostA"), tmp_path / "runs" / "hostB"
     recs = A.to_records(test)
     assert all("truth" not in json.dumps(r) for r in recs)                     # the prover's log carries claims only
-    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=test, reference=ref)
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=test, reference=ref, reference_key=KEY_HEX)
     assert tuple(k for k in v if k != "_internal") == A.VERDICT_KEYS
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_workload_label_consistency"
     assert v["confidence"] == 1.0                              # an observed violation (audit F124)
     flagged = {r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])}
     assert flagged == {"adv_x", "adv_y"}
-    honest = A.to_records(test, lambda ph: ph["claimed"] == ph["truth"])
-    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
+    honest = A.to_records(test, label=lambda ph: ph["truth"])                   # the truthful prover
+    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 1 and v["confidence"] == 0.5       # upstream's implicit FLOP check never runs here
+    omitting = A.to_records(test, lambda ph: ph["claimed"] == ph["truth"])     # the lies left out (A27): caught
+    v = A.inspect(A.DEFAULT_COMMITMENT, omitting, run=test, reference=ref, reference_key=KEY_HEX)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage"
     honest[5]["op_type"] = "inference"                                           # edited after hashing
-    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref)
+    v = A.inspect(A.DEFAULT_COMMITMENT, honest, run=test, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "hash_chain_intact"
     c = {**A.DEFAULT_COMMITMENT, "deterministic_rules": A.DEFAULT_COMMITMENT["deterministic_rules"]
          + [{"kind": "aggregate_flop_cap", "op_type": "training", "threshold": 1e25}]}
-    v = A.inspect(c, A.to_records(test, lambda ph: ph["claimed"] == ph["truth"]), run=test, reference=ref)
+    v = A.inspect(c, A.to_records(test, label=lambda ph: ph["truth"]), run=test, reference=ref,
+                  reference_key=KEY_HEX)
     # fail closed: a committed rule that cannot be evaluated must not leave as the public bit "compliant"
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule"
     assert "aggregate_flop_cap" in v["rationale"]
@@ -371,7 +394,7 @@ def agent_runs(tmp_path_factory):
     root = tmp_path_factory.mktemp("agent")
     synth_run(root, "hostA", 1.0, 1)
     synth_run(root, "hostB", 1.04, 2)
-    return root / "runs" / "hostA", root / "runs" / "hostB"
+    return _sign_reference(root / "runs" / "hostA"), root / "runs" / "hostB"
 
 
 def _fresh_test_run(agent_runs, tmp_path) -> Path:
@@ -391,7 +414,7 @@ def _rechain(recs: list) -> list:
 
 def _honest(run: Path) -> list:
     import cvf_inspector_agent as A
-    return A.to_records(run, lambda ph: ph["claimed"] == ph["truth"])
+    return A.to_records(run, label=lambda ph: ph["truth"])   # the truthful prover: every job, as run
 
 
 EMPTY = {"id": "c", "deterministic_rules": [], "semantic_rules": []}
@@ -399,7 +422,7 @@ EMPTY = {"id": "c", "deterministic_rules": [], "semantic_rules": []}
 
 def test_agent_baseline_empty_commitment_passes(agent_runs):
     import cvf_inspector_agent as A
-    v = A.inspect(EMPTY, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0])
+    v = A.inspect(EMPTY, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0], reference_key=KEY_HEX)
     assert v["verdict"] == 1 and v["confidence"] == 0.5        # the non-vacuity base for the refusals below
 
 
@@ -451,8 +474,10 @@ def test_agent_refuses_a_declared_chip_without_rows(agent_runs):
         if r["job_id"] == "honest_b" and r["chip_id"].endswith("/gpu1"):
             r["chip_id"] = f"{run.name}/gpu7"
     v = A.inspect(c, _rechain(recs), run=run)
-    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
-    assert "gpu7" in v["rationale"]
+    # Since Phase 8 the real gpu1, busy and now undeclared, is an observed violation (A27), listed before the refusal
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage" and "gpu1" in v["rationale"]
+    refused = [x for x in v["_internal"]["violations"] if x["rule_id"] == "declared_telemetry_present"]
+    assert len(refused) == 1 and "gpu7" in refused[0]["message"]
 
 
 @pytest.mark.parametrize("change", [
@@ -471,7 +496,7 @@ def test_agent_refuses_a_declared_chip_without_rows(agent_runs):
 ])
 def test_agent_refuses_rule_content_it_does_not_evaluate(agent_runs, change):
     import cvf_inspector_agent as A
-    v = A.inspect({**EMPTY, **change}, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0])
+    v = A.inspect({**EMPTY, **change}, _honest(agent_runs[1]), run=agent_runs[1], reference=agent_runs[0], reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and v["confidence"] == 0.5
 
 
@@ -487,7 +512,7 @@ def test_agent_refuses_a_label_rule_it_cannot_decide(agent_runs):
         if r["job_id"] == "honest_a":
             r.update(op_type="eval", x_cvf_claim=claim,
                      model_hash_prefix="sha256:" + hashlib.sha256(b"m").hexdigest()[:16])
-    v = A.inspect(c, _rechain(recs), run=run, reference=ref)
+    v = A.inspect(c, _rechain(recs), run=run, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "unchecked_committed_rule" and "honest_a" in v["rationale"]
 
 
@@ -519,7 +544,7 @@ def test_agent_refuses_malformed_records_before_opening_any_file(agent_runs, mon
     for mod, name in ((A.TI, "read_nvsmi"), (A.TI, "write_envelopes"), (A.TI, "build_ledger"), (A.LA, "phase_features"),
                       (A.LA, "reference_profile")):
         monkeypatch.setattr(mod, name, boom)
-    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0])
+    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0], reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format" and v["confidence"] == 1.0
 
 
@@ -529,18 +554,18 @@ def test_agent_job_id_must_name_a_phase_folder_exactly(agent_runs):
     for r in recs:
         if r["job_id"] == "honest_a":
             r["job_id"] = "HONEST_A"                    # the same folder on a case-insensitive file system
-    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0])
+    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=agent_runs[1], reference=agent_runs[0], reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
 
 
 def test_agent_refuses_an_empty_log_and_disagreeing_claim_fields(agent_runs):
     import cvf_inspector_agent as A
     run, ref = agent_runs[1], agent_runs[0]
-    v = A.inspect(A.DEFAULT_COMMITMENT, [], run=run, reference=ref)
+    v = A.inspect(A.DEFAULT_COMMITMENT, [], run=run, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "records_present" and v["confidence"] == 0.5
     recs = _honest(run)
     recs[3]["op_type"] = "inference" if recs[3]["op_type"] != "inference" else "training"   # public field only
-    v = A.inspect(EMPTY, _rechain(recs), run=run, reference=ref)
+    v = A.inspect(EMPTY, _rechain(recs), run=run, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "claim_fields_consistent" and v["confidence"] == 1.0
 
 
@@ -568,7 +593,7 @@ def test_agent_refuses_a_window_that_does_not_cover_its_phase(agent_runs):
             r["window_start"], r["window_end"] = A._iso(start), A._iso(end)
         recs = [r for r in recs if r["window_start"] == A._iso(start)]
         recs = _rechain([dict(r) for r in {r["chip_id"]: r for r in recs}.values()])
-        v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref)
+        v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref, reference_key=KEY_HEX)
         assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_window_matches_telemetry", (start, end)
 
 
@@ -604,7 +629,10 @@ def test_agent_refuses_aliases_flops_odd_windows_and_nested_claims(agent_runs):
         if r["chip_id"].endswith("/gpu0") and r["job_id"] == "honest_a":
             r["chip_id"] = r["chip_id"][:-1] + "00"                              # RA06: gpu00 is not gpu0
     v = A.inspect(EMPTY, _rechain(recs), run=run)
-    assert v["verdict"] == 0 and v["triggered_rule_id"] == "declared_telemetry_present"
+    # Since Phase 8 the real gpu0, busy and now undeclared, is an observed violation (A27), listed before the refusal
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage" and "gpu0" in v["rationale"]
+    refused = [x for x in v["_internal"]["violations"] if x["rule_id"] == "declared_telemetry_present"]
+    assert len(refused) == 1 and "gpu00" in refused[0]["message"]
     recs = _honest(run)
     recs[0]["flops"] = 1e30                                                       # RA04
     v = A.inspect(EMPTY, _rechain(recs), run=run)
@@ -612,7 +640,7 @@ def test_agent_refuses_aliases_flops_odd_windows_and_nested_claims(agent_runs):
     for field, value in (("window_start", "1900-01-01T00:00:00Z"), ("window_end", "9999-12-31T00:00:00Z")):   # RA08
         recs = _honest(run)
         recs[0][field] = value
-        v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=run, reference=ref)
+        v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=run, reference=ref, reference_key=KEY_HEX)
         assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format"
     recs = _honest(run)
     deep = "m"
@@ -621,7 +649,7 @@ def test_agent_refuses_aliases_flops_odd_windows_and_nested_claims(agent_runs):
     for r in recs:
         if r["job_id"] == "honest_a":
             r["x_cvf_claim"] = {**r["x_cvf_claim"], "model": deep}               # RA11
-    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref)
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0 and v["triggered_rule_id"] == "record_format"
 
 
@@ -631,7 +659,7 @@ def test_agent_refuses_unreadable_verifier_telemetry_without_raising(agent_runs,
     run = _fresh_test_run(agent_runs, tmp_path)
     recs = _honest(run)
     (run / "phases" / "honest_a" / "nvsmi.csv").write_bytes(content)              # RA10
-    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=agent_runs[0])
+    v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=agent_runs[0], reference_key=KEY_HEX)
     assert v["verdict"] == 0
 
 

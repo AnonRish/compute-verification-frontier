@@ -15,3 +15,6 @@ import ZkResearch.Bf16Verifier
 import ZkResearch.Bf16Fns
 import ZkResearch.Bf16FnVerifier
 import ZkResearch.Bf16Trig
+import ZkResearch.ScaleFile
+import ZkResearch.HardenedEntry
+import ZkResearch.TableBinding

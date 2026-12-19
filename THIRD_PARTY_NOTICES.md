@@ -35,12 +35,14 @@ made, treat `aisecurity-rfds` and `cuda-guard` as all rights reserved by their a
 |---|---|---|---|
 | `packages/contracts/checks/` (negative-control harness code) and `packages/contracts/schemas/iproofs/` | ai-verification-observatory/inference-proofs `25769c4` | Apache-2.0 (`checks/LICENSE`, `schemas/iproofs/LICENSE`) | [`packages/contracts/checks/PROVENANCE.json`](packages/contracts/checks/PROVENANCE.json) |
 | `packages/contracts/checks/spec/` and `packages/contracts/spec/inference-proofs/` (RFC text, partial copy) | same | CC BY 4.0 (`LICENSE-CC-BY-4.0.txt` in each folder) | same. Some of the copied RFCs link to RFCs that were not copied; those links are left as they are upstream |
+| `benchmarks/lucid_studio/vectors/tpow-v1.json`, `tpow-tiny.json` (known-answer vectors, copied unchanged) | Lucid-Computing/autoresearch-challenge-tpow `7a440d1` (`tests/vectors/`) | Apache-2.0 | [`benchmarks/lucid_studio/vectors/pins.json`](benchmarks/lucid_studio/vectors/pins.json): upstream path and SHA-256 of each file |
 
 ## Code adapted or restated, not copied
 
 | Here | Upstream | Licence | Record |
 |---|---|---|---|
 | `packages/zk-research/lean/ZkResearch/Ext3.lean`, `CpTie.lean` (equations restated in Lean); `bridge/cp_ref.cpp` (includes the pinned checkout at build time; about 30 transcribed lines in `tieLine`) | anthropics/FlashProve `9e2bdd8` | Apache-2.0, "Copyright 2026 Anthropic PBC" | [`packages/zk-research/PROVENANCE.md`](packages/zk-research/PROVENANCE.md) |
+| `benchmarks/lucid_studio/tpow_v1.py` (TPoW-v1 restated from `SPEC.md`), `joint_profile.py` (INTEGRATION.md's seed, tree, challenge and credit formulas) | Lucid-Computing/autoresearch-challenge-tpow `7a440d1` | Apache-2.0 | no upstream code copied or imported; the module docstrings. `attestation_map.json` reads the Sovereignty Certificate specification `e65f5c1` (CC BY 4.0) and telemetry-verification `3c1ad58` (Apache-2.0) as text |
 | `packages/zk-research/crates/pebbling` | ePrint 2017/443, Algorithm 1 (the statement); poc-memory-exhaustion `ad5a14a` was read only (no licence file at that commit; the earlier port was replaced) | n/a (written new) | [`crates/pebbling/PROVENANCE.md`](packages/zk-research/crates/pebbling/PROVENANCE.md) |
 | `benchmarks/verifier_challenge/cvf_inspector_agent.py` | jasonhausenloy/inspector-agents `3828b76`: the `inspect(commitment, records)` interface and the keys of `Verdict.to_dict()`, read as text, never imported or run | no licence file in the upstream checkout; only an interface shape is reused, no code | the module docstring |
 | `benchmarks/verification_arena/register_on_box.py` | sg-ai-safety-hub/verification-arena `9dfbc91` | Apache-2.0 | edits a scratch clone on the rented machine; nothing upstream is in the tree |

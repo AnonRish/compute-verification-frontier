@@ -1,0 +1,88 @@
+# lucid_studio/: TPoW-v1 with a memory commitment, for Lucid Computing's programmes
+
+**Status.** CPU reference only. No GPU has run any of it (`[GPU_REQUIRED_UNRUN]`). The results are in
+[`evidence/phase8_lucid/`](../../evidence/phase8_lucid/README.md).
+
+Lucid Computing's TPoW-v1 (autoresearch-challenge-tpow `7a440d1`) proves that a GPU evaluated `n` units of a
+pseudorandom INT8 network in a window. Its deployment profile, `INTEGRATION.md`, turns that into
+`rho = n / (R_max W)`, the occupied share of the chip's tensor cores. Its section 10 says what this leaves open. The
+first item is memory: "A fused solver uses ~100 MiB of VRAM and little HBM bandwidth, so model weights can stay parked
+in the rest of HBM between filler epochs. A companion VRAM-filling proof is on the roadmap."
+
+This folder is that companion, built from this repository's VerificationArena pieces: DRSample+BRG labels, their
+Merkle trees and the exhaustive fill plan, all in `benchmarks/verification_arena/cvf_arena_blue/`.
+
+| File | What it is |
+|---|---|
+| `tpow_v1.py` | TPoW-v1 on a CPU, restated from `SPEC.md` alone, with no upstream code. `python -I tpow_v1.py check` compares it with Lucid's known-answer vectors |
+| `vectors/` | `tpow-v1.json` and `tpow-tiny.json`, copied unchanged (Apache-2.0); `pins.json` holds their SHA-256 and the upstream commit |
+| `joint_profile.py` | The joint epoch. It follows `INTEGRATION.md` 5.1-5.4 as written: the seed, the RFC 6962 tree, the claim nonce SHA-256(claim), the challenge indices and the credit. It adds a memory commitment over the arena's labels, under the new tags `cvf-pebbling/i1M` and `cvf-pebbling/i1C`. The verifier recomputes the opened units and labels |
+| `attestation_map.json` | Where each RCP1 (`vcad_hw_telemetry`) field and each joint-claim field would go in a Sovereignty Certificate (EAT profile, Annex A), and which NVIDIA confidential-computing claim it relies on |
+| `tests/` | The vectors, the RFC 6962 tree, honest and dishonest joint epochs, and the map's coverage of every RCP1 field and Annex A claim |
+
+## TPoW-v1, bit-exact on CPU
+
+`tpow_v1.py check` matches every field of both vector files:
+- the parameters;
+- each layer's first PRG blocks, first 16 weights, row-0 weight sum and first four biases;
+- the input block and row;
+- every layer's activations for unit 0;
+- unit 0's output;
+- all 8 digests, among them unit 2^32 + 5 and unit 2^40.
+
+It also refuses `u >= U_max`. The matrix products run in float64. This is exact, because SPEC section 2 bounds every
+accumulator below 2^31, far inside float64's 2^53. The code checks that every product came out integral.
+
+## The joint profile
+
+| | TPoW part (`INTEGRATION.md`, unchanged) | Memory part (new) |
+|---|---|---|
+| Seed | `seed_e = SHA-256("tpow/i1E" ‖ beacon(r_e) ‖ le64(r_e) ‖ gpu_id)` | `mem_master = SHA-256("cvf-pebbling/i1M" ‖ seed_m)`, where `seed_m` is the epoch seed of the memory epoch's first round |
+| Work | units `0 .. n-1` | `instances` DRSample+BRG graphs of `2^k` labels, each with its Merkle tree, filling the HBM the solver leaves free |
+| Commitment | RFC 6962 root over the digests | the arena's `commitment_root` over the instance roots |
+| Claim | `{profile, gpu_id, r_e, n, root, runner_measurement}`, attestation nonce `SHA-256(claim)` | `mem: {r_m, k_log2, instances, mem_root}`, in the same signed claim |
+| Challenge | `SHA-256("tpow/i1C" ‖ beacon(r_c) ‖ root ‖ le32(i))` mod n | `SHA-256("cvf-pebbling/i1C" ‖ beacon(r_c) ‖ root ‖ mem_root ‖ le32(j))`: an instance and a node |
+| Check | recompute each opened unit, and check its path | recompute each opened label from its parents' labels, and check every path up to `mem_root` |
+| Credit | `rho_compute = n / (R_max W)` | `rho_memory = (attested bytes - borrowable bytes) / HBM bytes` |
+
+The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test checks that.
+
+**What it does not do.** Each of these is a gap:
+- **The answer deadline.** The memory part's soundness needs a deadline short enough that a prover cannot regenerate
+  the labels it dropped. That needs the GPU's own sequential label time and lookup latency (`[GPU_REQUIRED_UNRUN]`).
+  The beacon gives one round, 3 s, which is far longer than the arena's answer room. So a non-interactive memory
+  check needs much larger instances, or an interactive challenger on site (the Lab kit's TAP).
+- **Borrowable bytes.** These come from `benchmarks/verification_arena/capacity.py`, at the device's measured
+  deadline. Until that is measured they are set to 0, so `rho_memory` is an upper bound.
+- **The beacon's BLS check** (`INTEGRATION.md` 5.4 step 2, also open upstream).
+- **The commitment log.**
+- **A real attestation.** The reference signs with an Ed25519 test key that stands in for the CVM/GPU key
+  (`[SIMULATED_ONLY]`).
+- **GPU code.** No GPU code runs units and the fill in one epoch. The arena's CUDA fill is `[UNCOMPILED_NO_NVCC]`.
+- **Contention.** Whether filling HBM slows the TPoW solver (memory bandwidth, SHA-256 on the same SMs) is not
+  measured. Any slowdown lowers `rho_compute` for honest operators.
+
+## Attestation map: what does not fit
+
+- **RCP1's countersignature cannot sign a Sovereignty Certificate token.** RCP1's countersignature is Ed25519, and
+  Annex A (A.1.1, A.1.2) allows only ECDSA on P-256, P-384 or P-521. It can only travel inside such a token as opaque
+  bytes.
+- **No Annex A claim fits utilisation or the commitments.** The cycle counters, the TPoW count and root, and the
+  memory commitment each need a private claim. Sovereignty Certificates attest identity, integrity and location.
+- **The chip has two identifiers.** RCP1's `chip_id` is `SHA-256("flexheg/device-id" ‖ key)` and TPoW's `gpu_id` is
+  `SHA-256(key)`. One key therefore has two identifiers, and a registry must hold both or settle on one.
+- **The NVIDIA claim names have one source.** They come from the vendored `cuda-guard` adapter, the one place in this
+  repository that calls NVIDIA's SDK. They have not been checked against NVIDIA's documentation.
+
+## Kits for the two programmes
+
+| Kit | Hardware (as the Phase 8 brief describes the programme) | What it runs |
+|---|---|---|
+| [`scripts/run_lucid_studio.sh`](../../scripts/run_lucid_studio.sh) | one node, 8 H200 or H100, confidential computing ON | <ul><li>the CPU check and the tests;</li><li>nvidia-smi at 1 Hz;</li><li>upstream's own TPoW harness on every GPU;</li><li>on H200, the arena session;</li><li>the CC ready state and NVIDIA attestation, when the SDK is installed</li></ul> |
+| [`scripts/run_lucid_lab.sh`](../../scripts/run_lucid_lab.sh) | 4 H100 or RTX PRO 6000, wall power meters, 100G TAPs, no NVLink or InfiniBand | <ul><li>the same CPU steps;</li><li>nvidia-smi, the lab's meter command and a header-only TAP capture, all for the whole run;</li><li>upstream's harness on every GPU; on RTX PRO 6000 its unofficial <code>local-gpu</code> track, which builds the H100 solver for the native architecture and has no leaderboard <code>R_max</code> (whether it builds on Blackwell is not known here);</li><li>a 120 s idle baseline</li></ul> |
+
+Both kits record the joint GPU epoch as `NOT_IMPLEMENTED` and print no verdict. Neither has run: `--dry-run` on a
+machine without a GPU refuses at preflight with exit 3.
+
+    python -I benchmarks/lucid_studio/tpow_v1.py check --out <json>     # about 40 s on this CPU
+    python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests

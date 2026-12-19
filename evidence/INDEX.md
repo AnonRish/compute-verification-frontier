@@ -32,6 +32,8 @@ This page links every folder under `evidence/`.
 | [`benchmarks/inference_proofs/`](benchmarks/inference_proofs/) | The `cvf-gpt2` entry for Inference Proofs | [README](benchmarks/inference_proofs/README.md) |
 | [`benchmarks/avo_workload_detectors/`](benchmarks/avo_workload_detectors/) | Three detector cards for AVO, and their scores | [`scores.json`](benchmarks/avo_workload_detectors/scores.json) |
 | [`benchmarks/track4_redteam/`](benchmarks/track4_redteam/) | The red-team tests of `cvf_inspector_agent.py`, before and after the fixes | [`t4_after.log`](benchmarks/track4_redteam/t4_after.log) |
+| [`phase8_verifier/`](phase8_verifier/) | TA-REF and A27 in `cvf_inspector_agent.py`: the suites before and after, and the read behind `BUSY_FRAC` | [README](phase8_verifier/README.md) |
+| [`phase8_lucid/`](phase8_lucid/) | TPoW-v1 against Lucid's vectors, the joint-profile tests, and the folder the Lucid kits write their runs to | [README](phase8_lucid/README.md) |
 
 ## Proofs and verifiers
 
@@ -42,6 +44,8 @@ This page links every folder under `evidence/`.
 | [`phase4_expsig/`](phase4_expsig/) | bf16 exp and sigmoid tables proved against Mathlib's real functions; clean runs in `runs/` | [README](phase4_expsig/README.md) |
 | [`phase4_trig/`](phase4_trig/) | bf16 cos and sin tables proved over every code; development builds in [`dev/`](phase4_trig/dev/README.md) | [README](phase4_trig/README.md) |
 | [`phase4_cvfgpt2/`](phase4_cvfgpt2/) | `cvf-gpt2` on the real GPT-2, and the benchmark's own CI harness (`harness_ci/`) | [README](phase4_cvfgpt2/README.md) |
+| [`phase8_flashprove/`](phase8_flashprove/) | FlashProve's scale-file, entry and table-binding gaps: the axiom audit, the scale-file activity run and the sparse table corruption run | [README](phase8_flashprove/README.md) |
+| [`phase8_cvfgpt2/`](phase8_cvfgpt2/) | Why `cvf-gpt2-q`'s greedy reply drifts from FP32 GPT-2: ablations by approximation, by weight group and by output-head width | [README](phase8_cvfgpt2/README.md) |
 
 ## Silicon
 

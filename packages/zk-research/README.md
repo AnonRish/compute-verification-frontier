@@ -30,6 +30,13 @@ Two lookup verifiers whose decision functions are proved sound in Lean 4, a brid
 
 The axiom audit covers 248 core, 1 `MainBf16` and 2,699 `real/` declarations at `7065e1e` (it covered 184, 1 and 558 at `1e45a37`, before the four new tables). Figures, logs and the CPU test battery are in [`evidence/track4_bf16/`](../../evidence/track4_bf16/README.md), [`evidence/phase4_expsig/`](../../evidence/phase4_expsig/README.md), [`evidence/phase4_trig/`](../../evidence/phase4_trig/README.md) and [`evidence/track2_zk/`](../../evidence/track2_zk/README.md).
 
+**FlashProve's own gaps (Phase 8).** `lean/ZkResearch/ScaleFile.lean`, `HardenedEntry.lean` and `TableBinding.lean` state three gaps that FlashProve names in its own documents:
+- scale files that switch blocks off;
+- the four checks it leaves to its caller, as one predicate;
+- binding the verifier to the pinned table commitment.
+
+The core audit now covers 354 declarations, 106 of them new, with no axiom beyond the three `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. What each statement covers, what is measured instead, and what is out of reach (FlashProve's CUDA and C++ binaries, BLAKE2b as a random oracle) is in [`FLASHPROVE_GAP_MAP.md`](FLASHPROVE_GAP_MAP.md). The runs are in [`evidence/phase8_flashprove/`](../../evidence/phase8_flashprove/README.md).
+
 ## What is not proved
 
 - The proofs cover the pure decision function. File I/O, the command-line wiring, the operating system's random source and the Lean compiler are read, not proved.

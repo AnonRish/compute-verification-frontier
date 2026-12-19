@@ -1,0 +1,6 @@
+EXIT 4
+# Note added afterwards (the line above is the whole raw log). Run 1 of eval_dilute.py, started on 2026-12-18 at
+# d86f789 with the Phase 8 code uncommitted, alongside two other long jobs (the cvf-gpt2 head-width run and the pilot
+# suite). The script prints nothing until it ends. It exited with code 4 and no traceback at 05:52 local time, shortly
+# before the machine froze and restarted; the cause is not known. No result exists, so this is not a result of the
+# method. Run 2 ran alone at a clean commit (dilute_eval.log).

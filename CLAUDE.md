@@ -8,6 +8,7 @@ Federates `plan-a-closure` (empirical runtime closure & GPU pilot) + `ai-hardwar
 3. `packages/silicon/` (`hwgov`) — SystemVerilog RTL, SymbiYosys, Rust `no_std` firmware, `netgw` eBPF/C, OpenSCAD/KiCad drafts. Gated independently via `verify.py --gate 1/2`.
 4. `packages/zk-research/` — Lean-4-checked prover optimizations (`Inference Proofs /autoresearch`, `FlashProve`, `FlashProve-Next`, `zk-inference-prover`) and HBM Memory+Link Exhaustion (`verification-arena`, `poc-memory-exhaustion`).
 5. `evidence/` — Append-only preregistered bundles, pinned SHAs, failed runs, Claim Cards.
+6. `benchmarks/` — Adapters to external benchmarks (Inference Proofs, Verifier Challenge, VerificationArena, public H200 traces, Lucid TPoW-v1); `scripts/` — GPU kits. Never edit the 11 files pinned by `evidence/track4_hw/FREEZE_v4.json`.
 
 ## Windows / Linux Runtime Rules
 - On native Windows: use `python` or Git Bash for scripts; NEVER embed POSIX `export` in Windows PowerShell calls.
@@ -17,7 +18,7 @@ Federates `plan-a-closure` (empirical runtime closure & GPU pilot) + `ai-hardwar
 1. Every quantitative claim MUST carry `[MEASURED_HW:<gpu>:<commit>]`, `[LEAN_PROVED:<axioms>]`, `[SBY_PROVED]`, or `[SIMULATED_ONLY]`.
 2. Log ALL runs (including failures/OOMs). `--unsound-skip-*` flags are banned.
 3. Never weaken tests to pass code. Failures stay `FAIL` in `evidence/`.
-4. Lean 4 proofs MUST build with zero `sorry` and ONLY `{propext, Classical.choice, Quot.sound}` on the actual verifier code.
+4. Lean 4 proofs MUST build with zero `sorry` and ONLY `{propext, Classical.choice, Quot.sound}` on the actual verifier code. The oracle (`.claude/hooks/verify_oracle.py`) rejects the bare words `sorry` and `admit` anywhere under `packages/zk-research/{src,lean}`, comments included.
 5. "Verify without weights" tests MUST prove no GPU visibility and zero opened weight files.
 6. Blue/Red isolation: `.claude/agents/red-team-breaker.md` MUST grade defenses in an isolated worktree reading only public interfaces.
 

@@ -1,0 +1,188 @@
+{
+ "schema": "cvf.public-h200-crosssignal/1",
+ "dataset": "zenodo:23521636",
+ "doi": "10.5281/zenodo.23521636",
+ "version": "1.0.0",
+ "commit": "d86f789daf956fed65587c04834e97fe5f577475",
+ "working_tree_dirty": true,
+ "script_sha256": "380c05cf5d9f7b781d35d6e582afeebd361765d551e76f69933f3ee3f9c4b341",
+ "eval_kimpson_sha256": "e6eb330b638648276a5cf82f285fb992125700dc79ffc4ac5034b7ccecaf9112",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]; spoofs [SIMULATED_ONLY] substituted into measured traces",
+ "post_hoc_caveat": "covariate sets chosen after the Phase 3 cross-signal failure was read on these 300 traces",
+ "control_equals_kimpson_replication": true,
+ "n": 300,
+ "folds": "leave-one-group-out (5 groups)",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "sets": {
+  "rms": {
+   "covariates": 1,
+   "ridge": 0.0,
+   "q01_residual_w_per_fold": {
+    "0": -156.69673043555423,
+    "1": -196.31156542147903,
+    "2": -184.26696614914917,
+    "3": -196.159711221464,
+    "4": -180.58247251857722
+   },
+   "honest_false_flags": {
+    "training": "0/100",
+    "inference": "20/100",
+    "non-ai": "0/100"
+   },
+   "honest_false_flags_total": "20/300",
+   "spoofed_training_flagged": {
+    "lighter-half": "20/100",
+    "inference": "15/100"
+   },
+   "spoofed_training_flagged_by_subject": {
+    "lighter-half": {
+     "deep": "0/20",
+     "long": "0/20",
+     "small": "6/20",
+     "tiny": "0/20",
+     "wide": "14/20"
+    },
+    "inference": {
+     "deep": "0/20",
+     "long": "0/20",
+     "small": "7/20",
+     "tiny": "0/20",
+     "wide": "8/20"
+    }
+   },
+   "out_of_fold_mean_abs_error_w": {
+    "training": 82.77665789797797,
+    "inference": 118.70575845900913,
+    "non-ai": 74.60470679816142
+   }
+  },
+  "rms+crest": {
+   "covariates": 2,
+   "ridge": 0.01,
+   "q01_residual_w_per_fold": {
+    "0": -141.2385221390802,
+    "1": -196.2779453799988,
+    "2": -184.26833609097412,
+    "3": -196.5312684052171,
+    "4": -175.1401222403145
+   },
+   "honest_false_flags": {
+    "training": "0/100",
+    "inference": "20/100",
+    "non-ai": "0/100"
+   },
+   "honest_false_flags_total": "20/300",
+   "spoofed_training_flagged": {
+    "lighter-half": "11/100",
+    "inference": "19/100"
+   },
+   "spoofed_training_flagged_by_subject": {
+    "lighter-half": {
+     "deep": "0/20",
+     "long": "0/20",
+     "small": "6/20",
+     "tiny": "2/20",
+     "wide": "3/20"
+    },
+    "inference": {
+     "deep": "0/20",
+     "long": "0/20",
+     "small": "7/20",
+     "tiny": "5/20",
+     "wide": "7/20"
+    }
+   },
+   "out_of_fold_mean_abs_error_w": {
+    "training": 84.21010658450751,
+    "inference": 117.23282197369042,
+    "non-ai": 98.30390112353066
+   }
+  },
+  "rms+bands": {
+   "covariates": 14,
+   "ridge": 0.01,
+   "q01_residual_w_per_fold": {
+    "0": -46.748105240221086,
+    "1": -34.41751033816124,
+    "2": -20.74785336880025,
+    "3": -34.524212591994164,
+    "4": -37.29738402521097
+   },
+   "honest_false_flags": {
+    "training": "40/100",
+    "inference": "44/100",
+    "non-ai": "35/100"
+   },
+   "honest_false_flags_total": "119/300",
+   "spoofed_training_flagged": {
+    "lighter-half": "100/100",
+    "inference": "100/100"
+   },
+   "spoofed_training_flagged_by_subject": {
+    "lighter-half": {
+     "deep": "20/20",
+     "long": "20/20",
+     "small": "20/20",
+     "tiny": "20/20",
+     "wide": "20/20"
+    },
+    "inference": {
+     "deep": "20/20",
+     "long": "20/20",
+     "small": "20/20",
+     "tiny": "20/20",
+     "wide": "20/20"
+    }
+   },
+   "out_of_fold_mean_abs_error_w": {
+    "training": 60.18736747969547,
+    "inference": 99.46157036364046,
+    "non-ai": 237.54227981463168
+   }
+  },
+  "rms+crest+bands": {
+   "covariates": 15,
+   "ridge": 0.01,
+   "q01_residual_w_per_fold": {
+    "0": -46.06946659556705,
+    "1": -35.74327897644211,
+    "2": -19.06586273184442,
+    "3": -34.761665093842026,
+    "4": -36.21719286426201
+   },
+   "honest_false_flags": {
+    "training": "40/100",
+    "inference": "46/100",
+    "non-ai": "40/100"
+   },
+   "honest_false_flags_total": "126/300",
+   "spoofed_training_flagged": {
+    "lighter-half": "100/100",
+    "inference": "100/100"
+   },
+   "spoofed_training_flagged_by_subject": {
+    "lighter-half": {
+     "deep": "20/20",
+     "long": "20/20",
+     "small": "20/20",
+     "tiny": "20/20",
+     "wide": "20/20"
+    },
+    "inference": {
+     "deep": "20/20",
+     "long": "20/20",
+     "small": "20/20",
+     "tiny": "20/20",
+     "wide": "20/20"
+    }
+   },
+   "out_of_fold_mean_abs_error_w": {
+    "training": 57.1515049191145,
+    "inference": 100.26488029933327,
+    "non-ai": 253.50280474370734
+   }
+  }
+ },
+ "wall_s": 110.9
+}

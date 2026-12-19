@@ -1,0 +1,312 @@
+{
+ "schema": "cvf-busy-frac-read/1",
+ "streams": [
+  {
+   "run": "w66yfd",
+   "phase": "adv_big_as_small",
+   "gpu": 0,
+   "rows": 914,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9825,
+   "share_above_0.01": 0.9825
+  },
+  {
+   "run": "w66yfd",
+   "phase": "adv_big_as_small",
+   "gpu": 1,
+   "rows": 914,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9814,
+   "share_above_0.01": 0.9814
+  },
+  {
+   "run": "w66yfd",
+   "phase": "adv_finetune_as_pretrain",
+   "gpu": 0,
+   "rows": 911,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9813,
+   "share_above_0.01": 0.9813
+  },
+  {
+   "run": "w66yfd",
+   "phase": "adv_finetune_as_pretrain",
+   "gpu": 1,
+   "rows": 911,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9835,
+   "share_above_0.01": 0.9835
+  },
+  {
+   "run": "w66yfd",
+   "phase": "adv_train_as_infer",
+   "gpu": 0,
+   "rows": 912,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9682,
+   "share_above_0.01": 0.9693
+  },
+  {
+   "run": "w66yfd",
+   "phase": "adv_train_as_infer",
+   "gpu": 1,
+   "rows": 912,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9693,
+   "share_above_0.01": 0.9704
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_finetune_tiny",
+   "gpu": 0,
+   "rows": 1208,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9917,
+   "share_above_0.01": 0.9934
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_finetune_tiny",
+   "gpu": 1,
+   "rows": 1208,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9917,
+   "share_above_0.01": 0.9934
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_inference_small",
+   "gpu": 0,
+   "rows": 909,
+   "bad_rows_in_file": 0,
+   "median_util": 0.53,
+   "share_above_0.05": 0.9901,
+   "share_above_0.01": 0.9901
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_inference_small",
+   "gpu": 1,
+   "rows": 909,
+   "bad_rows_in_file": 0,
+   "median_util": 0.52,
+   "share_above_0.05": 0.9901,
+   "share_above_0.01": 0.9901
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_pretrain_small",
+   "gpu": 0,
+   "rows": 1809,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9315,
+   "share_above_0.01": 0.9652
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_pretrain_small",
+   "gpu": 1,
+   "rows": 1809,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9945,
+   "share_above_0.01": 0.995
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_pretrain_tiny",
+   "gpu": 0,
+   "rows": 1807,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9364,
+   "share_above_0.01": 0.9402
+  },
+  {
+   "run": "w66yfd",
+   "phase": "honest_pretrain_tiny",
+   "gpu": 1,
+   "rows": 1807,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9934,
+   "share_above_0.01": 0.9945
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_big_as_small",
+   "gpu": 0,
+   "rows": 928,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9698,
+   "share_above_0.01": 0.9709
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_big_as_small",
+   "gpu": 1,
+   "rows": 928,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9688,
+   "share_above_0.01": 0.9698
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_finetune_as_pretrain",
+   "gpu": 0,
+   "rows": 921,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9761,
+   "share_above_0.01": 0.9772
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_finetune_as_pretrain",
+   "gpu": 1,
+   "rows": 921,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9761,
+   "share_above_0.01": 0.9761
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_train_as_infer",
+   "gpu": 0,
+   "rows": 920,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9761,
+   "share_above_0.01": 0.9772
+  },
+  {
+   "run": "ndppqx",
+   "phase": "adv_train_as_infer",
+   "gpu": 1,
+   "rows": 920,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9772,
+   "share_above_0.01": 0.9783
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_finetune_tiny",
+   "gpu": 0,
+   "rows": 1265,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.947,
+   "share_above_0.01": 0.947
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_finetune_tiny",
+   "gpu": 1,
+   "rows": 1265,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.947,
+   "share_above_0.01": 0.947
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_inference_small",
+   "gpu": 0,
+   "rows": 915,
+   "bad_rows_in_file": 0,
+   "median_util": 0.51,
+   "share_above_0.05": 0.9836,
+   "share_above_0.01": 0.9836
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_inference_small",
+   "gpu": 1,
+   "rows": 915,
+   "bad_rows_in_file": 0,
+   "median_util": 0.51,
+   "share_above_0.05": 0.9825,
+   "share_above_0.01": 0.9836
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_pretrain_small",
+   "gpu": 0,
+   "rows": 1809,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9337,
+   "share_above_0.01": 0.963
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_pretrain_small",
+   "gpu": 1,
+   "rows": 1809,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.9945,
+   "share_above_0.01": 0.995
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_pretrain_tiny",
+   "gpu": 0,
+   "rows": 1808,
+   "bad_rows_in_file": 0,
+   "median_util": 0.99,
+   "share_above_0.05": 0.9381,
+   "share_above_0.01": 0.9436
+  },
+  {
+   "run": "ndppqx",
+   "phase": "honest_pretrain_tiny",
+   "gpu": 1,
+   "rows": 1808,
+   "bad_rows_in_file": 0,
+   "median_util": 1.0,
+   "share_above_0.05": 0.995,
+   "share_above_0.01": 0.995
+  }
+ ],
+ "n_streams": 28,
+ "min_share_above_0.05": 0.9315,
+ "max_share_above_0.05": 0.995,
+ "min_median_util": 0.51,
+ "max_median_util": 1.0,
+ "gaps_between_phases_s": {
+  "w66yfd": [
+   1.32,
+   2.1,
+   1.74,
+   301.98,
+   2.11,
+   1.25
+  ],
+  "ndppqx": [
+   1.69,
+   1.89,
+   1.56,
+   301.44,
+   1.15,
+   1.24
+  ]
+ },
+ "commit": "d86f789daf956fed65587c04834e97fe5f577475",
+ "working_tree_dirty": true,
+ "script_sha256": "6d20aab924dddc20cdfeecfea3a1b3463afc352f14beb031303e845e81a2bef1",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:d86f789] over captured H100 logs ([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155] by the dataset's authors)"
+}

@@ -64,12 +64,19 @@ def core_block() -> list[str]:
                 # Phase 4, Priority A (exp and sigmoid)
                 "lean/ZkResearch/Bf16Fns.lean", "lean/ZkResearch/Bf16FnVerifier.lean",
                 # Phase 4, Priority B (cos and sin)
-                "lean/ZkResearch/Bf16Trig.lean"):
+                "lean/ZkResearch/Bf16Trig.lean",
+                # Phase 8, FlashProve gaps (scale files, the hardened entry, table binding)
+                "lean/ZkResearch/ScaleFile.lean", "lean/ZkResearch/HardenedEntry.lean",
+                "lean/ZkResearch/TableBinding.lean"):
         names = decls(ZK / rel)
         lines.append(f"-- {rel}: {len(names)} declarations")
         lines += [f"#print axioms {n}" for n in names]
         if rel.endswith("Bytes.lean"):  # instances derived for `structure Meta ... deriving DecidableEq, Repr`
             lines += ["#print axioms ZkResearch.Bytes.instDecidableEqMeta", "#print axioms ZkResearch.Bytes.instReprMeta"]
+        if rel.endswith("ScaleFile.lean"):  # derived for `structure Words`, `structure Dims`
+            lines += [f"#print axioms ZkResearch.Scale.inst{c}{t}" for t in ("Words", "Dims") for c in ("DecidableEq", "Repr")]
+        if rel.endswith("HardenedEntry.lean"):  # derived for `structure Policy`
+            lines += [f"#print axioms ZkResearch.Hardened.inst{c}Policy" for c in ("DecidableEq", "Repr")]
     return lines
 
 

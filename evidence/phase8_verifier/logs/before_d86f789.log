@@ -1,0 +1,7 @@
+# before: clean worktree at d86f789, both Verifier Challenge suites
+E       assert 1 == 0
+
+benchmarks\verifier_challenge\tests\test_track4_redteam.py:267: AssertionError
+=========================== short test summary info ===========================
+XFAIL benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_a_poisoned_reference_and_omitted_honest_jobs_do_not_pass_a_lie - TA-REF with job omission (red team A27): the label check trusts the verifier's own reference run, and a job left out of the records is not seen. A tampered reference plus a log without the honest jobs it would flag passes the lie. RESIDUALS.md, Phase 3 addendum
+109 passed, 1 xfailed in 122.42s (0:02:02)

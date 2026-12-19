@@ -1,0 +1,30 @@
+# evidence/phase8_lucid: TPoW-v1 and the joint profile on CPU (Phase 8)
+
+What the code is and what it leaves open: [`benchmarks/lucid_studio/README.md`](../../benchmarks/lucid_studio/README.md).
+No GPU has run any of it.
+
+| File | What it is |
+|---|---|
+| `tpow_vectors.json` | `python -I benchmarks/lucid_studio/tpow_v1.py check --out ...`: every field of Lucid's `tpow-tiny.json` and `tpow-v1.json` (`autoresearch-challenge-tpow` `7a440d1`, SHA-256 pinned in `benchmarks/lucid_studio/vectors/pins.json`) recomputed from the specification. The file records its own commit, tag and script SHA-256 |
+| `logs/pytest_lucid_studio.log` | `python -m pytest -v -p no:cacheprovider benchmarks/lucid_studio/tests` |
+| `runs/` | Where `scripts/run_lucid_studio.sh` and `scripts/run_lucid_lab.sh` write by default, one folder per run (`studio-<UTC>-<host>`, `lab-<UTC>-<host>`). It holds only its README: neither kit has run |
+
+**What the tests cover.**
+- **The RFC 6962 tree.** `joint_profile.py` follows RFC 6962 section 2.1 for the tree and RFC 9162 2.1.3.2 for path checks. It is checked against its own definition:
+  the root of every tree from 1 to 19 leaves plus 31, 32, 33 and 100, and every inclusion path of those trees. No
+  third-party known-answer roots were found on this machine (a search of the installed Python packages and the cargo
+  registry found none), so no external vector checks it.
+- **What a path does not bind.** An inclusion path does not bind the tree size: a test records that property. The
+  joint claim binds `n` instead, because it is signed.
+- **Dishonest epochs.** Each test changes one thing against the honest epoch, and the verifier gives zero credit:
+  - faked units;
+  - dropped instances;
+  - edited memory openings (5 kinds);
+  - openings for other indices;
+  - memory from another epoch;
+  - a claim edited after signing;
+  - another signing key, when a key is pinned;
+  - four malformed openings.
+
+**Tags.** The vector check and the tests are `[MEASURED_CPU:<processor>:<commit>]`, at the commit each file
+records. The signing key in the tests is an Ed25519 test key standing in for an attested key `[SIMULATED_ONLY]`.

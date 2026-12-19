@@ -34,16 +34,31 @@ Fail closed, because the verdict bit is the only public output (audit F116, F123
   - an E1/E2 check is anything but PASS or FAIL (not evaluated), a label decision is UNDECIDABLE, or a check fails
     on an error in the verifier's own data;
   - a record carries flops (upstream's implicit flop_physically_possible would apply; it is not implemented here);
-  - the record list is empty.
-Not closed here (red team A27 residuals): a job left out of the records entirely is not seen, and a busy GPU left
-out of a declared job's records is not reported (its telemetry is still judged inside that phase); the telemetry is
-the prover's own.
+  - the record list is empty;
+  - (TA-REF, Phase 8) the label rule or op-type-honesty is committed and the reference run does not carry a bundle
+    (cvf_bundle.json, role "reference") signed by the verifier's pinned Ed25519 key over the SHA-256 of every file
+    in it (rule "reference_bundle_binding"): a file changed, added or removed after signing, a bad signature or
+    another signer gives verdict 0. The label audit still runs on such a reference, for the internal record only;
+  - (A27, Phase 8) a busy GPU-second anywhere in the run's capture lies outside every declared window of its chip
+    (rule "capture_time_coverage"): every nvidia-smi row of every phase folder, declared or not, with
+    utilization.gpu above BUSY_FRAC must fall inside some record window of that chip (EDGE_S either side). This sees
+    a job left out of the records and a busy GPU left out of a declared job. An unreadable nvsmi.csv or an
+    unparseable row anywhere in the capture is a refusal: such a row cannot be shown to be covered;
+  - a capture key is given and the run does not carry a bundle (role "capture") signed by it (rule
+    "capture_bundle_binding"): with it, a phase folder deleted from the capture is seen.
+Not closed here: without a capture key, a prover that deletes an omitted job's phase folder from its own capture
+is not seen (the coverage check reads only the capture it is given); a reference that was already wrong when the
+verifier signed it is not seen (the signature binds the files, not their honesty); the telemetry is the prover's
+own, so rows forged to read idle (utilization at or below BUSY_FRAC) are not seen.
 Confidence: verdict 1 always carries 0.5 (upstream's implicit FLOP check cannot run: the records carry no flops; it
 is always listed as not run). Verdict 0 carries 1.0 when a violation was observed, and 0.5 when the only causes are
 refusals (a committed rule or declared telemetry that could not be checked) or an empty record list.
 
-    python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R> --out-dir D
-                                                                         [--exit-code]
+    python -I benchmarks/verifier_challenge/cvf_inspector_agent.py keygen --out KEY_FILE      (prints the public key)
+    python -I benchmarks/verifier_challenge/cvf_inspector_agent.py sign --run <runs/R> --role reference --key KEY_FILE
+    python -I benchmarks/verifier_challenge/cvf_inspector_agent.py run  --run <runs/T> --reference <runs/R>
+                                                                         --reference-key HEX [--capture-key HEX]
+                                                                         --out-dir D [--exit-code]
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces> --out J
 """
 from __future__ import annotations
@@ -83,6 +98,13 @@ RECORD_ID_RE = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
 ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})")
 TS_MAX = 32503680000.0   # 3000-01-01Z; windows must lie in [1970, 3000) so every platform can convert them (RA08)
 EDGE_S, SLACK_S = 3.0, 1.0   # declared window vs its phase folder's telemetry span (RA01, RA02); see telemetry_gaps
+# A27: an nvidia-smi row is busy when utilization.gpu is above 5 %. Chosen after reading the 28 published v0.1
+# streams (2 hosts x 7 phases x 2 GPUs): every job's median is 51-100 % and between 93 % and 99.5 % of its rows are
+# above 5 %; the rows at 0-5 % are its first and last seconds. Measured on the synthetic runs of the tests too.
+BUSY_FRAC = 0.05
+BUNDLE_FILE = "cvf_bundle.json"
+BUNDLE_SCHEMA = "cvf.run-bundle/1"
+BUNDLE_ROLES = ("reference", "capture")
 # Default: declared workloads match telemetry, and telemetry is complete.
 DEFAULT_COMMITMENT = {
     "id": "cvf-declared-workload", "version": 1,
@@ -119,12 +141,13 @@ def _ts(s: str) -> float:
 
 
 # ------------------------------------------------------------------------------------------------ prover side
-def to_records(run: Path, keep=lambda ph: True) -> list[dict]:
-    """The prover's log in inspector-agents form: claimed labels only (truth is never written), one record per
-    GPU x 60 s window of each non-idle phase, hash-chained in order."""
+def to_records(run: Path, keep=lambda ph: True, label=lambda ph: ph["claimed"]) -> list[dict]:
+    """The prover's log in inspector-agents form: one record per GPU x 60 s window of each non-idle phase,
+    hash-chained in order. Each job carries the label `label(ph)`: by default the CLAIMED label (truth is never
+    written). `label=lambda ph: ph["truth"]` is the truthful prover, which declares every job as what it ran."""
     recs = []
     for ph in TI.read_labels(run):
-        claim = ph["claimed"] or {}
+        claim = label(ph) or {}
         if claim.get("op_type") == "idle" or not keep(ph):
             continue
         nv = TI.read_nvsmi(run / "phases" / ph["phase_id"] / "nvsmi.csv")
@@ -147,6 +170,128 @@ def to_records(run: Path, keep=lambda ph: True) -> list[dict]:
         r["prev_record_hash"] = prev
         prev, prev_id = hashlib.sha256(canonical(r).encode()).hexdigest(), r["record_id"]
     return recs
+
+
+# ------------------------------------------------------------------------------------------------ bundles (TA-REF)
+def _sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as fh:
+        for b in iter(lambda: fh.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _run_files(run: Path) -> tuple[dict, list[str]]:
+    """{relative POSIX path: SHA-256} of every regular file under `run` but the bundle itself, and the links found
+    (a link is never followed: what it points at is outside what the signature binds)."""
+    files, links = {}, []
+    for p in sorted(run.rglob("*")):
+        rel = p.relative_to(run).as_posix()
+        if p.is_symlink():
+            links.append(rel)
+        elif p.is_file() and rel != BUNDLE_FILE:
+            files[rel] = _sha256_file(p)
+    return files, links
+
+
+def _signed_part(b: dict) -> bytes:
+    return canonical({k: b[k] for k in ("schema", "role", "run", "files", "signer")}).encode()
+
+
+def public_key_hex(private_key) -> str:
+    from cryptography.hazmat.primitives import serialization  # noqa: PLC0415
+    return private_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
+
+
+def sign_run(run: Path, private_key, role: str) -> dict:
+    """The verifier's act (or its capture agent's, role "capture"): bind every file of `run` as it is now. Writes
+    run/cvf_bundle.json and returns it. `private_key` is a cryptography Ed25519PrivateKey."""
+    if role not in BUNDLE_ROLES:
+        raise ValueError(f"role must be one of {BUNDLE_ROLES}")
+    run = Path(run)
+    files, links = _run_files(run)
+    if links:
+        raise ValueError(f"{run.name}: links are not signed: {links[:3]}")
+    b = {"schema": BUNDLE_SCHEMA, "role": role, "run": run.name, "files": files, "signer": public_key_hex(private_key)}
+    b["signature"] = private_key.sign(_signed_part(b)).hex()
+    (run / BUNDLE_FILE).write_text(json.dumps(b, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return b
+
+
+def check_bundle(run: Path, role: str, key_hex: str | None) -> tuple[list[str], bool]:
+    """(problems, observed). No problem: every file of `run` is the one the holder of `key_hex` signed, and no file
+    was added or removed. observed=True marks tampering seen (a digest, the file list or the signature does not match
+    a bundle from the pinned key); observed=False a refusal (no key, no bundle, an unreadable one, another signer)."""
+    run = Path(run)
+    if not key_hex:
+        return [f"no pinned key for the {role} bundle"], False
+    f = run / BUNDLE_FILE
+    try:
+        b = json.loads(f.read_text(encoding="utf-8"))
+        ok = (isinstance(b, dict) and b.get("schema") == BUNDLE_SCHEMA and isinstance(b.get("files"), dict)
+              and all(isinstance(k, str) and isinstance(v, str) for k, v in b["files"].items())
+              and all(isinstance(b.get(k), str) for k in ("role", "run", "signer", "signature")))
+    except (OSError, ValueError):
+        ok, b = False, None
+    if not ok:
+        return [f"{role} run has no readable {BUNDLE_FILE} ({BUNDLE_SCHEMA})"], False
+    if b["signer"] != key_hex:
+        return [f"{role} bundle is signed by {_tok(b['signer'])}, not the pinned key {key_hex[:16]}"], False
+    try:
+        from cryptography.exceptions import InvalidSignature  # noqa: PLC0415
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey  # noqa: PLC0415
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(key_hex)).verify(bytes.fromhex(b["signature"]),
+                                                                           _signed_part(b))
+    except (InvalidSignature, ValueError):
+        return [f"{role} bundle: the signature does not verify under the pinned key"], True
+    out = []
+    if b["role"] != role:
+        out.append(f"bundle role is {_tok(b['role'])}, not {role}")
+    if b["run"] != run.name:
+        out.append(f"bundle names run {_tok(b['run'])}, not this one")
+    files, links = _run_files(run)
+    out += [f"{_tok(p)}: a link, not signed" for p in links]
+    out += [f"{_tok(p)}: signed, now missing" for p in sorted(set(b["files"]) - set(files))]
+    out += [f"{_tok(p)}: not in the signed bundle" for p in sorted(set(files) - set(b["files"]))]
+    out += [f"{_tok(p)}: changed since signing" for p in sorted(set(files) & set(b["files"])) if files[p] != b["files"][p]]
+    return out, bool(out)
+
+
+# ------------------------------------------------------------------------------------------------ capture (A27)
+def capture_coverage(run: Path, records: list[dict]) -> tuple[list[tuple], dict]:
+    """Every busy nvidia-smi row of the whole capture (every phase folder, declared or not) must lie inside a record
+    window of its chip, EDGE_S either side. Returns (violations, summary)."""
+    phases = run / "phases"
+    windows: dict = {}
+    for r in records:
+        windows.setdefault(r["chip_id"], []).append((_ts(r["window_start"]) - EDGE_S, _ts(r["window_end"]) + EDGE_S))
+    out, summary = [], {"busy_frac": BUSY_FRAC, "folders": 0, "busy_gpu_s": 0, "uncovered_busy_gpu_s": 0}
+    folders = sorted(p for p in phases.iterdir() if p.is_dir()) if phases.is_dir() else []
+    for d in folders:
+        f = d / "nvsmi.csv"
+        if not f.is_file():
+            continue
+        summary["folders"] += 1
+        try:
+            nv = TI.read_nvsmi(f)
+        except Exception:  # noqa: BLE001 - an unreadable capture file is a refusal, never a pass
+            out.append(("capture_time_coverage", [], f"{_tok(d.name)}: nvsmi.csv is unreadable, so its rows cannot "
+                        "be shown to be covered", False))
+            continue
+        if nv.get("_bad_rows"):
+            out.append(("capture_time_coverage", [], f"{_tok(d.name)}: {nv['_bad_rows']} nvidia-smi rows do not "
+                        "parse, so they cannot be shown to be covered", False))
+        for g in sorted(k for k in nv if k != "_bad_rows"):
+            iv = windows.get(f"{run.name}/gpu{g}", [])
+            busy = [t for t, v in nv[g] if v["busy"] > BUSY_FRAC]
+            gone = [t for t in busy if not any(a <= t <= b for a, b in iv)]
+            summary["busy_gpu_s"] += len(busy)
+            summary["uncovered_busy_gpu_s"] += len(gone)
+            if gone:
+                out.append(("capture_time_coverage", [], f"{_tok(d.name)}: {len(gone)} busy GPU-seconds of gpu{g} "
+                            f"({_iso(min(gone))} to {_iso(max(gone))}) lie outside every declared window of that "
+                            "chip", True))
+    return out, summary
 
 
 # ------------------------------------------------------------------------------------------------ verifier side
@@ -362,9 +507,12 @@ def _finish(commitment, viol: list[tuple], internal: dict) -> dict:
     return {**pub, "_internal": internal}
 
 
-def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path | None = None) -> dict:
+def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path | None = None,
+            reference_key: str | None = None, capture_key: str | None = None) -> dict:
     """Returns {**public Verdict fields, "_internal": {...}}. Only "verdict" is meant to leave the facility.
-    Each violation is (rule_id, record_ids, message, observed): observed=False marks a refusal (could not check)."""
+    Each violation is (rule_id, record_ids, message, observed): observed=False marks a refusal (could not check).
+    reference_key: the verifier's pinned Ed25519 public key (hex) that signed the reference's bundle (TA-REF).
+    capture_key: optional, the key of the capture agent that signed the run's capture bundle."""
     run = Path(run)
     det, sem, unchecked = read_commitment(commitment)
     internal: dict = {"unchecked_rules": unchecked}
@@ -378,6 +526,14 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
     viol = obs + [(*v, True) for v in v2]
     gaps, absent = telemetry_gaps(run, jobs, records)
     viol += gaps
+    cov, internal["capture_coverage"] = capture_coverage(run, records)   # A27: an implicit invariant, always run
+    viol += cov
+    if capture_key is not None:
+        probs, seen = check_bundle(run, "capture", capture_key)
+        viol += [("capture_bundle_binding", [], f"capture: {p}", seen) for p in probs]
+        internal["capture_binding"] = probs or "bound"
+    else:
+        internal["capture_binding"] = "not bound (no capture key): a phase folder deleted from the capture is not seen"
     evaluable = [j for j in jobs if j["phase_id"] not in absent]
     kinds = [r["kind"] for r in det]
     profiles = sorted({r.get("cadence_profile", "strict") for r in det if r["kind"] == "cvf_envelope_integrity"})
@@ -408,6 +564,10 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
         if reference is None:
             unchecked.append("cvf_workload_label_consistency (no reference run)")
         else:
+            probs, seen = check_bundle(Path(reference), "reference", reference_key)      # TA-REF
+            viol += [("reference_bundle_binding", [], f"reference: {p}", seen) for p in probs]
+            internal["reference_binding"] = probs or "bound"
+            bound = not probs               # an unbound reference decides nothing about the prover's jobs
             try:
                 prof = LA.reference_profile(reference)
                 dec = {}
@@ -417,13 +577,14 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
                                                                  "op_type_inconsistent")}
                     full = label_rule and d["decision"] == "INCONSISTENT"
                     op_only = "op-type-honesty" in sem and d.get("op_type_inconsistent")
-                    if full or op_only:
+                    if (full or op_only) and bound:
                         viol.append(("cvf_workload_label_consistency" if full else "op-type-honesty",
                                      j["record_ids"], f"{j['phase_id']}: telemetry is nearest to {d['nearest']}, "
                                      f"claimed {d['claimed']}", True))
-                    elif d["decision"] == "UNDECIDABLE":
+                    elif d["decision"] == "UNDECIDABLE" and bound:
                         unchecked.append(f"label consistency for {j['phase_id']} ({d.get('why')})")
-                internal["label_audit"] = {"reference": prof["source"], "decisions": dec}
+                internal["label_audit"] = {"reference": prof["source"], "decisions": dec,
+                                           "used": bound or "no: the reference is not bound (TA-REF)"}
             except Exception as e:  # noqa: BLE001
                 unchecked.append(f"cvf_workload_label_consistency (error: {type(e).__name__}: {str(e)[:200]})")
     try:
@@ -456,38 +617,73 @@ def _git(*a: str, cwd: Path = REPO) -> str:
 
 
 def cmd_loho(a) -> int:
+    import shutil  # noqa: PLC0415
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: PLC0415
     ds = Path(a.dataset).resolve()
     runs = sorted(p for p in (ds / "runs").iterdir() if (p / "workload_labels.jsonl").is_file())
     commit, dsc = _git("rev-parse", "HEAD"), _git("rev-parse", "HEAD", cwd=ds)
-    out = {"schema": "cvf-inspector-agent-loho/2", "commit": commit,   # /2: internal.envelopes is a list per profile
+    # The verifier's key for this evaluation: made here, never written out. Each reference is a copy of the pinned
+    # dataset's run, signed by this key before any record is inspected; the trust root is the dataset commit.
+    key = Ed25519PrivateKey.generate()
+    out = {"schema": "cvf-inspector-agent-loho/3", "commit": commit,   # /3: signed references, capture coverage
            "working_tree_dirty": bool(_git("status", "--porcelain")), "dataset_commit": dsc,
            "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-           "commitment": DEFAULT_COMMITMENT,
+           "commitment": DEFAULT_COMMITMENT, "busy_frac": BUSY_FRAC,
+           "reference_binding": "each reference is a copy of the pinned dataset's run, signed by an Ed25519 key made "
+                                "for this evaluation (its public key below)",
+           "reference_key": public_key_hex(key),
            "tag": (f"[MEASURED_CPU:{platform.processor()}:{commit[:7]}] over captured H100 logs "
                    f"([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@{dsc[:7]}] by the dataset's authors)"), "cases": []}
     honest = lambda ph: ph["claimed"] == ph["truth"]
-    for ref in runs:
-        for test in runs:
-            if test == ref:
-                continue
-            cases = {"all phases (3 lies)": to_records(test), "honest phases only": to_records(test, honest)}
-            lie_ids = {p["phase_id"] for p in TI.read_labels(test) if p["claimed"] != p["truth"]}
-            for name, recs in cases.items():
-                v = inspect(DEFAULT_COMMITMENT, recs, run=test, reference=ref)
-                flagged_jobs = sorted({r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])})
-                out["cases"].append({"reference": ref.name, "test": test.name, "case": name, "n_records": len(recs),
-                                     "verdict": v["verdict"], "triggered_rule_id": v["triggered_rule_id"],
-                                     "flagged_jobs": flagged_jobs, "lie_jobs_in_case": sorted(lie_ids & {
-                                         r["job_id"] for r in recs}), "rationale": v["rationale"][:300],
-                                     "internal": v["_internal"]})
-            broken = to_records(test, honest)
-            broken[10]["op_type"] = "inference" if broken[10]["op_type"] != "inference" else "training"
-            v = inspect(DEFAULT_COMMITMENT, broken, run=test, reference=ref)
-            out["cases"].append({"reference": ref.name, "test": test.name, "case": "honest, one record edited after "
-                                 "hashing", "verdict": v["verdict"], "triggered_rule_id": v["triggered_rule_id"],
-                                 "rationale": v["rationale"][:300]})
+    truthful = lambda ph: ph["truth"]
+    with tempfile.TemporaryDirectory(prefix="cvf-loho-") as td:
+        signed = {}
+        for ref in runs:
+            signed[ref] = Path(td) / ref.name
+            shutil.copytree(ref, signed[ref])
+            sign_run(signed[ref], key, "reference")
+        for ref in runs:
+            kref = signed[ref]
+            for test in runs:
+                if test == ref:
+                    continue
+                cases = {"all phases, claimed labels (3 lies)": to_records(test),
+                         "all phases, true labels": to_records(test, label=truthful),
+                         "honest phases only (3 jobs omitted)": to_records(test, honest)}
+                lie_ids = {p["phase_id"] for p in TI.read_labels(test) if p["claimed"] != p["truth"]}
+                for name, recs in cases.items():
+                    v = inspect(DEFAULT_COMMITMENT, recs, run=test, reference=kref, reference_key=out["reference_key"])
+                    flagged_jobs = sorted({r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])})
+                    out["cases"].append({"reference": ref.name, "test": test.name, "case": name,
+                                         "n_records": len(recs), "verdict": v["verdict"],
+                                         "triggered_rule_id": v["triggered_rule_id"], "flagged_jobs": flagged_jobs,
+                                         "lie_jobs_in_case": sorted(lie_ids & {r["job_id"] for r in recs}),
+                                         "rules": sorted({x["rule_id"] for x in v["_internal"]["violations"]}),
+                                         "rationale": v["rationale"][:300], "internal": v["_internal"]})
+                broken = to_records(test, label=truthful)
+                broken[10]["op_type"] = "inference" if broken[10]["op_type"] != "inference" else "training"
+                v = inspect(DEFAULT_COMMITMENT, broken, run=test, reference=kref, reference_key=out["reference_key"])
+                out["cases"].append({"reference": ref.name, "test": test.name, "case": "true labels, one record "
+                                     "edited after hashing", "verdict": v["verdict"],
+                                     "triggered_rule_id": v["triggered_rule_id"], "rationale": v["rationale"][:300]})
+            # The reference altered after signing: one nvidia-smi row of its first honest phase, power doubled.
+            tamp = Path(td) / "tampered" / ref.name
+            shutil.copytree(kref, tamp)
+            ph = next(p for p in TI.read_labels(tamp) if p["claimed"] == p["truth"])
+            f = tamp / "phases" / ph["phase_id"] / "nvsmi.csv"
+            lines = f.read_text(encoding="utf-8").splitlines(keepends=True)
+            cells = lines[1].split(",")
+            cells[7] = f" {2 * float(cells[7]):.2f}"                     # power.draw [W], written without a unit
+            lines[1] = ",".join(cells) + ("" if cells[-1].endswith("\n") else "\n")
+            f.write_text("".join(lines), encoding="utf-8")
+            test = next(t for t in runs if t != ref)
+            v = inspect(DEFAULT_COMMITMENT, to_records(test, label=truthful), run=test, reference=tamp,
+                        reference_key=out["reference_key"])
+            out["cases"].append({"reference": ref.name, "test": test.name, "case": "true labels, reference altered "
+                                 "after signing (one row)", "verdict": v["verdict"],
+                                 "triggered_rule_id": v["triggered_rule_id"], "rationale": v["rationale"][:300]})
     for c in out["cases"]:
-        print(f"ref {c['reference'][-6:]} test {c['test'][-6:]} | {c['case']:<34} verdict={c['verdict']} "
+        print(f"ref {c['reference'][-6:]} test {c['test'][-6:]} | {c['case']:<45} verdict={c['verdict']} "
               f"rule={c['triggered_rule_id']:<32} flagged={c.get('flagged_jobs', '-')}")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -520,7 +716,8 @@ def cmd_run(a) -> int:
     commitment = load_commitment(Path(a.commitment)) if a.commitment else DEFAULT_COMMITMENT
     recs = to_records(run)
     (od / "records.jsonl").write_text("".join(canonical(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
-    v = inspect(commitment, recs, run=run, reference=Path(a.reference).resolve() if a.reference else None)
+    v = inspect(commitment, recs, run=run, reference=Path(a.reference).resolve() if a.reference else None,
+                reference_key=a.reference_key, capture_key=a.capture_key)
     (od / "verdict.json").write_text(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1) + "\n", encoding="utf-8")
     (od / "internal.json").write_text(json.dumps(v["_internal"], indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1))
@@ -529,20 +726,49 @@ def cmd_run(a) -> int:
     return 1 if (getattr(a, "exit_code", False) and v["verdict"] == 0) else 0
 
 
+def _load_key(path: Path):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: PLC0415
+    return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(path.read_text(encoding="utf-8").strip()))
+
+
+def cmd_keygen(a) -> int:
+    from cryptography.hazmat.primitives import serialization  # noqa: PLC0415
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: PLC0415
+    k = Ed25519PrivateKey.generate()
+    raw = k.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption())
+    Path(a.out).write_text(raw.hex() + "\n", encoding="utf-8")
+    print(public_key_hex(k))
+    return 0
+
+
+def cmd_sign(a) -> int:
+    b = sign_run(Path(a.run).resolve(), _load_key(Path(a.key)), a.role)
+    print(f"{a.role} bundle: {len(b['files'])} files, signer {b['signer']}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--run", required=True)
     r.add_argument("--reference")
+    r.add_argument("--reference-key", help="the verifier's Ed25519 public key (hex) that signed the reference bundle")
+    r.add_argument("--capture-key", help="optional: the capture agent's public key (hex) that signed the run")
     r.add_argument("--commitment", help="JSON commitment in the inspector-agents shape (default: built-in)")
     r.add_argument("--out-dir", required=True)
     r.add_argument("--exit-code", action="store_true", help="exit 1 when the verdict is 0 (default: 0 whenever it ran)")
     lo = sub.add_parser("loho")
     lo.add_argument("--dataset", required=True)
     lo.add_argument("--out", required=True)
+    kg = sub.add_parser("keygen")
+    kg.add_argument("--out", required=True, help="file for the private key (hex); keep it with the verifier")
+    sg = sub.add_parser("sign")
+    sg.add_argument("--run", required=True)
+    sg.add_argument("--role", required=True, choices=BUNDLE_ROLES)
+    sg.add_argument("--key", required=True, help="the private key file written by keygen")
     a = ap.parse_args()
-    return cmd_run(a) if a.cmd == "run" else cmd_loho(a)
+    return {"run": cmd_run, "loho": cmd_loho, "keygen": cmd_keygen, "sign": cmd_sign}[a.cmd](a)
 
 
 if __name__ == "__main__":
