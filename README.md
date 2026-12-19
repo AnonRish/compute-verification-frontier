@@ -2,7 +2,7 @@
 
 # Compute Verification Frontier
 
-**Research code for checking that AI compute is used only as declared, without having to trust the operator.**
+**Research code toward checking that AI compute is used only as declared without trusting the operator.**
 
 [![CPU checks status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/cpu-checks.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/cpu-checks.yml)
 [![Lean proofs status](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml/badge.svg)](https://github.com/AnonRish/compute-verification-frontier/actions/workflows/lean-proofs.yml)
@@ -36,7 +36,8 @@ on an H100 or H200 by this project.
      - a hardened entry predicate in which none of its four checks is implied by the others;
      - binding of the verifier to the pinned table commitment.
    - Tables corrupted at 1, 16 and 256 entries are rejected whenever a request touches a corrupted entry
-     `[MEASURED_CPU:Intel64 Family 6 Model 186:d86f789]` (Phase 8 code not yet committed at the run).
+     `[MEASURED_CPU:Intel64 Family 6 Model 186:d86f789]`. The run used the uncommitted Phase 8 working tree on top of
+     `d86f789`; the code was committed to `main` right after, in `9257788`, and has not been re-run clean.
    - Not covered: FlashProve's CUDA and C++ binaries, and BLAKE2b as a random oracle.
 2. **Poisoning fixes with their limits stated, and negative results on published H200 traces.**
    - R03: calibration poisoning, closed in simulation under the trust assumption TA-BUSY `[SIMULATED_ONLY]`.
@@ -56,8 +57,9 @@ on an H100 or H200 by this project.
        to 9 of 42 negative labels `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]`.
 3. **A memory-occupancy companion to Lucid Computing's TPoW-v1, with kits for physical telemetry.**
    - TPoW-v1 is restated from its specification and matches Lucid's known-answer vectors bit for bit on CPU.
-   - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. This answers the memory
-     gap that `INTEGRATION.md` section 10 names ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)).
+   - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. It is a candidate design for
+     the memory gap that `INTEGRATION.md` section 10 names; its soundness depends on a deadline not yet measured on
+     HBM ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)).
    - Two kits are written but not run (`[GPU_REQUIRED_UNRUN]`):
      - 8 GPUs with confidential computing on;
      - 4 GPUs with wall power meters and 100G network TAPs.
@@ -87,7 +89,7 @@ Shared wire formats and signed-receipt schemas live in [`packages/contracts`](pa
 | AVO or FlashProve: the formal proofs | [`FLASHPROVE_GAP_MAP.md`](packages/zk-research/FLASHPROVE_GAP_MAP.md) | [`packages/zk-research/README.md`](packages/zk-research/README.md) |
 | AVO `workload-detectors`, or researching H200 power traces | [`evidence/benchmarks/public_h200/README.md`](evidence/benchmarks/public_h200/README.md) | [`evidence/benchmarks/avo_workload_detectors/`](evidence/benchmarks/avo_workload_detectors/) |
 | The Verifier Challenge | [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md) | [`benchmarks/verifier_challenge/`](benchmarks/verifier_challenge/) |
-| Lucid Computing: VCF Research Access (8 GPUs, confidential computing on), Lab Access (4 GPUs, wall meters, TAPs), TPoW-v1 | [`benchmarks/lucid_studio/README.md`](benchmarks/lucid_studio/README.md) | [`run_lucid_studio.sh`](scripts/run_lucid_studio.sh), [`run_lucid_lab.sh`](scripts/run_lucid_lab.sh); the [Lucid sections of `APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md#phase-8-update-2026-12-18-lucid-computing-and-what-changed-for-the-others) |
+| Lucid Computing: Verifiable Studio (free via VCF Research Access Program; Slurm cluster with B300, H100 SXM, H100 NVL CC, RTX PRO 6000 CC, plus optical taps/side-channel probes), or TPoW-v1 | [`benchmarks/lucid_studio/README.md`](benchmarks/lucid_studio/README.md) | [`run_lucid_studio.sh`](scripts/run_lucid_studio.sh), [`run_lucid_lab.sh`](scripts/run_lucid_lab.sh); the [Lucid sections of `APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md#phase-8-update-2026-12-18-lucid-computing-and-what-changed-for-the-others) |
 | Side Channel Cloud, AISTOF, or another compute funder | [`APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md) | [`scripts/run_sidechannel_cloud.sh`](scripts/run_sidechannel_cloud.sh) and the [kit's README](scripts/README.md) |
 | SG AI Safety Hub: VerificationArena | [`benchmarks/verification_arena/README.md`](benchmarks/verification_arena/README.md) | |
 | SAIF, or planning a verification pilot | [`SAIF_PILOT_BRIEF.md`](evidence/SAIF_PILOT_BRIEF.md) | |
@@ -174,7 +176,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 - The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested.
 - Every check reads the prover's own nvidia-smi and DCGM data. A prover who controls the host can write consistent, plausible streams, and values that are rewritten and re-hashed are not detected (0/28).
 - Two hosts only, and the cadence constants were chosen after measuring these 28 streams, so the 0/28 is in-sample.
-- A prover that leaves a job, or a busy GPU, out of its records still passes. This is open by design decision.
+- Leaving a job, or a busy GPU, out of the records is caught when the capture still holds its telemetry (Phase 8, `capture_time_coverage`). It is still missed if the prover also deletes that phase folder from the capture and no capture key binds it: the remaining A27 strict `xfail` ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md)).
 
 **Evidence:** [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md), [`benchmarks/verifier_challenge/README.md`](evidence/benchmarks/verifier_challenge/README.md), [`redteam/phase7_agent/REPORT.md`](evidence/redteam/phase7_agent/REPORT.md)
 
@@ -188,7 +190,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 - Kimpson corpus: the continuous monitor reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
 
 **Not shown**
-- At the threshold set for 1%, the monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. The replication of the paper's classifier gives TPR 0.000 at 1% FPR.
+- At the threshold set for 1%, the monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. Both figures hold at once: inside the test split the score ranks every training window above every negative window (AUROC 1.0), but the 1% threshold, set on one calibration run per condition, does not transfer to other sessions. The replication of the paper's classifier gives TPR 0.000 at 1% FPR.
 - The NVML replay check (6/19 honest runs flagged, 1/19 replays caught) and the cross-signal check (20/100 honest flagged, 20/100 spoofed caught) fail as checks; their replays and swaps are `[SIMULATED_ONLY]`.
 - Both corpora are AC-coupled current on one GPU's auxiliary conductors: no DC, so no power or energy, and this project captured none of it (`[GPU_REQUIRED_UNRUN]`).
 
