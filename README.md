@@ -401,7 +401,10 @@ Every quantitative claim carries one of these tags:
 | `[SBY_PROVED]` | Proved by SymbiYosys for the RTL properties as written, at their stated parameters and depths |
 | `[MEASURED_CPU:<cpu>:<commit>]` | Measured on that CPU, with code at that commit |
 | `[MEASURED_HW:<gpu>:<commit>]` | Measured on that GPU. `dataset@<sha>` marks a third party's capture that this project only read |
+| `[MEASURED_CPU_OVER_PUBLIC_HW:<dataset>]` | Computed on a CPU by this project from a published hardware capture (for example the H200 power traces); the capture is the authors', the analysis is ours |
 | `[SIMULATED_ONLY]` | From a simulation or a model, not from hardware |
+| `[UNCOMPILED_NO_NVCC]` | CUDA source written but never compiled: no `nvcc` was available |
+| `[GPU_REQUIRED_UNRUN]` | Needs a GPU and has not run; a kit or a request exists, no result |
 
 Status words such as `OPEN_UNTESTED_ON_GPU`, `NOT_RUN` and `NOT_IMPLEMENTED` mark what has not been done.
 

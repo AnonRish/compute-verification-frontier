@@ -13,9 +13,10 @@ Federates `plan-a-closure` (empirical runtime closure & GPU pilot) + `ai-hardwar
 ## Windows / Linux Runtime Rules
 - On native Windows: use `python` or Git Bash for scripts; NEVER embed POSIX `export` in Windows PowerShell calls.
 - Linux-only components (`FlashProve` `g++ 13+` verifier, `eBPF netgw`, H100/H200 CUDA runs) MUST execute via WSL2, Modal, or remote Linux—NEVER fake or stub Linux-only checks as passing on Windows.
+- WSL: only `wsl -d Ubuntu`. Heavy jobs (`lake`, `cargo`, `pytest`, `yosys`/`sby`, downloads) run ONE at a time, never beside another (a laptop froze in Phase 8). From Git Bash, set `MSYS_NO_PATHCONV=1` on the `wsl` command alone, or `/mnt/c/...` arguments are rewritten.
 
 ## Hard Epistemic Rules (ABSOLUTE)
-1. Every quantitative claim MUST carry `[MEASURED_HW:<gpu>:<commit>]`, `[LEAN_PROVED:<axioms>]`, `[SBY_PROVED]`, or `[SIMULATED_ONLY]`.
+1. Every quantitative claim MUST carry `[MEASURED_HW:<gpu>:<commit>]`, `[MEASURED_CPU:<cpu>:<commit>]`, `[MEASURED_CPU_OVER_PUBLIC_HW:<dataset>]`, `[LEAN_PROVED:<axioms>]`, `[SBY_PROVED]` or `[SIMULATED_ONLY]`; unrun GPU work is `[GPU_REQUIRED_UNRUN]` or `[UNCOMPILED_NO_NVCC]`, never a number.
 2. Log ALL runs (including failures/OOMs). `--unsound-skip-*` flags are banned.
 3. Never weaken tests to pass code. Failures stay `FAIL` in `evidence/`.
 4. Lean 4 proofs MUST build with zero `sorry` and ONLY `{propext, Classical.choice, Quot.sound}` on the actual verifier code. The oracle (`.claude/hooks/verify_oracle.py`) rejects the bare words `sorry` and `admit` anywhere under `packages/zk-research/{src,lean}`, comments included.
