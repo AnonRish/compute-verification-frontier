@@ -18,6 +18,8 @@ benchmark README reproduces the files.
 | `kimpson_replication.json`, `kimpson_replication.log` | Zenodo 23521636 v1.0.0, `results-replication.tar` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` |
 | `kimpson_monitor.json`, `kimpson_monitor.log` | Zenodo 23521636 v1.0.0: core panel (24 runs), episodes (7), the evasion runs (8) and the two 4 h negative runs, every file checked against `dataset/SHA256SUMS` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` |
 | `kimpson_cross.json`, `kimpson_cross.log` | the same core-panel and episode runs, with their NVML streams | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; replay and swap `[SIMULATED_ONLY]` substitutions into it |
+| `dilute_eval.json`, `dilute_eval.log` (Phase 8; run 1, interrupted: `dilute_eval.run1_FAILED_interrupted_exit4.log`) | `simgar/h200-power-workload-traces-10MHz_5s` @ `bcd3f8d` (feature tables only) | `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]` |
+| `kimpson_crosssignal.json`, `kimpson_crosssignal.log` (Phase 8) | Zenodo 23521636 v1.0.0, `results-replication.tar` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; the spoofs `[SIMULATED_ONLY]` |
 
 **Both corpora are AC-coupled Rogowski current on the PCIe auxiliary conductors of one H200 NVL: no DC, so no
 power or energy.** The NVML power read beside the Kimpson traces is the board's own software figure.
@@ -76,6 +78,71 @@ one replayed stream and every swapped stream lie above it. The episode runs corr
 the NVML stream does not follow the probe second by second, so the statistic cannot tell honest telemetry from
 replayed telemetry. One possible cause is that NVML reports power averaged with a delay. That is an untested
 hypothesis: choosing a lag after reading these runs would be fitting to them, and was not done.
+
+## Phase 8: diluted LoRA, nonlinear and three-class detectors, and pooling over captures (`dilute_eval`)
+
+`benchmarks/public_h200/eval_dilute.py`, run 2. It ran alone, on a clean checkout of `9257788`
+(`working_tree_dirty: false`), in 1,997 s with OpenBLAS limited to 8 threads. Run 1 was interrupted (exit 4, no
+output) and is kept as `dilute_eval.run1_FAILED_interrupted_exit4.log`.
+`[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]`
+
+**Fixed before any result.** The four detectors, the two training modes, both pooling rules and their thresholds
+were written into the script before run 1, and neither run printed anything before run 2 ended. The control (`lin2`,
+naive and adversary-aware) equals `features_eval.json` in all 13 values compared; the script stops if it does not.
+
+- **Folds and thresholds.** As in Phase 3: 17 model families held out one at a time, with every 17th non-AI kernel.
+  The 1% threshold is set inside the training folds only.
+- **Detectors.** `quad` adds the 465 squares and pairwise products of the 30 standardised features. `3` is
+  multinomial over training, inference and non-AI, scored by the log-odds of training.
+- **Training modes.** Naive trains on genuine windows only. Adversary-aware also trains on the other 16 families'
+  adversarial windows, labelled training.
+
+**Single windows, at the deployed 1% threshold.** "Upper" is the one-sided 95% Clopper-Pearson bound on the
+false-alarm rate.
+
+| Detector | Training | AUROC | Training windows caught | False alarms (95% upper) | `lora_dilute` caught | `dilute` caught |
+|---|---|---|---|---|---|---|
+| `lin2` (control) | naive | 0.9996 | 98.0% | 8/420 (3.4%) | 46.5% | 75.3% |
+| `lin2` (control) | adversary-aware | 0.9950 | 88.4% | 5/420 (2.5%) | 61.8% | 82.4% |
+| `quad2` | naive | 0.9998 | 99.4% | 1/420 (1.1%) | 44.1% | 65.9% |
+| `quad2` | adversary-aware | 0.9944 | 82.0% | 9/420 (3.7%) | 32.9% | 50.6% |
+| `lin3` | naive | 0.9991 | 96.7% | 0/420 (0.7%) | 44.7% | 72.9% |
+| `lin3` | adversary-aware | 0.9937 | 88.8% | 4/420 (2.2%) | 60.0% | 87.6% |
+| `quad3` | naive | 0.9991 | 96.3% | 2/420 (1.5%) | 41.2% | 51.2% |
+| `quad3` | adversary-aware | 0.9935 | 81.6% | 10/420 (4.0%) | 30.0% | 48.8% |
+
+**Pooled over the 10 captures of a label.** There are 42 negative labels (17 inference, 25 non-AI) and 17
+`lora_dilute` labels. Each Fisher test (one per n) and the CUSUM threshold h (8.38 to 8.84 across folds) were set
+for 1%. CUSUM's last column also gives the median number of windows before the alarm.
+
+| Detector | Training | n = 1: negative labels (inference, non-AI) | Fisher, n = 10: negative labels; upper | Fisher, n = 10: `lora_dilute` | CUSUM: negative labels; upper | CUSUM: `lora_dilute` (median windows) |
+|---|---|---|---|---|---|---|
+| `lin2` | naive | 1/42 (1, 0) | 7/42 (6, 1); 29.0% | 10/17 | 7/42 (6, 1); 29.0% | 10/17 (2) |
+| `lin2` | adversary-aware | 1/42 (1, 0) | 6/42 (6, 0); 26.3% | 16/17 | 6/42 (6, 0); 26.3% | 16/17 (3) |
+| `quad2` | naive | 1/42 (1, 0) | 7/42 (5, 2); 29.0% | 12/17 | 7/42 (5, 2); 29.0% | 12/17 (2) |
+| `quad2` | adversary-aware | 1/42 (1, 0) | 9/42 (6, 3); 34.4% | 16/17 | 9/42 (6, 3); 34.4% | 16/17 (4) |
+| `lin3` | naive | 0/42 (0, 0) | 7/42 (5, 2); 29.0% | 9/17 | 7/42 (5, 2); 29.0% | 9/17 (2) |
+| `lin3` | adversary-aware | 1/42 (1, 0) | 5/42 (4, 1); 23.4% | 15/17 | 6/42 (5, 1); 26.3% | 15/17 (3) |
+| `quad3` | naive | 1/42 (1, 0) | 6/42 (4, 2); 26.3% | 11/17 | 6/42 (4, 2); 26.3% | 11/17 (2) |
+| `quad3` | adversary-aware | 1/42 (1, 0) | 7/42 (5, 2); 29.0% | 16/17 | 7/42 (5, 2); 29.0% | 16/17 (4) |
+
+**Diluted LoRA stays open on this corpus at a 1% false-alarm rate.**
+- **Single windows.** No nonlinear or three-class detector catches more `lora_dilute` windows than the linear
+  baseline: 41.2 to 44.7% naive, against 46.5%. The degree-2 detectors lose most when trained adversary-aware (32.9%
+  and 30.0%, against 61.8%). Their lower naive false-alarm counts (0, 1 and 2 of 420) come with fewer detections, not
+  more.
+- **Pooling.** Adversary-aware, pooling catches 15 or 16 of the 17 `lora_dilute` labels (9 to 12 naive), but it also
+  alarms on 5 to 9 of the 42 negative labels: 12 to 21%, with upper bounds 23 to 34%. Each test was set for 1%, and
+  at n = 1 the same tests alarm on 0 or 1 of 42. Most of the excess is inference labels (4 to 6 of 17).
+- **A reading, not a test.** One explanation is that all 10 windows of a held-out negative label shift together. That
+  would break the independence the pooled p-values assume.
+- **Three classes.** By argmax on genuine windows, `lin3` and `quad3` score accuracy 0.947 and 0.948 (macro F1 0.931
+  and 0.933). Every one of the 510 training windows is classed as training, and so are 32 and 26 of the 420 negative
+  windows.
+- **Caveat.** The 10 captures of a label are independent runs, each with a fresh model load, not consecutive windows
+  of one session. Pooling them is therefore an optimistic model of continuous monitoring.
+
+    cd benchmarks/public_h200 && python -I eval_dilute.py --data ../../data_cache/simgar_h200 --out <dir> --baseline ../../evidence/benchmarks/public_h200/features_eval.json
 
 ## Phase 8: cross-signal bound with crest and band covariates (`kimpson_crosssignal`)
 

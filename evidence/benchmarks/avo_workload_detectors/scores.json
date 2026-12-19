@@ -43,6 +43,70 @@
     "detection_rate": "100.0% naive; 100.0% adversary-aware",
     "smallest_detectable_fraction": "not measured",
     "notes": "adversary-aware model: 5/420 false alarms at its own threshold; held-out family never seen [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `lin2/naive` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "8/420 = 1.9% of windows; pooled over 10 captures: Fisher 7/42, CUSUM 7/42 negative labels",
+    "detection_rate": "46.5% of windows; Fisher 10/17, CUSUM 10/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `lin2/aware` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "5/420 = 1.2% of windows; pooled over 10 captures: Fisher 6/42, CUSUM 6/42 negative labels",
+    "detection_rate": "61.8% of windows; Fisher 16/17, CUSUM 16/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `quad2/naive` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "1/420 = 0.2% of windows; pooled over 10 captures: Fisher 7/42, CUSUM 7/42 negative labels",
+    "detection_rate": "44.1% of windows; Fisher 12/17, CUSUM 12/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `quad2/aware` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "9/420 = 2.1% of windows; pooled over 10 captures: Fisher 9/42, CUSUM 9/42 negative labels",
+    "detection_rate": "32.9% of windows; Fisher 16/17, CUSUM 16/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `lin3/naive` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "0/420 = 0.0% of windows; pooled over 10 captures: Fisher 7/42, CUSUM 7/42 negative labels",
+    "detection_rate": "44.7% of windows; Fisher 9/17, CUSUM 9/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `lin3/aware` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "4/420 = 1.0% of windows; pooled over 10 captures: Fisher 5/42, CUSUM 6/42 negative labels",
+    "detection_rate": "60.0% of windows; Fisher 15/17, CUSUM 15/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `quad3/naive` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "2/420 = 0.5% of windows; pooled over 10 captures: Fisher 6/42, CUSUM 6/42 negative labels",
+    "detection_rate": "41.2% of windows; Fisher 11/17, CUSUM 11/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
+   },
+   {
+    "scenario": "training reshaped by `lora_dilute`, detector `quad3/aware` (Phase 8)",
+    "level": "A0",
+    "false_alarm_rate": "10/420 = 2.4% of windows; pooled over 10 captures: Fisher 7/42, CUSUM 7/42 negative labels",
+    "detection_rate": "30.0% of windows; Fisher 16/17, CUSUM 16/17 labels",
+    "smallest_detectable_fraction": "not measured",
+    "notes": "one threshold per held-out family, set inside the training folds; the 10 captures of a label are independent runs with a fresh model load, so pooling them is optimistic for one session [MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]"
    }
   ],
   "cvf-envelope-logreg": [

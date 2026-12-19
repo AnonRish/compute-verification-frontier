@@ -1,0 +1,10 @@
+lin2/naive   AUROC 0.9996 TPR 0.980 FP 8/420 lora_dilute 0.465 | fisher10 neg 7/42 lora 10/17 | cusum neg 7/42 lora 10/17
+lin2/aware   AUROC 0.9950 TPR 0.884 FP 5/420 lora_dilute 0.618 | fisher10 neg 6/42 lora 16/17 | cusum neg 6/42 lora 16/17
+quad2/naive  AUROC 0.9998 TPR 0.994 FP 1/420 lora_dilute 0.441 | fisher10 neg 7/42 lora 12/17 | cusum neg 7/42 lora 12/17
+quad2/aware  AUROC 0.9944 TPR 0.820 FP 9/420 lora_dilute 0.329 | fisher10 neg 9/42 lora 16/17 | cusum neg 9/42 lora 16/17
+lin3/naive   AUROC 0.9991 TPR 0.967 FP 0/420 lora_dilute 0.447 | fisher10 neg 7/42 lora 9/17 | cusum neg 7/42 lora 9/17
+lin3/aware   AUROC 0.9937 TPR 0.888 FP 4/420 lora_dilute 0.600 | fisher10 neg 5/42 lora 15/17 | cusum neg 6/42 lora 15/17
+quad3/naive  AUROC 0.9991 TPR 0.963 FP 2/420 lora_dilute 0.412 | fisher10 neg 6/42 lora 11/17 | cusum neg 6/42 lora 11/17
+quad3/aware  AUROC 0.9935 TPR 0.816 FP 10/420 lora_dilute 0.300 | fisher10 neg 7/42 lora 16/17 | cusum neg 7/42 lora 16/17
+1996.8 s
+EXIT 0

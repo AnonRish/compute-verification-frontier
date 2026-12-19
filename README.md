@@ -44,10 +44,13 @@ on an H100 or H200 by this project.
      ([residuals](evidence/redteam/RESIDUALS.md)). A reference that is wrong when signed is still open, as is a phase
      folder deleted without a capture key.
    - None of these is "unpoisonable": each closure names what it trusts.
-   - On the published H200 corpora, the continuous monitor alarms on 10.1% of negative windows at its 1% threshold.
-     Crest and band normalisation do not rescue the Kimpson cross-signal check: bands catch every spoof, but they
-     also flag 119 of 300 honest traces `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
-     ([public_h200](evidence/benchmarks/public_h200/README.md)).
+   - Negative results on the published H200 corpora ([public_h200](evidence/benchmarks/public_h200/README.md)):
+     - Kimpson: the continuous monitor alarms on 10.1% of negative windows at its 1% threshold. Crest and band
+       normalisation do not rescue the cross-signal check: bands catch every spoof, but they also flag 119 of 300
+       honest traces `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
+     - Gargiulo and Kulp: diluted LoRA stays open. Degree-2 and three-class detectors catch no more single windows
+       than the linear one. Pooling a label's 10 captures catches 15 or 16 of its 17 labels, but it also alarms on 5
+       to 9 of 42 negative labels `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]`.
 3. **A memory-occupancy companion to Lucid Computing's TPoW-v1, with kits for physical telemetry.**
    - TPoW-v1 is restated from its specification and matches Lucid's known-answer vectors bit for bit on CPU.
    - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. This answers the memory
@@ -130,7 +133,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 |---|---|---|---|
 | Proof-checked verifiers | Soundness, and the error bounds of five bf16 tables (SiLU, exp, sigmoid, cos, sin), are machine-checked using only Lean's standard axioms; no false accept in the CPU test battery | `LEAN_PROVED`, `MEASURED_CPU` | Covers single operations' decision functions, not file I/O, the compiler or a whole model; not zero-knowledge |
 | Telemetry audit | On a published two-host H100 dataset, every label lie flagged and no honest phase flagged; dropped, cut, injected and reordered samples caught | `MEASURED_CPU` over third-party `MEASURED_HW` | The lies changed labels, not workloads; rewritten values pass; every check reads the prover's own telemetry |
-| Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold the continuous monitor alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks |
+| Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold the continuous monitor alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks; diluted LoRA stays open (Phase 8: nonlinear detectors and pooling) |
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
 | Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes; CI loads the eBPF program through the kernel's verifier | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication |
@@ -178,7 +181,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 <summary><b>Power-trace workload detection</b>: figures, tags and evidence</summary>
 
 **Shown**
-- Gargiulo and Kulp corpus (one H200 NVL, 10 MHz): AUROC 0.9996 [0.9986, 1.0]; at the deployed 1% threshold, TPR 0.980 with a realised false-alarm rate of 8/420 = 1.9%. Diluted LoRA training is caught 46.5% (naive) and 61.8% (adversary-aware) of the time. `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`
+- Gargiulo and Kulp corpus (one H200 NVL, 10 MHz): AUROC 0.9996 [0.9986, 1.0]; at the deployed 1% threshold, TPR 0.980 with a realised false-alarm rate of 8/420 = 1.9%. Diluted LoRA training is caught 46.5% (naive) and 61.8% (adversary-aware) of the time. Phase 8's degree-2 and three-class detectors do no better per window, and pooling a label's 10 captures alarms on 5 to 9 of 42 negative labels ([results](evidence/benchmarks/public_h200/README.md)). `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`
 - Kimpson corpus: the continuous monitor reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
 
 **Not shown**

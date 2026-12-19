@@ -64,7 +64,10 @@ never seen.
 | `lora_dilute` (diluted LoRA) | **46.5%** | **61.8%** |
 
 On genuine data the aware detector does worse: its genuine-training TPR is 0.884, with 5/420 false alarms.
-Diluted LoRA, which the request for this phase names as the known gap, stays open here.
+Diluted LoRA, which the request for this phase names as the known gap, stays open here. Phase 8 (`eval_dilute.py`)
+tried degree-2 and three-class detectors and pooling over a label's 10 captures. None catches more single windows,
+and pooling catches 15 or 16 of 17 labels only with 5 to 9 of 42 negative labels alarmed
+([results](../../evidence/benchmarks/public_h200/README.md)).
 
 ## Kimpson: 300 five-second traces (replication set) `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
 
@@ -93,7 +96,7 @@ half of honest declared loads; it is `[SIMULATED_ONLY]` on top of the measured t
 
 | Axis | Measured on | Where |
 |---|---|---|
-| Diluted LoRA | Gargiulo and Kulp `lora_dilute`, 170 windows | above: 46.5% naive, 61.8% aware |
+| Diluted LoRA | Gargiulo and Kulp `lora_dilute`, 170 windows | above: 46.5% naive, 61.8% aware; Phase 8 detectors and pooling in `dilute_eval.json` |
 | Throttled gradient accumulation | Gargiulo and Kulp `throttle` (accumulation 4, duty 0.5) | above: 100% |
 | Padded steps (the corpus pads training steps, not decode bursts) | Kimpson `cadence-pad-half` and its baseline | `kimpson_monitor.json`, evasion conditions |
 | Co-located hidden training | Kimpson concurrent mixtures (0.25, 0.5) and the time-shared episodes | `kimpson_monitor.json` |
