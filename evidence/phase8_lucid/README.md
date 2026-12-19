@@ -10,7 +10,7 @@ No GPU has run any of it.
 | `runs/` | Where `scripts/run_lucid_studio.sh` and `scripts/run_lucid_lab.sh` write by default, one folder per run (`studio-<UTC>-<host>`, `lab-<UTC>-<host>`). It holds only its README: neither kit has run |
 
 **What the tests cover.**
-- **The RFC 6962 tree.** `joint_profile.py` follows RFC 6962 section 2.1 for the tree and RFC 9162 2.1.3.2 for path checks. It is checked against its own definition:
+- **The RFC 6962 tree.** `joint_profile.py` follows RFC 6962 section 2.1 for the tree and RFC 9162 section 2.1.3 (verifying an inclusion proof) for path checks. It is checked against its own definition:
   the root of every tree from 1 to 19 leaves plus 31, 32, 33 and 100, and every inclusion path of those trees. No
   third-party known-answer roots were found on this machine (a search of the installed Python packages and the cargo
   registry found none), so no external vector checks it.

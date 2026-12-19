@@ -107,7 +107,7 @@ def rfc6962_path(m: int, hashes: list[bytes]) -> list[bytes]:
 
 
 def rfc6962_verify(m: int, n: int, leaf_hash: bytes, path: list[bytes], root: bytes) -> bool:
-    """Inclusion check for leaf m of n (the RFC 9162 2.1.3.2 procedure)."""
+    """Inclusion check for leaf m of n (RFC 9162 section 2.1.3, the procedure for verifying an inclusion proof)."""
     if not 0 <= m < n:
         return False
     fn, sn, r = m, n - 1, leaf_hash

@@ -12,7 +12,7 @@
   "magic": {"sc": "none (a framing constant)", "nvidia": "none"},
   "chip_id": {"sc": "ueid (256): the Attester's HRoT identity. chip_id = SHA-256(\"flexheg/device-id\" || attest_public); how it would be encoded as a UEID is not decided here", "nvidia": "hwmodel names the GPU model only, not the chip; chip identity comes from the device certificate chain the attestation report is checked against", "tpow": "gpu_id = SHA-256(attestation public key) (INTEGRATION.md 4): the same key gives a different identifier, so a registry must store both or settle on one"},
   "authorization_id": {"sc": "no Annex A claim: a new private claim", "nvidia": "none"},
-  "receipt_seq": {"sc": "no Annex A claim. Freshness in Annex A is bootseed (268) and the nonce bound into platform_quote's report data (5.3.2, 6.2.1.3); a monotonic receipt counter is a new private claim", "nvidia": "x-nvidia-gpu-attestation-report-nonce-match is the freshness check on the GPU side"},
+  "receipt_seq": {"sc": "no Annex A claim. Freshness in Annex A is bootseed (268) and the nonce bound into platform_quote's report data (5.3.2; 6.2.1, clause 3); a monotonic receipt counter is a new private claim", "nvidia": "x-nvidia-gpu-attestation-report-nonce-match is the freshness check on the GPU side"},
   "ckpt_epoch": {"sc": "no Annex A claim: a workload claim, new", "nvidia": "none"},
   "ckpt_digest": {"sc": "no Annex A claim. 5.4 asks for digests of the workload's container images, not of its checkpoints: a new private claim", "nvidia": "none"},
   "active_cycles": {"sc": "no Annex A claim: Sovereignty Certificates attest identity, integrity and location, not use", "nvidia": "none: no listed claim reports utilisation"},
@@ -32,7 +32,7 @@
   "r_e": {"sc": "no claim; iat (6) is a Unix time, a beacon round is not. Anchor receipts (location_receipts, -70002) carry signed timestamps that could bracket it"},
   "n": {"sc": "a new private claim: the TPoW unit count"},
   "root": {"sc": "a new private claim: the RFC 6962 root over the epoch's digests"},
-  "runner_measurement": {"sc": "platform_quote (-70000), checked against the Endorser's reference values (6.2.1.2)", "nvidia": "measres (measurement result), x-nvidia-gpu-driver-rim-signature-verified and x-nvidia-gpu-vbios-rim-signature-verified cover the GPU firmware and driver; the runner inside the CVM is measured by the CPU TEE's quote, not by the GPU"},
+  "runner_measurement": {"sc": "platform_quote (-70000), checked against the Endorser's reference values (6.2.1, clause 2)", "nvidia": "measres (measurement result), x-nvidia-gpu-driver-rim-signature-verified and x-nvidia-gpu-vbios-rim-signature-verified cover the GPU firmware and driver; the runner inside the CVM is measured by the CPU TEE's quote, not by the GPU"},
   "mem": {"sc": "a new private claim: the memory commitment (r_m, k_log2, instances, mem_root)"},
   "attestation_nonce": {"sc": "the report-data binding of 5.3.2: SHA-256 of the claim placed in REPORTDATA (TDX) or the equivalent field; INTEGRATION.md 5.2 puts SHA-256(claim_e) into the attestation report's nonce", "nvidia": "x-nvidia-gpu-attestation-report-nonce-match"}
  },
