@@ -302,7 +302,7 @@ and GitHub shows the one that matches your theme.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/h200_detection-dark.svg">
-  <img src="docs/assets/h200_detection-light.svg" width="760" alt="Three panels on published H200 traces: AUROC against sample rate, from 0.9996 at 9.77 MHz down to 0.9704 at 38 kHz; evasions caught at the deployed 1% threshold, naive against adversary-aware; and the Kimpson continuous monitor's flagged share per condition, with training beside serving flagged in none of its windows.">
+  <img src="docs/assets/h200_detection-light.svg" width="760" alt="Three panels on published H200 traces: AUROC against sample rate, from 0.9996 at 9.77 MHz down to 0.9704 at 38 kHz; evasions caught at the deployed 1% threshold, naive against adversary-aware; and, on the Kimpson corpus, the share of windows that this repository's own continuous monitor flags per condition, with training beside serving flagged in none of its windows.">
 </picture>
 
 <picture>

@@ -1,0 +1,54 @@
+{
+ "tables": {
+  "Ts_128": 20,
+  "Ts_64": 9,
+  "Sig_0": 32768,
+  "eg": 8,
+  "smax": 4095,
+  "assumed_by_ref_layer_active": {
+   "Ts_128": 20,
+   "Ts_64": 9,
+   "Sig_0": 32768
+  },
+  "match": true
+ },
+ "wIdle_48_layers": {
+  "layers_active": 0,
+  "attention_off_by_theorem": 48,
+  "allBlocksActive": false
+ }
+}
+{
+ "avo-v1.0-l1-maverick-s2": {
+  "layers": 48,
+  "mixture_layers": 24,
+  "dims": {
+   "dh": 128,
+   "f": 16384,
+   "fe": 8192
+  },
+  "eps1": 53687,
+  "policy_C_theta_cap": [
+   256,
+   256,
+   0
+  ],
+  "layers_active": 48,
+  "failing_layers": [],
+  "attention_off_by_theorem": 0,
+  "feed_forward_off_by_theorem": 0,
+  "allBlocksActive": true
+ }
+}
+{"words": 96672, "check_passes": 77368, "off_by_theorem": 1634, "neither": 17670, "both": 0}
+{
+ "cases": 3004,
+ "seed": 8,
+ "lean_exit": 0,
+ "lean_lines": 3004,
+ "mismatches": 0,
+ "first_mismatches": [],
+ "lean_wall_s": 119.3,
+ "agree": true,
+ "fields_compared": "ffKey, rtKey at Sig 0, attnActive, ffActive, rtActive, layerActive, attnValue at 4095, ffUp at 4095, quotW of the first norm"
+}

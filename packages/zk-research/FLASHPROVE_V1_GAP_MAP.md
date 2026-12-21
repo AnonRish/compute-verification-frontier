@@ -39,6 +39,11 @@ chooses the model"). Every statement below carries one tag:
 FlashProve: "scale files in scope can switch off any of the model's blocks, up to all of them (worked out by hand,
 not proved)".
 
+Added 2026-12-21: FlashProve says that a proof of this kind exists elsewhere. The header of its
+`lean/Cm/Rel2Idle.lean` (at `9e2bdd8`) says of its own by-hand argument: "The library from which the model's files are
+copied proves a statement of this kind, in a file that is not copied." We have not seen that file, so
+`normed_dot_zero` below is not claimed as the first proof.
+
 | Statement | Tag | Where |
 |---|---|---|
 | **Switched off.** If a norm's exponent is its shift `K ≥ 1` plus `δ`, the normed row times any weight column in -4096 .. 4096, shifted by `k ≥ 2δ + 20`, is 0, for every row (any length, any entries, any eps, at FlashProve's integer root) | `[LEAN_PROVED:{propext, Quot.sound}]` | `ScaleFile.lean` `normed_dot_zero` |
@@ -47,6 +52,7 @@ not proved)".
 | The reference words pass, given `Ts 128 = 20`, `Ts 64 = 9`, `Sig 0 = 32,768`; `wIdle` fails, at any sizes and tables | `[LEAN_PROVED:{propext, Classical.choice, Quot.sound}]` | `ref_layer_active`, `idle_layer_inactive` |
 | The three table values, from FlashProve's table definitions (`tables.py`, transcribed) | `[MEASURED_CPU]` | `evidence/phase8_flashprove/scale_activity.json` `tables` |
 | All four stored example files (`full-size`, `full-size-clipped-gap`, `accepted-proof`, `accepted-proof-clipped-gap`) pass at every layer (48, 48, 8, 8 layers); a 48-layer `wIdle` file passes at none, and the theorem switches off its attention at all 48 | `[MEASURED_CPU]` | `scale_activity.json` `examples`, `wIdle_48_layers` |
+| Added 2026-12-21: the published `KL.bin` of an AVO v1.0 FlashProve run (Llama 4 Maverick, SHA-256 `df29bd82…`) passes at all 48 layers, `allBlocksActive` true | `[MEASURED_CPU:Intel64 Family 6 Model 186:86d28e8]` (clean tree) | [`evidence/phase8_flashprove/avo_kl_bin/`](../../evidence/phase8_flashprove/avo_kl_bin/README.md) |
 | The Python copy of `ScaleFile.lean` agrees with `#eval` of the Lean file on 3,004 layers (the reference and idle words and 3,000 random ones): 0 mismatches in 9 values each | `[MEASURED_CPU]` | `scale_activity.json` `lean_differential` |
 | The check is sufficient, not necessary. Of the 96,672 attention words in FlashProve's ranges (eps 1, dh 128):<ul><li>77,368 pass the check;</li><li>1,634 are switched off by the theorem, all at δ ≤ 2;</li><li>17,670 are decided by neither, 304 to 2,052 at every δ from 0 to 14;</li><li>none by both.</li></ul>Whether the undecided words are live is not determined here | `[MEASURED_CPU]` | `scale_activity.json` `census_attention` |
 
