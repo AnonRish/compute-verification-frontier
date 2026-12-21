@@ -1,0 +1,18 @@
+HEAD 7d37ac9f4473aed4ed0f3f34ea1fd9cbaf797064
+porcelain lines: 0
+Build completed successfully (76 jobs).
+
+real	0m8.291s
+user	0m0.061s
+sys	0m0.030s
+porcelain lines after build: 0
+746103585d55d03a585c97bd0e80f8a370c759ec67d2b63dfc465daa9e6eec15 *packages/zk-research/.lake/build/bin/cvf-bf16.exe
+{"k": 1, "corrupted_file_sha256": "1656b2158863917108d835a7eb1251bd65e930fcb8950f57ace66ec3ec5969f5", "corrupted_file_sha256_differs_from_pin": true, "entries_differing_from_canonical": 1, "own_commitment": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_hit": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_each": {"calls": 1, "rejected": 1, "other": {}}, "pinned_miss": {"verdict": "accept", "exit": 0, "n": 4096, "claim_equals_canonical": true}, "pinned_all_codes": {"verdict": "reject", "exit": 1, "n": 65536}, "miss_probability_uniform_4096": 0.9394126148619706, "as_expected": true}
+{"k": 16, "corrupted_file_sha256": "6a3f61b8a4486be02621c78228ec680ed6c43879e87b0ef702312f00125bd04d", "corrupted_file_sha256_differs_from_pin": true, "entries_differing_from_canonical": 16, "own_commitment": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_hit": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_each": {"calls": 16, "rejected": 16, "other": {}}, "pinned_miss": {"verdict": "accept", "exit": 0, "n": 4096, "claim_equals_canonical": true}, "pinned_all_codes": {"verdict": "reject", "exit": 1, "n": 65536}, "miss_probability_uniform_4096": 0.3678345294443461, "as_expected": true}
+{"k": 256, "corrupted_file_sha256": "22244cd7a434aac9254c6cbdfc6571c21fff38dd598711ef58f87c15eea871f1", "corrupted_file_sha256_differs_from_pin": true, "entries_differing_from_canonical": 256, "own_commitment": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_hit": {"verdict": "reject", "exit": 1, "n": 4096}, "pinned_each": {"calls": 256, "rejected": 256, "other": {}}, "pinned_miss": {"verdict": "accept", "exit": 0, "n": 4096, "claim_equals_canonical": true}, "pinned_all_codes": {"verdict": "reject", "exit": 1, "n": 65536}, "miss_probability_uniform_4096": 1.0906392929254244e-07, "as_expected": true}
+all_as_expected True control {'verdict': 'accept', 'exit': 0}
+
+real	0m40.099s
+user	0m0.046s
+sys	0m0.092s
+exit 0

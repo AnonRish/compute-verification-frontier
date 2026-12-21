@@ -27,7 +27,8 @@ copied from `SUBMISSION_DOSSIER.md` 11.1.
   function on every finite code `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`.
 - **Silicon:** 36/36 SymbiYosys tasks `[SBY_PROVED]`.
 - **Published H200 traces:** AUROC 0.9996 `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`.
-- **Kimpson continuous monitor:** at the threshold set at 1%, it raises false alarms on 10.1% of negative test
+- **Our continuous monitor on Kimpson's corpus** (an L2 logistic regression, not Kimpson's own one-class detector;
+  wording corrected in Phase 9, below): at the threshold set at 1%, it raises false alarms on 10.1% of negative test
   windows, and it misses training hidden beside serving at 25% (0 of 170 windows)
   `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
 
@@ -664,3 +665,56 @@ stay listed as open work items in `SUBMISSION_DOSSIER.md` 7.2.
 | SASH | not sent | As in the Phase 6 send log |
 | AISTOF | not sent | Narrowed as above. Check the current application route |
 | Modal, SAIF, Coefficient Giving / Tailwind | not sent | As in the Phase 6 send log |
+
+## Phase 9 update (2026-12-21): four corrections to the drafts, and SB 27's dates
+
+These correct wording in the drafts above, which are kept as the records of their phases. Nothing has been sent
+(send log below). Use the replacement wording in any message sent from now on.
+
+**Correction 1: the T4 runs** (sections 1 and 2, the Phase 4 Side Channel Cloud message question 1, and section 5).
+- "no pass among eight runs", "none of them a pass" and "none passed" are true, but they say nothing about why.
+- Replace each with: "none of eight runs passed. Six (runs 3-8) missed the registered 5% rule, with a closure gap plus
+  slack of 11.7-39.8%, and two gave no result: run 1 stopped at its self-test, and run 2's bundle was lost"
+  `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]`.
+- Sources: `evidence/runs_t4/README.md` (the table) and `evidence/runs_t4/SLACK_LEFT.md` line 64 (the 5% rule).
+
+**Correction 2: Gargiulo and Kulp, diluted LoRA** (the Phase 8 AVO update; any message that says "diluted LoRA stays
+open").
+- Say whose detectors it is open for.
+- Add: "That is for this repository's detectors. The paper's own second test, a rescue rule keyed to the optimizer
+  update's signature (arXiv:2609.00309 v2, Appendix A.1), reports diluted-LoRA detection of 90-100% (genuine
+  detector), 98-100% (unseen strategy) and 100% (unseen model), at 0.6 to 2.5 points more false alarms. It needs raw
+  current, which the published tables lack, so we have not run it."
+- The 98% or more holds for the unseen-strategy detector only.
+
+**Correction 3: Kimpson** (the 60-second summary, corrected in place above; any message that cites the 10.1%).
+- The 10.1% false alarms and the 0 of 170 windows come from this repository's L2 logistic regression.
+- Kimpson's own detector is a one-class isolation forest fitted to declared windows only. His paper
+  (arXiv:2611.29982 v1, sections 2.5 and 3.1) reports at least 99.9% of prohibited-training windows flagged on
+  development data, test false positives of 0.6% on decode and 0.1% on idle, and all 188 scored test-day episodes
+  detected. Section 3.2 shows it failing silently with an incomplete reference.
+- We have not re-run his detector.
+
+**Correction 4: Side Channel Cloud, what the frozen kit measures** (section 1 and the Phase 4 message, question 2).
+- Add: "The frozen kit reads one physical channel, your DC-coupled meter (PowerSensor3 by default). It has no network
+  or optical-tap step. It does not run calibration poisoning (R03) or slope poisoning (R08) as GPU loads: those
+  results are simulation-only, and as GPU loads they are NOT_IMPLEMENTED in the kit."
+- Sources: `scripts/run_sidechannel_cloud.sh` lines 17, 115 and 237; no line of it or of `scripts/sidechannel/kit.py`
+  names a tap or tcpdump.
+
+**AVO update: the gap map has moved.**
+- `packages/zk-research/FLASHPROVE_GAP_MAP.md` now redirects to two files:
+  - `FLASHPROVE_V1_GAP_MAP.md`: 0.16.0, historical;
+  - `FLASHPROVE_V2_GAP_MAP.md`: FlashProve 0.20.0 and FlashProve-Next v2.0.0.
+- The V2 map maps 17 gap families that FlashProve documents, with three new Lean models
+  `[LEAN_PROVED:{propext, Classical.choice, Quot.sound}]` and CPU reproducers. It reports no new flaw.
+
+**SB 27 (update to the Phase 4 section).**
+- All three dates, April 1, 2027; May 5, 2027; and October 1, 2028, appear in the introduced text as reproduced at
+  https://humancontrolact.org/text/ ("Introduced Dec 7, 2026"; a site of Encode and Secure AI Project).
+- The official leginfo page still returned HTTP 403. The bill is introduced, not enacted.
+- Details: `SAIF_PILOT_BRIEF.md` section 2.
+
+### Send log (Phase 9; the tables above are kept as the records of the earlier phases)
+
+Nothing sent. Every route stays "not sent".

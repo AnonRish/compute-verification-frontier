@@ -35,7 +35,17 @@ The axiom audit covers 248 core, 1 `MainBf16` and 2,699 `real/` declarations at 
 - the four checks it leaves to its caller, as one predicate;
 - binding the verifier to the pinned table commitment.
 
-The core audit now covers 354 declarations, 106 of them new, with no axiom beyond the three `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. What each statement covers, what is measured instead, and what is out of reach (FlashProve's CUDA and C++ binaries, BLAKE2b as a random oracle) is in [`FLASHPROVE_GAP_MAP.md`](FLASHPROVE_GAP_MAP.md). The runs are in [`evidence/phase8_flashprove/`](../../evidence/phase8_flashprove/README.md).
+The core audit now covers 354 declarations, 106 of them new, with no axiom beyond the three `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. What each statement covers, what is measured instead, and what is out of reach (FlashProve's CUDA and C++ binaries, BLAKE2b as a random oracle) is in [`FLASHPROVE_V1_GAP_MAP.md`](FLASHPROVE_V1_GAP_MAP.md). The runs are in [`evidence/phase8_flashprove/`](../../evidence/phase8_flashprove/README.md).
+
+**FlashProve 0.20.0 (Phase 9).** `lean/ZkResearch/FlashProve2.lean` models three gaps that FlashProve 0.20.0 documents:
+- a verifier program's label tied to its file by a list, not by a hash;
+- a copy's count of answers, which a disk image can roll back, against a monotone counter outside the image;
+- bf16 advice read with a sign and without one, and the range test that makes the two agree.
+
+The core audit now covers 389 declarations, 34 of them new, with no axiom beyond the three
+`[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. [`FLASHPROVE_V2_GAP_MAP.md`](FLASHPROVE_V2_GAP_MAP.md) maps all
+17 gap families with FlashProve's file and line, and [`fp2_audit/`](fp2_audit/README.md) has the CPU reproducers.
+The Phase 8 map is now [`FLASHPROVE_V1_GAP_MAP.md`](FLASHPROVE_V1_GAP_MAP.md) (FlashProve 0.16.0, historical).
 
 ## What is not proved
 

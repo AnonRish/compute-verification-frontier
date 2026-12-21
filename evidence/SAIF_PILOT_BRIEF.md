@@ -103,6 +103,20 @@ The report also asks, in its infrastructure worked example, the question our err
 - **May 5, 2027:** monthly compute-allocation reports ("frontier visibility reports"). Each covers total compute used for serving customers, for covered safety and security work, for covered R&D and for other activities, including third parties. Each developer chooses and discloses its own methodology.
 - **October 1, 2028:** independent verification. Until then the reports are self-reported.
 
+**Update (2026-12-21): the dates checked against the bill text.** All three dates appear in the introduced text as
+reproduced at https://humancontrolact.org/text/. That page headers it "Introduced Dec 7, 2026" and "Retrieved
+December 8, 2026", and calls it the authoring office's latest known version. The site is run by Encode and Secure AI
+Project, not by the Legislature. The official leginfo page it links to still returned HTTP 403, so this is not the
+official record. In that text:
+- **April 1, 2027:** "Beginning April 1, 2027, a very large frontier developer shall not use more than ____ percent
+  of the total computing power" (proposed Bus. & Prof. Code section 22757.22(a)(1)). The same date applies to the
+  deployment lag in 22757.22(b). The percentage and the lag are blank.
+- **May 5, 2027:** the first frontier visibility report is due "On or before May 5, 2027", then monthly on the fifth
+  (proposed 22757.20(a)(1)).
+- **October 1, 2028:** "Beginning October 1, 2028, a frontier visibility report shall not be deemed compliant ...
+  unless its contents have been verified by an independent verification organization" (proposed 22757.20(a)(2)).
+- The bill is introduced, not enacted. Nothing read shows it passed either house.
+
 Neither source mentions hardware-based verification. This brief claims no policy impact, and it is not a legal reading of the bill.
 
 ## 3. What the evidence shows today

@@ -67,7 +67,9 @@ def core_block() -> list[str]:
                 "lean/ZkResearch/Bf16Trig.lean",
                 # Phase 8, FlashProve gaps (scale files, the hardened entry, table binding)
                 "lean/ZkResearch/ScaleFile.lean", "lean/ZkResearch/HardenedEntry.lean",
-                "lean/ZkResearch/TableBinding.lean"):
+                "lean/ZkResearch/TableBinding.lean",
+                # Phase 9, FlashProve 0.20.0 gaps (label binding, copy counter, signed advice)
+                "lean/ZkResearch/FlashProve2.lean"):
         names = decls(ZK / rel)
         lines.append(f"-- {rel}: {len(names)} declarations")
         lines += [f"#print axioms {n}" for n in names]
@@ -77,6 +79,8 @@ def core_block() -> list[str]:
             lines += [f"#print axioms ZkResearch.Scale.inst{c}{t}" for t in ("Words", "Dims") for c in ("DecidableEq", "Repr")]
         if rel.endswith("HardenedEntry.lean"):  # derived for `structure Policy`
             lines += [f"#print axioms ZkResearch.Hardened.inst{c}Policy" for c in ("DecidableEq", "Repr")]
+        if rel.endswith("FlashProve2.lean"):  # derived for `structure St`, `inductive Step`
+            lines += [f"#print axioms ZkResearch.FP2.Counter.inst{c}{t}" for t in ("St", "Step") for c in ("DecidableEq", "Repr")]
     return lines
 
 

@@ -1,0 +1,147 @@
+{
+ "schema": "cvf-bf16-sparse-corruption/1",
+ "seed": 20261218,
+ "pinned_commitment": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+ "canonical_sha256": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+ "executable": "cvf-bf16.exe",
+ "executable_sha256": "746103585d55d03a585c97bd0e80f8a370c759ec67d2b63dfc465daa9e6eec15",
+ "corruptions": [
+  {
+   "k": 1,
+   "corrupted_codes_first8": [
+    50501
+   ],
+   "corrupted_file_sha256": "1656b2158863917108d835a7eb1251bd65e930fcb8950f57ace66ec3ec5969f5",
+   "corrupted_file_sha256_differs_from_pin": true,
+   "entries_differing_from_canonical": 1,
+   "own_commitment": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_hit": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_each": {
+    "calls": 1,
+    "rejected": 1,
+    "other": {}
+   },
+   "pinned_miss": {
+    "verdict": "accept",
+    "exit": 0,
+    "n": 4096,
+    "claim_equals_canonical": true
+   },
+   "pinned_all_codes": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 65536
+   },
+   "miss_probability_uniform_4096": 0.9394126148619706,
+   "as_expected": true
+  },
+  {
+   "k": 16,
+   "corrupted_codes_first8": [
+    108,
+    2895,
+    11265,
+    18283,
+    20898,
+    22036,
+    26953,
+    27558
+   ],
+   "corrupted_file_sha256": "6a3f61b8a4486be02621c78228ec680ed6c43879e87b0ef702312f00125bd04d",
+   "corrupted_file_sha256_differs_from_pin": true,
+   "entries_differing_from_canonical": 16,
+   "own_commitment": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_hit": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_each": {
+    "calls": 16,
+    "rejected": 16,
+    "other": {}
+   },
+   "pinned_miss": {
+    "verdict": "accept",
+    "exit": 0,
+    "n": 4096,
+    "claim_equals_canonical": true
+   },
+   "pinned_all_codes": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 65536
+   },
+   "miss_probability_uniform_4096": 0.3678345294443461,
+   "as_expected": true
+  },
+  {
+   "k": 256,
+   "corrupted_codes_first8": [
+    260,
+    622,
+    916,
+    978,
+    1145,
+    1671,
+    2467,
+    2661
+   ],
+   "corrupted_file_sha256": "22244cd7a434aac9254c6cbdfc6571c21fff38dd598711ef58f87c15eea871f1",
+   "corrupted_file_sha256_differs_from_pin": true,
+   "entries_differing_from_canonical": 256,
+   "own_commitment": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_hit": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 4096
+   },
+   "pinned_each": {
+    "calls": 256,
+    "rejected": 256,
+    "other": {}
+   },
+   "pinned_miss": {
+    "verdict": "accept",
+    "exit": 0,
+    "n": 4096,
+    "claim_equals_canonical": true
+   },
+   "pinned_all_codes": {
+    "verdict": "reject",
+    "exit": 1,
+    "n": 65536
+   },
+   "miss_probability_uniform_4096": 1.0906392929254244e-07,
+   "as_expected": true
+  }
+ ],
+ "canonical_control": {
+  "verdict": "accept",
+  "exit": 0
+ },
+ "all_as_expected": true,
+ "commit": "7d37ac9f4473aed4ed0f3f34ea1fd9cbaf797064",
+ "working_tree_dirty": false,
+ "platform": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "script_sha256": "89f7a728f894b96cefe69a2997198230364924ea53599e6e934561df73fb36ab",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:7d37ac9]",
+ "wall_s": 39.6
+}

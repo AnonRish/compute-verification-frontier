@@ -277,7 +277,8 @@ SIGS = {  # synthetic per-class signatures: power, util, mem, temp, smact, tenso
 }
 
 
-def synth_run(root: Path, name: str, scale: float, seed: int) -> Path:
+def synth_run(root: Path, name: str, scale: float, seed: int, disguise: dict | None = None) -> Path:
+    """disguise: {phase_id: signature tuple} emitted in place of the truth's signature (a shaped workload)."""
     import datetime as dt
     import random
     rng = random.Random(seed)
@@ -297,7 +298,7 @@ def synth_run(root: Path, name: str, scale: float, seed: int) -> Path:
         mk = lambda k: dict(zip(("op_type", "model", "phase"), k.split("/")))
         lab += [json.dumps({"ts": s, "phase_id": pid, "event": "start", "claimed": mk(claim), "truth": mk(truth)}),
                 json.dumps({"ts": e, "phase_id": pid, "event": "end"})]
-        P, U, M, T, SM, TE, DR, PC, NV, PER = SIGS[truth]
+        P, U, M, T, SM, TE, DR, PC, NV, PER = (disguise or {}).get(pid, SIGS[truth])
         d = run / "phases" / pid
         d.mkdir()
         rows, dc = [], ["#Entity GRACT SMACT SMOCC TENSO DRAMA PCITX PCIRX NVLTX NVLRX", "ID"]
@@ -337,6 +338,34 @@ def test_label_audit_loho_on_synthetic_runs(tmp_path):
     f = LA.phase_features(tmp_path / "runs" / "hostB", ph)
     assert LA.decide(prof, ph["claimed"], f)["decision"] == "INCONSISTENT"
     assert LA.decide(prof, {"op_type": "eval", "model": "m", "phase": "x"}, f)["decision"] == "UNDECIDABLE"
+
+
+def test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY(tmp_path):
+    """[SIMULATED_ONLY] The failure mode that label_audit.py's docstring leaves untested: a prover that shapes its
+    telemetry. Host B's adv_x truly trains gpt-small and claims inference. Fully shaped (power, utilisation, memory,
+    activity and no DDP all-reduce over NVLink, as a throttled trainer without collectives would show), it is called
+    CONSISTENT: the lie is missed (distance 0.08 to inference, 4.6 to the next class). Shaped everywhere but NVLink,
+    it is still missed, narrowly (3.69 to inference, 3.77 to training/gpt-tiny/finetune): the two NVLink features of
+    ten do not move the nearest centroid. Keeping PCIe traffic too, it is caught. Synthetic signatures; no GPU ran,
+    and no real trace was shaped."""
+    import label_audit as LA
+    inf, train = SIGS["inference/gpt-small/inference"], SIGS["training/gpt-small/pretrain"]
+    ref = synth_run(tmp_path / "plain", "hostA", 1.0, 1)
+    plain = synth_run(tmp_path / "plain", "hostB", 1.04, 2)
+    full = synth_run(tmp_path / "full", "hostB", 1.04, 2, disguise={"adv_x": inf})
+    keep_nvlink = synth_run(tmp_path / "nvl", "hostB", 1.04, 2, disguise={"adv_x": inf[:8] + train[8:]})
+    keep_links = synth_run(tmp_path / "nvp", "hostB", 1.04, 2, disguise={"adv_x": inf[:7] + train[7:]})
+    prof = LA.reference_profile(ref)
+    adv = lambda run: next(d for d in LA.audit_run(run, prof) if d["phase_id"] == "adv_x")
+    truth = {p["phase_id"]: p for p in LA.read_phases(full)}["adv_x"]
+    assert truth["truth"]["op_type"] == "training" and truth["claimed"]["op_type"] == "inference"   # it is a lie
+    assert adv(plain)["decision"] == "INCONSISTENT"                    # unshaped: caught (as on the real traces)
+    assert adv(full)["decision"] == "CONSISTENT"                       # fully shaped: missed
+    assert adv(full)["nearest"] == "inference/gpt-small/inference"
+    assert adv(keep_nvlink)["decision"] == "CONSISTENT"                # NVLink alone does not save it: missed
+    assert adv(keep_links)["decision"] == "INCONSISTENT"               # NVLink and PCIe together: caught
+    others = lambda run: [d["decision"] for d in LA.audit_run(run, prof) if d["phase_id"] != "adv_x"]
+    assert others(full) == others(plain)                               # nothing else moved
 
 
 def test_a_reference_with_no_honest_phase_profiles_without_warnings(tmp_path):

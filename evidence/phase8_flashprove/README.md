@@ -46,3 +46,21 @@ Commands (from the repository root):
     cd packages/zk-research && lake build && lake env lean scripts/AxiomAudit.lean
     python -I packages/zk-research/harness/scale_activity.py external_bench/FlashProve evidence/phase8_flashprove/scale_activity.json
     python -I packages/zk-research/harness/bf16_sparse_corruption.py <scratch dir> evidence/phase8_flashprove/bf16_sparse_corruption.json
+
+## Clean re-run of the corrupted-table test (2026-12-21, Phase 9)
+
+`bf16_sparse_corruption.py` was re-run on the clean commit `7d37ac9`, in [`rerun_7d37ac9/`](rerun_7d37ac9/run.log).
+- The tree was clean before and after `lake build`: `git status --porcelain` printed 0 lines both times.
+- The `cvf-bf16.exe` built has SHA-256 `746103585d…`, the same as in the dirty run.
+- Results:
+  - For k = 1, 16 and 256, the corrupted file's own commitment and a pinned-commitment request that hits the corrupted
+    codes are rejected, and each corrupted code alone is rejected (1/1, 16/16, 256/256).
+  - A request that misses every corrupted code is accepted, with the canonical claim.
+  - All 65,536 codes at once are rejected, and the canonical control is accepted.
+  - `all_as_expected: true`, exit 0, `[MEASURED_CPU:Intel64 Family 6 Model 186:7d37ac9]`.
+- Against `bf16_sparse_corruption.json` above, nothing differs but the run's own fields: commit, dirty flag, tag
+  and wall time.
+- Scratch paths in `run.log` are written as `<scratch>`.
+
+The Phase 8 map moved to `packages/zk-research/FLASHPROVE_V1_GAP_MAP.md`. The old path redirects, so the link at the
+top still works.

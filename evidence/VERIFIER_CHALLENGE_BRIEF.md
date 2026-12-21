@@ -31,7 +31,11 @@
     `[MEASURED_CPU:Intel64 Family 6 Model 186:803571a]` ([run 8](benchmarks/verifier_challenge/README.md)). A phase
     folder deleted from the capture without a capture key is still not seen.
 - **What is not shown:**
-  - workload shaping is untested;
+  - workload shaping is untested on real traces;
+    - Update (Phase 9, 2026-12-21): in a synthetic test L4 misses it. Training shaped to look like inference is
+      called `CONSISTENT`, and so is training that keeps its NVLink all-reduce but shapes everything else
+      (narrowly: 3.69 against 3.77). Keeping PCIe traffic as well gets it caught. The real 6/6 and 0/8 above are
+      unchanged; this is a synthetic failure mode, not a result on your traces `[SIMULATED_ONLY]` (`test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
   - L3 and L4 share one trust root, the prover's own nvidia-smi and DCGM;
   - only two hosts.
 
@@ -104,6 +108,12 @@ The same post points to verifierchallenge.org as one prize design "focused on te
 - **m = 2: half storage passes.** In our memory-challenge reference (`verification_arena/cvf_arena_blue`), a prover that keeps half the labels is accepted 10/10 `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`.
 - **Native hash speed.** The challenge deadline rejects a prover that stores nothing only against our two Python rebuilders (10/10 at n = 2^16) `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`. A native or GPU rebuilder is not bounded.
 - **Workload shaping is untested.** v0.1's lies change labels, not workloads. L4's 6/6 (`[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over your dataset) says nothing about a prover that throttles training to look like inference. It is also a closed world: every lie claims one of the 4 configurations the reference host ran.
+  - Update (Phase 9, 2026-12-21): a synthetic test now runs this attack against L4, and L4 misses it. A phase that truly trains
+    gpt-small, claims inference, and shows inference's power, utilisation, memory, activity and no NVLink all-reduce
+    is called `CONSISTENT`: its distance to inference is 0.08, against 4.6 to the next class. With the all-reduce
+    left visible it is still `CONSISTENT`, narrowly (3.69 against 3.77), because two NVLink features of ten do not move
+    the nearest centroid. With PCIe traffic kept too, it is caught. The signatures are synthetic, no GPU ran, and no
+    real trace was shaped `[SIMULATED_ONLY]` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py::test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
 - **2 hosts.** Every interval above is wide.
 - **I6 (our rate check against hidden co-running work) is UNDECIDABLE on your data.** It needs verified-work units and verifier-set load levels, which the dataset does not carry.
 
