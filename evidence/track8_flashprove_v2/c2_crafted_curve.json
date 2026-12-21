@@ -1,0 +1,170 @@
+{
+ "schema": "fp2-audit-crafted-curve/1",
+ "pinned_commitment": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+ "executable_sha256": "746103585d55d03a585c97bd0e80f8a370c759ec67d2b63dfc465daa9e6eec15",
+ "curves": [
+  {
+   "curve": "relu",
+   "codes_differing_from_silu": 49213,
+   "codes_agreeing": 16323,
+   "own": "reject",
+   "hit": "reject",
+   "each_rejected": 16,
+   "miss": "accept",
+   "miss_n": 4096,
+   "miss_claim_is_canonical": true
+  },
+  {
+   "curve": "step",
+   "codes_differing_from_silu": 65278,
+   "codes_agreeing": 258,
+   "own": "reject",
+   "hit": "reject",
+   "each_rejected": 16,
+   "miss": "accept",
+   "miss_n": 258,
+   "miss_claim_is_canonical": true
+  },
+  {
+   "curve": "gelu",
+   "codes_differing_from_silu": 3158,
+   "codes_agreeing": 62378,
+   "own": "reject",
+   "hit": "reject",
+   "each_rejected": 16,
+   "miss": "accept",
+   "miss_n": 4096,
+   "miss_claim_is_canonical": true
+  }
+ ],
+ "canonical_control": "accept",
+ "lean": [
+  "ZkResearch.TableBinding.opened_table_agrees",
+  "ZkResearch.TableBinding.corrupted_hit_rejected",
+  "ZkResearch.TableBinding.other_commitment_rejected"
+ ],
+ "not_run": {
+  "cos": "no executable path (Lean only)",
+  "sin": "no executable path (Lean only)",
+  "exp": "has verify-fn; crafted curves not run here",
+  "sigmoid": "has verify-fn; not run here"
+ },
+ "seed": 20261221,
+ "meta": {
+  "commit": "093e827ba0dcc81a4bb0dd3f0bc21f83560047dc",
+  "working_tree_dirty": false,
+  "dirty_check_excludes": "evidence/track8_flashprove_v2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "flashprove_revision": "cb71ef0",
+  "script": "c2_crafted_curve.py",
+  "script_sha256": "0173ec5350750abb86c62a7c84ae63885ebc82dc1ae4fce44128963a5e825241",
+  "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:093e827]"
+ },
+ "checks": [
+  {
+   "check": "the dumped canonical table is the pinned commitment",
+   "expected": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+   "observed": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
+   "ok": true
+  },
+  {
+   "check": "relu: the crafted file's own commitment is rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "relu: pinned commitment, request hitting differing codes, rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "relu: 16 single differing codes, each call rejected",
+   "expected": 16,
+   "observed": 16,
+   "ok": true
+  },
+  {
+   "check": "relu: a request of agreeing codes is accepted and its claim is canonical",
+   "expected": [
+    "accept",
+    true
+   ],
+   "observed": [
+    "accept",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "step: the crafted file's own commitment is rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "step: pinned commitment, request hitting differing codes, rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "step: 16 single differing codes, each call rejected",
+   "expected": 16,
+   "observed": 16,
+   "ok": true
+  },
+  {
+   "check": "step: a request of agreeing codes is accepted and its claim is canonical",
+   "expected": [
+    "accept",
+    true
+   ],
+   "observed": [
+    "accept",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "gelu: the crafted file's own commitment is rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "gelu: pinned commitment, request hitting differing codes, rejected",
+   "expected": "reject",
+   "observed": "reject",
+   "ok": true
+  },
+  {
+   "check": "gelu: 16 single differing codes, each call rejected",
+   "expected": 16,
+   "observed": 16,
+   "ok": true
+  },
+  {
+   "check": "gelu: a request of agreeing codes is accepted and its claim is canonical",
+   "expected": [
+    "accept",
+    true
+   ],
+   "observed": [
+    "accept",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "control: the canonical table is accepted",
+   "expected": "accept",
+   "observed": "accept",
+   "ok": true
+  }
+ ],
+ "all_as_expected": true,
+ "wall_s": 8.2
+}

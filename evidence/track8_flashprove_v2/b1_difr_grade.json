@@ -1,0 +1,208 @@
+{
+ "schema": "fp2-audit-difr-grade/1",
+ "part1": {
+  "one_swap_at_clip_shortest_consistent_m": 48,
+  "one_swap_over_clip_4nats_shortest_consistent_m": 48,
+  "one_swap_under_clip_shortest_consistent_m": {
+   "0.50_nats": 6,
+   "1.00_nats": 12,
+   "2.00_nats": 26,
+   "2.75_nats": 48
+  },
+  "filler_tokens_to_make_n_swaps_consistent_in_64_content_tokens": {
+   "1": 0,
+   "4": 0,
+   "16": 512,
+   "64": 2623
+  }
+ },
+ "part2_toy": {
+  "honest_model": "85% of tokens gap 0; else exponential with mean 0.25 nat (stated, not measured)",
+  "rows": [
+   {
+    "m": 48,
+    "replies": 2000,
+    "false_alarm": {
+     "baseline": 0.149,
+     "T1": 0.204,
+     "T2": 0.149
+    },
+    "detect_one_early_swap": {
+     "baseline": 0.7055,
+     "T1": 0.86,
+     "T2": 0.7175
+    },
+    "padded_8_swaps": {
+     "replies_that_needed_filler": 2000,
+     "flagged_by_baseline": 0,
+     "flagged_by_T3": 2000
+    }
+   },
+   {
+    "m": 64,
+    "replies": 2000,
+    "false_alarm": {
+     "baseline": 0.0,
+     "T1": 0.1645,
+     "T2": 0.003
+    },
+    "detect_one_early_swap": {
+     "baseline": 0.0,
+     "T1": 0.8175,
+     "T2": 0.324
+    },
+    "padded_8_swaps": {
+     "replies_that_needed_filler": 2000,
+     "flagged_by_baseline": 0,
+     "flagged_by_T3": 2000
+    }
+   },
+   {
+    "m": 128,
+    "replies": 2000,
+    "false_alarm": {
+     "baseline": 0.0,
+     "T1": 0.158,
+     "T2": 0.0085
+    },
+    "detect_one_early_swap": {
+     "baseline": 0.0,
+     "T1": 0.815,
+     "T2": 0.3345
+    },
+    "padded_8_swaps": {
+     "replies_that_needed_filler": 2000,
+     "flagged_by_baseline": 0,
+     "flagged_by_T3": 2000
+    }
+   },
+   {
+    "m": 256,
+    "replies": 2000,
+    "false_alarm": {
+     "baseline": 0.0,
+     "T1": 0.1725,
+     "T2": 0.0095
+    },
+    "detect_one_early_swap": {
+     "baseline": 0.0,
+     "T1": 0.8085,
+     "T2": 0.3405
+    },
+    "padded_8_swaps": {
+     "replies_that_needed_filler": 2000,
+     "flagged_by_baseline": 0,
+     "flagged_by_T3": 2000
+    }
+   },
+   {
+    "m": 512,
+    "replies": 2000,
+    "false_alarm": {
+     "baseline": 0.0,
+     "T1": 0.17,
+     "T2": 0.031
+    },
+    "detect_one_early_swap": {
+     "baseline": 0.0,
+     "T1": 0.804,
+     "T2": 0.364
+    },
+    "padded_8_swaps": {
+     "replies_that_needed_filler": 1197,
+     "flagged_by_baseline": 0,
+     "flagged_by_T3": 1197
+    }
+   }
+  ],
+  "reading": "T1/T2 catch an early swap over their threshold at a false-alarm cost set by the honest tail; T3 removes the filler loophole only if the check can tell filler from content, which check.py cannot today (guide/scores.md line 74). Under the clip, a swap below T1's/T2's threshold stays invisible to every rule: only exact replies exclude it, as FlashProve says."
+ },
+ "seed": 20261221,
+ "meta": {
+  "commit": "093e827ba0dcc81a4bb0dd3f0bc21f83560047dc",
+  "working_tree_dirty": false,
+  "dirty_check_excludes": "evidence/track8_flashprove_v2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "flashprove_revision": "cb71ef0",
+  "script": "b1_difr_grade.py",
+  "script_sha256": "96668eef9822ce68cdede07001fe458a695f99656ab35b3a0ece3907d6d56c64",
+  "tag": "[SIMULATED_ONLY]"
+ },
+ "checks": [
+  {
+   "check": "one swapped token at the clip: consistent from m = 48, as guide/scores.md line 70 counts",
+   "expected": 48,
+   "observed": 48,
+   "ok": true
+  },
+  {
+   "check": "a gap over the clip is cut: same threshold (K = 1 allowed below 1,024 tokens)",
+   "expected": 48,
+   "observed": 48,
+   "ok": true
+  },
+  {
+   "check": "smaller gaps pass sooner (monotone in the gap)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "filler: 16 swaps under the clip pass once enough zero-gap tokens are appended",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "filler needed grows linearly: 64 swaps need about 4x the filler of 16",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "baseline: every 8-swap reply padded with filler is consistent (by construction)",
+   "expected": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "observed": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "T3 (bar on content tokens): every reply that passed only by filler is flagged",
+   "expected": [
+    2000,
+    2000,
+    2000,
+    2000,
+    1197
+   ],
+   "observed": [
+    2000,
+    2000,
+    2000,
+    2000,
+    1197
+   ],
+   "ok": true
+  },
+  {
+   "check": "some replies at m = 48 and 64 needed filler (the loophole is exercised)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "all_as_expected": true,
+ "wall_s": 8.01
+}

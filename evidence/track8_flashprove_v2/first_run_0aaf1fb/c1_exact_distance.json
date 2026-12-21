@@ -1,0 +1,147 @@
+{
+ "schema": "fp2-audit-exact-distance/1",
+ "line": {
+  "slots": 256,
+  "dealings": [
+   [
+    5,
+    24
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    5,
+    24
+   ]
+  ],
+  "range": 16,
+  "width": 12,
+  "sides": 1
+ },
+ "columns": 96,
+ "width_rule_holds": true,
+ "try_taken": 1,
+ "try_passed": true,
+ "crowded_triples_per_try": [
+  1,
+  0,
+  1,
+  0,
+  1,
+  1,
+  0,
+  0
+ ],
+ "weight1_words": [],
+ "weight2_words": [],
+ "weight3_words": [],
+ "weight3_filter_survivors_rechecked_mod_p": 0,
+ "weight3_wall_s": 6.1,
+ "crowded_4_sets_in_taken_try": [],
+ "crowded_4_sets_in_failed_tries": [
+  {
+   "try": 0,
+   "places": [
+    68,
+    75,
+    80,
+    84
+   ],
+   "rank_mod_p": 4
+  },
+  {
+   "try": 2,
+   "places": [
+    208,
+    216,
+    219,
+    220
+   ],
+   "rank_mod_p": 4
+  },
+  {
+   "try": 4,
+   "places": [
+    202,
+    208,
+    209,
+    210
+   ],
+   "rank_mod_p": 4
+  },
+  {
+   "try": 5,
+   "places": [
+    168,
+    174,
+    182,
+    186
+   ],
+   "rank_mod_p": 4
+  }
+ ],
+ "controls": {
+  "duplicated_row_found_as_weight2": true,
+  "combined_row_found_as_weight3": true
+ },
+ "listed_first_line": {
+  "slots": 2097152,
+  "distance": 3640,
+  "log2_supports_of_weight_distance_minus_1": 38610.3,
+  "reading": "an exhaustive certificate at the listed sizes is out of reach; there FlashProve's evidence is the chance bound (plan/distance.py in floats, a looser variant proved in Lean from certificates, spec/MATRIX.md line 52)."
+ },
+ "proposed": "evaluate plan/distance.py's bound with outward-rounded intervals (or exact rationals with certified log bounds), so the stated 2^-130 is a proved bound, not a float; not done here.",
+ "meta": {
+  "commit": "0aaf1fb6bb0b9f685a17b09ebb1d5431037952f2",
+  "working_tree_dirty": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "flashprove_revision": "cb71ef0",
+  "script": "c1_exact_distance.py",
+  "script_sha256": "2b9f731a2c533729ad75cbd47f7bf0219ce846eabf7b1f80e7ff96a00ef1fedb",
+  "tag": "[SIMULATED_ONLY]",
+  "note": "an exact computation on a toy matrix built by our reading of the spec: [SIMULATED_ONLY]"
+ },
+ "checks": [
+  {
+   "check": "width rule holds for the toy line",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "no word of weight 1 (zero row)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "no word of weight 2 (two proportional rows)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "no word of weight 3 (exhaustive; filter survivors re-checked mod p)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "control: a duplicated row is found as a weight-2 word",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "control: a row made of two others is found as a weight-3 word",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "all_as_expected": true,
+ "wall_s": 6.44
+}

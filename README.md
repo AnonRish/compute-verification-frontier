@@ -30,14 +30,24 @@ on an H100 or H200 by this project.
      every finite code. On raw bytes, a wrong claim is accepted on at most 2^-128 of the challenges
      `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`.
    - New in Phase 8, for three gaps FlashProve names itself
-     ([gap map](packages/zk-research/FLASHPROVE_GAP_MAP.md), 106 new declarations
+     ([v1 gap map](packages/zk-research/FLASHPROVE_V1_GAP_MAP.md), FlashProve 0.16.0, historical; 106 new declarations
      `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`):
      - a scale-file check, `allBlocksActive`, that FlashProve's idle scale file fails and its reference words pass;
      - a hardened entry predicate in which none of its four checks is implied by the others;
      - binding of the verifier to the pinned table commitment.
    - Tables corrupted at 1, 16 and 256 entries are rejected whenever a request touches a corrupted entry
-     `[MEASURED_CPU:Intel64 Family 6 Model 186:d86f789]`. The run used the uncommitted Phase 8 working tree on top of
-     `d86f789`; the code was committed to `main` right after, in `9257788`, and has not been re-run clean.
+     `[MEASURED_CPU:Intel64 Family 6 Model 186:7d37ac9]`. Phase 8's first run used an uncommitted tree on top of
+     `d86f789`. It was re-run on the clean commit `7d37ac9`, with no change to the tree before or after the build, and
+     gave the same verdicts ([log](evidence/phase8_flashprove/rerun_7d37ac9/run.log)).
+   - New in Phase 9, for FlashProve 0.20.0 (`cb71ef0`) and FlashProve-Next v2.0.0
+     ([v2 gap map](packages/zk-research/FLASHPROVE_V2_GAP_MAP.md)):
+     - 17 gap families that FlashProve documents itself, each cited by file and line; no new flaw found;
+     - Lean models of three of them (34 new declarations `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`): a
+       label bound by a list, not a hash; a monotone counter that stops a disk-image rollback; and the range test
+       that makes signed and unsigned bf16 advice agree;
+     - CPU reproducers in [`fp2_audit/`](packages/zk-research/fp2_audit/README.md): `[SIMULATED_ONLY]` models, and
+       our `cvf-bf16` rejecting ReLU, step and GELU tables wherever a request touches a code where they differ
+       from SiLU `[MEASURED_CPU:Intel64 Family 6 Model 186:093e827]` ([records](evidence/track8_flashprove_v2/README.md)).
    - Not covered: FlashProve's CUDA and C++ binaries, and BLAKE2b as a random oracle.
 2. **Poisoning fixes with their limits stated, and negative results on published H200 traces.**
    - R03: calibration poisoning, closed in simulation under the trust assumption TA-BUSY `[SIMULATED_ONLY]`.
@@ -49,10 +59,17 @@ on an H100 or H200 by this project.
      folder deleted without a capture key.
    - None of these is "unpoisonable": each closure names what it trusts.
    - Negative results on the published H200 corpora ([public_h200](evidence/benchmarks/public_h200/README.md)):
-     - Kimpson: the continuous monitor alarms on 10.1% of negative windows at its 1% threshold. Crest and band
+     - Kimpson corpus: this repository's logistic-regression monitor alarms on 10.1% of negative windows at its 1%
+       threshold. That is not Kimpson's own detector, a one-class isolation forest fitted to declared work only. For it,
+       the paper reports at least 99.9% of prohibited-training windows flagged (development data), and test false
+       positives of 0.6% on decode and 0.1% on idle (arXiv:2611.29982 v1, section 3.1; not re-run here). Crest and band
        normalisation do not rescue the cross-signal check: bands catch every spoof, but they also flag 119 of 300
        honest traces `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
-     - Gargiulo and Kulp: diluted LoRA stays open. Degree-2 and three-class detectors catch no more single windows
+     - Gargiulo and Kulp: diluted LoRA stays open for this repository's detectors. The paper's own second test, a
+       rescue rule keyed to the optimizer update's signature (arXiv:2609.00309 v2, Appendix A.1), reports diluted-LoRA detection
+       of 90-100% (genuine detector), 98-100% (unseen strategy) and 100% (unseen model), at 0.6 to 2.5 points more
+       false alarms. It needs raw current, which the published tables lack, so it is not re-run here. Our degree-2 and
+       three-class detectors catch no more single windows
        than the linear one. Pooling a label's 10 captures catches 15 or 16 of its 17 labels, but it also alarms on 5
        to 9 of 42 negative labels `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]`.
 3. **A memory-occupancy companion to Lucid Computing's TPoW-v1, with kits for physical telemetry.**
@@ -85,8 +102,8 @@ Shared wire formats and signed-receipt schemas live in [`packages/contracts`](pa
 
 | You are | Start with | Then |
 |---|---|---|
-| Anyone, with five minutes | [What is shown today](#what-is-shown-today) | [`SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md) (newest sign-off at the end); [Run the checks yourself](#run-the-checks-yourself) |
-| AVO or FlashProve: the formal proofs | [`FLASHPROVE_GAP_MAP.md`](packages/zk-research/FLASHPROVE_GAP_MAP.md) | [`packages/zk-research/README.md`](packages/zk-research/README.md) |
+| Anyone, with five minutes | [What is shown today](#what-is-shown-today), or the [plain-English guide](docs/PLAIN_ENGLISH_GUIDE.md) for non-specialists | [`SUBMISSION_DOSSIER.md`](evidence/SUBMISSION_DOSSIER.md) (newest sign-off at the end); [Run the checks yourself](#run-the-checks-yourself) |
+| AVO or FlashProve: the formal proofs | [`FLASHPROVE_V2_GAP_MAP.md`](packages/zk-research/FLASHPROVE_V2_GAP_MAP.md) (0.20.0; [v1](packages/zk-research/FLASHPROVE_V1_GAP_MAP.md), historical) | [`packages/zk-research/README.md`](packages/zk-research/README.md) |
 | AVO `workload-detectors`, or researching H200 power traces | [`evidence/benchmarks/public_h200/README.md`](evidence/benchmarks/public_h200/README.md) | [`evidence/benchmarks/avo_workload_detectors/`](evidence/benchmarks/avo_workload_detectors/) |
 | The Verifier Challenge | [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md) | [`benchmarks/verifier_challenge/`](benchmarks/verifier_challenge/) |
 | Lucid Computing: Verifiable Studio (free via VCF Research Access Program; Slurm cluster with B300, H100 SXM, H100 NVL CC, RTX PRO 6000 CC, plus optical taps/side-channel probes), or TPoW-v1 | [`benchmarks/lucid_studio/README.md`](benchmarks/lucid_studio/README.md) | [`run_lucid_studio.sh`](scripts/run_lucid_studio.sh), [`run_lucid_lab.sh`](scripts/run_lucid_lab.sh); the [Lucid sections of `APPLY_FOR_COMPUTE.md`](evidence/APPLY_FOR_COMPUTE.md#phase-8-update-2026-12-18-lucid-computing-and-what-changed-for-the-others) |
@@ -138,7 +155,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 |---|---|---|---|
 | Proof-checked verifiers | Soundness, and the error bounds of five bf16 tables (SiLU, exp, sigmoid, cos, sin), are machine-checked using only Lean's standard axioms; no false accept in the CPU test battery | `LEAN_PROVED`, `MEASURED_CPU` | Covers single operations' decision functions, not file I/O, the compiler or a whole model; not zero-knowledge |
 | Telemetry audit | On a published two-host H100 dataset, every label lie flagged and no honest phase flagged; dropped, cut, injected and reordered samples caught | `MEASURED_CPU` over third-party `MEASURED_HW` | The lies changed labels, not workloads; rewritten values pass; every check reads the prover's own telemetry |
-| Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold the continuous monitor alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks; diluted LoRA stays open (Phase 8: nonlinear detectors and pooling) |
+| Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold our logistic-regression monitor (not Kimpson's own detector) alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks; diluted LoRA stays open for our detectors (Phase 8: nonlinear detectors and pooling), while the paper's own rescue rule reports 90-100% |
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
 | Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes; CI loads the eBPF program through the kernel's verifier | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication |
@@ -173,7 +190,10 @@ Each row says what has been established, how, and the largest gap that remains. 
 - `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its suite, with the red-team tests, gives 122 passed and 1 expected failure at `803571a`. The Phase 3 break (a tampered reference plus omitted honest jobs) is closed in software by Phase 8's signed reference and whole-capture coverage check. The remaining strict `xfail` is a phase folder deleted without a capture key ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md), Phase 8 addendum) `[SIMULATED_ONLY]`. CI re-runs it.
 
 **Not shown**
-- The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested.
+- The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested on real traces.
+  In a synthetic test, the label audit misses it. It calls fully shaped training `CONSISTENT`, and also training that keeps its NVLink
+  all-reduce but shapes everything else. Only keeping PCIe traffic as well gets it caught `[SIMULATED_ONLY]`
+  (`test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
 - Every check reads the prover's own nvidia-smi and DCGM data. A prover who controls the host can write consistent, plausible streams, and values that are rewritten and re-hashed are not detected (0/28).
 - Two hosts only, and the cadence constants were chosen after measuring these 28 streams, so the 0/28 is in-sample.
 - Leaving a job, or a busy GPU, out of the records is caught when the capture still holds its telemetry (Phase 8, `capture_time_coverage`). It is still missed if the prover also deletes that phase folder from the capture and no capture key binds it: the remaining A27 strict `xfail` ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md)).
@@ -186,11 +206,11 @@ Each row says what has been established, how, and the largest gap that remains. 
 <summary><b>Power-trace workload detection</b>: figures, tags and evidence</summary>
 
 **Shown**
-- Gargiulo and Kulp corpus (one H200 NVL, 10 MHz): AUROC 0.9996 [0.9986, 1.0]; at the deployed 1% threshold, TPR 0.980 with a realised false-alarm rate of 8/420 = 1.9%. Diluted LoRA training is caught 46.5% (naive) and 61.8% (adversary-aware) of the time. Phase 8's degree-2 and three-class detectors do no better per window, and pooling a label's 10 captures alarms on 5 to 9 of 42 negative labels ([results](evidence/benchmarks/public_h200/README.md)). `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`
-- Kimpson corpus: the continuous monitor reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
+- Gargiulo and Kulp corpus (one H200 NVL, 10 MHz): AUROC 0.9996 [0.9986, 1.0]; at the deployed 1% threshold, TPR 0.980 with a realised false-alarm rate of 8/420 = 1.9%. Our detector catches diluted LoRA training 46.5% (naive) and 61.8% (adversary-aware) of the time. For its three detectors, the paper's own optimizer-update rescue rule reports 90-100%, 98-100% and 100% (arXiv:2609.00309 v2, Appendix A.1; not re-run here). Phase 8's degree-2 and three-class detectors do no better per window, and pooling a label's 10 captures alarms on 5 to 9 of 42 negative labels ([results](evidence/benchmarks/public_h200/README.md)). `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s]`
+- Kimpson corpus: our continuous monitor (an L2 logistic regression, not Kimpson's one-class detector) reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
 
 **Not shown**
-- At the threshold set for 1%, the monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. Both figures hold at once: inside the test split the score ranks every training window above every negative window (AUROC 1.0), but the 1% threshold, set on one calibration run per condition, does not transfer to other sessions. The replication of the paper's classifier gives TPR 0.000 at 1% FPR.
+- At the threshold set for 1%, our monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. Both figures hold at once: inside the test split the score ranks every training window above every negative window (AUROC 1.0), but the 1% threshold, set on one calibration run per condition, does not transfer to other sessions. Our logistic regression on the paper's 300-window replication set gives TPR 0.000 at 1% FPR. Kimpson's own detector was not re-run.
 - The NVML replay check (6/19 honest runs flagged, 1/19 replays caught) and the cross-signal check (20/100 honest flagged, 20/100 spoofed caught) fail as checks; their replays and swaps are `[SIMULATED_ONLY]`.
 - Both corpora are AC-coupled current on one GPU's auxiliary conductors: no DC, so no power or energy, and this project captured none of it (`[GPU_REQUIRED_UNRUN]`).
 
@@ -207,7 +227,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 - The pilot's test suite: 513 passed and 24 skipped on Windows (a first run had one timing failure, kept on record) `[MEASURED_CPU:Intel64 Family 6 Model 186:46ae317]`; 537 passed on WSL `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:46ae317]`
 
 **Not shown**
-- Any run on an H100 or H200, or against an independent DC power meter. The pilot's eight Tesla T4 shakedowns (Colab and Kaggle, 8-12 November 2026, the GPU's own NVML counters only, before the pilot was merged here) all fell short: run 1 stopped at its self-test, run 2's bundle was lost, runs 3-5 were underpowered and runs 6-8 failed. `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]` (pre-merge commits, mapped in [`COMMIT_HISTORY.md`](packages/pilot/docs/COMMIT_HISTORY.md))
+- Any run on an H100 or H200, or against an independent DC power meter. Of the pilot's eight Tesla T4 shakedowns (Colab and Kaggle, 8-12 November 2026, the GPU's own NVML counters only, before the pilot was merged here), none passed. Six (runs 3-8) missed the registered 5% rule: closure gap plus slack of 11.7-39.8%, scored underpowered for runs 3-5 and failed for runs 6-8. Two gave no result: run 1 stopped at its self-test, and run 2's bundle was lost. `[MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]` (pre-merge commits, mapped in [`COMMIT_HISTORY.md`](packages/pilot/docs/COMMIT_HISTORY.md))
 - With clocks locked, a co-running hidden load (`mimic_overlap`) beats the busy-time bound: coverage 109/146 = 74.7% against the 95% required. `[SIMULATED_ONLY]` Slope poisoning still defeats the registered `FREEZE_v4` test (H1.4); the separate `slope_anchor` check, a secondary analysis outside the pre-registration, closes it in simulation only, under TA-SLOPE `[SIMULATED_ONLY]`. The assumption that the busy counter reads 0 at idle (TA-BUSY) has never been measured.
 - `closure verify` checks a new trial against the key in its own folder; it does not authenticate who signed it.
 
@@ -315,7 +335,7 @@ any programme, and no programme endorses this work. The full table, with what is
 | **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |
 | **AVO** (Inference Proofs) | `cvf-bf16` and `cvf-gpt2` Claim Cards; workload-detector cards with false-alarm rates | Not submitted; `cvf-gpt2` not zero-knowledge |
 | **SASH** (VerificationArena) | Memory and link exhaustion, red team E1-E7, a byte-exact C++ core | `UNCOMPILED_NO_NVCC`; no H200 run |
-| **Side Channel Cloud** | The frozen, preregistered H100/H200 kit: `make h200-preflight`, `make h200-run` | `OPEN_UNTESTED_ON_GPU` |
+| **Side Channel Cloud** | The frozen, preregistered H100/H200 kit: `make h200-preflight`, `make h200-run`. It reads one physical channel, a DC-coupled meter (PowerSensor3). It has no network or optical-tap step, and it does not run calibration or slope poisoning (R03, R08) as GPU loads; those are simulation-only results | `OPEN_UNTESTED_ON_GPU` |
 | **Lucid Computing** (VCF Research Access, Lab Access) | TPoW-v1 bit-exact on CPU; a joint TPoW + memory-commitment epoch; kits for 8 GPUs with confidential computing and for 4 GPUs with wall meters and TAPs ([`lucid_studio`](benchmarks/lucid_studio/README.md)) | `MEASURED_CPU`; kits `OPEN_UNTESTED_ON_GPU`; not sent |
 | **AISTOF** | Requests narrowed to multi-node NVLink or InfiniBand runs and extra H200 hours ([brief](evidence/APPLY_FOR_COMPUTE.md), Phase 8 update) | Not sent |
 
@@ -437,7 +457,7 @@ Independent human review is one of the things this project is asking for.
 | More telemetry: a third host, or the Verifier Challenge's v0.2 phases | Tests the audit on new hosts and on real workload shaping | [`VERIFIER_CHALLENGE_BRIEF.md`](evidence/VERIFIER_CHALLENGE_BRIEF.md) |
 | A human red team or reviewer | The audits and red teams so far are AI agents | [Report a break](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose) |
 
-Contact: [open an issue](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose). Results are published whatever they show.
+Contact: [open an issue](https://github.com/AnonRish/compute-verification-frontier/issues/new/choose); [`CONTRIBUTING.md`](CONTRIBUTING.md) says what makes a report useful and which checks to run. Results are published whatever they show.
 
 ## Glossary
 

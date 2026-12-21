@@ -1,0 +1,114 @@
+{
+ "schema": "fp2-audit-label-binding/1",
+ "part1": {
+  "labelled_txt_sha256": "82533d45e0f4e33c8d99566d42efc500770d11dad953fd5a1c5b9dbe54b989c2",
+  "written_txt_sha256": "27f4e2f9ecfdf2ef3bcca6445663c5982294bac5b33f23bdb1d3f2ff6f1a1281",
+  "entries": 189,
+  "by_kind": {
+   "index": 73,
+   "link": 24,
+   "program": 92
+  },
+  "malformed_lines": [],
+  "written_programs": 92,
+  "written_malformed": [],
+  "labels_with_more_than_one_digest_of_a_kind": [],
+  "distinct_digests": 189,
+  "written_programs_not_listed": [],
+  "ends_in_newline": true,
+  "note": "The proof hashes none of these digests (spec/MACHINE.md line 284): the build's copy of this list is the only tie between a label and the file that verifier/ runs."
+ },
+ "part2_model": {
+  "listed": {
+   "accept_f_under_list_f": true,
+   "accept_f2_under_list_f2": true,
+   "accept_f2_under_list_f": false
+  },
+  "hashed": {
+   "accept_f": true,
+   "accept_f2_same_proof": false,
+   "seeds_differ": true
+  },
+  "lean": [
+   "ZkResearch.FP2.Label.listed_verdict_ignores_file",
+   "ZkResearch.FP2.Label.listed_swap_accepted",
+   "ZkResearch.FP2.Label.hashed_swap_is_collision"
+  ],
+  "proposed_fix": "chain H(file; 9) into the transcript before the first challenge (as V proofs did, spec/LIMITS.md line 18), so the proof names the file it was made for; the list then only says which files are trusted."
+ },
+ "meta": {
+  "commit": "0aaf1fb6bb0b9f685a17b09ebb1d5431037952f2",
+  "working_tree_dirty": false,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "flashprove_revision": "cb71ef0",
+  "script": "a1_label_binding.py",
+  "script_sha256": "697f01221ce41784f7b205f2679762bd6f9a52b2a3f57799c390af715ad12935",
+  "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:0aaf1fb]",
+  "tag_part2": "[SIMULATED_ONLY]"
+ },
+ "checks": [
+  {
+   "check": "labelled.txt: no malformed line",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "labelled.txt: one digest of a kind for each label",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "labelled.txt: ends in a newline (proved.rs matches the last entry with a trailing \\n)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "written.txt: every program label is listed as a program in labelled.txt",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "written.txt: no malformed line",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "model, listed: one proof passes for the file the list names",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "model, listed: the same proof passes for another file once the list names it",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "model, listed: a file the list does not name is refused",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "model, hashed: the proof passes for its own file",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "model, hashed: the same proof is refused for another file",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  }
+ ],
+ "all_as_expected": true,
+ "wall_s": 0.29
+}

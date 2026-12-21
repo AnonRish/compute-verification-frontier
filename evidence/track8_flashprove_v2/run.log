@@ -1,0 +1,77 @@
+HEAD 093e827ba0dcc81a4bb0dd3f0bc21f83560047dc
+porcelain_before 1 lines
+== a1_label_binding exit 0 wall 0.3s
+ok   labelled.txt: no malformed line
+ok   labelled.txt: one digest of a kind for each label
+ok   labelled.txt: ends in a newline (proved.rs matches the last entry with a trailing \n)
+ok   written.txt: every program label is listed as a program in labelled.txt
+ok   written.txt: no malformed line
+ok   model, listed: one proof passes for the file the list names
+ok   model, listed: the same proof passes for another file once the list names it
+ok   model, listed: a file the list does not name is refused
+ok   model, hashed: the proof passes for its own file
+ok   model, hashed: the same proof is refused for another file
+all_as_expected True
+== a2_copy_counter exit 0 wall 0.6s
+ok   16 answers: a pad exists under which the other entry vector gives exactly the same answers
+ok   16 answers: the pad's map has full rank 16 (answers uniform whatever the entries)
+ok   17 answers: the map's rank stays 16, so a nonzero combination kills the pad
+ok   the combination of 17 answers is a function of the entries alone (both entry vectors)
+ok   17 answers tell two entry vectors apart that differ in one entry
+ok   disk count only: spend 16, restore the image, spend: 17 answers shown
+ok   monotone counter: the same trace shows 16
+ok   monotone counter, budget 4: worst over all 4^9 traces of spends, restores and lost writes
+all_as_expected True
+== a3_signed_advice exit 0 wall 0.4s
+ok   all coefficients < p/2, true claim: signed and unsigned verdicts agree (every trial)
+ok   all coefficients < p/2, false claim: verdicts agree (every trial)
+ok   one coefficient >= p/2: unsigned passes, signed fails (every trial)
+ok   one coefficient >= p/2: signed passes, unsigned fails (every trial)
+ok   S(Y) mod p is the same under both readings (every trial)
+ok   the range test 2c < p refuses every list on which the verdicts differ
+ok   every drawn q is in FlashProve's range [2^125, 2^126)
+all_as_expected True
+== b1_difr_grade exit 0 wall 8.0s
+ok   one swapped token at the clip: consistent from m = 48, as guide/scores.md line 70 counts
+ok   a gap over the clip is cut: same threshold (K = 1 allowed below 1,024 tokens)
+ok   smaller gaps pass sooner (monotone in the gap)
+ok   filler: 16 swaps under the clip pass once enough zero-gap tokens are appended
+ok   filler needed grows linearly: 64 swaps need about 4x the filler of 16
+ok   baseline: every 8-swap reply padded with filler is consistent (by construction)
+ok   T3 (bar on content tokens): every reply that passed only by filler is flagged
+ok   some replies at m = 48 and 64 needed filler (the loophole is exercised)
+all_as_expected True
+== b2_judge exit 0 wall 0.2s
+ok   a short forbidden text: the strict judge gives 0, it does not clear
+ok   the same text padded past max_input: the bit 1 without a proof, it clears (fail-open)
+ok   fix (fail closed): the padded text is UNJUDGED and does not clear
+ok   unhashed: two clients with different pins both accept one batch
+ok   unhashed: the two clients see different bits on the same text
+ok   fix (judge commitments in the batch's transcript): only the named judge's pin accepts
+all_as_expected True
+== c1_exact_distance exit 0 wall 6.5s
+ok   width rule holds for the toy line
+ok   no word of weight 1 (zero row)
+ok   no word of weight 2 (two proportional rows)
+ok   no word of weight 3 (exhaustive; filter survivors re-checked mod p)
+ok   control: a duplicated row is found as a weight-2 word
+ok   control: a row made of two others is found as a weight-3 word
+all_as_expected True
+== c2_crafted_curve exit 0 wall 8.2s
+ok   the dumped canonical table is the pinned commitment
+ok   relu: the crafted file's own commitment is rejected
+ok   relu: pinned commitment, request hitting differing codes, rejected
+ok   relu: 16 single differing codes, each call rejected
+ok   relu: a request of agreeing codes is accepted and its claim is canonical
+ok   step: the crafted file's own commitment is rejected
+ok   step: pinned commitment, request hitting differing codes, rejected
+ok   step: 16 single differing codes, each call rejected
+ok   step: a request of agreeing codes is accepted and its claim is canonical
+ok   gelu: the crafted file's own commitment is rejected
+ok   gelu: pinned commitment, request hitting differing codes, rejected
+ok   gelu: 16 single differing codes, each call rejected
+ok   gelu: a request of agreeing codes is accepted and its claim is canonical
+ok   control: the canonical table is accepted
+all_as_expected True
+porcelain_after 1 lines (the JSON written above)
+failed []

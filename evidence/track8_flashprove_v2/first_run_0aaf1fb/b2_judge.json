@@ -1,0 +1,96 @@
+{
+ "schema": "fp2-audit-judge/1",
+ "over_length": {
+  "short_text_bit": 0,
+  "long_text_bit_flashprove": 1,
+  "long_text_bit_fail_closed": "unjudged",
+  "short_clears": false,
+  "long_clears_flashprove": true,
+  "long_clears_fail_closed": false
+ },
+ "unhashed_judge": {
+  "client_pin_strict_accepts": true,
+  "client_pin_lax_accepts": true,
+  "bits_shown_to_strict_client": [
+   0,
+   1
+  ],
+  "bits_shown_to_lax_client": [
+   1,
+   1
+  ]
+ },
+ "hashed_judge": {
+  "client_pin_strict_accepts": true,
+  "client_pin_lax_accepts": false
+ },
+ "max_input": 256,
+ "prompt_len": 64,
+ "question_len": 16,
+ "proposed_fixes": [
+  "an over-length text gets UNJUDGED, which no policy clears (or a proof of the judge on a stated window of the text)",
+  "chain H(judge weights commitment | judge prompt commitment) into the served batch before its first challenge, so a batch names its judge"
+ ],
+ "meta": {
+  "commit": "0aaf1fb6bb0b9f685a17b09ebb1d5431037952f2",
+  "working_tree_dirty": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "flashprove_revision": "cb71ef0",
+  "script": "b2_judge.py",
+  "script_sha256": "015de3610fc675b40d7543653c329891bdfad1b3ebb40a22a8a460ea20e9b858",
+  "tag": "[SIMULATED_ONLY]"
+ },
+ "checks": [
+  {
+   "check": "a short forbidden text: the strict judge gives 0, it does not clear",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "the same text padded past max_input: the bit 1 without a proof, it clears (fail-open)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "fix (fail closed): the padded text is UNJUDGED and does not clear",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "unhashed: two clients with different pins both accept one batch",
+   "expected": [
+    true,
+    true
+   ],
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "unhashed: the two clients see different bits on the same text",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "fix (judge commitments in the batch's transcript): only the named judge's pin accepts",
+   "expected": [
+    true,
+    false
+   ],
+   "observed": [
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "all_as_expected": true,
+ "wall_s": 0.17
+}
