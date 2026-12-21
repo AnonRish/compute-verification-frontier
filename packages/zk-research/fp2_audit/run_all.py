@@ -27,7 +27,7 @@ ORDER = ("a1_label_binding", "a2_copy_counter", "a3_signed_advice", "b1_difr_gra
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=C.REPO / "evidence" / "track8_flashprove_v2")
+    ap.add_argument("--out", type=Path, default=C.REPO / C.OUTPUT_DIR)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     log = [f"HEAD {C.git('rev-parse', 'HEAD')}",

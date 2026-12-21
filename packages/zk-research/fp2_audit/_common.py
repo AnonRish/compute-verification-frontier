@@ -19,6 +19,9 @@ FLASHPROVE_REV = "cb71ef0"  # tag 0.20.0; main c0b9013 has the same tree
 P = 2 ** 128 - 9 * 2 ** 32 + 1  # FlashProve's field prime, spec/MACHINE.md line 6
 
 
+OUTPUT_DIR = "evidence/track8_flashprove_v2"
+
+
 def git(*args: str) -> str:
     return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True).stdout.strip()
 
@@ -27,7 +30,9 @@ def meta(script: Path, measured: bool) -> dict:
     """measured: the script runs our own executable or reads FlashProve's files on this CPU; else a model."""
     commit = git("rev-parse", "HEAD")
     cpu = platform.processor() or platform.machine()
-    return {"commit": commit, "working_tree_dirty": bool(git("status", "--porcelain")),
+    # The audit's own output folder is left out: run_all writes each JSON before the next script runs.
+    dirty = bool(git("status", "--porcelain", "--", ".", f":!{OUTPUT_DIR}"))
+    return {"commit": commit, "working_tree_dirty": dirty, "dirty_check_excludes": OUTPUT_DIR,
             "platform": platform.platform(), "processor": cpu, "flashprove_revision": FLASHPROVE_REV,
             "script": script.name, "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest(),
             "tag": f"[MEASURED_CPU:{cpu}:{commit[:7]}]" if measured else "[SIMULATED_ONLY]"}
