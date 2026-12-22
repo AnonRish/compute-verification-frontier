@@ -95,3 +95,29 @@ machine without a GPU refuses at preflight with exit 3.
 
     python -I benchmarks/lucid_studio/tpow_v1.py check --out <json>     # about 40 s on this CPU
     python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
+
+## First run: one H100 NVL on Verifiable Studio
+
+Not run (`[GPU_REQUIRED_UNRUN]`). It takes the timings that the memory part's answer deadline depends on:
+
+    bash scripts/run_lucid_studio.sh --gpus 1 --allow-cc-off
+    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh
+
+- The first command runs the CPU checks and Lucid's own harness on its `h100-nvl` track.
+- The second compiles the CUDA kernels for the first time, then measures label time, lookup and host round trip.
+  `counter_config` turns these into an answer deadline, or refuses when no timing rule can work. On 45 simulated
+  timings it refused 24 `[SIMULATED_ONLY]` (`evidence/benchmarks/verification_arena/redteam_cpu.json`).
+- A deadline alone is not enough: the simulated ones are 7 to 23 ms `[SIMULATED_ONLY]`, and the beacon's round is 3 s
+  (see "What it does not do").
+- This run leaves out the arena session (H200 only), attestation, the joint epoch, and the Lab kit's power and TAP
+  recording.
+
+The cluster, from Lucid's documentation (https://docs.verifiable.studio, read 2026-12-21):
+
+| | As documented | What it means here |
+|---|---|---|
+| GPUs | 8 B300, 8 H100 SXM, 8 A100, 4 RTX PRO 6000, 2 H100 NVL (one per node), 8 MI355X; no H200 | the arena session cannot run |
+| Confidential computing | on for the B300 and RTX PRO 6000 nodes only | an H100 needs `--allow-cc-off`, and there is nothing to attest |
+| Access | SSH to a login node, then Slurm jobs; no `sudo` | no step may need root |
+| Compilers | gcc 15, no `nvcc` | the CUDA toolkit goes in the user's own directory. CUDA 12.8 [stops at gcc 14](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-installation-guide-linux/); CUDA 13 [needs driver 580 or newer](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html) |
+| Not stated | the driver version, and whether users can run their own bubblewrap, which the `h100-nvl` track requires | confirm before the run |

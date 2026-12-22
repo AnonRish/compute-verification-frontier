@@ -5,6 +5,7 @@
 #
 #   bash scripts/run_lucid_studio.sh --dry-run     the plan and a read-only preflight; no GPU work, nothing written
 #   bash scripts/run_lucid_studio.sh               the run
+#   bash scripts/run_lucid_studio.sh --gpus 1 --allow-cc-off     one H100 NVL without confidential computing
 #
 # Options:
 #   --gpus N          GPUs the node must have (default 8)
@@ -46,7 +47,7 @@ while [ $# -gt 0 ]; do
     --out) [ $# -ge 2 ] || { echo "--out needs a folder" >&2; exit 2; }; OUT="$2"; shift ;;
     --allow-cc-off) ALLOW_CC_OFF=1 ;;
     --allow-dirty) ALLOW_DIRTY=1 ;;
-    -h|--help) sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) awk 'NR > 1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
     *) echo "unknown option: $1 (try --help)" >&2; exit 2 ;;
   esac
   shift
@@ -71,7 +72,7 @@ Lucid Studio kit, run studio-$UTC-$HOST
   1 cpu          $PY -I benchmarks/lucid_studio/tpow_v1.py check --out $OUT/01-cpu/tpow_vectors.json
                  $PY -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
   2 telemetry    nvidia-smi --query-gpu=... -lms 1000 > $OUT/02-telemetry/nvsmi.csv (background, steps 3-5)
-  3 tpow         git clone $TPOW_URL @ ${TPOW_PIN:0:7} into $WORK/tpow; ./setup.sh --track <h200-sxm|h100-sxm>;
+  3 tpow         git clone $TPOW_URL @ ${TPOW_PIN:0:7} into $WORK/tpow; ./setup.sh --track <h200-sxm|h100-nvl|h100-sxm>;
                  ./benchmark.sh --track <track> --gpu-index i --note cvf-lucid-studio, i = 0..$((GPUS - 1))
   4 memory       H200: bash benchmarks/verification_arena/run_h200_arena.sh; H100: NOT_RUN
   5 attestation  nvidia-smi conf-compute -grs; scripts/lucid_attest.py if nv-attestation-sdk is installed

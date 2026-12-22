@@ -718,3 +718,25 @@ open").
 ### Send log (Phase 9; the tables above are kept as the records of the earlier phases)
 
 Nothing sent. Every route stays "not sent".
+
+## Phase 10 update (2026-12-21): a first Lucid run on one H100 NVL
+
+**Where it stands.** The Lucid VCF Research Access form was submitted in December 2026. It is not approved, and nothing
+has run.
+
+**What changed from section 6.** Lucid's documentation lists no H200, and confidential computing only on the B300 and
+RTX PRO 6000 nodes. The table and the commands are in
+[`benchmarks/lucid_studio/README.md`](../benchmarks/lucid_studio/README.md).
+- The first request is one H100 NVL for about 8 hours. That is an estimate: nothing here times these scripts.
+- It runs Lucid's own harness on the `h100-nvl` track, then measures label time, lookup and host round trip.
+- It leaves out the arena session (H200 only), attestation, and section 7's power and TAP run.
+- The timings are descriptive. A pre-registered deadline and the joint epoch's GPU code come only if they allow one.
+
+**AVO.** On 2026-12-21 AVO's live FlashProve page moved to FlashProve 2. The scale-file record in
+[`phase8_flashprove/avo_kl_bin/`](phase8_flashprove/avo_kl_bin/README.md) is about an archived 0.16.0 session.
+
+### Send log (Phase 10; only routes that changed)
+
+| Route | Status |
+|---|---|
+| Lucid VCF Research Access | form submitted, December 2026; not yet approved |

@@ -52,7 +52,7 @@ descriptive. Both print no verdict. What they are for is in
 
 | File | What it is |
 |---|---|
-| [`run_lucid_studio.sh`](run_lucid_studio.sh) | One node of 8 H200 or H100 with confidential computing on. It runs the preflight, the CPU checks, nvidia-smi at 1 Hz, Lucid's own TPoW harness on every GPU, the arena session on H200, and NVIDIA attestation. The joint epoch is recorded as NOT_IMPLEMENTED |
+| [`run_lucid_studio.sh`](run_lucid_studio.sh) | One node of 8 H200 or H100 with confidential computing on, or one H100 NVL with `--gpus 1 --allow-cc-off`. It runs the preflight, the CPU checks, nvidia-smi at 1 Hz, Lucid's own TPoW harness on every GPU, the arena session on H200, and NVIDIA attestation. The joint epoch is recorded as NOT_IMPLEMENTED |
 | [`run_lucid_lab.sh`](run_lucid_lab.sh) | 4 H100 or RTX PRO 6000, wall power meters, 100G TAPs, no NVLink or InfiniBand. It runs the same CPU checks, Lucid's harness (the unofficial `local-gpu` track on RTX PRO 6000) and a 120 s idle baseline, with nvidia-smi, the lab's meter command and a header-only TAP capture recording throughout |
 | [`lucid_common.sh`](lucid_common.sh) | The two kits' shared steps: preflight, step logs, `steps.jsonl`, telemetry and the SHA-256 manifest |
 | [`lucid_attest.py`](lucid_attest.py) | NVIDIA GPU attestation through `nv-attestation-sdk`'s local verifier, following the vendored `cuda-guard` adapter. It records the token's claims and judges nothing |

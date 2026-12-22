@@ -34,7 +34,7 @@ The rules are in [`CLAUDE.md`](CLAUDE.md). The ones that matter most:
 
 ```
 python .github/scripts/check_md_links.py          # links in Markdown files
-python .github/scripts/leak_scan.py               # no secrets or home paths
+python .github/scripts/leak_scan.py origin/main   # no secrets or home paths
 echo "{}" | python .claude/hooks/verify_oracle.py # the gate: tests, Lean build, forbidden words
 ```
 

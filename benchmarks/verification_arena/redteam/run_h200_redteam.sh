@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# One command on ONE rented H200: build the cvf_arena kernels with CUDA, measure the device, derive the blue
+# One command on ONE rented H200 or H100: build the cvf_arena kernels with CUDA, measure the device, derive the blue
 # counter-configuration from what was measured, play the red-team evasions against it, and run deterministic serving
 # with the attestation kernels beside it.
-# NOT RUN YET [GPU_REQUIRED_UNRUN]. Every number this writes is [MEASURED_HW:H200:<sha>] only once its logs are
-# committed under evidence/benchmarks/verification_arena/h200_redteam_<utc>/ (append-only, failures included).
+# NOT RUN YET [GPU_REQUIRED_UNRUN]. Every number this writes is [MEASURED_HW:<gpu>:<sha>] only once its logs are
+# committed under evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/ (append-only, failures included).
 #
 #   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh [--model DIR]   # from the repository root
 #
-# Exit 3: not on an H200 or no nvcc; 4: a step failed (its log is kept). Runs beside run_h200_arena.sh and
+# Exit 3: not on an H200 or H100, or no nvcc; 4: a step failed (its log is kept). Runs beside run_h200_arena.sh and
 # scripts/run_sidechannel_cloud.sh, not inside either; neither they nor the FREEZE_v4.json pins are read or changed.
 set -euo pipefail
 
@@ -16,13 +16,13 @@ REPO="$(cd "$HERE/../../.." && pwd)"
 ARENA_URL="https://github.com/sg-ai-safety-hub/verification-arena.git"
 ARENA_PIN="9dfbc91469c4c4e388fab4827f72da4813d04164"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-OUT="$REPO/evidence/benchmarks/verification_arena/h200_redteam_$STAMP"
 WORK="${WORK:-$HOME/cvf-redteam-$STAMP}"
 MODEL_ARGS=("$@")
 
-command -v nvidia-smi >/dev/null 2>&1 || { echo "REFUSE: nvidia-smi not found (run this on the H200 box)"; exit 3; }
+command -v nvidia-smi >/dev/null 2>&1 || { echo "REFUSE: nvidia-smi not found (run this on the H200 or H100 box)"; exit 3; }
 GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
-case "$GPU" in *H200*) ;; *) echo "REFUSE: GPU is '$GPU', not an H200"; exit 3 ;; esac
+case "$GPU" in *H200*) SKU=h200 ;; *H100*) SKU=h100 ;; *) echo "REFUSE: GPU is '$GPU', not an H200 or H100"; exit 3 ;; esac
+OUT="$REPO/evidence/benchmarks/verification_arena/${SKU}_redteam_$STAMP"
 command -v nvcc >/dev/null 2>&1 || { echo "REFUSE: nvcc not found (the CUDA toolkit is needed to build the kernels)"; exit 3; }
 
 mkdir -p "$OUT" "$WORK"

@@ -6,6 +6,8 @@ Observatory (AVO) published with Inference Proofs Level 1, release v1.0. CPU onl
 **Result.** `"allBlocksActive": true`: 48 of 48 layers pass, 24 of them mixture layers, and no layer fails
 `[MEASURED_CPU:Intel64 Family 6 Model 186:86d28e8]`.
 
+**Update (2026-12-21).** AVO's live FlashProve page now shows FlashProve 2 (0.20.0, `c0b9013`) and lists this run among its archived 0.16.0 sessions. This check does not cover FlashProve 2.
+
 **Input** (not copied here; the dataset's licence is listed as "other")
 - Hugging Face dataset `ai-verification-observatory/proofs` at revision `933edf21068e7b0ccc6f467c4dff1219d0516213`.
 - Run `2026-11-12-flashprove-l1-maverick-p512-o512-prover-h200-hosted-1`, under `runs/20261112T191220Z-l1-fp-s2/flashprove/`.

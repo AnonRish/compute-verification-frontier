@@ -265,7 +265,7 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 `FREEZE_v4.json` pins are touched.
 
 `redteam/run_h200_redteam.sh` (not run, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
-1. Refuses without an H200 and `nvcc`.
+1. Refuses without an H200 or H100, or without `nvcc`.
 2. Runs the CPU tests.
 3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
 4. Measures tau_seq, theta, lookup and rtt_host on the device (`measure_device.py`).
@@ -274,7 +274,9 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
    README.md:22) with and without the attestation kernels on a lowest-priority stream beside it, and requires
    identical tokens (`attest_serving.py`).
 
-Each step's exit code and log go to `evidence/benchmarks/verification_arena/h200_redteam_<utc>/`.
+On an H100, give no baseline arguments: step 6 is the arena's H200 setup.
+
+Each step's exit code and log go to `evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/`.
 
 ## Commands
 
@@ -283,4 +285,4 @@ Each step's exit code and log go to `evidence/benchmarks/verification_arena/h200
     python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only
-    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh     # on the H200 box only
+    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh     # on the H200 or H100 box only
