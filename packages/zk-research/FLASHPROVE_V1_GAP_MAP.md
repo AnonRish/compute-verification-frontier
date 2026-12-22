@@ -2,9 +2,10 @@
 
 > **Archived on 2026-12-21.** This is the Phase 8 map of FlashProve 0.16.0 (`9e2bdd8`), kept as it was. The
 > current map, of FlashProve 0.20.0 (`cb71ef0`) and FlashProve-Next v2.0.0, is
-> [`FLASHPROVE_V2_GAP_MAP.md`](FLASHPROVE_V2_GAP_MAP.md). The `[MEASURED_CPU:...:d86f789]` run below was made on an
-> uncommitted tree; it was re-run on the clean commit `7d37ac9` with the same verdicts
-> ([`evidence/phase8_flashprove/rerun_7d37ac9/`](../../evidence/phase8_flashprove/rerun_7d37ac9/run.log)).
+> [`FLASHPROVE_V2_GAP_MAP.md`](FLASHPROVE_V2_GAP_MAP.md). The `[MEASURED_CPU:...:d86f789]` runs below were made on an
+> uncommitted tree. Both were re-run on clean commits with the same verdicts: the corrupted tables at `7d37ac9`
+> ([log](../../evidence/phase8_flashprove/rerun_7d37ac9/run.log)) and the four example scale files at `1dbbd04`
+> ([log](../../evidence/phase8_flashprove/rerun_1dbbd04/run.log)).
 
 Originally titled "FlashProve gap map (Phase 8)".
 

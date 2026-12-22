@@ -64,3 +64,17 @@ Commands (from the repository root):
 
 The Phase 8 map moved to `packages/zk-research/FLASHPROVE_V1_GAP_MAP.md`. The old path redirects, so the link at the
 top still works.
+
+## Clean re-run of the scale-file check (2026-12-21, Phase 10)
+
+`scale_activity.py` was re-run on the clean commit `1dbbd04`, in [`rerun_1dbbd04/`](rerun_1dbbd04/run.log).
+- The tree was clean before and after the run: `git status --porcelain` printed 0 lines both times.
+- `external_bench/FlashProve` was at `9e2bdd8`, also clean.
+- Results `[MEASURED_CPU:Intel64 Family 6 Model 186:1dbbd04]`:
+  - The three table values match those the Lean theorem assumes.
+  - `allBlocksActive` holds for all four stored example files, at every layer (8/8, 8/8, 48/48, 48/48).
+  - The 48-layer `wIdle` file passes at 0 layers, and the theorem switches off its attention at all 48.
+  - Census of 96,672 attention words: 77,368 pass, 1,634 are switched off, 17,670 are decided by neither, 0 by both.
+  - Lean cross-check: 3,004 layers, 0 mismatches, Lean exit 0. The script's exit code was 0.
+- Against `scale_activity.json` above, nothing differs but the run's own fields: commit, dirty flag, tag and the two
+  wall times.
