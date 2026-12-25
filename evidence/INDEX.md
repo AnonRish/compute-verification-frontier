@@ -28,7 +28,7 @@ This page links every folder under `evidence/`.
 | [`benchmarks/`](benchmarks/) | Whether each benchmark entry could be submitted today | [`BENCHMARK_READINESS.md`](benchmarks/BENCHMARK_READINESS.md) |
 | [`benchmarks/public_h200/`](benchmarks/public_h200/) | Workload detection on two published H200 power-trace corpora, CPU only | [README](benchmarks/public_h200/README.md) |
 | [`benchmarks/verifier_challenge/`](benchmarks/verifier_challenge/) | The label audit, telemetry integrity and triage on the Verifier Challenge H100 traces | [README](benchmarks/verifier_challenge/README.md) |
-| [`benchmarks/verification_arena/`](benchmarks/verification_arena/) | Memory-exhaustion capacity bounds, the pruning-cost runs and the red-team suite (E1-E7) | [README](benchmarks/verification_arena/README.md) |
+| [`benchmarks/verification_arena/`](benchmarks/verification_arena/) | Memory-exhaustion capacity bounds, the pruning-cost runs and the red-team suite (E1-E8) | [README](benchmarks/verification_arena/README.md) |
 | [`benchmarks/inference_proofs/`](benchmarks/inference_proofs/) | The `cvf-gpt2` entry for Inference Proofs | [README](benchmarks/inference_proofs/README.md) |
 | [`benchmarks/avo_workload_detectors/`](benchmarks/avo_workload_detectors/) | Three detector cards for AVO, and their scores | [`scores.json`](benchmarks/avo_workload_detectors/scores.json) |
 | [`benchmarks/track4_redteam/`](benchmarks/track4_redteam/) | The red-team tests of `cvf_inspector_agent.py`, before and after the fixes | [`t4_after.log`](benchmarks/track4_redteam/t4_after.log) |

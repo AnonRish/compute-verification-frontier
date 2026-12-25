@@ -9,6 +9,8 @@
 //   cvf_cuda_gather           32-byte records at given entry indices (challenged labels and Merkle siblings)
 //   cvf_cuda_link_saturate    pinned host pool -> device ring by cudaMemcpyAsync, at most `lead` windows in flight
 //   cvf_cuda_attest_stream    a stream at the device's lowest priority, for running beside a serving engine
+//   cvf_cuda_answer_chain     one thread answers a chained session: read a label, hash it into the next challenge
+//   cvf_cuda_bulk_read        many threads read one buffer once: the bandwidth of the device's own memory
 #include <cuda_runtime.h>
 
 #include <chrono>
@@ -64,7 +66,60 @@ __global__ void chase_kernel(const int64_t* next, uint64_t steps, int64_t start,
     *out = i;
 }
 
+struct Session { uint8_t nonce[32], root[32]; };
+
+__global__ void answer_kernel(Session s, const uint8_t* labels, uint64_t n, uint64_t m, uint64_t t, uint64_t start,
+                              uint64_t q, bool hashed, int64_t* nodes) {
+    if (blockIdx.x != 0 || threadIdx.x != 0) return;
+    cvf::answer_chain(s.nonce, s.root, labels, n, m, t, start, q, hashed, nodes);
+}
+
+__global__ void bulk_kernel(const uint64_t* buf, uint64_t words, uint64_t lanes, uint64_t key, uint64_t* out) {
+    uint64_t lane = (uint64_t)blockIdx.x * blockDim.x + threadIdx.x;
+    if (lane < lanes) out[lane] = cvf::bulk_lane(buf, words, lanes, lane, key);
+}
+
+// Runs launch() between two events on `stream` and returns the seconds between them, on the device's clock.
+template <class F>
+double timed_launch(cudaStream_t stream, const char* what, F launch) {
+    cudaEvent_t a, b;
+    check(cudaEventCreate(&a), "cudaEventCreate"); check(cudaEventCreate(&b), "cudaEventCreate");
+    check(cudaEventRecord(a, stream), "cudaEventRecord");
+    launch();
+    check(cudaGetLastError(), what);
+    check(cudaEventRecord(b, stream), "cudaEventRecord");
+    check(cudaEventSynchronize(b), what);
+    float ms = 0.f;
+    check(cudaEventElapsedTime(&ms, a, b), "cudaEventElapsedTime");
+    cudaEventDestroy(a); cudaEventDestroy(b);
+    return ms / 1e3;
+}
+
 }  // namespace
+
+double cvf_cuda_answer_chain(const uint8_t nonce[32], const uint8_t root[32], const uint8_t* labels, bool host_memory,
+                             uint64_t n, uint64_t m, uint64_t t, uint64_t start, uint64_t q, bool hashed,
+                             int64_t* nodes_dev, cudaStream_t stream) {
+    Session s;
+    for (int i = 0; i < 32; ++i) { s.nonce[i] = nonce[i]; s.root[i] = root[i]; }
+    const uint8_t* p = labels;
+    if (host_memory) {
+        void* dp = nullptr;
+        check(cudaHostGetDevicePointer(&dp, const_cast<uint8_t*>(labels), 0), "cudaHostGetDevicePointer");
+        p = static_cast<const uint8_t*>(dp);
+    }
+    return timed_launch(stream, "answer_kernel", [&] {
+        answer_kernel<<<1, 1, 0, stream>>>(s, p, n, m, t, start, q, hashed, nodes_dev);
+    });
+}
+
+double cvf_cuda_bulk_read(const uint64_t* buf_dev, uint64_t words, uint64_t lanes, uint64_t key, uint64_t* out_dev,
+                          cudaStream_t stream) {
+    const unsigned threads = 256;
+    return timed_launch(stream, "bulk_kernel", [&] {
+        bulk_kernel<<<blocks_for(lanes, threads), threads, 0, stream>>>(buf_dev, words, lanes, key, out_dev);
+    });
+}
 
 double cvf_cuda_chase(const int64_t* next, bool host_memory, uint64_t steps, int64_t start, int64_t* end,
                       cudaStream_t stream) {

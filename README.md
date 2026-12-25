@@ -80,7 +80,9 @@ on an H100 or H200 by this project.
    - Two kits are written but not run (`[GPU_REQUIRED_UNRUN]`):
      - 8 GPUs with confidential computing on;
      - 4 GPUs with wall power meters and 100G network TAPs.
-   - The memory part's answer deadline needs the GPU's own label time, which is not measured.
+   - The memory part has no answer deadline yet. The rule that derives one was corrected in Phase 12: beside a host core
+     that answers from host memory in 0.33 us a round, none of 45 simulated timings has a deadline `[SIMULATED_ONLY]`
+     ([correction](benchmarks/verification_arena/README.md#correction-phase-12-2026-12-24-the-deadline-rule-left-out-two-costs)).
 
 ## What this is
 
@@ -334,7 +336,7 @@ any programme, and no programme endorses this work. The full table, with what is
 | **SAIF** | A four-step verification pilot ([brief](evidence/SAIF_PILOT_BRIEF.md)) | CPU results over third-party H100 data; no partner yet |
 | **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |
 | **AVO** (Inference Proofs) | `cvf-bf16` and `cvf-gpt2` Claim Cards; workload-detector cards with false-alarm rates | Not submitted; `cvf-gpt2` not zero-knowledge |
-| **SASH** (VerificationArena) | Memory and link exhaustion, red team E1-E7, a byte-exact C++ core | `UNCOMPILED_NO_NVCC`; no H200 run |
+| **SASH** (VerificationArena) | Memory and link exhaustion, red team E1-E8, a byte-exact C++ core | `UNCOMPILED_NO_NVCC`; no H200 run |
 | **Side Channel Cloud** | The frozen, preregistered H100/H200 kit: `make h200-preflight`, `make h200-run`. It reads one physical channel, a DC-coupled meter (PowerSensor3). It has no network or optical-tap step, and it does not run calibration or slope poisoning (R03, R08) as GPU loads; those are simulation-only results | `OPEN_UNTESTED_ON_GPU` |
 | **Lucid Computing** (VCF Research Access, Lab Access) | TPoW-v1 bit-exact on CPU; a joint TPoW + memory-commitment epoch; kits for 8 GPUs with confidential computing and for 4 GPUs with wall meters and TAPs ([`lucid_studio`](benchmarks/lucid_studio/README.md)) | `MEASURED_CPU`; kits `OPEN_UNTESTED_ON_GPU`; applied December 2026, not yet approved |
 | **AISTOF** | Requests narrowed to multi-node NVLink or InfiniBand runs and extra H200 hours ([brief](evidence/APPLY_FOR_COMPUTE.md), Phase 8 update) | Not sent |

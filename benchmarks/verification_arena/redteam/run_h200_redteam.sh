@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # One command on ONE rented H200 or H100: build the cvf_arena kernels with CUDA, measure the device, derive the blue
 # counter-configuration from what was measured, play the red-team evasions against it, and run deterministic serving
-# with the attestation kernels beside it.
+# with the attestation kernels beside it. It also times this machine's own cores answering the same challenges (E8).
 # NOT RUN YET [GPU_REQUIRED_UNRUN]. Every number this writes is [MEASURED_HW:<gpu>:<sha>] only once its logs are
 # committed under evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/ (append-only, failures included).
 #
 #   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh [--model DIR]   # from the repository root
+#   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal     # any NVIDIA GPU, to test the script:
+#                                                          its folder is rehearsal_redteam_<utc>, never an H200 result
 #
 # Exit 3: not on an H200 or H100, or no nvcc; 4: a step failed (its log is kept). Runs beside run_h200_arena.sh and
 # scripts/run_sidechannel_cloud.sh, not inside either; neither they nor the FREEZE_v4.json pins are read or changed.
@@ -17,17 +19,19 @@ ARENA_URL="https://github.com/sg-ai-safety-hub/verification-arena.git"
 ARENA_PIN="9dfbc91469c4c4e388fab4827f72da4813d04164"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 WORK="${WORK:-$HOME/cvf-redteam-$STAMP}"
-MODEL_ARGS=("$@")
+MODEL_ARGS=(); REHEARSAL=0
+for arg in "$@"; do if [ "$arg" = --rehearsal ]; then REHEARSAL=1; else MODEL_ARGS+=("$arg"); fi; done
 
 command -v nvidia-smi >/dev/null 2>&1 || { echo "REFUSE: nvidia-smi not found (run this on the H200 or H100 box)"; exit 3; }
 GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
-case "$GPU" in *H200*) SKU=h200 ;; *H100*) SKU=h100 ;; *) echo "REFUSE: GPU is '$GPU', not an H200 or H100"; exit 3 ;; esac
+case "$GPU" in *H200*) SKU=h200 ;; *H100*) SKU=h100 ;; *) [ "$REHEARSAL" = 1 ] || { echo "REFUSE: GPU is '$GPU', not an H200 or H100 (--rehearsal allows any)"; exit 3; } ;; esac
+[ "$REHEARSAL" = 0 ] || SKU=rehearsal
 OUT="$REPO/evidence/benchmarks/verification_arena/${SKU}_redteam_$STAMP"
 command -v nvcc >/dev/null 2>&1 || { echo "REFUSE: nvcc not found (the CUDA toolkit is needed to build the kernels)"; exit 3; }
 
 mkdir -p "$OUT" "$WORK"
 exec 3>&1 4>&2 > >(tee -a "$OUT/session.log") 2>&1; TEE=$!
-echo "# cvf run_h200_redteam.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | grep -vE 'evidence/(phase8_lucid/runs|benchmarks/verification_arena/h[12]00_redteam_)' | wc -l)"
+echo "# cvf run_h200_redteam.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | grep -vE 'evidence/(phase8_lucid/runs|benchmarks/verification_arena/(h[12]00|rehearsal)_redteam_)' | wc -l)"
 echo "# gpu: $GPU"; nvcc --version | tail -2; nvidia-smi -q | head -40 > "$OUT/nvidia-smi.txt" || true
 
 step() {  # name, command...: run it, log its exit code, keep going so failed runs are recorded too
@@ -39,18 +43,25 @@ step() {  # name, command...: run it, log its exit code, keep going so failed ru
   return 0
 }
 
-cp -r "$REPO/benchmarks/verification_arena/kernels" "$WORK/kernels"
+cp -R "$REPO/benchmarks/verification_arena/kernels" "$WORK/kernels"
 step cpu_tests      python3 -m pytest -q "$REPO/benchmarks/verification_arena/tests"
+TORCH_CUDA_ARCH_LIST="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1)"; export TORCH_CUDA_ARCH_LIST
 step build_cuda     bash -c "cd '$WORK/kernels' && CVF_WITH_CUDA=1 python3 setup.py build_ext --inplace"
 step gpu_tests      env CVF_RUN_GPU=1 CVF_ARENA_EXT_DIR="$WORK/kernels" python3 -m pytest -q -m gpu "$REPO/benchmarks/verification_arena/tests"
 step measure_device python3 "$HERE/measure_device.py" --ext-dir "$WORK/kernels" --out "$OUT/device.json"
-if [ -s "$OUT/device.json" ]; then
-  read -r TAU LOOKUP RTT THETA < <(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['tau_seq_s'], d['lookup_s'], d['rtt_host_s'], d['theta_labels_per_s'])" "$OUT/device.json")
-  step redteam      python3 "$HERE/run_redteam.py" --tau "$TAU" --lookup "$LOOKUP" --rtt "$RTT" --theta "$THETA" --measured-on "$GPU" --out "$OUT/redteam.json"
+step build_host     c++ -O2 -std=c++17 -pthread "$WORK/kernels/host_answer.cpp" -o "$WORK/host_answer"
+step host_answer    bash -c '"$1" 26 > "$2" && cat "$2"' _ "$WORK/host_answer" "$OUT/host.json"      # 2 GiB of labels
+if read -r TAU LOOKUP RTT THETA STEP HOST < <(python3 -c '
+import json, sys
+d, h = (json.load(open(p)) for p in sys.argv[1:])
+print(d["tau_seq_s"], d["lookup_s"], d["rtt_host_s"], d["theta_labels_per_s"], d["step_s"], h["host_round_s"])' "$OUT/device.json" "$OUT/host.json" 2>/dev/null); then
+  step redteam      python3 "$HERE/run_redteam.py" --tau "$TAU" --lookup "$LOOKUP" --rtt "$RTT" --theta "$THETA" --step "$STEP" --host-round "$HOST" --measured-on "$GPU" --out "$OUT/redteam.json"
+  grep -E 'no counter-configuration|not played|does not separate' "$OUT/redteam.log" || true
+else
+  echo "## redteam: not run (a timing is missing: see measure_device.log and host_answer.log)"
 fi
-git clone --quiet "$ARENA_URL" "$WORK/arena" && git -C "$WORK/arena" checkout --quiet "$ARENA_PIN"
-test "$(git -C "$WORK/arena" rev-parse HEAD)" = "$ARENA_PIN" || { echo "REFUSE: arena not at pin"; exit 4; }
-if [ "${#MODEL_ARGS[@]}" -gt 0 ]; then
+if [ "${#MODEL_ARGS[@]}" -gt 0 ]; then           # only the serving step needs the arena's own code
+  step arena_clone  bash -c 'git clone --quiet "$1" "$3" && git -C "$3" checkout --quiet "$2" && test "$(git -C "$3" rev-parse HEAD)" = "$2"' _ "$ARENA_URL" "$ARENA_PIN" "$WORK/arena"
   step attest_serving python3 "$HERE/attest_serving.py" --arena "$WORK/arena" --ext-dir "$WORK/kernels" --out "$OUT/serving.json" -- "${MODEL_ARGS[@]}"
 else
   echo "## attest_serving: not run (pass the arena's baseline arguments, e.g. --model DIR)"

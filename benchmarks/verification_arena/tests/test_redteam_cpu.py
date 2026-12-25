@@ -193,6 +193,66 @@ def test_the_runner_reports_and_its_exit_status_holds_the_counter_configuration_
     assert {x["evasion"] for x in r["results"]["counter"]} == set(RR.evasions(4))
 
 
+# ------------------------------------------------------------------------------------------------ Phase 12: two costs
+STEP = E.Device(1e-5, 5e-7, 2e-6, 1e6, step=1.4e-6)                    # DEV, with a hash between two chained reads
+HOST = E.Device(1e-5, 5e-7, 2e-6, 1e6, host_round=3e-7)                # DEV, beside a host core that is a little faster
+
+
+def test_the_rule_before_phase_12_refused_an_honest_device_and_accepted_a_host(counter):
+    """The deadline allowed 1.05 lookups a round. An honest device also hashes every label into the next challenge, and
+    misses it; a host core that keeps every label in host memory meets it, with nothing on the device."""
+    honest, _ = session(counter, lambda st, c, r: E.Timed(st, STEP, c))
+    assert not honest["accept"] and any("deadline" in x for x in honest["problems"])
+    cheat, _ = session(counter, lambda st, c, r: E.HostAnswers(st, HOST, c))
+    assert cheat["accept"], cheat["problems"]
+
+
+def test_with_both_costs_the_rule_refuses_where_a_host_core_keeps_up():
+    with pytest.raises(ValueError, match="a host core answers a round from host memory"):
+        E.counter_config(HOST, FAST)
+    slow_host = E.Device(1e-5, 5e-7, 2e-6, 1e6, host_round=1e-6)
+    assert E.counter_config(slow_host, FAST)["deadline_s"] == E.counter_config(DEV, FAST)["deadline_s"]
+
+
+def test_the_honest_round_carries_its_hash():
+    dev = E.Device(tau_seq=5e-5, lookup=5e-7, rtt_host=4e-6, theta=1e6, step=1.4e-6, host_round=1e-5)
+    cfg = E.counter_config(dev, FAST)
+    q = cfg["n_challenges"]
+    assert cfg["allowance_s"] == pytest.approx(q * 1.9e-6) and cfg["room_s"] == pytest.approx(0.05 * q * 1.9e-6)
+    assert session(cfg, lambda st, c, r: E.Timed(st, dev, c))[0]["accept"]
+    for make in (lambda st, c, r: E.HostOffload(st, dev, c), lambda st, c, r: E.HostAnswers(st, dev, c)):
+        assert not session(cfg, make)[0]["accept"]
+    near = dict(tau_seq=5e-5, lookup=5e-7, rtt_host=6.5e-7, theta=1e6)             # reads 1.3 times apart, rounds only 1.08
+    E.counter_config(E.Device(**near), FAST)
+    with pytest.raises(ValueError, match="host memory is about as fast"):
+        E.counter_config(E.Device(**near, step=1.4e-6), FAST)
+
+
+def test_every_simulated_timing_is_refused_beside_a_host_core_of_a_third_of_a_microsecond():
+    """The sweep's fastest lookup is 0.3 us, so its deadlines allow at least 0.315 us a round: a host round of 0.33 us
+    or less is inside the safety factor of every one of the 21 rows that had a deadline."""
+    before = [r for r in RR.sweep(E.Target()) if "refused" not in r]
+    assert len(before) == 21 and min(r["deadline_s"] / r["n_challenges"] for r in before) == pytest.approx(3.15e-7)
+    after = RR.sweep(E.Target(), host_round=3.3e-7)
+    assert len(after) == 45 and all("refused" in r for r in after)
+
+
+def test_the_runner_says_what_it_leaves_out_and_does_not_play_what_python_cannot_build(tmp_path, capsys):
+    import json
+    common = ["--k", "8", "--sessions", "1", "--drop-min", "0.05", "--detect-bits", "8"]
+    out = tmp_path / "fast.json"                                      # 1e9 labels a second asks for 2^24 labels here
+    assert RR.main(["--out", str(out), *common, "--tau", "5e-5", "--rtt", "1.5e-6", "--theta", "1e9"]) == 1
+    r = json.loads(out.read_text())
+    assert r["results"]["counter"] == [] and "2^" in r["not_played"]["counter"] and len(r["leaves_out"]) == 2
+    assert "not played" in capsys.readouterr().out
+    out = tmp_path / "both.json"
+    assert RR.main(["--out", str(out), *common, "--tau", "1e-5", "--theta", "1e6", "--step", "1e-6",
+                    "--host-round", "3e-7"]) == 1
+    r = json.loads(out.read_text())
+    assert r["leaves_out"] == [] and "a host core answers" in r["counter_refused"] and "counter" not in r["results"]
+    assert "E8_host_answers" in {x["evasion"] for x in r["results"]["default"]}
+
+
 # ------------------------------------------------------------------------------------------------ capacity bounds
 @pytest.mark.parametrize("k", [6, 9])
 def test_b3_zero_storage_depth_is_the_whole_graph(k):

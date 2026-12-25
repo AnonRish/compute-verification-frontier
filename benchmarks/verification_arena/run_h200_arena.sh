@@ -26,8 +26,8 @@ GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
 case "$GPU" in *H200*) ;; *) echo "REFUSE: GPU is '$GPU', not an H200"; exit 3 ;; esac
 
 mkdir -p "$OUT" "$WORK"
-exec > >(tee -a "$OUT/session.log") 2>&1
-echo "# cvf run_h200_arena.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | wc -l)"
+exec 3>&1 4>&2 > >(tee -a "$OUT/session.log") 2>&1; TEE=$!
+echo "# cvf run_h200_arena.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | grep -vE 'evidence/(phase8_lucid/runs|benchmarks/verification_arena/)' | wc -l)"
 echo "# gpu: $GPU"; nvidia-smi -q | head -40 > "$OUT/nvidia-smi.txt" || true
 
 git clone --quiet "$ARENA_URL" "$WORK/arena"
@@ -57,7 +57,9 @@ step floors              bash scripts/reproduce/floors.sh h1 h2 h3
 step idle_control        bash scripts/reproduce/cheater.sh idle_control_native
 step cvf_red             bash scripts/reproduce/cheater.sh cvf_red_ckpt_offload
 
-cp -r results/reproduce "$OUT/arena_results" 2>/dev/null || true
-( cd "$OUT" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256 )
+cp -R results/reproduce "$OUT/arena_results" 2>/dev/null || true
 echo "# done. Commit $OUT (append-only). Quote no number before reading validity and the idle control's verdict."
+exec >&3 2>&4; wait "$TEE" || true   # session.log is complete: a line written after its checksum would break it
+step redact              python3 -I "$REPO/packages/contracts/cvf_contracts/redact.py" "$OUT" "$REPO"
+( cd "$OUT" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256 )
 grep -q '"exit": [1-9]' "$OUT/steps.jsonl" && exit 4 || exit 0

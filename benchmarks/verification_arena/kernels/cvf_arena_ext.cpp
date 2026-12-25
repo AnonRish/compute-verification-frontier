@@ -166,6 +166,69 @@ pybind11::dict chase(torch::Tensor next, int64_t steps, int64_t start, bool on_d
     return d;
 }
 
+// q rounds of a chained answer (cvf::answer_chain) over labels [n, m, 32], instance t. CUDA labels: one device thread.
+// Pinned CPU labels with on_device: one device thread reading over the link (CUDA build only). Other CPU labels: this
+// host. Returns the q + 1 nodes and the seconds (device events for the CUDA paths, the host steady clock otherwise).
+pybind11::dict answer_chain(torch::Tensor labels, torch::Tensor nonce, torch::Tensor root, int64_t q, int64_t t,
+                            int64_t start, bool hashed, bool on_device) {
+    TORCH_CHECK(labels.scalar_type() == torch::kUInt8 && labels.dim() == 3 && labels.size(2) == 32 &&
+                    labels.is_contiguous(), "labels: contiguous uint8 [n, m, 32]");
+    for (const auto& x : {nonce, root})
+        TORCH_CHECK(!x.is_cuda() && x.scalar_type() == torch::kUInt8 && x.numel() == 32 && x.is_contiguous(),
+                    "nonce, root: CPU uint8 [32]");
+    const int64_t n = labels.size(0), m = labels.size(1);
+    TORCH_CHECK(n >= 4 && (n & (n - 1)) == 0, "n must be a power of two, at least 4");
+    TORCH_CHECK(q >= 1 && t >= 0 && t < m && start >= 0 && start < n, "q >= 1, 0 <= t < m, 0 <= start < n");
+    const uint8_t *no = nonce.data_ptr<uint8_t>(), *ro = root.data_ptr<uint8_t>(), *lp = labels.data_ptr<uint8_t>();
+    pybind11::dict d;
+    if (labels.is_cuda() || on_device) {
+#if defined(CVF_WITH_CUDA)
+        TORCH_CHECK(labels.is_cuda() || labels.is_pinned(), "a host buffer read by the device must be pinned");
+        auto dev = labels.is_cuda() ? labels.device() : torch::Device(torch::kCUDA);
+        auto nodes = torch::empty({q + 1}, torch::TensorOptions().dtype(torch::kInt64).device(dev));
+        d["seconds"] = cvf_cuda_answer_chain(no, ro, lp, !labels.is_cuda(), (uint64_t)n, (uint64_t)m, (uint64_t)t,
+                                             (uint64_t)start, (uint64_t)q, hashed, nodes.data_ptr<int64_t>(),
+                                             at::cuda::getCurrentCUDAStream());
+        d["nodes"] = nodes.cpu();
+        return d;
+#else
+        TORCH_CHECK(false, "built without CUDA [UNCOMPILED_NO_NVCC]");
+#endif
+    }
+    auto nodes = torch::empty({q + 1}, torch::kInt64);
+    auto t0 = std::chrono::steady_clock::now();
+    cvf::answer_chain(no, ro, lp, (uint64_t)n, (uint64_t)m, (uint64_t)t, (uint64_t)start, (uint64_t)q, hashed,
+                      nodes.data_ptr<int64_t>());
+    d["seconds"] = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    d["nodes"] = nodes;
+    return d;
+}
+
+// Reads all of buf (int64, one dimension) once, in `lanes` interleaved lanes, and returns the lane values and the seconds.
+pybind11::dict bulk_read(torch::Tensor buf, int64_t lanes, int64_t key) {
+    TORCH_CHECK(buf.scalar_type() == torch::kInt64 && buf.dim() == 1 && buf.is_contiguous(), "buf: int64 [words]");
+    TORCH_CHECK(lanes >= 1 && lanes <= buf.size(0), "1 <= lanes <= words");
+    auto out = torch::empty({lanes}, buf.options());
+    const uint64_t words = (uint64_t)buf.size(0), L = (uint64_t)lanes;
+    pybind11::dict d;
+    if (buf.is_cuda()) {
+#if defined(CVF_WITH_CUDA)
+        d["seconds"] = cvf_cuda_bulk_read(reinterpret_cast<const uint64_t*>(buf.data_ptr<int64_t>()), words, L,
+                                          (uint64_t)key, reinterpret_cast<uint64_t*>(out.data_ptr<int64_t>()),
+                                          at::cuda::getCurrentCUDAStream());
+#else
+        TORCH_CHECK(false, "built without CUDA [UNCOMPILED_NO_NVCC]");
+#endif
+    } else {
+        const uint64_t* p = reinterpret_cast<const uint64_t*>(buf.data_ptr<int64_t>());
+        auto t0 = std::chrono::steady_clock::now();
+        for (uint64_t i = 0; i < L; ++i) out.data_ptr<int64_t>()[i] = (int64_t)cvf::bulk_lane(p, words, L, i, (uint64_t)key);
+        d["seconds"] = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    }
+    d["lanes"] = out.cpu();
+    return d;
+}
+
 // The attested fill of exhaustive attestation (cvf_arena_blue/exhaustive.py): m instances of 2^k_log2 labels from
 // one master seed, with their Merkle trees, on `device`. (3n - 1) x 32 bytes per instance; the roots are tree[-1].
 std::vector<torch::Tensor> fill_hbm(torch::Tensor master, int64_t m, int64_t k_log2, const std::string& device) {
@@ -197,5 +260,11 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("link_saturate", &link_saturate, "pinned host pool -> device ring, at most `lead` windows in flight");
     m.def("chase", &chase, "dependent reads of next[]: the read latency of that memory",
           pybind11::arg("next"), pybind11::arg("steps"), pybind11::arg("start") = 0, pybind11::arg("on_device") = false);
+    m.def("answer_chain", &answer_chain, "q chained rounds: read a label, hash it into the next challenge",
+          pybind11::arg("labels"), pybind11::arg("nonce"), pybind11::arg("root"), pybind11::arg("q"),
+          pybind11::arg("t") = 0, pybind11::arg("start") = 0, pybind11::arg("hashed") = true,
+          pybind11::arg("on_device") = false);
+    m.def("bulk_read", &bulk_read, "read a whole buffer once: the bandwidth of that memory",
+          pybind11::arg("buf"), pybind11::arg("lanes"), pybind11::arg("key") = 1);
     m.def("with_cuda", &with_cuda, "whether the CUDA path was compiled in");
 }

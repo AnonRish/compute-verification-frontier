@@ -29,4 +29,12 @@ cudaStream_t cvf_cuda_attest_stream();
 // when host_memory is true (read over the link). *end receives the last index reached.
 double cvf_cuda_chase(const int64_t* next, bool host_memory, uint64_t steps, int64_t start, int64_t* end,
                       cudaStream_t stream);
+// Seconds for q rounds of cvf::answer_chain by one device thread, the best an honest prover's critical path can do.
+// labels: device memory, or pinned host memory when host_memory is true. nodes_dev: q + 1 entries on the device.
+double cvf_cuda_answer_chain(const uint8_t nonce[32], const uint8_t root[32], const uint8_t* labels, bool host_memory,
+                             uint64_t n, uint64_t m, uint64_t t, uint64_t start, uint64_t q, bool hashed,
+                             int64_t* nodes_dev, cudaStream_t stream);
+// Seconds for `lanes` threads to read `words` 8-byte words between them (cvf::bulk_lane); out_dev: one value per lane.
+double cvf_cuda_bulk_read(const uint64_t* buf_dev, uint64_t words, uint64_t lanes, uint64_t key, uint64_t* out_dev,
+                          cudaStream_t stream);
 #endif

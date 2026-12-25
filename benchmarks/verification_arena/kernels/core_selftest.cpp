@@ -7,6 +7,7 @@
 //   core_selftest fill       <master hex> <m> <k>            the Merkle root of each of m instances
 //   core_selftest challenges <nonce hex> <root hex> <k> <q>  q challenge indices
 //   core_selftest chain      <nonce hex> <root hex> <k> <i> <label hex>
+//   core_selftest answer     <seed hex> <nonce hex> <root hex> <k> <q>  the q nodes of a chained session, in order
 //   core_selftest noise      <pool hex> <window> <blocks>    one 32-byte block per line
 //   core_selftest bench      <k> <reps>                      JSON: seconds per sequential label evaluation
 #include <chrono>
@@ -38,7 +39,7 @@ void print_hex(const uint8_t* p) {
 uint64_t arg_u64(const char* s) { return std::strtoull(s, nullptr, 10); }
 
 int usage() {
-    std::fprintf(stderr, "usage: core_selftest parents|labels|fill|challenges|chain|noise|bench ...\n");
+    std::fprintf(stderr, "usage: core_selftest parents|labels|fill|challenges|chain|answer|noise|bench ...\n");
     return 2;
 }
 
@@ -96,6 +97,16 @@ int main(int argc, char** argv) {
     if (cmd == "chain" && argc == 7 && parse_hex32(argv[2], a) && parse_hex32(argv[3], b) && parse_hex32(argv[6], c)) {
         uint64_t n = 1ull << arg_u64(argv[4]), i = arg_u64(argv[5]);
         std::printf("%llu\n", (unsigned long long)cvf::chain_next(a, b, n, i, c));
+        return 0;
+    }
+    if (cmd == "answer" && argc == 7 && parse_hex32(argv[2], a) && parse_hex32(argv[3], b) && parse_hex32(argv[4], c)) {
+        uint64_t k = arg_u64(argv[5]), q = arg_u64(argv[6]), n = 1ull << k;
+        if (k < 2 || k > 24 || q < 1) return usage();
+        std::vector<uint8_t> labels(n * 32);
+        std::vector<int64_t> nodes(q + 1);
+        cvf::label_instances(a, 1, n, labels.data());
+        cvf::answer_chain(b, c, labels.data(), n, 1, 0, cvf::challenge(b, c, n, 0), q, true, nodes.data());
+        for (uint64_t i = 0; i < q; ++i) std::printf("%lld\n", (long long)nodes[i]);
         return 0;
     }
     if (cmd == "noise" && argc == 5 && parse_hex32(argv[2], a)) {

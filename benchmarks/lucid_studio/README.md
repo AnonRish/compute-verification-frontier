@@ -59,6 +59,9 @@ The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test c
 **What it does not do.** Each of these is a gap:
 - **The answer deadline.** The memory part's soundness needs a deadline short enough that a prover cannot regenerate
   the labels it dropped. That needs the GPU's own sequential label time and lookup latency (`[GPU_REQUIRED_UNRUN]`).
+  It also needs to fail a prover that keeps the labels in host memory and answers with a host core. A rule on the speed of
+  single reads does not (the Phase 12 correction in
+  [`verification_arena/`](../verification_arena/README.md#correction-phase-12-2026-12-24-the-deadline-rule-left-out-two-costs)).
   The beacon gives one round, 3 s, which is far longer than the arena's answer room. So a non-interactive memory
   check needs much larger instances, or an interactive challenger on site (the Lab kit's TAP).
 - **Borrowable bytes.** These come from `benchmarks/verification_arena/capacity.py`, at the device's measured
@@ -104,9 +107,12 @@ Not run (`[GPU_REQUIRED_UNRUN]`). It takes the timings that the memory part's an
     bash benchmarks/verification_arena/redteam/run_h200_redteam.sh
 
 - The first command runs the CPU checks and Lucid's own harness on its `h100-nvl` track.
-- The second compiles the CUDA kernels for the first time, then measures label time, lookup and host round trip.
+- The second compiles the CUDA kernels for the first time, then measures label time, lookup and host round trip, the
+  hash between two chained reads, a host core answering the same challenges, and how fast each memory reads in bulk.
   `counter_config` turns these into an answer deadline, or refuses when no timing rule can work. On 45 simulated
-  timings it refused 24 `[SIMULATED_ONLY]` (`evidence/benchmarks/verification_arena/redteam_cpu.json`).
+  timings it refused 24 `[SIMULATED_ONLY]` (`evidence/benchmarks/verification_arena/redteam_cpu.json`). That was before
+  Phase 12, which added the hash and the host core: with a host round of 0.33 us or less it refuses all 45. So expect
+  this run to report that no deadline works. The bulk figures say what a rule on volume could show.
 - A deadline alone is not enough: the simulated ones are 7 to 23 ms `[SIMULATED_ONLY]`, and the beacon's round is 3 s
   (see "What it does not do").
 - This run leaves out the arena session (H200 only), attestation, the joint epoch, and the Lab kit's power and TAP

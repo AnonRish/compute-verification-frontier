@@ -1,10 +1,11 @@
+# shellcheck shell=bash
 # Shared steps of scripts/run_lucid_studio.sh and scripts/run_lucid_lab.sh (sourced, not run).
 # Every step writes logs/<n>-<name>.log with a header and appends one JSON line to steps.jsonl. A failed step is
 # kept and never retried; a step that cannot run is recorded as NOT_RUN with its reason.
 
 LUCID_N=0; LUCID_LAST=0; LUCID_TELEM_PID=""
 # Run folders not committed yet: results, not changes to the code.
-LUCID_RUNS='evidence/(phase8_lucid/runs|benchmarks/verification_arena/h[12]00_redteam_)'
+LUCID_RUNS='evidence/(phase8_lucid/runs|benchmarks/verification_arena/(h[12]00|rehearsal)_redteam_)'
 
 lucid_start_run() {  # lucid_start_run OUT
   if [ -e "$1" ] && [ -n "$(ls -A "$1" 2>/dev/null)" ]; then
@@ -28,7 +29,7 @@ lucid_record() {  # lucid_record NAME EXIT [STATUS]
 lucid_step() {  # lucid_step NAME DIR -- command...
   local name="$1" dir="$2"; shift 2; [ "${1:-}" = "--" ] && shift
   LUCID_N=$((LUCID_N + 1)); mkdir -p "$dir"
-  local log="$LUCID_OUT/logs/$(printf '%02d' "$LUCID_N")-$name.log"
+  local log; log="$LUCID_OUT/logs/$(printf '%02d' "$LUCID_N")-$name.log"
   { echo "# step $LUCID_N $name  utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "# cmd: $*"; } > "$log"
   "$@" >> "$log" 2>&1; LUCID_LAST=$?
   echo "# exit $LUCID_LAST  utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$log"

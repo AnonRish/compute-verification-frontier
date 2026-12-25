@@ -223,6 +223,111 @@ CVF_HD inline void label_node(const uint8_t seed[32], uint64_t n, uint64_t m, ui
     label(seed, v, pl, np, buf + (v * m + t) * 32);
 }
 
+// ------------------------------------------------------------------------------------------------ what a run measures
+// One SHA-256 block over sixteen message words, every index a constant, so that no compiler has to spill an array: the
+// same function as sha256_block, for the one hash whose speed decides a chained answer. w is overwritten.
+CVF_HD inline void sha256_words(uint32_t h[8], uint32_t w[16]) {
+    uint32_t a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], x = h[7];
+#define CVF_S(a, b, c, d, e, f, g, x, k, m) \
+    x += (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) + ((e & f) ^ (~e & g)) + k + (m); d += x; \
+    x += (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) + ((a & b) ^ (a & c) ^ (b & c));
+#define CVF_X(i) (w[(i) & 15] += (rotr32(w[((i) + 1) & 15], 7) ^ rotr32(w[((i) + 1) & 15], 18) ^ (w[((i) + 1) & 15] >> 3)) \
+    + w[((i) + 9) & 15] + (rotr32(w[((i) + 14) & 15], 17) ^ rotr32(w[((i) + 14) & 15], 19) ^ (w[((i) + 14) & 15] >> 10)))
+#define CVF_8(M, i, k0, k1, k2, k3, k4, k5, k6, k7) \
+    CVF_S(a, b, c, d, e, f, g, x, k0, M(i)) CVF_S(x, a, b, c, d, e, f, g, k1, M(i + 1)) \
+    CVF_S(g, x, a, b, c, d, e, f, k2, M(i + 2)) CVF_S(f, g, x, a, b, c, d, e, k3, M(i + 3)) \
+    CVF_S(e, f, g, x, a, b, c, d, k4, M(i + 4)) CVF_S(d, e, f, g, x, a, b, c, k5, M(i + 5)) \
+    CVF_S(c, d, e, f, g, x, a, b, k6, M(i + 6)) CVF_S(b, c, d, e, f, g, x, a, k7, M(i + 7))
+#define CVF_W(i) w[i]
+    CVF_8(CVF_W, 0, 0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0xe9b5dba5u, 0x3956c25bu, 0x59f111f1u, 0x923f82a4u, 0xab1c5ed5u)
+    CVF_8(CVF_W, 8, 0xd807aa98u, 0x12835b01u, 0x243185beu, 0x550c7dc3u, 0x72be5d74u, 0x80deb1feu, 0x9bdc06a7u, 0xc19bf174u)
+    CVF_8(CVF_X, 16, 0xe49b69c1u, 0xefbe4786u, 0x0fc19dc6u, 0x240ca1ccu, 0x2de92c6fu, 0x4a7484aau, 0x5cb0a9dcu, 0x76f988dau)
+    CVF_8(CVF_X, 24, 0x983e5152u, 0xa831c66du, 0xb00327c8u, 0xbf597fc7u, 0xc6e00bf3u, 0xd5a79147u, 0x06ca6351u, 0x14292967u)
+    CVF_8(CVF_X, 32, 0x27b70a85u, 0x2e1b2138u, 0x4d2c6dfcu, 0x53380d13u, 0x650a7354u, 0x766a0abbu, 0x81c2c92eu, 0x92722c85u)
+    CVF_8(CVF_X, 40, 0xa2bfe8a1u, 0xa81a664bu, 0xc24b8b70u, 0xc76c51a3u, 0xd192e819u, 0xd6990624u, 0xf40e3585u, 0x106aa070u)
+    CVF_8(CVF_X, 48, 0x19a4c116u, 0x1e376c08u, 0x2748774cu, 0x34b0bcb5u, 0x391c0cb3u, 0x4ed8aa4au, 0x5b9cca4fu, 0x682e6ff3u)
+    CVF_8(CVF_X, 56, 0x748f82eeu, 0x78a5636fu, 0x84c87814u, 0x8cc70208u, 0x90befffau, 0xa4506cebu, 0xbef9a3f7u, 0xc67178f2u)
+#undef CVF_W
+#undef CVF_8
+#undef CVF_X
+#undef CVF_S
+    h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += x;
+}
+
+CVF_HD inline uint32_t get_be32(const uint8_t* p) {
+    return (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3];
+}
+
+// A 32-byte label as big-endian words. On the device it is eight aligned 32-bit reads: a byte loop would time itself.
+CVF_HD inline void read_label(const uint8_t* p, uint32_t out[8]) {
+#if defined(__CUDA_ARCH__)
+    const uint32_t* w = reinterpret_cast<const uint32_t*>(p);
+    for (int i = 0; i < 8; ++i) {
+        const uint32_t x = w[i];
+        out[i] = x << 24 | (x & 0xff00u) << 8 | (x >> 8 & 0xff00u) | x >> 24;
+    }
+#else
+    for (int i = 0; i < 8; ++i) out[i] = get_be32(p + 4 * i);
+#endif
+}
+
+// chain_next for one session. Its message is 122 bytes, and the first 64 never change (domain, nonce, 14 bytes of
+// root): h holds their state, so two blocks are left for each round.
+struct Chain { uint32_t h[8], tail[5]; };
+
+CVF_HD inline void chain_init(Chain& c, const uint8_t nonce[32], const uint8_t root[32]) {
+    Sha256 s; sha256_init(s);
+    sha256_update(s, CVF_DOM(CVF_CHAIN)); sha256_update(s, nonce, 32); sha256_update(s, root, 14);
+    for (int i = 0; i < 8; ++i) c.h[i] = s.h[i];
+    for (int i = 0; i < 4; ++i) c.tail[i] = get_be32(root + 14 + 4 * i);
+    c.tail[4] = (uint32_t)root[30] << 24 | (uint32_t)root[31] << 16;
+}
+
+// The first 8 bytes of chain_next's hash; a power-of-two n keeps its low bits.
+CVF_HD inline uint64_t chain_step(const Chain& c, uint64_t i, const uint32_t lab[8]) {
+    uint32_t h[8], w[16];
+    const uint32_t hi = (uint32_t)(i >> 32), lo = (uint32_t)i;
+    for (int j = 0; j < 8; ++j) h[j] = c.h[j];
+    for (int j = 0; j < 4; ++j) w[j] = c.tail[j];
+    w[4] = c.tail[4] | hi >> 16; w[5] = hi << 16 | lo >> 16; w[6] = lo << 16 | lab[0] >> 16;
+    for (int j = 0; j < 7; ++j) w[7 + j] = lab[j] << 16 | lab[j + 1] >> 16;
+    w[14] = lab[7] << 16 | 0x8000u; w[15] = 0;
+    sha256_words(h, w);
+    for (int j = 0; j < 15; ++j) w[j] = 0;
+    w[15] = 122 * 8;
+    sha256_words(h, w);
+    return (uint64_t)h[0] << 32 | h[1];
+}
+
+// The critical path of a chained answer: read the challenged label, hash it into the next challenge, q times in a row.
+// nodes gets q + 1 entries: the start, then chain_next for i = 1 .. q. n is a power of two. labels: node-major, instance
+// t of m. hashed = false keeps the reads and drops the hash: the latency of one dependent read (the counter keeps the
+// walk from closing into a short, cached cycle).
+CVF_HD inline void answer_chain(const uint8_t nonce[32], const uint8_t root[32], const uint8_t* labels, uint64_t n,
+                                uint64_t m, uint64_t t, uint64_t start, uint64_t q, bool hashed, int64_t* nodes) {
+    Chain c; chain_init(c, nonce, root);
+    uint64_t v = start;
+    nodes[0] = (int64_t)v;
+    for (uint64_t i = 1; i <= q; ++i) {
+        uint32_t lab[8];
+        read_label(labels + (v * m + t) * 32, lab);
+        const uint64_t x = hashed ? chain_step(c, i, lab)
+                                  : ((uint64_t)lab[0] << 32 | lab[1]) ^ (i * 0x9e3779b97f4a7c15ull);
+        v = x & (n - 1);
+        nodes[i] = (int64_t)v;
+    }
+}
+
+// One lane of a bulk read: every 8-byte word lane, lane + lanes, ... below `words`, mixed as the arena mixes its reads.
+CVF_HD inline uint64_t bulk_lane(const uint64_t* p, uint64_t words, uint64_t lanes, uint64_t lane, uint64_t key) {
+    uint64_t t = key + lane;
+    for (uint64_t i = lane; i < words; i += lanes) {
+        const uint64_t x = t ^ p[i];
+        t = ((x << 23) | (x >> 41)) * 0x9e3779b97f4a7c15ull;
+    }
+    return t;
+}
+
 // ------------------------------------------------------------------------------------------------ host-only reference
 #if !defined(__CUDA_ARCH__)
 // Every label of m instances (seeds: m x 32 bytes) of n nodes, node-major (n x m x 32 bytes), one instance at a time.
