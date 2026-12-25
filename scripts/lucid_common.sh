@@ -3,6 +3,8 @@
 # kept and never retried; a step that cannot run is recorded as NOT_RUN with its reason.
 
 LUCID_N=0; LUCID_LAST=0; LUCID_TELEM_PID=""
+# Run folders not committed yet: results, not changes to the code.
+LUCID_RUNS='evidence/(phase8_lucid/runs|benchmarks/verification_arena/h[12]00_redteam_)'
 
 lucid_start_run() {  # lucid_start_run OUT
   if [ -e "$1" ] && [ -n "$(ls -A "$1" 2>/dev/null)" ]; then
@@ -13,7 +15,7 @@ lucid_start_run() {  # lucid_start_run OUT
   {
     echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) host=$(hostname)"
     echo "repo_commit=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unavailable)"
-    echo "repo_dirty_lines=$(git -C "$ROOT" status --porcelain 2>/dev/null | grep -v 'evidence/phase8_lucid/runs/' | wc -l)"
+    echo "repo_dirty_lines=$(git -C "$ROOT" status --porcelain 2>/dev/null | grep -vE "$LUCID_RUNS" | wc -l)"
     uname -a
   } > "$1/run.txt"
 }
@@ -64,7 +66,7 @@ lucid_preflight() {  # lucid_preflight GPUS SKU_REGEX REQUIRE_CC ALLOW_CC_OFF AL
     if [ "$allow_cc" = 1 ]; then echo "confidential computing is not ON (allowed by --allow-cc-off; recorded)"
     else echo "REFUSE (exit 8): confidential computing is not ON"; return 8; fi
   fi
-  local dirty; dirty="$(git -C "$ROOT" status --porcelain 2>/dev/null | grep -v 'evidence/phase8_lucid/runs/' | wc -l)"
+  local dirty; dirty="$(git -C "$ROOT" status --porcelain 2>/dev/null | grep -vE "$LUCID_RUNS" | wc -l)"
   if [ "$dirty" != 0 ]; then
     if [ "$allow_dirty" = 1 ]; then echo "checkout differs from its commit in $dirty paths (allowed; recorded)"
     else echo "REFUSE (exit 5): the checkout differs from its commit in $dirty paths"; return 5; fi
@@ -91,7 +93,9 @@ lucid_telemetry_stop() {
   LUCID_N=$((LUCID_N + 1)); lucid_record telemetry-stop 0
 }
 
-lucid_finish() {  # lucid_finish OUT
+lucid_finish() {  # lucid_finish OUT: redact, then checksum, because a file changed later would not match its checksum
+  lucid_step redact "$1" -- "$PY" -I "$ROOT/packages/contracts/cvf_contracts/redact.py" "$1" "$ROOT"
+  [ "$LUCID_LAST" = 0 ] || echo "NOT READY TO SHARE: a GPU serial number or ID may be left in $1 (read the redact log)"
   (cd "$1" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256)
   echo "manifest: $1/MANIFEST.sha256"
 }

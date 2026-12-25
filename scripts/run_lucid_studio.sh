@@ -22,7 +22,7 @@
 #   1 cpu          TPoW-v1 against Lucid's vectors (benchmarks/lucid_studio/tpow_v1.py check) and the studio tests
 #   2 telemetry    nvidia-smi at 1 Hz in the background through steps 3-5 (the prover's own telemetry: power,
 #                  SM and memory utilisation, memory used, clocks)
-#   3 tpow         Lucid-Computing/autoresearch-challenge-tpow at 7a440d1, cloned into the run's work folder:
+#   3 tpow         Lucid-Computing/autoresearch-challenge-tpow at 7a440d1, cloned into ~/cvf-studio-<UTC>:
 #                  ./setup.sh --track <track>, then ./benchmark.sh --track <track> --gpu-index i for every GPU
 #                  (upstream's own trusted harness: it builds, sandboxes, times and audits the solver)
 #   4 memory       H200 only: bash benchmarks/verification_arena/run_h200_arena.sh (the arena session, which
@@ -32,7 +32,7 @@
 #                  adapter) if the SDK is installed, else NOT_RUN
 #   6 joint        NOT_IMPLEMENTED: no GPU code runs TPoW units and the pebbling fill in one epoch
 #                  (benchmarks/lucid_studio/joint_profile.py is the CPU reference only). Recorded, not simulated
-#   - finish       SHA-256 manifest of the run folder
+#   - finish       redact.py on the run folder, then its SHA-256 manifest
 # This script prints no verdict.
 set -u
 
@@ -59,7 +59,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 2
 command -v "$PY" >/dev/null 2>&1 || { echo "'$PY' not found: name a Python with --python" >&2; exit 2; }
 UTC="$(date -u +%Y%m%dT%H%M%SZ)"; HOST="$(hostname -s 2>/dev/null || hostname)"
 [ -n "$OUT" ] || OUT="$ROOT/evidence/phase8_lucid/runs/studio-$UTC-$HOST"
-WORK="$OUT/work"
+WORK="$HOME/cvf-studio-$UTC"   # outside the run folder: git commits a clone inside it as an empty link
 
 # shellcheck source=scripts/lucid_common.sh
 . "$ROOT/scripts/lucid_common.sh"
@@ -104,6 +104,7 @@ if [ "$(lucid_last)" = 0 ]; then
   lucid_step tpow-setup "$OUT/03-tpow" -- bash -c "cd '$WORK/tpow' && ./setup.sh --track $TRACK"
   for i in $(seq 0 $((GPUS - 1))); do
     lucid_step "tpow-bench-gpu$i" "$OUT/03-tpow" -- bash -c "cd '$WORK/tpow' && ./benchmark.sh --track $TRACK --gpu-index $i --note cvf-lucid-studio"
+    lucid_step "tpow-results-gpu$i" "$OUT/03-tpow/gpu$i" -- cp "$WORK/tpow/results/$TRACK"/* "$OUT/03-tpow/gpu$i/"
   done
 fi
 

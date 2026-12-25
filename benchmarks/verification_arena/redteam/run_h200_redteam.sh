@@ -26,8 +26,8 @@ OUT="$REPO/evidence/benchmarks/verification_arena/${SKU}_redteam_$STAMP"
 command -v nvcc >/dev/null 2>&1 || { echo "REFUSE: nvcc not found (the CUDA toolkit is needed to build the kernels)"; exit 3; }
 
 mkdir -p "$OUT" "$WORK"
-exec > >(tee -a "$OUT/session.log") 2>&1
-echo "# cvf run_h200_redteam.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | wc -l)"
+exec 3>&1 4>&2 > >(tee -a "$OUT/session.log") 2>&1; TEE=$!
+echo "# cvf run_h200_redteam.sh  utc=$STAMP  repo=$(git -C "$REPO" rev-parse HEAD)  dirty=$(git -C "$REPO" status --porcelain | grep -vE 'evidence/(phase8_lucid/runs|benchmarks/verification_arena/h[12]00_redteam_)' | wc -l)"
 echo "# gpu: $GPU"; nvcc --version | tail -2; nvidia-smi -q | head -40 > "$OUT/nvidia-smi.txt" || true
 
 step() {  # name, command...: run it, log its exit code, keep going so failed runs are recorded too
@@ -56,6 +56,8 @@ else
   echo "## attest_serving: not run (pass the arena's baseline arguments, e.g. --model DIR)"
 fi
 
-( cd "$OUT" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256 )
 echo "# done. Commit $OUT (append-only). Quote no number before checking every step's exit code."
+exec >&3 2>&4; wait "$TEE" || true   # session.log is complete: a line written after its checksum would break it
+step redact         python3 -I "$REPO/packages/contracts/cvf_contracts/redact.py" "$OUT" "$REPO"
+( cd "$OUT" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256 )
 grep -q '"exit": [1-9]' "$OUT/steps.jsonl" && exit 4 || exit 0

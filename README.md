@@ -378,8 +378,8 @@ jsonschema 4.21 or later is needed: one contracts test checks the error message 
 | Command | Expected result | Time |
 |---|---|---|
 | `run_all.py` | `0 FAIL`, exit code 0. With Lean and Rust: `9 PASS, 0 SKIP`. With Rust only: `8 PASS, 1 SKIP` (R01). With neither: `7 PASS, 2 SKIP` (R01, R02) | under a minute |
-| Verifier Challenge tests | `122 passed, 1 xfailed` (the A27 residual above: a phase folder deleted without a capture key, kept as a strict expected failure) | about 3 minutes |
-| Contracts tests | `210 passed` | about 10 s |
+| Verifier Challenge tests | `123 passed, 1 xfailed` (the A27 residual above: a phase folder deleted without a capture key, kept as a strict expected failure) | about 3 minutes |
+| Contracts tests | `222 passed` | about 10 s |
 
 CI checks these on a fresh clone with Python 3.12 on every push. The Phase 7 clean-clone run is logged in [`evidence/phase7_release/`](evidence/phase7_release/README.md).
 
