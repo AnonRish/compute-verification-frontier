@@ -166,10 +166,10 @@ def test_the_deadline_is_the_documented_formula():
 
 # ------------------------------------------------------------------------------------------------ capacity bounds
 def answer_bytes(k_log2: int, nodes: list, seed: bytes) -> int:
-    """Raw bytes of an honest answer: for each challenged node and each of its parents, one 32-byte label and a
-    Merkle path of k_log2 siblings of 32 bytes."""
+    """Raw bytes of an honest answer: for each challenged node and each of its distinct parents, one 32-byte label and
+    a Merkle path of k_log2 siblings of 32 bytes. The bit-reversal parent can repeat another; it is then sent once."""
     n = 1 << k_log2
-    return sum((1 + len(P.parents(seed, n, v))) * (1 + k_log2) * 32 for v in nodes)
+    return sum((1 + len(set(P.parents(seed, n, v)))) * (1 + k_log2) * 32 for v in nodes)
 
 
 def test_an_honest_answer_has_exactly_the_bytes_of_the_capacity_formula():
