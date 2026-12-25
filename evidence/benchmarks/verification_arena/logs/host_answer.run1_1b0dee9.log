@@ -1,0 +1,13 @@
+# host_answer 26, three runs in WSL; commit 1b0dee9, clean tree
+{"schema": "cvf-arena-host-answer/1", "cpu": "Intel(R) Core(TM) 7 240H", "sha_extensions": true, "huge_page_share": 1.000,
+ "k_log2": 26, "label_bytes": 2147483648, "rounds": 400000, "reps": 7,
+ "host_round_s": 5.5357e-07, "host_round_s_min": 4.6875e-07, "host_round_s_max": 7.1028e-07,
+ "hash_s": 1.6431e-07, "read_s": 3.3932e-07, "bulk_bytes_per_s": 4.4912e+10, "bulk_cores": 16, "sink": 11970}
+{"schema": "cvf-arena-host-answer/1", "cpu": "Intel(R) Core(TM) 7 240H", "sha_extensions": true, "huge_page_share": 1.000,
+ "k_log2": 26, "label_bytes": 2147483648, "rounds": 400000, "reps": 7,
+ "host_round_s": 4.4691e-07, "host_round_s_min": 3.9076e-07, "host_round_s_max": 6.0912e-07,
+ "hash_s": 1.7220e-07, "read_s": 2.4460e-07, "bulk_bytes_per_s": 4.8508e+10, "bulk_cores": 16, "sink": 11970}
+{"schema": "cvf-arena-host-answer/1", "cpu": "Intel(R) Core(TM) 7 240H", "sha_extensions": true, "huge_page_share": 1.000,
+ "k_log2": 26, "label_bytes": 2147483648, "rounds": 400000, "reps": 7,
+ "host_round_s": 3.8581e-07, "host_round_s_min": 3.5010e-07, "host_round_s_max": 4.9024e-07,
+ "hash_s": 1.5224e-07, "read_s": 2.0543e-07, "bulk_bytes_per_s": 5.7216e+10, "bulk_cores": 16, "sink": 11970}

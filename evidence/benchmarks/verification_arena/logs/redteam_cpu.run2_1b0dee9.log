@@ -1,0 +1,14 @@
+this run leaves out: the hash between two chained reads (--step)
+no counter-configuration for this device: a host core answers a round from host memory in 4.47e-07 s and the device needs 5e-07 s: no timing rule shows that the labels are on the device
+default  honest               accepted 5/5  
+default  E1_drop              accepted 0/5  node 2391; node 2602; node 2893; node 3197; node 3308; node 3315; node 3478; node 3603; node 363; node 406
+default  E2_tail_drop_half    accepted 5/5  
+default  E2_tail_drop_1pct    accepted 5/5  
+default  E3_keep_every_2      accepted 5/5  
+default  E3_keep_every_8      accepted 5/5  
+default  E4_zero_storage      accepted 5/5  
+default  E5_host_offload      accepted 5/5  
+default  E6_replay            accepted 0/5  commitment refused: graph_seed does not name this session (a commitment from ano
+default  E7_scattered_1pct    accepted 5/5  
+default  E8_host_answers      accepted 5/5  
+counter-configuration does not separate: no counter-configuration

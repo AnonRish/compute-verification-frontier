@@ -21,6 +21,8 @@ Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU. 
 | `logs/pytest_native_msvc_core.run1_5bf2c6a.log` | MSVC 14.44, `/W4 /WX`, nothing suppressed: the 13 `core_selftest` tests passed | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
 | `logs/pytest_native_msvc.run1_5bf2c6a.log` | MSVC with torch's own flags passed through `CL`, which also suppresses some header warnings: 16 native tests passed, the PyTorch extension's CPU path included | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
 | `logs/pytest_wsl.run1_5bf2c6a.log` | WSL Ubuntu, g++ 15.2 `-Werror`: 98 passed; 3 extension tests skipped (no `Python.h` there) | `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]` |
+| `logs/host_answer.run1_1b0dee9.log` | E8, measured: one core of this machine answers chained challenges from 2 GiB of labels in ordinary memory. WSL, g++ 15.2 `-O2`, three runs: 0.554, 0.447 and 0.386 us a round (`host_round_s`, each the median of 7). The Merkle paths are left out | `[MEASURED_CPU:Intel64 Family 6 Model 186:1b0dee9]` |
+| `redteam_cpu.run2_1b0dee9.json`, `logs/redteam_cpu.run2_1b0dee9.log` | The Phase 12 rule beside the middle one of those runs (`--host-round 4.4691e-07`): no counter-configuration for the default Device, so exit 1, and 36 of the 45 timings in the sweep are refused. The other nine all have a lookup of 0.3 us. It still leaves out the hash between two chained reads (its own `leaves_out` field) | `[SIMULATED_ONLY]` (real verifier, simulated time, a test-input Device with a measured host round) |
 
 Phase 6 red-team results and the reproducer logs from before and after the fix are in `evidence/redteam/phase6/`.
 

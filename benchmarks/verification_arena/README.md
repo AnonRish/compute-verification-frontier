@@ -187,8 +187,10 @@ works. The model charged a chained answer for reading labels and for nothing els
 `counter_config` now charges both (`step`, `host_round`). In the sweep of 45 device timings, 21 had a deadline. Beside
 a host core that answers a round in 0.33 us or less, none has one `[SIMULATED_ONLY]`
 (`test_every_simulated_timing_is_refused_beside_a_host_core_of_a_third_of_a_microsecond`). `kernels/host_answer.cpp`
-measures that time on any machine; the runs are in `evidence/benchmarks/verification_arena/`. B7 holds with lookup + step
-in place of lookup.
+measures that time on any machine; the runs are in `evidence/benchmarks/verification_arena/`. One core of this machine
+needs 0.447 us a round (the middle of three runs; lowest 0.386, highest 0.554)
+`[MEASURED_CPU:Intel64 Family 6 Model 186:1b0dee9]`, and beside it 36 of the 45 timings in `redteam_cpu.run2_1b0dee9.json`
+are refused `[SIMULATED_ONLY]`. B7 holds with lookup + step in place of lookup.
 
 **What follows.** How fast single reads are does not show that labels sit in GPU memory. GPU memory is ahead in volume,
 not in latency, and the arena's own challenge uses that: 4,224 chains of 1,200 rounds with 8 reads of 128 bytes are
