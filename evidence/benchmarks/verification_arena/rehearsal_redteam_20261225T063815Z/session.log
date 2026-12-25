@@ -1,0 +1,19 @@
+# cvf run_h200_redteam.sh  utc=20261225T063815Z  repo=068d9931a6467f113b011f8faac6eee6d3f9b56c  dirty=0
+# gpu: Tesla T4
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+## cpu_tests: python3 -m pytest -q <REPO_ROOT>/benchmarks/verification_arena/tests  start=2026-12-25T06:38:16Z
+## cpu_tests: exit=1 end=2026-12-25T06:38:16Z
+## build_cuda: bash -c cd '<HOME>/cvf-redteam-20261225T063815Z/kernels' && CVF_WITH_CUDA=1 python3 setup.py build_ext --inplace  start=2026-12-25T06:38:16Z
+## build_cuda: exit=1 end=2026-12-25T06:38:16Z
+## gpu_tests: env CVF_RUN_GPU=1 CVF_ARENA_EXT_DIR=<HOME>/cvf-redteam-20261225T063815Z/kernels python3 -m pytest -q -m gpu <REPO_ROOT>/benchmarks/verification_arena/tests  start=2026-12-25T06:38:16Z
+## gpu_tests: exit=1 end=2026-12-25T06:38:17Z
+## measure_device: python3 <REPO_ROOT>/benchmarks/verification_arena/redteam/measure_device.py --ext-dir <HOME>/cvf-redteam-20261225T063815Z/kernels --out <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T063815Z/device.json  start=2026-12-25T06:38:17Z
+## measure_device: exit=1 end=2026-12-25T06:38:17Z
+## build_host: c++ -O2 -std=c++17 -pthread <HOME>/cvf-redteam-20261225T063815Z/kernels/host_answer.cpp -o <HOME>/cvf-redteam-20261225T063815Z/host_answer  start=2026-12-25T06:38:17Z
+## build_host: exit=0 end=2026-12-25T06:38:19Z
+## host_answer: bash -c "$1" 26 > "$2" && cat "$2" _ <HOME>/cvf-redteam-20261225T063815Z/host_answer <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T063815Z/host.json  start=2026-12-25T06:38:19Z
+## host_answer: exit=0 end=2026-12-25T06:38:28Z
+## redteam: not run (a timing is missing: see measure_device.log and host_answer.log)
+## attest_serving: not run (pass the arena's baseline arguments, e.g. --model DIR)
+# done. Commit <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T063815Z (append-only). Quote no number before checking every step's exit code.

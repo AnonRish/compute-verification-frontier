@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<HOME>/cvf-redteam-20261225T063815Z/kernels/setup.py", line 12, in <module>
+    from setuptools import setup
+ModuleNotFoundError: No module named 'setuptools'

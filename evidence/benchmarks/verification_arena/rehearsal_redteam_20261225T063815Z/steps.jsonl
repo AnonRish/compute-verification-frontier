@@ -1,0 +1,7 @@
+{"step": "cpu_tests", "exit": 1, "utc": "2026-12-25T06:38:16Z"}
+{"step": "build_cuda", "exit": 1, "utc": "2026-12-25T06:38:16Z"}
+{"step": "gpu_tests", "exit": 1, "utc": "2026-12-25T06:38:17Z"}
+{"step": "measure_device", "exit": 1, "utc": "2026-12-25T06:38:17Z"}
+{"step": "build_host", "exit": 0, "utc": "2026-12-25T06:38:19Z"}
+{"step": "host_answer", "exit": 0, "utc": "2026-12-25T06:38:28Z"}
+{"step": "redact", "exit": 0, "utc": "2026-12-25T06:38:28Z"}

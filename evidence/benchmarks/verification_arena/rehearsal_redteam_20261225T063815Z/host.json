@@ -1,0 +1,4 @@
+{"schema": "cvf-arena-host-answer/1", "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz", "sha_extensions": false, "huge_page_share": 0.604,
+ "k_log2": 26, "label_bytes": 2147483648, "rounds": 400000, "reps": 7,
+ "host_round_s": 9.3825e-07, "host_round_s_min": 8.1175e-07, "host_round_s_max": 1.5294e-06,
+ "hash_s": 8.2038e-07, "read_s": 1.3746e-07, "bulk_bytes_per_s": 1.4142e+10, "bulk_cores": 2, "sink": 26621}

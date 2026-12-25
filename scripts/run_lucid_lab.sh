@@ -57,6 +57,7 @@ case "$GPUS" in ''|*[!0-9]*) echo "--gpus needs a number (got '$GPUS')" >&2; exi
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 2
 [ -f "$ROOT/benchmarks/lucid_studio/tpow_v1.py" ] || { echo "$ROOT is not a compute-verification-frontier checkout" >&2; exit 2; }
 command -v "$PY" >/dev/null 2>&1 || { echo "'$PY' not found: name a Python with --python" >&2; exit 2; }
+"$PY" -c 'import cryptography, numpy, pytest' 2>/dev/null || { echo "'$PY' lacks numpy, cryptography or pytest: activate the environment, or name a Python with --python" >&2; exit 2; }
 UTC="$(date -u +%Y%m%dT%H%M%SZ)"; HOST="$(hostname -s 2>/dev/null || hostname)"
 [ -n "$OUT" ] || OUT="$ROOT/evidence/phase8_lucid/runs/lab-$UTC-$HOST"
 WORK="$HOME/cvf-lab-$UTC"   # outside the run folder: git commits a clone inside it as an empty link

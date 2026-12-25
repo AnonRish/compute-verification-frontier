@@ -292,7 +292,7 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 `FREEZE_v4.json` pins are touched.
 
 `redteam/run_h200_redteam.sh` (not run, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
-1. Refuses without an H200 or H100, or without `nvcc`.
+1. Refuses without an H200 or H100, without `nvcc`, or when `python3` lacks a package or sees no GPU.
 2. Runs the CPU tests.
 3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
 4. Measures tau_seq, theta, lookup, step and rtt_host on the device, and the bandwidth of its memory and of the link

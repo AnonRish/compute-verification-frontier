@@ -9,8 +9,9 @@
 #   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal     # any NVIDIA GPU, to test the script:
 #                                                          its folder is rehearsal_redteam_<utc>, never an H200 result
 #
-# Exit 3: not on an H200 or H100, or no nvcc; 4: a step failed (its log is kept). Runs beside run_h200_arena.sh and
-# scripts/run_sidechannel_cloud.sh, not inside either; neither they nor the FREEZE_v4.json pins are read or changed.
+# Exit 3: not on an H200 or H100, no nvcc, or a python3 that lacks a package or sees no GPU; 4: a step failed (its log
+# is kept). Runs beside run_h200_arena.sh and scripts/run_sidechannel_cloud.sh, not inside either; neither they nor the
+# FREEZE_v4.json pins are read or changed.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,6 +29,9 @@ case "$GPU" in *H200*) SKU=h200 ;; *H100*) SKU=h100 ;; *) [ "$REHEARSAL" = 1 ] |
 [ "$REHEARSAL" = 0 ] || SKU=rehearsal
 OUT="$REPO/evidence/benchmarks/verification_arena/${SKU}_redteam_$STAMP"
 command -v nvcc >/dev/null 2>&1 || { echo "REFUSE: nvcc not found (the CUDA toolkit is needed to build the kernels)"; exit 3; }
+# Without this check every step fails on its own and the run looks broken: see rehearsal_redteam_20261225T063815Z.
+READY="$(python3 -c 'import cryptography, numpy, pytest, setuptools, torch; torch.cuda.get_device_name(0)' 2>&1)" ||
+  { echo "REFUSE: $(command -v python3 || echo python3) is not ready (is the environment active?): ${READY##*$'\n'}"; exit 3; }
 
 mkdir -p "$OUT" "$WORK"
 exec 3>&1 4>&2 > >(tee -a "$OUT/session.log") 2>&1; TEE=$!
