@@ -1,7 +1,7 @@
 // cvf_arena_ext.cpp: PyTorch C++ extension over cvf_arena_core.h. CPU tensors run the shared core on the host (built
-// and tested on CPU); CUDA tensors run cvf_arena_cuda.cu, compiled in only with -DCVF_WITH_CUDA, which needs nvcc
-// [UNCOMPILED_NO_NVCC]. Byte layouts are those of cvf_arena_core.h: labels node-major [n, m, 32], trees
-// [2n - 1, m, 32] with the leaves first and the roots last.
+// and tested on CPU); CUDA tensors run cvf_arena_cuda.cu, compiled in only with -DCVF_WITH_CUDA, which needs nvcc.
+// Byte layouts are those of cvf_arena_core.h: labels node-major [n, m, 32], trees [2n - 1, m, 32] with the leaves first
+// and the roots last.
 #include <pybind11/stl.h>
 #include <torch/extension.h>
 

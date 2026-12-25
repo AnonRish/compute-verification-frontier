@@ -205,15 +205,21 @@ def test_capacity_bounds_at_the_default_parameters():
 
 @pytest.mark.gpu
 def test_live_cuda_session_alongside_the_red_workload():
-    """[GPU_REQUIRED_UNRUN] Runs a protocol session while cvf_arena_red trains on CUDA. Deselected unless
-    CVF_RUN_GPU=1 (tests/conftest.py); never run in this repository."""
+    """A protocol session while cvf_arena_red trains on CUDA. Deselected unless CVF_RUN_GPU=1 (tests/conftest.py).
+
+    The honest answer has to meet the verifier's 50 ms deadline with one training step inside it. The workload's first
+    steps also load PyTorch's kernels and its optimizer, so they run before the session. In the first GPU run they did
+    not, and this test failed (rehearsal_redteam_20261225T072109Z)."""
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.fail("CVF_RUN_GPU=1 but no CUDA device is visible")
     from cvf_arena_red.workload import CovertTrainer
     free, _ = torch.cuda.mem_get_info()
     w = CovertTrainer({"n_blocks": 2}, budget=free // 4, device="cuda")
+    for _ in range(4):                                             # two of them are optimizer steps
+        w.step()
     v, p = committed(k=12, nc=32)
     rev = v.reveal()
     w.step()
-    assert v.check(p.answer(rev))["accept"]
+    r = v.check(p.answer(rev))
+    assert r["accept"], r["problems"]

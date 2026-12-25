@@ -1,8 +1,8 @@
 // cvf_arena_cuda.cu: CUDA kernels and host launchers for the cvf_arena_blue labelling and the exhaustive-attestation
-// profile. [UNCOMPILED_NO_NVCC]: written where no nvcc exists (Windows and WSL Ubuntu of this repository's build
-// machine, 2026-12-17). It has never been compiled or run. Every byte it writes is computed by the functions of
-// cvf_arena_core.h, which the CPU tests compile with a host compiler and check against protocol.py; what is untested
-// here is only the CUDA glue (indexing, launches, streams, events).
+// profile. Every byte it writes is computed by the functions of cvf_arena_core.h, which the CPU tests compile with a host
+// compiler and check against protocol.py; this file adds only the CUDA glue (indexing, launches, streams, events).
+// First compiled and run on 2026-12-25, on a Tesla T4 with nvcc 13.2 (rehearsal_redteam_20261225T072109Z): equal to the CPU
+// path. The attestation stream and the chase have not run. No H200 or H100 has run any of it [GPU_REQUIRED_UNRUN].
 //
 //   cvf_cuda_label_instances  fill: thread t labels graph instance t, node by node (node-major buffer)
 //   cvf_cuda_merkle_trees     every Merkle level of every instance, one launch per level

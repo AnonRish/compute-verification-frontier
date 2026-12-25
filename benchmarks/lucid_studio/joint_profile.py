@@ -30,7 +30,7 @@ regenerate inside the answer deadline. Memory is credited only for an epoch whos
 Not in this reference, and each is a gap: the BLS check of the beacon rounds (INTEGRATION.md 5.4 step 2, open
 upstream too); the commitment log; a real attestation (the claim is signed with an Ed25519 test key that stands
 for the CVM/GPU attestation key, [SIMULATED_ONLY]); the answer deadline, which needs the GPU's own sequential label
-time and lookup latency [GPU_REQUIRED_UNRUN]; any GPU code (the arena's CUDA kernels are [UNCOMPILED_NO_NVCC]).
+time and lookup latency [GPU_REQUIRED_UNRUN]; any GPU code of its own (the arena's kernels have run on a T4).
 """
 from __future__ import annotations
 

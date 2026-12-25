@@ -1,0 +1,40 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Fri Dec 25 07:21:09 2026
+Driver Version                            : 580.82.07
+CUDA Version                              : 13.0
+
+Attached GPUs                             : 1
+GPU 00000000:00:04.0
+    Product Name                          : Tesla T4
+    Product Brand                         : NVIDIA
+    Product Architecture                  : Turing
+    Display Mode                          : Requested functionality has been deprecated
+    Display Attached                      : Yes
+    Display Active                        : Disabled
+    Persistence Mode                      : Disabled
+    Addressing Mode                       : None
+    MIG Mode
+        Current                           : N/A
+        Pending                           : N/A
+    Accounting Mode                       : Disabled
+    Accounting Mode Buffer Size           : 4000
+    Driver Model
+        Current                           : N/A
+        Pending                           : N/A
+    Serial Number                         : <GPU_ID>
+    GPU UUID                              : <GPU_ID>
+    GPU PDI                               : <GPU_ID>
+    Minor Number                          : 0
+    VBIOS Version                         : 90.04.A7.00.01
+    MultiGPU Board                        : No
+    Board ID                              : 0x4
+    Board Part Number                     : 900-2G183-6300-T00
+    GPU Part Number                       : 1EB8-895-A1
+    FRU Part Number                       : N/A
+    Platform Info
+        Chassis Serial Number             : N/A
+        Slot Number                       : N/A
+        Tray Index                        : N/A
+        Host ID                           : N/A

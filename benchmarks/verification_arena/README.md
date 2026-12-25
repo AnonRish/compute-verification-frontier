@@ -148,17 +148,19 @@ frontier development". This module is one concrete reading of that sentence for 
   probability (1 - spot)^fakes. Nothing of this profile has run on a GPU `[GPU_REQUIRED_UNRUN]`, and its leftover memory (CUDA
 context, kernel scratch) is unknown.
 
-## `kernels/`: CUDA and PyTorch C++ `[UNCOMPILED_NO_NVCC]`
+## `kernels/`: CUDA and PyTorch C++
 
-There is no `nvcc` on this machine (Windows or WSL Ubuntu), so `cvf_arena_cuda.cu` has **never been compiled or
-run**. What is tested is everything that writes bytes:
+`cvf_arena_cuda.cu` was first compiled and run on 2026-12-25, on a Colab T4: its labels, trees, gathers, chained answers
+and bulk reads equal the CPU path `[MEASURED_HW:Tesla T4:068d993]`. The attestation stream and the pointer chase compiled and
+have not run. No H200 or H100 has run any of it `[GPU_REQUIRED_UNRUN]`. This repository's own machine has no `nvcc`; there the
+tests cover everything that writes bytes:
 
 | File | What | Tested |
 |---|---|---|
 | `cvf_arena_core.h` | SHA-256, parents, labels, Merkle, challenges, chained challenges and answers, instance seeds, noise, bulk reads; `__host__ __device__` | byte-exact against `protocol.py` and `exhaustive.py`, through `core_selftest` |
 | `core_selftest.cpp` | a CLI over the core, plus a tau_seq bench | g++ 15.2 `-Wall -Wextra -Werror` (WSL), MSVC `/W4 /WX` (Windows) |
 | `cvf_arena_ext.cpp` + `setup.py` | the PyTorch extension: `fill_hbm`, `label_instances`, `merkle_trees`, `gather`, `noise_windows`, `link_saturate`, `chase`, `answer_chain`, `bulk_read` | the CPU path, built and checked against Python with MSVC; CI builds it with g++ |
-| `cvf_arena_cuda.cu` / `.h` | fill and Merkle kernels, gather, pinned-host `cudaMemcpyAsync` link saturation with a bounded number of windows in flight, a lowest-priority attestation stream, a pointer chase, a chained answer, a bulk read | **not compiled**; `@pytest.mark.gpu` tests compare it with the CPU path on a CUDA device |
+| `cvf_arena_cuda.cu` / `.h` | fill and Merkle kernels, gather, pinned-host `cudaMemcpyAsync` link saturation with a bounded number of windows in flight, a lowest-priority attestation stream, a pointer chase, a chained answer, a bulk read | equal to the CPU path on a T4; `@pytest.mark.gpu` tests and `measure_device.py` compare them on any CUDA device |
 | `host_answer.cpp` | E8: one host core answers chained challenges from host memory; also that memory's bandwidth | checks its hash against the core before it times anything |
 
 Without `CVF_WITH_CUDA=1` the CUDA entry points refuse with `built without CUDA [UNCOMPILED_NO_NVCC]`.
@@ -191,6 +193,12 @@ measures that time on any machine; the runs are in `evidence/benchmarks/verifica
 needs 0.447 us a round (the middle of three runs; lowest 0.386, highest 0.554)
 `[MEASURED_CPU:Intel64 Family 6 Model 186:1b0dee9]`, and beside it 36 of the 45 timings in `redteam_cpu.run2_1b0dee9.json`
 are refused `[SIMULATED_ONLY]`. B7 holds with lookup + step in place of lookup.
+
+**Measured on a T4** `[MEASURED_HW:Tesla T4:068d993]` (`evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T072109Z/`). An honest round
+takes 3.28 us: 0.43 to read the label and 2.85 to hash it. On these timings the rule before Phase 12 sets a deadline that
+allows 0.45 us a round, so an honest T4 would have failed it by a factor of 7. One core of that machine needs 0.79 us, so the
+corrected rule refuses. In volume the order is the other way round: the T4 reads its own memory at 253 GB/s, the
+machine's two cores read theirs at 13.9 GB/s, and the link carries 12.3 GB/s.
 
 **What follows.** How fast single reads are does not show that labels sit in GPU memory. GPU memory is ahead in volume,
 not in latency, and the arena's own challenge uses that: 4,224 chains of 1,200 rounds with 8 reads of 128 bytes are
@@ -291,7 +299,7 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 `MANIFEST.sha256`. It runs beside `scripts/run_sidechannel_cloud.sh`, not inside it, so neither that script nor the
 `FREEZE_v4.json` pins are touched.
 
-`redteam/run_h200_redteam.sh` (not run, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
+`redteam/run_h200_redteam.sh` (rehearsed on a T4; not run on an H200 or H100, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
 1. Refuses without an H200 or H100, without `nvcc`, or when `python3` lacks a package or sees no GPU.
 2. Runs the CPU tests.
 3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
@@ -306,7 +314,20 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 On an H100, give no baseline arguments: step 6 is the arena's H200 setup.
 
 `--rehearsal` runs the same steps on any NVIDIA GPU, to find faults in the script before a booked slot. Its folder is
-`rehearsal_redteam_<utc>`, and nothing in it is an H200 or H100 result.
+`rehearsal_redteam_<utc>`, and nothing in it is an H200 or H100 result. On a free Colab T4, in one `%%bash` cell:
+
+    set -e
+    unset ${!UV_@} PYTHONPATH            # Colab's own settings send the packages to Colab's Python
+    cd $(mktemp -d /content/cvf.XXXX); W=$PWD
+    git clone -q https://github.com/AnonRish/compute-verification-frontier
+    pip install -q uv
+    uv venv -q --managed-python --python 3.14 $W/env; source $W/env/bin/activate
+    uv pip install -q --python $W/env/bin/python torch==2.15.0 "cuda-toolkit[nvcc]==13.2.2" numpy pytest setuptools cryptography
+    export CUDA_HOME=$(python -c "import site; print(site.getsitepackages()[0])")/nvidia/cu13
+    for l in cudart cublas cublasLt; do ln -sf lib$l.so.13 $CUDA_HOME/lib/lib$l.so; done; ln -sfn lib $CUDA_HOME/lib64
+    export PATH=$CUDA_HOME/bin:$PATH
+    cd compute-verification-frontier
+    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal < /dev/null
 
 Each step's exit code and log go to `evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/`.
 

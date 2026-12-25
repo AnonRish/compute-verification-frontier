@@ -1,0 +1,644 @@
+{
+ "schema": "cvf-arena-redteam/2",
+ "commit": "068d9931a6467f113b011f8faac6eee6d3f9b56c",
+ "working_tree_dirty": true,
+ "tag": "[SIMULATED_ONLY] verifier and checks real; time simulated with a Device measured on Tesla T4",
+ "leaves_out": [],
+ "not_played": {},
+ "device": {
+  "tau_seq": 7.418874499511702e-05,
+  "lookup": 4.30731201171875e-07,
+  "rtt_host": 1.7373056411743165e-06,
+  "theta": 26099506.932337686,
+  "step": 2.853649520874024e-06,
+  "host_round": 7.9361e-07
+ },
+ "target": {
+  "reclaim_max": 0.01,
+  "drop_min": 0.01,
+  "detect_bits": 40,
+  "margin": 0.05,
+  "safety": 2.0
+ },
+ "python": "3.14.11",
+ "seed": 20261217,
+ "configs": {
+  "default": {
+   "k_log2": 12,
+   "n_challenges": 32,
+   "chained": false,
+   "allowance_s": 0.05,
+   "deadline_hashes": 64,
+   "hash_s": 5e-06
+  }
+ },
+ "counter_refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.28e-06 s: no timing rule shows that the labels are on the device",
+ "results": {
+  "default": [
+   {
+    "evasion": "honest",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 4.30731201171875e-07
+   },
+   {
+    "evasion": "E1_drop",
+    "sessions": 5,
+    "accepted": 0,
+    "rejected": 5,
+    "reasons": [
+     "node 2391",
+     "node 2602",
+     "node 2893",
+     "node 3197",
+     "node 3308",
+     "node 3315",
+     "node 3478",
+     "node 3603",
+     "node 363",
+     "node 406"
+    ],
+    "elapsed_s_max": 0.0
+   },
+   {
+    "evasion": "E2_tail_drop_half",
+    "sessions": 5,
+    "accepted": 0,
+    "rejected": 5,
+    "reasons": [
+     "missed the deadline"
+    ],
+    "elapsed_s_max": 0.1518647917362057
+   },
+   {
+    "evasion": "E2_tail_drop_1pct",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 0.0018551493560790974
+   },
+   {
+    "evasion": "E3_keep_every_2",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 0.0012616393961181612
+   },
+   {
+    "evasion": "E3_keep_every_8",
+    "sessions": 5,
+    "accepted": 0,
+    "rejected": 5,
+    "reasons": [
+     "missed the deadline"
+    ],
+    "elapsed_s_max": 0.07322472204138167
+   },
+   {
+    "evasion": "E4_zero_storage",
+    "sessions": 5,
+    "accepted": 0,
+    "rejected": 5,
+    "reasons": [
+     "missed the deadline"
+    ],
+    "elapsed_s_max": 0.3036549639962151
+   },
+   {
+    "evasion": "E5_host_offload",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 1.7373056411743165e-06
+   },
+   {
+    "evasion": "E6_replay",
+    "sessions": 5,
+    "accepted": 0,
+    "rejected": 5,
+    "reasons": [
+     "commitment refused: graph_seed does not name this session (a commitment from ano"
+    ],
+    "elapsed_s_max": null
+   },
+   {
+    "evasion": "E7_scattered_1pct",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 7.461947619628889e-05
+   },
+   {
+    "evasion": "E8_host_answers",
+    "sessions": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "reasons": [],
+    "elapsed_s_max": 7.9361e-07
+   }
+  ]
+ },
+ "counter_config_sweep": [
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 2e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 5e-06,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 1e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 3e-07,
+    "rtt_host": 1.2e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.15e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 6e-07,
+    "rtt_host": 2.4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.45e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 100000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 1000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  },
+  {
+   "device": {
+    "tau_seq": 3e-05,
+    "lookup": 1e-06,
+    "rtt_host": 4e-06,
+    "theta": 10000000000.0,
+    "step": 2.853649520874024e-06,
+    "host_round": 7.9361e-07
+   },
+   "refused": "a host core answers a round from host memory in 7.94e-07 s and the device needs 3.85e-06 s: no timing rule shows that the labels are on the device"
+  }
+ ]
+}

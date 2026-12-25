@@ -70,7 +70,7 @@ The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test c
 - **The commitment log.**
 - **A real attestation.** The reference signs with an Ed25519 test key that stands in for the CVM/GPU key
   (`[SIMULATED_ONLY]`).
-- **GPU code.** No GPU code runs units and the fill in one epoch. The arena's CUDA fill is `[UNCOMPILED_NO_NVCC]`.
+- **GPU code.** No GPU code runs units and the fill in one epoch. The arena's CUDA fill has run on a T4 only.
 - **Contention.** Whether filling HBM slows the TPoW solver (memory bandwidth, SHA-256 on the same SMs) is not
   measured. Any slowdown lowers `rho_compute` for honest operators.
 
@@ -107,12 +107,13 @@ Not run (`[GPU_REQUIRED_UNRUN]`). It takes the timings that the memory part's an
     bash benchmarks/verification_arena/redteam/run_h200_redteam.sh
 
 - The first command runs the CPU checks and Lucid's own harness on its `h100-nvl` track.
-- The second compiles the CUDA kernels for the first time, then measures label time, lookup and host round trip, the
+- The second builds the CUDA kernels, then measures label time, lookup and host round trip, the
   hash between two chained reads, a host core answering the same challenges, and how fast each memory reads in bulk.
   `counter_config` turns these into an answer deadline, or refuses when no timing rule can work. On 45 simulated
   timings it refused 24 `[SIMULATED_ONLY]` (`evidence/benchmarks/verification_arena/redteam_cpu.json`). That was before
   Phase 12, which added the hash and the host core: with a host round of 0.33 us or less it refuses all 45. So expect
-  this run to report that no deadline works. The bulk figures say what a rule on volume could show.
+  this run to report that no deadline works, as its rehearsal on a T4 did: an honest round took 3.28 us, and a host core
+  answered one in 0.79 us `[MEASURED_HW:Tesla T4:068d993]`. The bulk figures say what a rule on volume could show.
 - A deadline alone is not enough: the simulated ones are 7 to 23 ms `[SIMULATED_ONLY]`, and the beacon's round is 3 s
   (see "What it does not do").
 - This run leaves out the arena session (H200 only), attestation, the joint epoch, and the Lab kit's power and TAP

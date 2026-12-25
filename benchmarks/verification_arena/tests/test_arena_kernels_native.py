@@ -6,9 +6,9 @@ cvf_arena_core.h is the one source of every byte the CUDA kernels write. These t
 or c++, g++, clang++ or MSVC's cl on PATH) as core_selftest, and as the CPU path of the PyTorch extension (which
 also needs Python's headers), and require the
 same parents, labels, Merkle roots, challenges, chained challenges, instance roots and noise as protocol.py and
-exhaustive.py. Without a host compiler they skip, saying so; CI (ubuntu-latest) has g++. The CUDA kernels
-themselves are [UNCOMPILED_NO_NVCC]; the `gpu`-marked test compares them with the CPU path on a CUDA device and is
-deselected unless CVF_RUN_GPU=1.
+exhaustive.py. Without a host compiler they skip, saying so; CI (ubuntu-latest) has g++. The `gpu`-marked
+tests compare the CUDA kernels with the CPU path on a CUDA device (they pass on a T4) and are deselected unless
+CVF_RUN_GPU=1.
 """
 from __future__ import annotations
 

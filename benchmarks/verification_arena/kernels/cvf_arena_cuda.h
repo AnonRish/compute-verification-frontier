@@ -1,4 +1,4 @@
-// cvf_arena_cuda.h: declarations of the launchers in cvf_arena_cuda.cu [UNCOMPILED_NO_NVCC].
+// cvf_arena_cuda.h: declarations of the launchers in cvf_arena_cuda.cu.
 #pragma once
 #include <stdint.h>
 

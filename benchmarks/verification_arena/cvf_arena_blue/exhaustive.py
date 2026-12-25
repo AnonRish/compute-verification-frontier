@@ -17,7 +17,7 @@ This module is one concrete reading of that sentence for one GPU, built from the
      by recomputing them (that is the "easy to verify" part: a check costs one graph, and the verifier picks which).
 
 Everything here is the CPU reference. The CUDA kernels in benchmarks/verification_arena/kernels/ compute the same
-bytes [UNCOMPILED_NO_NVCC]; no part of this profile has run on a GPU [GPU_REQUIRED_UNRUN].
+bytes (checked on a T4). The profile itself has not run on a GPU [GPU_REQUIRED_UNRUN].
 """
 from __future__ import annotations
 

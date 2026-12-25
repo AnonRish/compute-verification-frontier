@@ -2,8 +2,9 @@
 # One command on ONE rented H200 or H100: build the cvf_arena kernels with CUDA, measure the device, derive the blue
 # counter-configuration from what was measured, play the red-team evasions against it, and run deterministic serving
 # with the attestation kernels beside it. It also times this machine's own cores answering the same challenges (E8).
-# NOT RUN YET [GPU_REQUIRED_UNRUN]. Every number this writes is [MEASURED_HW:<gpu>:<sha>] only once its logs are
-# committed under evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/ (append-only, failures included).
+# Rehearsed on a T4; NOT RUN on an H200 or H100 yet [GPU_REQUIRED_UNRUN]. Every number this writes is
+# [MEASURED_HW:<gpu>:<sha>] only once its logs are committed under
+# evidence/benchmarks/verification_arena/<h200|h100|rehearsal>_redteam_<utc>/ (append-only, failures included).
 #
 #   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh [--model DIR]   # from the repository root
 #   bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal     # any NVIDIA GPU, to test the script:

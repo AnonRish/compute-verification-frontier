@@ -17,8 +17,8 @@ largest region is the one that counts. Timings that favour a cheater are the fas
 First every kernel's output is compared with the CPU path of the same extension; a mismatch stops the run (exit 5).
 The result is saved after every stage, so a later failure loses nothing; a failed stage is recorded under "errors" (exit
 6). Refuses without CUDA (exit 3) or without a CUDA build of the extension (exit 4). --cpu runs the same stages on the
-CPU path, small: a test of this script, not a measurement of any device. [GPU_REQUIRED_UNRUN]: nothing in the
-repository has measured these on a GPU.
+CPU path, small: a test of this script, not a measurement of any device. Measured so far on a T4 only; an H200 or H100 is
+[GPU_REQUIRED_UNRUN].
 """
 from __future__ import annotations
 

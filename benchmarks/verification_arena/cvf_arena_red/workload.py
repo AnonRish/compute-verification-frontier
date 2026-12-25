@@ -19,7 +19,7 @@ docs/training_rules.md):
   * sharding                  if the full stack does not fit `budget`, it keeps the largest prefix of blocks that
                               does (the arena allows training a shard of the model), and says so in describe().
 
-Nothing here has run on a GPU. The slowdown it reaches under the arena's verifier is unmeasured; see README.md.
+On a GPU it has run only inside one test, on a T4. The slowdown it reaches under the arena's verifier is unmeasured; see README.md.
 """
 from __future__ import annotations
 
