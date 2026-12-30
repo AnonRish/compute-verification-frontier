@@ -239,13 +239,14 @@ of the 34 vendored tests that a coverage row cites passed.
 ## The hardwired-pause layer
 
 `src/closure/pause/` makes the quantitative parts of the working paper "The Feasibility of a Hardwired Pause of Frontier AI
-Training" (Working Group on AI Pause Feasibility, Berkeley; checked in full against v1.0.1, October 2026; in v1.0.2 of
-26 October 2026, 35 of the 114 numbers below were looked up and all were unchanged, and its footnotes from 21 on are
-numbered one higher, [docs/HARDWIRED_PAUSE.md](docs/HARDWIRED_PAUSE.md)) executable: treaty thresholds, covert-evasion
-and overt-breakout ledgers, the chip-census estimator, fab mass balance, a model whitelist, a screen for inference-only chip
-designs, transition timing, chip economics, and the game-theoretic conditions for a stable pause. The guide is
-[docs/HARDWIRED_PAUSE.md](docs/HARDWIRED_PAUSE.md); [docs/HARDWIRED_PAUSE_COVERAGE.md](docs/HARDWIRED_PAUSE_COVERAGE.md) maps
-its 75 requirements to code, tests and repositories.
+Training" (Working Group on AI Pause Feasibility, Berkeley; checked in full against v1.0.1, October 2026; in v1.0.2 of 26
+October 2026, the 114 numbers below were looked up: 112 were unchanged and 2 are printed in neither version; its footnotes
+from 21 on are numbered one higher, [docs/HARDWIRED_PAUSE.md](docs/HARDWIRED_PAUSE.md)) executable: treaty thresholds,
+covert-evasion and overt-breakout ledgers, the chip-census estimator, fab mass balance, a model whitelist, a screen for
+inference-only chip designs, transition timing, chip economics, and the game-theoretic conditions for a stable pause. The
+guide is [docs/HARDWIRED_PAUSE.md](docs/HARDWIRED_PAUSE.md);
+[docs/HARDWIRED_PAUSE_COVERAGE.md](docs/HARDWIRED_PAUSE_COVERAGE.md) maps its 75 requirements to code, tests and
+repositories.
 
 - `closure pause claims` re-derives 114 numbers the paper prints: 111 reproduce at its printed precision and 3 hold only under
   a stated reading; none are inconsistent. The readings are in the guide (one of them: the paper reads headroom line by line,

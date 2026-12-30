@@ -137,10 +137,27 @@ as v1.0.1 printed it, and none was found changed:
   `HP.54.buyback`, `HP.64.hc.two.line`, `HP.64.hc.two.sum`
 - section 7.3 and footnotes: `HP.65f.ord`, `HP.73.price.llama`, `HP.73.x120`, `HP.73.stranded`
 
-The other 79 were not re-read in v1.0.2. One change affects how this repository cites the paper: v1.0.2 has one more
-footnote before footnote 21, so every footnote this repository cites is one higher there (21 becomes 22, 36 becomes 37,
-39 becomes 40, 46 becomes 47, 50 becomes 51, 52 becomes 53, 64 becomes 65, 65 becomes 66 and 79 becomes 80). Footnote
-numbers in the code and in this guide are v1.0.1's.
+On 30 December 2026 the other 79 were looked up in the PDF of v1.0.2 (its title page says "Version 1.0.2 · October 26,
+2026"; SHA-256 `48327bdc492afa719873ea2655def01ea452dfaa79801129d1ce06d3f27d2160`, not committed) and compared with the
+PDF of v1.0.1. **77 were found unchanged, none changed, and 2 could not be found.** 74 of the 77 are printed as numbers.
+The other three are printed in words only, and the number the code compares is its own reading: `HP.42.attn` ("tens of
+percentages", p. 64), `HP.23.pd` and `HP.23.sh` (which outcomes are equilibria, p. 30).
+
+The two that could not be found are not printed as numbers in v1.0.1 either, so v1.0.2 did not change them:
+
+| claim | what v1.0.2 prints | page |
+| --- | --- | --- |
+| `HP.62.arrival` | the date, "year-end 2028", for a pause at year-end 2026, with `beta_B` = 22; neither "four steps" nor "two years" | 102-103 |
+| `HP.23.folk` | the condition in words ("provided the players care enough about their future interactions ..."); no formula and no 0.5 | 31 |
+
+One wording changed beside a number that did not: for `HP.55.site`, v1.0.1 says "giving 16% total" and v1.0.2 "giving
+under 16% total" (p. 89). The code adds 10% and 6%, which is that upper figure; 6% of the 90% in data centres would give
+15.4%. No printed value, derivation or test was changed.
+
+One change affects how this repository cites the paper: v1.0.2 has one more footnote before footnote 21, so every
+footnote this repository cites is one higher there (21 becomes 22, 36 becomes 37, 39 becomes 40, 46 becomes 47, 50
+becomes 51, 52 becomes 53, 64 becomes 65, 65 becomes 66 and 79 becomes 80). Footnote numbers in the code and in this
+guide are v1.0.1's.
 
 ## Closure as the evidence behind a discount
 
