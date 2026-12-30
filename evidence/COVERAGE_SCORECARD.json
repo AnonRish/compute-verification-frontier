@@ -1,9 +1,9 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "9fed2c16184823932909095b13de06d268175142",
+  "commit": "878978f3801a105813b9e5f9dce368dcdc98e060",
   "tree": "clean",
-  "utc": "2026-12-18T01:14:06+00:00",
+  "utc": "2026-12-30T19:19:09+00:00",
   "python": "3.12.10",
   "traceability_commit": "0216b504bd626f7290c2335fbcda3397c250dfea",
   "traceability_tree": "modified"
@@ -232,7 +232,7 @@
     "canary_status": "Started",
     "workspace_status": "Blocked",
     "plan_status": "GPU_REQUIRED",
-    "note": "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%) [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636].",
+    "note": "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all others, but our logistic regression's calibrated false-alarm rate does not transfer (10.1% for 1%; not Kimpson's own detector) [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636].",
     "source": "evidence/CANARY_MATRIX.md"
    },
    {
@@ -1441,7 +1441,7 @@
      "benchmarks/verification_arena/cvf_arena_blue/exhaustive.py",
      "benchmarks/verification_arena/kernels/cvf_arena_cuda.cu"
     ],
-    "note": "link noise: CPU reference tested; the CUDA link saturation is [UNCOMPILED_NO_NVCC]"
+    "note": "link noise: CPU reference tested; since Phase 14 the CUDA kernels compile and their GPU tests pass on a T4, where the link saturation ran in the measurement step [MEASURED_HW:Tesla T4:f31ba9b] (evidence/benchmarks/verification_arena/README.md); no H100 or H200 has run them"
    },
    {
     "rfd": 14,
@@ -1451,7 +1451,7 @@
      "benchmarks/verification_arena/cvf_arena_blue/protocol.py",
      "packages/zk-research/crates/pebbling"
     ],
-    "note": "DRSample+BRG memory challenge; red team in simulated time; no GPU run"
+    "note": "DRSample+BRG memory challenge; red team in simulated time; since Phase 14 the CUDA kernels compile and their GPU tests pass on a T4 [MEASURED_HW:Tesla T4:f31ba9b] (evidence/benchmarks/verification_arena/README.md); no H100 or H200 has run them"
    },
    {
     "rfd": 15,
@@ -3492,11 +3492,13 @@
    },
    {
     "step": "S1_exhaustive_attestation",
-    "what": "Step 1, note 7: exhaustive attestation",
+    "what": "Step 1, note 7: exhaustive attestation. The challenges attest the labels only, not the Merkle trees; the bulk check bounds the share of the whole arena that can be missing",
     "tag": "GPU_REQUIRED_UNRUN",
     "paths": [
      "benchmarks/verification_arena/cvf_arena_blue/exhaustive.py",
-     "benchmarks/verification_arena/kernels"
+     "benchmarks/verification_arena/kernels",
+     "benchmarks/verification_arena/BULK.md",
+     "benchmarks/verification_arena/cvf_arena_blue/bulk.py"
     ],
     "receipt_contract": "TESTED"
    },
@@ -3594,15 +3596,24 @@
    },
    {
     "primitive": "lithography census",
-    "what": "no lithography data or model in the repository (census.estimate is the generic interval step such a census would use)",
-    "paths": [],
-    "status": "NOT_ADDRESSED"
+    "what": "closure.pause.fab.reconcile_litho (the register against vendor delivery and service records) and litho_dark_source (dark compute charged for unregistered machines); no real register or vendor data",
+    "paths": [
+     "packages/pilot/src/closure/pause/fab.py",
+     "packages/pilot/tests/test_pause_fab.py"
+    ],
+    "status": "TESTED"
    }
   ],
   "contracts_tests": {
    "returncode": 0,
    "outcomes": {
     "passed": 45
+   }
+  },
+  "lithography_tests": {
+   "returncode": 0,
+   "outcomes": {
+    "passed": 6
    }
   },
   "source": "D. Krueger, The SAIN Plan, Dec 2026 (cited in packages/silicon/docs/SOURCES.md)"
