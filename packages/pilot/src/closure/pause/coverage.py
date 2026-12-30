@@ -31,7 +31,10 @@ ROWS = [
     _r("HP-1.3", f"{HP} > 1.1 requirement 3", "Allow production of model-restricted inference-only chips, only for whitelisted models", "software", "partial",
        [P + "whitelist.Whitelist.may_fabricate", P + "whitelist.AuthenticatedWeightChip"],
        [TW + "test_dewhitelist_rewhitelist_conditions", TW + "test_awic_accepts_only_hardwired_hash"],
-       note="The acceptance rule is modelled; the circuit is physical."),
+       note="The acceptance rule is modelled here. For one toy reference design (AWIC) the restriction to one model is proved at RTL: the chip is "
+            "ready only after its weights match a pinned digest, and emits tokens only while they are resident [SBY_PROVED] "
+            "(packages/silicon/formal/awic_weight_auth.sby and awic_top.sby, hash engines abstracted). Nothing there ties that digest to a "
+            "whitelist or restricts production; the chip is physical."),
     _r("HP-1.4a", f"{HP} > 1.1 requirement 4", "Production books close at declared fabs (wafers, prints, dies, rejects)", "software", "implemented",
        [P + "fab.reconcile_fab"], [TF + "test_reconcile_fab_flags_unlogged_wafers_and_missing_dies"]),
     _r("HP-1.4b", f"{HP} > 1.1 requirement 4", "Halt or sharply reduce production of training-capable chips", "policy", "policy"),
@@ -155,9 +158,17 @@ ROWS = [
        [P + "gemm_audit.audit", P + "gemm_audit.design_from_dict", P + "gemm_audit.attention_flop_share"],
        [TI + "test_gemm_audit_open_design_is_exposed", TI + "test_gemm_audit_sealed_or_authenticated_passes",
         TI + "test_gemm_audit_partial_protection_and_multi_feeder", TI + "test_token_port_is_not_an_attack_surface", TI + "test_attention_flop_share"],
-       note="A design-time screen of a dataflow graph. The paper requires a physical audit of the realised system, tamper paths included."),
+       note="A design-time screen of a dataflow graph. The paper requires a physical audit of the realised system, tamper paths included. For one "
+            "toy reference design (AWIC) part of the criterion is proved at RTL: the K and V caches are written only in the projection phases or "
+            "cleared, and the token port is zero unless a token is emitted [SBY_PROVED] (packages/silicon/formal/awic_core.sby and awic_top.sby). "
+            "That no input reaches an operand and no operand an output is a netlist audit there (packages/silicon/tests/m1_awic/test_audit.py), "
+            "not a proof."),
     _r("HP-4.3", f"{HP} > 4.3", "Hardwired-weight and authenticated-weight inference-only chips", "software", "partial",
-       [P + "whitelist.AuthenticatedWeightChip"], [TW + "test_awic_accepts_only_hardwired_hash"], note="Acceptance rule only. The circuit, and the authors' FPGA demonstration, are hardware."),
+       [P + "whitelist.AuthenticatedWeightChip"], [TW + "test_awic_accepts_only_hardwired_hash"],
+       note="Acceptance rule here; toy RTL of both kinds is in packages/silicon. For the authenticated-weight chip (AWIC) the weight lock is proved: "
+            "the store is written only while loading or wiping, each byte stored is the byte hashed, the chip is ready only after a matching digest, "
+            "and a locked chip stays locked until reset [SBY_PROVED] (packages/silicon/formal/awic_weight_auth.sby, hash engine abstracted). That a "
+            "mismatch wipes and locks it is tested, not proved. The hardwired-weight chip (HWIC) has RTL and tests but no SBY proof. Silicon, and the authors' FPGA demonstration, are hardware."),
     _r("HP-4.5", f"{HP} > 4.4", "Design, tape out and mass-produce inference-only chips fast enough to retire the training-capable stock", "physical", "physical"),
     _r("HP-4.4a", f"{HP} > 4.4 and Table 4.1", "Phase 1 duration: design to tapeout, tapeout to silicon, silicon to production; chip design timelines", "software", "implemented",
        [P + "transition.phase1_months", P + "transition.TABLE_4_1"], [TT + "test_phase_durations", TT + "test_table_4_1_matches_the_paper"]),
