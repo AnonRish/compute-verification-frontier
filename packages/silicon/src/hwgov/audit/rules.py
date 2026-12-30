@@ -8,6 +8,11 @@ R3 no-debug       : no JTAG/TAP/scan/debug/BIST port in a production build.
 R4 authenticated  : every write-enable of a ``weight_mem`` store is gated by an ``auth_state`` FSM;
                     read-only (hardwired) weight stores pass by construction.
 R5 egress budget  : data-carrying output bits (outputs in the cone of sensitive state) <= budget.
+R6 sealed links   : (only for a design with a link to another chip) sensitive state reaches the wire only
+                    through the cipher's state register, what the wire brings is released only under the tag
+                    comparison, and neither the key nor the cipher state leaves in any other way. A sealed
+                    frame then counts neither as an export (R1) nor as egress (R5), and an opened frame is no
+                    injection (R2). Whether the cipher block is the standard one is for its tests to say.
 """
 
 from __future__ import annotations
@@ -19,10 +24,12 @@ from dataclasses import dataclass, field
 
 from hwgov.audit.netlist import DATA, Graph, Node
 
-SENSITIVE = frozenset({"dyn_operand", "dyn_result", "activation", "weight_mem", "weight_rom"})
+SENSITIVE = frozenset({"dyn_operand", "dyn_result", "activation", "weight_mem", "weight_rom", "link_opened"})
 INJECTION_TARGETS = frozenset({"dyn_operand", "dyn_result", "activation"})
 WEIGHT_STORES = frozenset({"weight_mem", "weight_rom"})
-CUT = frozenset({"token_out"})
+SEALED, OPENED, LINK_AUTH = frozenset({"link_sealed"}), frozenset({"link_opened"}), frozenset({"link_auth"})
+CIPHER, LINK_KEY, CHIP_LINK = frozenset({"cipher_state"}), frozenset({"link_key"}), frozenset({"chip_link"})
+CUT = frozenset({"token_out"}) | SEALED
 DEBUG_PORT = re.compile(
     r"(^|_)(jtag|tck|tms|tdi|tdo|trst|trst_n|tap|scan|dbg|debug|bist|test_mode|test_en)(_|$|\d)", re.I
 )
@@ -135,7 +142,7 @@ def rule_r2_no_injection(graph: Graph, policy: AuditPolicy) -> RuleResult:
     result = RuleResult("R2", "No data path from inputs into dynamic-matmul operands/results", "PASS")
     excluded = policy.clock_reset_inputs | policy.control_inputs
     targets = graph.nodes_of(INJECTION_TARGETS)
-    stores = graph.nodes_of(WEIGHT_STORES)
+    stores = graph.nodes_of(WEIGHT_STORES | OPENED)
     for port, bits in sorted(graph.inputs.items()):
         if port in excluded:
             continue
@@ -194,11 +201,12 @@ def rule_r4_authenticated_weights(graph: Graph) -> RuleResult:
 
 def rule_r5_egress(graph: Graph, policy: AuditPolicy) -> tuple[RuleResult, dict[str, int], dict[str, int]]:
     result = RuleResult("R5", "Data egress within the declared token budget", "PASS")
-    reached = _forward(graph, graph.nodes_of(SENSITIVE | CUT), kinds=None, stop=set())
+    sealed = graph.nodes_of(SEALED)
+    reached = _forward(graph, graph.nodes_of(SENSITIVE | CUT) - sealed, kinds=None, stop=sealed)
     data_outputs: dict[str, int] = {}
     control_outputs: dict[str, int] = {}
     for port, bits in sorted(graph.outputs.items()):
-        if any(bit in reached for bit in bits):
+        if any(bit in reached and bit not in sealed for bit in bits):
             data_outputs[port] = len(bits)
         else:
             control_outputs[port] = len(bits)
@@ -214,3 +222,40 @@ def rule_r5_egress(graph: Graph, policy: AuditPolicy) -> tuple[RuleResult, dict[
     else:
         result.findings.append(Finding(f"{total} data-carrying output bits per cycle: {data_outputs}"))
     return result, data_outputs, control_outputs
+
+
+def rule_r6_sealed_links(graph: Graph) -> RuleResult | None:
+    """The rule for designs with a link to another chip; None for any other design."""
+    sealed, opened = graph.nodes_of(SEALED), graph.nodes_of(OPENED)
+    if not sealed and not opened and not graph.nodes_of(CHIP_LINK):
+        return None
+    result = RuleResult("R6", "Links to other chips carry sealed frames only", "PASS")
+    cipher, auth = graph.nodes_of(CIPHER), graph.nodes_of(LINK_AUTH)
+
+    def fail(message: str, path: list[str]) -> None:
+        result.status = "FAIL"
+        result.findings.append(Finding(message, path))
+
+    if not sealed or not opened or not cipher or not auth:
+        fail("a chip link without a sealed, an opened, a cipher-state or an accept register", [])
+    around = _forward(graph, graph.nodes_of(SENSITIVE), kinds=None, stop=cipher)
+    for node in sorted(sealed & around.keys(), key=str)[:1]:
+        fail(
+            f"{graph.label(node)} is reached without passing the cipher state",
+            _reconstruct(around, node, graph),
+        )
+    gated = _forward(graph, auth, kinds=None, stop=set())
+    for node in sorted(opened - gated.keys(), key=str)[:1]:
+        fail(f"{graph.label(node)} is loaded without the tag comparison", [])
+    allowed = sealed | opened | auth
+    leaks = _forward(graph, cipher | graph.nodes_of(LINK_KEY), kinds=None, stop=allowed)
+    for port, bits in sorted(graph.outputs.items()):
+        for node in [b for b in bits if b in leaks and b not in allowed][:1]:
+            fail(
+                f"port {port} derives from the link key or the cipher state", _reconstruct(leaks, node, graph)
+            )
+    if result.status == "PASS":
+        result.findings.append(
+            Finding(f"{len(sealed)} sealed bits, {len(opened)} opened bits behind the tag")
+        )
+    return result

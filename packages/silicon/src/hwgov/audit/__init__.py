@@ -22,10 +22,11 @@ from hwgov.audit.rules import (
     rule_r3_no_debug,
     rule_r4_authenticated_weights,
     rule_r5_egress,
+    rule_r6_sealed_links,
 )
 from hwgov.eda.manifest import rtl_top
 
-AUDITOR_VERSION = "1.0.0"
+AUDITOR_VERSION = "1.1.0"
 
 __all__ = ["AUDITOR_VERSION", "AuditPolicy", "audit_graph", "audit_top", "validate_report"]
 
@@ -40,7 +41,7 @@ def _rule_json(rule: RuleResult) -> dict[str, Any]:
 
 
 def audit_graph(graph: Graph, policy: AuditPolicy, defines: tuple[str, ...] = ()) -> dict[str, Any]:
-    """Evaluate R1-R5 on a graph and return a schema-valid report dictionary."""
+    """Evaluate the rules on a graph; return a schema-valid report (R6 only for a design with a chip link)."""
     r5, data_outputs, control_outputs = rule_r5_egress(graph, policy)
     rules = [
         rule_r1_no_export(graph),
@@ -49,6 +50,8 @@ def audit_graph(graph: Graph, policy: AuditPolicy, defines: tuple[str, ...] = ()
         rule_r4_authenticated_weights(graph),
         r5,
     ]
+    if (r6 := rule_r6_sealed_links(graph)) is not None:
+        rules.append(r6)
     edges = sum(len(v) for v in graph.succ.values())
     nodes = len(set(graph.succ) | set(graph.pred))
     report: dict[str, Any] = {

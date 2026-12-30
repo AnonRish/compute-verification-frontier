@@ -29,6 +29,16 @@ FORMAL_JOBS: tuple[FormalJob, ...] = (
     FormalJob("awic_batch_gate", ("prove", "cover"), "classifier-signature / batch authorization gate"),
     FormalJob("awic_core", ("prove", "cover"), "zero-intermediate-exposure invariants (core + attention)"),
     FormalJob("awic_top", ("prove",), "chip-level command rejection and egress invariants"),
+    FormalJob(
+        "sealed_link",
+        ("prove", "cover"),
+        "Chip-to-chip link L1-L6: no nonce twice, frames in order and once, fail-stop, release after the tag",
+    ),
+    FormalJob(
+        "hwic_kv_die",
+        ("prove", "cover"),
+        "Two-chip HWIC memory chip M1-M3: computes on accepted commands only, one answer each, wipes if dead",
+    ),
     FormalJob("flexheg_zeroize_fsm", ("prove", "cover"), "FlexHEG fail-closed zeroization FSM"),
     FormalJob("monotonic_counter", ("prove", "cover"), "monotonic anti-rollback counter"),
     FormalJob("pod_rate_limiter", ("prove", "cover"), "pod interconnect policer + unidirectional mode"),

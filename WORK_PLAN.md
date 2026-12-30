@@ -149,6 +149,7 @@ and `frontier-verify`.
 | Part | Status today | Plan status | Phase |
 |---|---|---|---|
 | SymbiYosys | 36/36 tasks `[SBY_PROVED]` at `1133acf` (WSL, oss-cad-suite 20261204) and in CI | `PASS` | 1 (CI), 6 (re-run: [`phase6_silicon`](evidence/phase6_silicon/README.md)) |
+| Sealed link between the chips of a hardwired model (Phase 17) | the second fix of *Hardwired Pause* §4.3, at toy scale: 4 more SymbiYosys tasks, 37 tests, auditor rule R6 ([one page](packages/silicon/docs/SEALED_LINK.md)) | `PARTIAL` (toy model; key provisioning and physical attacks out of scope) | 17 |
 | RTL simulation, gatesim, zk_vcad, FlexHEG firmware | at `1133acf`: pytest 658 passed in WSL, the 6 CAD tests failing there only for want of the tools and passing on Windows; Rust 34 + 5 + 21 passed. The ct-bench PUF timing failure on some CI runners was a harness artifact, fixed in Phase 6 | `PASS` | 6 |
 | `netgw` eBPF | compiled and loaded through the kernel's BPF verifier in CI (job `ebpf`); never attached to a NIC | `PARTIAL` (no NIC, no traffic) | 1 (CI), 6 |
 | OpenSCAD / KiCad drafts | 3/3 models render as valid solids, 3/3 schematics ERC-clean (Windows and CI, `1133acf`); drafts, never built | `PARTIAL` (drafts only) | 6 |

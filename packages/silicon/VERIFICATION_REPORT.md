@@ -199,6 +199,7 @@ never silicon, a board or a physical enclosure.
 | `rtl/common` SHA-256 core/stream, HMAC | `[VERIFIED_IN_TOOL]` | slang 0/0, Yosys generic + xc7 0 warnings, co-sim vs `hashlib`/`hmac` (FIPS 180, all padding lengths 1–199 B, RFC 4231) |
 | `rtl/awic` AWIC (weight lock, batch gate, core, attention, top) | `[VERIFIED_IN_TOOL]` | lint, synthesis, 22 co-sim tests vs golden model, SBY prove + cover (`awic_weight_auth`, `awic_batch_gate`, `awic_core`, `awic_top` prove) |
 | `rtl/hwic` generated HWIC + `hwgov.msic` generator | `[VERIFIED_IN_TOOL]` | lint, synthesis, 15 tests (co-sim vs golden model, determinism, no write port); no separate SBY job for `hwic_top` (it reuses the proven `awic_batch_gate`) |
+| `rtl/interconnect/sealed_link.sv`, `rtl/common/ascon_frame.sv`, two-chip HWIC (`hwic_two_chip`; added 2026-12-30) | `[VERIFIED_IN_TOOL]` | slang 0/0, Yosys generic + xc7 0 warnings, SBY prove + cover (`sealed_link`, `hwic_kv_die`), 37 tests, auditor R6; `docs/SEALED_LINK.md` |
 | `rtl/flexheg` zeroization FSM, anti-rollback counter | `[VERIFIED_IN_TOOL]` | lint, synthesis, 16 co-sim tests, SBY prove + cover |
 | `rtl/interconnect/pod_rate_limiter.sv` | `[VERIFIED_IN_TOOL]` | lint, generic + xc7 synthesis, SBY prove at production parameters + cover, 9 co-sim tests vs bit-exact twin |
 | `rtl/audit_fixtures` (deliberately vulnerable) | `[VERIFIED_IN_TOOL]` | lint-clean; the auditor FAILs every fixture on the intended rules; reports in `reports/audit_*.json` |

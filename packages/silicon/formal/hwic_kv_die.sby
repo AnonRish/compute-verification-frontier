@@ -1,0 +1,37 @@
+# Memory chip of the two-chip hardwired design (rtl/hwic/hwic_kv_die.sv): the real sealed link and attention unit, the
+# cipher block as an unconstrained box, every behaviour of the wires, and any later reset:
+#   M1 operands are written and the attention unit starts only for an accepted step still owed its answer, after the wipe
+#      that follows every reset
+#   M2 one answer for each accepted command
+#   M3 a dead link starts a wipe of the caches in the next cycle
+# prove: k-induction at reduced dimensions (2 positions, 1-byte vectors); the state machine does not depend on them.
+
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 5
+cover: mode cover
+cover: depth 30
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal awic_pkg.sv
+read -formal awic_attention.sv
+read -formal stub_ascon_frame.sv
+read -formal sealed_link.sv
+read -formal hwic_kv_die.sv
+chparam -set CTX 2 -set DH 1 hwic_kv_die
+prep -top hwic_kv_die
+async2sync
+
+[files]
+../rtl/awic/awic_pkg.sv
+../rtl/awic/awic_attention.sv
+stubs/stub_ascon_frame.sv
+../rtl/interconnect/sealed_link.sv
+../rtl/hwic/hwic_kv_die.sv

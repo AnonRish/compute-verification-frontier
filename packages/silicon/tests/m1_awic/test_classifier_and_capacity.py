@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import random
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -80,6 +81,35 @@ def test_token_interface_bound_reproduces_hardwired_pause_footnote_39() -> None:
     flops = token_interface_gemm_bound(1e9, 1e6)
     assert flops == pytest.approx(12.17e9, rel=1e-3)  # "no more than 12 GFLOP/s"
     assert H100E_FLOPS / flops > 80_000  # "more than 80,000 such machines to match a single H100"
+
+
+def test_log_probabilities_widen_the_token_interface() -> None:
+    """The paper's bound is for an interface that returns tokens and nothing else."""
+
+    def rate(n: float, m: float, k: float, w: float) -> tuple[float, float]:
+        """(tokens used, FLOP per token) of one n x k by k x m product with w words back per output token."""
+        used = k * (n + m) + n * m / w
+        return used, 2 * n * m * k / used
+
+    rng = random.Random(3)
+    for w in (
+        1.0,
+        41.0,
+        16_384.0,
+    ):  # the token; also the top 20 with their log-probabilities; a whole logit vector
+        k = math.sqrt(1e9 / (3 * w))
+        used, best = rate(w * k, w * k, k, w)
+        bound = token_interface_gemm_bound(1e9, 1.0, w)
+        assert used == pytest.approx(1e9) and best == pytest.approx(bound)  # attained by one shape
+        for _ in range(2000):
+            n, m, k = (10 ** rng.uniform(0, 7) for _ in range(3))
+            used, flop = rate(n, m, k, w)
+            assert used > 1e9 or flop <= bound * (1 + 1e-9)  # and beaten by none
+    logits = token_interface_gemm_bound(1e9, 1e6, 16_384)
+    assert logits == pytest.approx(1.558e12, rel=1e-3) and 630 < H100E_FLOPS / logits < 640
+    tokens_only = estimate(_awic_profile(), OffloadDemand(d_model=8, n_layers=1))
+    with_logits = estimate(_awic_profile(words_per_output=8), OffloadDemand(d_model=8, n_layers=1))
+    assert with_logits.phi == pytest.approx(math.sqrt(8) * tokens_only.phi)
 
 
 def _awic_profile(**overrides: object) -> AcceleratorProfile:

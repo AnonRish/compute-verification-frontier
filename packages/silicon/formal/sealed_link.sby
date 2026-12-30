@@ -1,0 +1,35 @@
+# Sealed chip-to-chip link (rtl/interconnect/sealed_link.sv), for every behaviour of the wires, of the chip's payload side
+# and of the cipher block, and for any later reset:
+#   L1 no nonce is used twice in a session, and the counter never wraps
+#   L2 accepted frames are exactly the next ones, in order, each once
+#   L3 fail-stop: one refused frame, or a key withdrawn, means dead until reset, and a dead end is silent
+#   L4 the payload port and the wire are zero outside their one valid cycle
+#   L5 the wire carries the cipher block's output and nothing else
+#   L6 a payload is released only after its own tag matched
+# Not shown here: that the cipher block is Ascon-AEAD128 (simulation), that Ascon-AEAD128 is secure, and that the session
+# number differs after every reset (the chip's random-number generator).
+# prove: k-induction with the real counter and session-number widths, 1-byte payloads. cover: the same model.
+
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal stub_ascon_frame.sv
+read -formal sealed_link.sv
+chparam -set TXB 1 -set RXB 1 sealed_link
+prep -top sealed_link
+async2sync
+
+[files]
+stubs/stub_ascon_frame.sv
+../rtl/interconnect/sealed_link.sv

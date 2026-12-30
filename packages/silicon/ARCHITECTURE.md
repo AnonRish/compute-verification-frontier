@@ -245,6 +245,11 @@ constant-multiplier modules `hwic_cm_<matrix>.sv` (`y_i = Σ_j c_ij·x_j` with l
 synthesis lowers to shift/add logic). Verification: lint + synthesis shows **zero** `$mem` cells and no
 weight-holding flops; CXXRTL co-simulation equals the golden model; regeneration is byte-identical.
 
+**Two chips.** `hwic_two_chip` is the same model split at its attention unit: `hwic_weights_die` and `hwic_kv_die`, joined
+by `sealed_link` (Ascon-AEAD128, keys and session numbers from inside the chips, fail-stop). It is HP §4.3's second fix
+for a hardwired model that needs several chips. The sequencer is generated from `awic_core`. Design, evidence and
+assumptions: `docs/SEALED_LINK.md`.
+
 ### 4.4 Static GEMM-laundering & bypass auditor (`hwgov.audit`)
 
 Input: Yosys JSON of the flattened design (`proc; flatten; memory_collect; opt_clean`). RTL authors tag
@@ -259,6 +264,7 @@ address) and checks:
 | R3 no-debug | no port/net named like JTAG/TAP/scan/debug/BIST in a production build | HP §4.2, fn. 43 |
 | R4 authenticated weights | every write-enable of `weight_mem` is in the cone of an `auth_state` register | HP §4.3 AWIC definition |
 | R5 egress budget | sum of data-output bits per cycle ≤ declared token budget | HP §4.1 token-interface bound, MIRI p. 138 offloading |
+| R6 sealed links (only for a design that has one; tags `link_key`, `cipher_state`, `link_sealed`, `link_opened`, `link_auth`) | dynamic values reach a chip-to-chip wire only through the cipher's state, an opened frame is released only under its tag comparison, and neither key nor cipher state leaves another way | HP §4.3, encrypted and authenticated cross-chip traffic |
 
 It emits a JSON report (`reports/audit_*.json`, schema in `hwgov/audit/schema.json`). Fixtures in
 `rtl/audit_fixtures/` (HNLPU-like split head with partial-sum link, debug readout of scores, CSR-writable
@@ -267,7 +273,8 @@ K register, JTAG TAP, unauthenticated weight RAM) must all be flagged; the produ
 ### 4.5 Residual-capacity estimator (`hwgov.awic.residual_capacity`)
 
 * Token-interface laundering bound `(2/3)·√(L/3)·r` FLOP/s (HP fn. 39; reproduces 12 GFLOP/s at
-  `L=1e9, r=1e6`).
+  `L=1e9, r=1e6`). It is for tokens alone: an interface that returns `w` words with each token (log-probabilities,
+  logits) allows `√w` times as much (`words_per_output`).
 * Offload feasibility: required backprop egress (activations/gradients per step) vs. structural egress
   bound from R5.
 * Zeroth-order / forward-only exposure: forward passes at *generic* weights are impossible when weights

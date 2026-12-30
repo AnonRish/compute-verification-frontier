@@ -4,7 +4,9 @@ Combines the structural audit result with explicit, user-tunable behavioural ass
 
 * **Token-interface GEMM laundering** (HP fn. 39): using the whitelisted model as a matmul oracle
   through tokens achieves at most ``(2/3) * sqrt(L/3) * r`` FLOP/s (L = context length, r = tokens/s
-  in+out). Reproduces 12 GFLOP/s at L = 1e9, r = 1e6 (>80,000 such machines per H100e).
+  in+out). Reproduces 12 GFLOP/s at L = 1e9, r = 1e6 (>80,000 such machines per H100e). That is for
+  tokens alone: an interface that returns w words with every generated token (log-probabilities, logits)
+  allows sqrt(w) times as much.
 * **Exposed GEMM channels**: dynamic-matmul throughput reachable through non-token channels. Zero
   when the netlist audit passes R1 and R2; otherwise the caller supplies the exposed rate.
 * **Backprop offloading** (MIRI p. 138): exporting activations/gradients to an external engine needs
@@ -27,11 +29,20 @@ H100E_FLOPS = 989e12  # dense 16-bit FLOP/s of one H100-equivalent (HP §3.2.1, 
 DEFAULT_PHI_CAP = 1e-4
 
 
-def token_interface_gemm_bound(context_len: float, token_rate: float) -> float:
-    """Maximal GEMM-laundering FLOP/s through the token interface: (2/3) * sqrt(L/3) * r (HP fn. 39)."""
-    if context_len <= 0 or token_rate < 0:
-        raise ValueError("context length must be positive and token rate non-negative")
-    return (2.0 / 3.0) * math.sqrt(context_len / 3.0) * token_rate
+def token_interface_gemm_bound(context_len: float, token_rate: float, words_per_output: float = 1.0) -> float:
+    """Maximal GEMM-laundering FLOP/s through the token interface: (2/3) * sqrt(w * L / 3) * r.
+
+    w = 1 is HP fn. 39: one 16-bit word a token, in and out. If w words come back with each generated token,
+    an n x k by k x m product takes S = k(n + m) + nm/w tokens. By the inequality of the means
+    nmk <= sqrt(w) * (S/3)^(3/2), so the rate 2nmk * r / S is at most (2/3) * sqrt(w * S / 3) * r, and S <= L.
+    For a whole logit vector w is at most the width of the last hidden state, because every logit is a fixed
+    linear function of it.
+    """
+    if context_len <= 0 or token_rate < 0 or words_per_output < 1:
+        raise ValueError(
+            "context length must be positive, token rate non-negative, words per output at least 1"
+        )
+    return (2.0 / 3.0) * math.sqrt(words_per_output * context_len / 3.0) * token_rate
 
 
 @dataclass(frozen=True)
@@ -50,6 +61,7 @@ class AcceleratorProfile:
     audit_r1_r2_pass: bool = True
     exposed_gemm_flops: float = 0.0
     embedded_cpu_flops: float = 0.0
+    words_per_output: float = 1.0  # 16-bit words returned with each generated token; 1 = the token alone
 
 
 @dataclass(frozen=True)
@@ -100,7 +112,9 @@ def estimate(
 ) -> ResidualReport:
     zo = zo or ZerothOrderAssumptions()
     flags: list[str] = []
-    token_flops = token_interface_gemm_bound(profile.context_len, profile.token_rate)
+    token_flops = token_interface_gemm_bound(
+        profile.context_len, profile.token_rate, profile.words_per_output
+    )
     exposed = 0.0 if profile.audit_r1_r2_pass else profile.exposed_gemm_flops
     if not profile.audit_r1_r2_pass:
         flags.append("netlist audit failed R1/R2: exposed GEMM channel")

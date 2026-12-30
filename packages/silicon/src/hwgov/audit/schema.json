@@ -35,7 +35,7 @@
         "required": ["id", "title", "status", "findings"],
         "additionalProperties": false,
         "properties": {
-          "id": {"enum": ["R1", "R2", "R3", "R4", "R5"]},
+          "id": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6"]},
           "title": {"type": "string"},
           "status": {"enum": ["PASS", "FAIL", "INFO"]},
           "findings": {

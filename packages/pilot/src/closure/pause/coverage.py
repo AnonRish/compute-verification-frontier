@@ -168,7 +168,9 @@ ROWS = [
        note="Acceptance rule here; toy RTL of both kinds is in packages/silicon. For the authenticated-weight chip (AWIC) the weight lock is proved: "
             "the store is written only while loading or wiping, each byte stored is the byte hashed, the chip is ready only after a matching digest, "
             "and a locked chip stays locked until reset [SBY_PROVED] (packages/silicon/formal/awic_weight_auth.sby, hash engine abstracted). That a "
-            "mismatch wipes and locks it is tested, not proved. The hardwired-weight chip (HWIC) has RTL and tests but no SBY proof. Silicon, and the authors' FPGA demonstration, are hardware."),
+            "mismatch wipes and locks it is tested, not proved. The hardwired-weight chip (HWIC) is also there split over two chips, with the link between them encrypted "
+            "and authenticated, the second of the two ways 4.3 names (packages/silicon/docs/SEALED_LINK.md); the link's rules and the memory chip's are proved with the "
+            "cipher abstracted [SBY_PROVED], the rest is tested. Silicon, and the authors' FPGA demonstration, are hardware."),
     _r("HP-4.5", f"{HP} > 4.4", "Design, tape out and mass-produce inference-only chips fast enough to retire the training-capable stock", "physical", "physical"),
     _r("HP-4.4a", f"{HP} > 4.4 and Table 4.1", "Phase 1 duration: design to tapeout, tapeout to silicon, silicon to production; chip design timelines", "software", "implemented",
        [P + "transition.phase1_months", P + "transition.TABLE_4_1"], [TT + "test_phase_durations", TT + "test_table_4_1_matches_the_paper"]),

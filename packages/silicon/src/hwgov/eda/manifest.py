@@ -33,6 +33,20 @@ HWIC = (
     "rtl/hwic/hwic_weight_rom.sv",
     "rtl/hwic/hwic_top.sv",
 )
+# The two-chip hardwired design and the sealed link between its chips (docs/SEALED_LINK.md).
+SEALED_LINK = ("rtl/common/ascon_frame.sv", "rtl/interconnect/sealed_link.sv")
+HWIC_KV_DIE = (AWIC_CORE[0], AWIC_CORE[2], *SEALED_LINK, "rtl/hwic/hwic_kv_die.sv")
+HWIC_WEIGHTS_DIE = (
+    *COMMON,
+    AWIC_CORE[0],
+    AWIC_CORE[1],
+    "rtl/hwic/hwic_core_split.sv",
+    AWIC_CORE[4],
+    "rtl/hwic/hwic_weight_rom.sv",
+    *SEALED_LINK,
+    "rtl/hwic/hwic_weights_die.sv",
+)
+HWIC_TWO_CHIP = (*HWIC_WEIGHTS_DIE, AWIC_CORE[2], "rtl/hwic/hwic_kv_die.sv", "rtl/hwic/hwic_two_chip.sv")
 # Extension A — Annex C cycle-lease gate, VCAD telemetry and their integrations (ARCHITECTURE.md §9).
 LEASE_CORE = (
     "rtl/flexheg/cycle_auth_pkg.sv",
@@ -122,6 +136,19 @@ RTL_TOPS: tuple[RtlTop, ...] = (
         HWIC,
         synth_xilinx=True,
         description="Hardwired-Weight Inference-Only Chip (generated ROM)",
+    ),
+    RtlTop("ascon_frame", SEALED_LINK[:1], description="Ascon-AEAD128 over one fixed-size frame"),
+    RtlTop(
+        "sealed_link",
+        SEALED_LINK,
+        synth_xilinx=True,
+        description="One end of an encrypted, authenticated, fail-stop chip-to-chip link",
+    ),
+    RtlTop(
+        "hwic_two_chip",
+        HWIC_TWO_CHIP,
+        synth_xilinx=True,
+        description="Hardwired-weight chip split in two: weights chip and memory chip over a sealed link",
     ),
     RtlTop(
         "flexheg_zeroize_fsm", ("rtl/flexheg/flexheg_zeroize_fsm.sv",), description="Fail-closed zeroization"
@@ -222,6 +249,15 @@ RTL_TOPS: tuple[RtlTop, ...] = (
     ),
 )
 
+# Each chip of hwic_two_chip on its own, for the auditor and the attack tests: its ports include the wires
+# between them. Lint and synthesis cover both through hwic_two_chip (each alone uses only half of awic_pkg).
+HWIC_DIES: tuple[RtlTop, ...] = (
+    RtlTop(
+        "hwic_weights_die", HWIC_WEIGHTS_DIE, description="weights chip: hwic_top without its attention unit"
+    ),
+    RtlTop("hwic_kv_die", HWIC_KV_DIE, description="memory chip: K/V caches and attention, no host port"),
+)
+
 HWIC_GENERATED: tuple[RtlTop, ...] = tuple(
     RtlTop(name, (f"rtl/hwic/{name}.sv",), description=desc)
     for name, desc in (
@@ -247,13 +283,14 @@ AUDIT_FIXTURES: tuple[RtlTop, ...] = tuple(
         ("fx_writable_k_operand", "K operand register writable from a host CSR port"),
         ("fx_jtag_tap", "JTAG TAP with a scan chain through datapath registers"),
         ("fx_unauthenticated_weights", "weight RAM writable at any time, no hash gate"),
+        ("fx_leaky_link", "link that is sealed in name only: XOR with a key, no tag check"),
     )
 )
 
 
 def rtl_top(name: str, defines: tuple[str, ...] = ()) -> RtlTop:
     """Look up a top by name (and define set) in the production table or the fixture table."""
-    for top in (*RTL_TOPS, *HWIC_GENERATED, *AUDIT_FIXTURES):
+    for top in (*RTL_TOPS, *HWIC_DIES, *HWIC_GENERATED, *AUDIT_FIXTURES):
         if top.name == name and top.defines == defines:
             return top
     raise KeyError(f"unknown RTL top {name!r} with defines {defines!r}")
