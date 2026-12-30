@@ -332,7 +332,7 @@ any programme, and no programme endorses this work. The full table, with what is
 
 | Programme | What this repository has for it | Status |
 |---|---|---|
-| **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; exhaustive attestation as a CPU reference | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
+| **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; a lithography census model; exhaustive attestation as a CPU reference, with CUDA kernels run on a T4 only. Its challenges attest the labels only; the [bulk check](benchmarks/verification_arena/BULK.md), not yet run on a GPU, bounds the whole arena | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
 | ***Hardwired Pause*** | Of 75 requirements, 47 traced to code and tests, 11 partly, 17 outside software; 114 printed numbers re-derived (111 OK, 3 WORDING); inference-only and cycle-licence RTL | `SBY_PROVED` RTL; no chip |
 | **SAIF** | A four-step verification pilot ([brief](evidence/SAIF_PILOT_BRIEF.md)) | CPU results over third-party H100 data; no partner yet |
 | **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |

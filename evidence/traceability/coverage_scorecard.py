@@ -2,7 +2,7 @@
 """COVERAGE_SCORECARD: one table per source this repository answers to, built from files that already record the
 evidence, never from a status typed here without a source.
 
-    python evidence/traceability/coverage_scorecard.py --silicon evidence/phase6_silicon/gates_wsl \
+    python evidence/traceability/coverage_scorecard.py --silicon evidence/phase6_silicon/wsl_gates_1133acf \
         --out evidence/COVERAGE_SCORECARD
 
 Sources and where each status comes from:
@@ -18,8 +18,9 @@ Sources and where each status comes from:
   numbers
   VCAD               packages/silicon specs and modules, with their tests' outcomes from the silicon gate 2 JUnit
                      file given by --silicon (and its gate2.json for the SBY proofs).
-  SAIN Plan          packages/contracts (sain, census, regime) and benchmarks/verification_arena (exhaustive
-                     attestation); the contracts tests are run by this script.
+  SAIN Plan          packages/contracts (sain, census, regime), closure.pause.fab (lithography census) and
+                     benchmarks/verification_arena (exhaustive attestation); the contracts tests and the pilot's
+                     test_pause_fab.py are run by this script.
 A row's tag says what kind of evidence it has; PHYSICAL and POLICY rows claim nothing for software.
 """
 from __future__ import annotations
@@ -76,7 +77,8 @@ CANARY_SUPPLIED = {
     "P022": ("C03", "Training-run power signature", "Started", "Blocked", "GPU_REQUIRED",
              "| P022 | C03 | Started | **Blocked**",
              "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all "
-             "others, but the calibrated false-alarm rate does not transfer (10.1% for 1%) "
+             "others, but our logistic regression's calibrated false-alarm rate does not transfer (10.1% for 1%; "
+             "not Kimpson's own detector) "
              "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]."),
 }
 CANARY_AREAS = {
@@ -139,10 +141,14 @@ RFD_MAP: dict[int, tuple[str, list[str], str]] = {
          "published H200 probe traces read on CPU; no own sensor run"),
     13: ("BY_TITLE", ["benchmarks/verification_arena/cvf_arena_blue/exhaustive.py",
                       "benchmarks/verification_arena/kernels/cvf_arena_cuda.cu"],
-         "link noise: CPU reference tested; the CUDA link saturation is [UNCOMPILED_NO_NVCC]"),
+         "link noise: CPU reference tested; since Phase 14 the CUDA kernels compile and their GPU tests pass on a "
+         "T4, where the link saturation ran in the measurement step [MEASURED_HW:Tesla T4:f31ba9b] "
+         "(evidence/benchmarks/verification_arena/README.md); no H100 or H200 has run them"),
     14: ("BY_TITLE", ["benchmarks/verification_arena/cvf_arena_blue/protocol.py",
                       "packages/zk-research/crates/pebbling"],
-         "DRSample+BRG memory challenge; red team in simulated time; no GPU run"),
+         "DRSample+BRG memory challenge; red team in simulated time; since Phase 14 the CUDA kernels compile and "
+         "their GPU tests pass on a T4 [MEASURED_HW:Tesla T4:f31ba9b] "
+         "(evidence/benchmarks/verification_arena/README.md); no H100 or H200 has run them"),
     15: ("BY_TITLE", ["scripts/run_sidechannel_cloud.sh"], "a frozen H100/H200 kit, refused without a GPU"),
     16: ("BY_TITLE", ["packages/zk-research/lean", "benchmarks/inference_proofs", "packages/silicon/tools/zk_vcad"],
          "Lean-proved bf16 lookup verifiers and a transparent GPT-2 prover; not zero-knowledge for a forward pass"),
@@ -279,8 +285,10 @@ def vcad(silicon: Path, contracts: dict) -> dict:
 # ---------------------------------------------------------------------------------------------------- SAIN
 SAIN_ROWS = [
     ("S1_unplug", "Step 1: unplug, verified by national technical means", "POLICY", []),
-    ("S1_exhaustive_attestation", "Step 1, note 7: exhaustive attestation", "GPU_REQUIRED_UNRUN",
-     ["benchmarks/verification_arena/cvf_arena_blue/exhaustive.py", "benchmarks/verification_arena/kernels"]),
+    ("S1_exhaustive_attestation", "Step 1, note 7: exhaustive attestation. The challenges attest the labels only, not "
+     "the Merkle trees; the bulk check bounds the share of the whole arena that can be missing", "GPU_REQUIRED_UNRUN",
+     ["benchmarks/verification_arena/cvf_arena_blue/exhaustive.py", "benchmarks/verification_arena/kernels",
+      "benchmarks/verification_arena/BULK.md", "benchmarks/verification_arena/cvf_arena_blue/bulk.py"]),
     ("S2_decommissioned", "Step 2: chips decommissioned", "PHYSICAL", []),
     ("S2_on_chip_mechanism", "Step 2: on-chip mechanisms", "SBY_PROVED for the RTL; firmware tested in simulation",
      ["packages/silicon/rtl/flexheg", "packages/silicon/firmware/flexheg"]),
@@ -300,40 +308,47 @@ SAIN_PRIMITIVES = [
     ("tit-for-tat escrow", "cvf_contracts.census.check_escrow (W1-W4)", ["packages/contracts/cvf_contracts/census.py"]),
     ("moratorium versus regulation", "cvf_contracts.regime, with the Kimpson 0/170 bound as its one measured input",
      ["packages/contracts/cvf_contracts/regime.py"]),
-    ("lithography census", "no lithography data or model in the repository (census.estimate is the generic "
-     "interval step such a census would use)", []),
+    ("lithography census", "closure.pause.fab.reconcile_litho (the register against vendor delivery and service "
+     "records) and litho_dark_source (dark compute charged for unregistered machines); no real register or vendor "
+     "data", ["packages/pilot/src/closure/pause/fab.py", "packages/pilot/tests/test_pause_fab.py"]),
 ]
 
 
-CONTRACT_TESTS = ("test_sain_contracts.py", "test_rcp1_contract.py")
+CONTRACT_TESTS = ("packages/contracts/tests/test_sain_contracts.py", "packages/contracts/tests/test_rcp1_contract.py")
+LITHO_TESTS = ("packages/pilot/tests/test_pause_fab.py",)
 
 
-def contracts_tests() -> dict:
-    """Run the SAIN and RCP1 contract tests; outcomes per file."""
+def run_tests(paths: tuple[str, ...]) -> dict:
+    """Run these test files; outcomes per file name."""
     with tempfile.TemporaryDirectory() as td:
         xml = Path(td) / "j.xml"
-        p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}",
-                            *(f"packages/contracts/tests/{f}" for f in CONTRACT_TESTS)], cwd=ROOT,
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}",
+                            *(need(p) for p in paths)], cwd=ROOT,
                            capture_output=True, text=True, check=False)
-        out: dict[str, Counter] = {f: Counter() for f in CONTRACT_TESTS}
+        out: dict[str, Counter] = {Path(p).name: Counter() for p in paths}
         for case in ET.parse(xml).getroot().iter("testcase"):
             f = case.get("classname", "").rsplit(".", 1)[-1] + ".py"
             kids = {k.tag for k in case}
             out[f]["failed" if kids & {"failure", "error"} else "skipped" if "skipped" in kids else "passed"] += 1
-    return {"returncode": p.returncode, "outcomes": {f: dict(c) for f, c in out.items()}}
+    return {"returncode": r.returncode, "outcomes": {f: dict(c) for f, c in out.items()}}
 
 
-def sain(contracts: dict) -> dict:
+def passed(run: dict) -> bool:
+    return run["returncode"] == 0 and run["outcomes"].get("passed", 0) > 0 and not run["outcomes"].get("failed")
+
+
+def sain(contracts: dict, litho: dict) -> dict:
     run = {"returncode": contracts["returncode"], "outcomes": contracts["outcomes"]["test_sain_contracts.py"]}
-    ok = run["returncode"] == 0 and run["outcomes"].get("passed", 0) > 0 and not run["outcomes"].get("failed")
+    fab = {"returncode": litho["returncode"], "outcomes": litho["outcomes"]["test_pause_fab.py"]}
+    ok = passed(run)
     steps = [{"step": s, "what": w, "tag": tag, "paths": [need(p) for p in paths],
               "receipt_contract": "TESTED" if ok else "FAILING"} for s, w, tag, paths in SAIN_ROWS]
     if {r["step"] for r in steps} != set(SAIN.STEPS):
         raise SystemExit("SAIN_ROWS and cvf_contracts.sain.STEPS disagree")
     prims = [{"primitive": n, "what": w, "paths": [need(p) for p in paths],
-              "status": ("TESTED" if ok else "FAILING") if paths else "NOT_ADDRESSED"}
+              "status": "TESTED" if (passed(fab) if n == "lithography census" else ok) else "FAILING"}
              for n, w, paths in SAIN_PRIMITIVES]
-    return {"steps": steps, "primitives": prims, "contracts_tests": run,
+    return {"steps": steps, "primitives": prims, "contracts_tests": run, "lithography_tests": fab,
             "source": "D. Krueger, The SAIN Plan, Dec 2026 (cited in packages/silicon/docs/SOURCES.md)"}
 
 
@@ -356,11 +371,11 @@ def main() -> int:
             "utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "python": platform.python_version(), "traceability_commit": trace["header"]["commit"],
             "traceability_tree": trace["header"]["tree"]}
-    contracts = contracts_tests()
+    contracts, litho = run_tests(CONTRACT_TESTS), run_tests(LITHO_TESTS)
     doc = {"schema": "cvf.coverage-scorecard/1", "header": head, "canary": canary(), "rfds": rfds(trace),
            "plan_a": traced(trace, "plan_a"), "hardwired_pause": traced(trace, "hardwired_pause"),
            "hardwired_pause_printed_numbers": printed_numbers(), "vcad": vcad(ROOT / a.silicon, contracts),
-           "sain": sain(contracts)}
+           "sain": sain(contracts, litho)}
     out = ROOT / a.out
     out.with_suffix(".json").write_text(redact(json.dumps(doc, indent=1), ROOT) + "\n", encoding="utf-8",
                                         newline="\n")
@@ -426,7 +441,7 @@ def main() -> int:
     print(f"canary {c['counts']}; rfds {r['counts']}; plan_a {pa['verdicts']}; hardwired_pause {hp['verdicts']}; "
           f"printed {pn['counts']}; vcad {[x['status'] for x in doc['vcad']['rows']]}; sain tests "
           f"{doc['sain']['contracts_tests']}")
-    bad = contracts["returncode"] != 0 or any(
+    bad = contracts["returncode"] != 0 or litho["returncode"] != 0 or any(
         x["status"] in ("NOT_TESTED", "NOT_PROVED") for x in doc["vcad"]["rows"])
     return 1 if bad else 0
 
