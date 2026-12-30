@@ -5,7 +5,7 @@
 
 LUCID_N=0; LUCID_LAST=0; LUCID_TELEM_PID=""
 # Run folders not committed yet: results, not changes to the code.
-LUCID_RUNS='evidence/(phase8_lucid/runs|benchmarks/verification_arena/(h[12]00|rehearsal)_redteam_)'
+LUCID_RUNS='evidence/(phase8_lucid/runs|benchmarks/verification_arena/([hb][123]00|rehearsal)_redteam_)'
 
 lucid_start_run() {  # lucid_start_run OUT
   if [ -e "$1" ] && [ -n "$(ls -A "$1" 2>/dev/null)" ]; then

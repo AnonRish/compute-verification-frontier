@@ -309,8 +309,9 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 `MANIFEST.sha256`. It runs beside `scripts/run_sidechannel_cloud.sh`, not inside it, so neither that script nor the
 `FREEZE_v4.json` pins are touched.
 
-`redteam/run_h200_redteam.sh` (rehearsed on a T4; not run on an H200 or H100, `[GPU_REQUIRED_UNRUN]`) is the one command for the Phase 5 code:
-1. Refuses without an H200 or H100, without `nvcc`, or when `python3` lacks a package or sees no GPU.
+`redteam/run_h200_redteam.sh` (rehearsed on a T4; not run on an H100, H200, B200 or B300, `[GPU_REQUIRED_UNRUN]`) is the one
+command for the Phase 5 code:
+1. Refuses on any GPU but those four, without `nvcc`, or when `python3` lacks a package or sees no GPU.
 2. Runs the CPU tests.
 3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
 4. Measures tau_seq, theta, lookup, step and rtt_host on the device, and the bandwidth of its memory and of the link
@@ -323,32 +324,37 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
    README.md:22) with and without the attestation kernels on a lowest-priority stream beside it, and requires
    identical tokens (`attest_serving.py`).
 
-On an H100, give no baseline arguments: step 8 is the arena's H200 setup.
+Give baseline arguments on an H200 only: step 8 is the arena's H200 setup.
 
-`--rehearsal` runs the same steps on any NVIDIA GPU, to find faults in the script before a booked slot. Its folder is
-`rehearsal_redteam_<utc>`, and nothing in it is an H200 or H100 result. On a free Colab T4, in one `%%bash` cell:
+Each step's exit code and log go to `evidence/benchmarks/verification_arena/<h100|h200|b200|b300>_redteam_<utc>/`. With
+`--rehearsal` it runs on any NVIDIA GPU, to find faults in the script before a booked slot. That folder is
+`rehearsal_redteam_<utc>`, and nothing in it is a result.
 
-    set -e
-    unset ${!UV_@} PYTHONPATH            # Colab's own settings send the packages to Colab's Python
-    cd $(mktemp -d /content/cvf.XXXX); W=$PWD
-    git clone -q https://github.com/AnonRish/compute-verification-frontier
-    pip install -q uv
-    uv venv -q --managed-python --python 3.14 $W/env; source $W/env/bin/activate
-    uv pip install -q --python $W/env/bin/python torch==2.15.0 "cuda-toolkit[nvcc]==13.2.2" numpy pytest setuptools cryptography
-    export CUDA_HOME=$(python -c "import site; print(site.getsitepackages()[0])")/nvidia/cu13
-    for l in cudart cublas cublasLt; do ln -sf lib$l.so.13 $CUDA_HOME/lib/lib$l.so; done; ln -sfn lib $CUDA_HOME/lib64
-    export PATH=$CUDA_HOME/bin:$PATH
-    cd compute-verification-frontier
-    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal < /dev/null
+## On a rented machine
 
-Each step's exit code and log go to `evidence/benchmarks/verification_arena/<h200|h100>_redteam_<utc>/`.
+`scripts/run_rented_gpu.sh` does all of it on a fresh Ubuntu machine with one GPU, NVIDIA's driver 580 or newer and
+`sudo`. It installs the compiler, PyTorch and the tools, runs the script above and then
+[`run_lucid_studio.sh`](../lucid_studio/README.md#both-at-once-on-one-gpu) with its joint step, takes the GPU's serial number
+and ID out, and packs the run folders into `~/cvf-results-<gpu>.tar.gz`:
+
+    git clone https://github.com/AnonRish/compute-verification-frontier && cd compute-verification-frontier
+    nohup bash scripts/run_rented_gpu.sh > ~/run.log 2>&1 < /dev/null &
+    tail -f ~/run.log
+
+The machine switches itself off after two hours (`--hours`), and 20 minutes after the last kit, so a forgotten one can't
+use up a credit. If a spot machine is stopped in the middle, start it and give the same command again. Rehearse it first on
+a free Colab T4, in one cell:
+
+    !git clone -q https://github.com/AnonRish/compute-verification-frontier
+    !cd compute-verification-frontier && bash scripts/run_rented_gpu.sh --rehearsal < /dev/null
+    from google.colab import files; files.download("/root/cvf-results-rehearsal.tar.gz")
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 128 tests (25 need a C++ compiler; GPU ones deselected)
+    python -m pytest -q benchmarks/verification_arena/tests            # 130 tests (27 need a C++ compiler; GPU ones deselected)
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
     python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only
-    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh     # on the H200 or H100 box only
-    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh --rehearsal     # on any NVIDIA GPU
+    bash benchmarks/verification_arena/redteam/run_h200_redteam.sh     # on an H100, H200, B200 or B300
+    bash scripts/run_rented_gpu.sh                                     # the same on a fresh rented machine, set up first

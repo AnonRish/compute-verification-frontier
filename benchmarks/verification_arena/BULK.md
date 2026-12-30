@@ -98,7 +98,8 @@ strongest when every GPU of a machine is challenged at the same moment.
 - Anything about a device that is not challenged at the same moment, or about memory outside the arena (the CUDA
   context and the reserve that `bulk_measure.py` leaves free, 1 GiB by default).
 - Anything on a real H100 or H200: it has run only on the CPU path here `[GPU_REQUIRED_UNRUN]`. The CUDA kernels
-  compile without warnings for sm_75 and sm_90, and the measurement compares the device with the CPU path first.
+  compile without warnings for sm_75, sm_90, sm_100 and sm_103, and the measurement compares the device with the CPU
+  path first.
 
 ## Where it fits
 
@@ -119,4 +120,5 @@ strongest when every GPU of a machine is challenged at the same moment.
         --device-json device.json --host-json host.json
 
 `redteam/run_h200_redteam.sh` runs it as its `bulk` step, after `measure_device` and `host_answer`, so the Colab cell in
-the README measures it on a T4.
+the README measures it on a T4. What it costs Lucid's TPoW solver on the same GPU, and what the solver costs it:
+[`lucid_studio/joint_measure.py`](../lucid_studio/README.md#both-at-once-on-one-gpu).

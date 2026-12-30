@@ -27,6 +27,7 @@ Merkle trees and the exhaustive fill plan, all in `benchmarks/verification_arena
 | `vectors/` | `tpow-v1.json` and `tpow-tiny.json`, copied unchanged (Apache-2.0); `pins.json` holds their SHA-256 and the upstream commit |
 | `joint_profile.py` | The joint epoch. It follows `INTEGRATION.md` 5.1-5.4 as written: the seed, the RFC 6962 tree, the claim nonce SHA-256(claim), the challenge indices and the credit. It adds a memory commitment over the arena's labels, under the new tags `cvf-pebbling/i1M` and `cvf-pebbling/i1C`. The verifier recomputes the opened units and labels |
 | `attestation_map.json` | Where each RCP1 (`vcad_hw_telemetry`) field and each joint-claim field would go in a Sovereignty Certificate (EAT profile, Annex A), and which NVIDIA confidential-computing claim it relies on |
+| `joint_measure.py` | Lucid's solver and the bulk memory check on one GPU at the same time: what each costs the other |
 | `tests/` | The vectors, the RFC 6962 tree, honest and dishonest joint epochs, and the map's coverage of every RCP1 field and Annex A claim |
 
 ## TPoW-v1, bit-exact on CPU
@@ -72,7 +73,23 @@ The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test c
   (`[SIMULATED_ONLY]`).
 - **GPU code.** No GPU code runs units and the fill in one epoch. The arena's CUDA fill has run on a T4 only.
 - **Contention.** Whether filling HBM slows the TPoW solver (memory bandwidth, SHA-256 on the same SMs) is not
-  measured. Any slowdown lowers `rho_compute` for honest operators.
+  measured. Any slowdown lowers `rho_compute` for honest operators. `joint_measure.py` is written to measure it (below).
+
+## Both at once, on one GPU
+
+`joint_measure.py` asks the question that the two parts leave open: can one GPU prove its work and its memory at the same
+moment, and what does each cost the other? It runs Lucid's solver untouched, as a process of its own, first alone, then
+beside a memory full of the bulk check's labels ([`BULK.md`](../verification_arena/BULK.md)), then while that memory answers a
+fresh challenge every second, and alone again. It reports the solver's rate in each phase, the answer's time with and
+without the solver, and the bound that the slowest answers still give. Random units of every phase and random walks are
+recomputed on the CPU, and a wrong one stops the run.
+
+    bash scripts/run_lucid_studio.sh --gpus 1 --allow-cc-off --joint <bulk.json of the same machine>
+
+It is a step of its own, off by default, and part of [`run_rented_gpu.sh`](../verification_arena/README.md#on-a-rented-machine).
+It has run on the CPU path only, with a stand-in solver `[GPU_REQUIRED_UNRUN]`. Two processes share the GPU as its
+driver sees fit, so a slow answer beside the solver says something about that sharing, and a fused program could do better.
+It has no beacon, commitment or attestation, so it is not the joint profile.
 
 ## Attestation map: what does not fit
 
@@ -93,8 +110,8 @@ The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test c
 | [`scripts/run_lucid_studio.sh`](../../scripts/run_lucid_studio.sh) | one node, 8 H200 or H100, confidential computing ON | <ul><li>the CPU check and the tests;</li><li>nvidia-smi at 1 Hz;</li><li>upstream's own TPoW harness on every GPU;</li><li>on H200, the arena session;</li><li>the CC ready state and NVIDIA attestation, when the SDK is installed</li></ul> |
 | [`scripts/run_lucid_lab.sh`](../../scripts/run_lucid_lab.sh) | 4 H100 or RTX PRO 6000, wall power meters, 100G TAPs, no NVLink or InfiniBand | <ul><li>the same CPU steps;</li><li>nvidia-smi, the lab's meter command and a header-only TAP capture, all for the whole run;</li><li>upstream's harness on every GPU; on RTX PRO 6000 its unofficial <code>local-gpu</code> track, which builds the H100 solver for the native architecture and has no leaderboard <code>R_max</code> (whether it builds on Blackwell is not known here);</li><li>a 120 s idle baseline</li></ul> |
 
-Both kits record the joint GPU epoch as `NOT_IMPLEMENTED` and print no verdict. Neither has run: `--dry-run` on a
-machine without a GPU refuses at preflight with exit 3.
+Neither kit runs the joint profile's epoch on a GPU: no such code exists. They print no verdict, and neither has run:
+`--dry-run` on a machine without a GPU refuses at preflight with exit 3.
 
     python -I benchmarks/lucid_studio/tpow_v1.py check --out <json>     # about 40 s on this CPU
     python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests

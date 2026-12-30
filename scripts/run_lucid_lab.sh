@@ -30,7 +30,7 @@
 #                  no leaderboard R_max (INTEGRATION.md 10: R_max belongs to one GPU model and function version)
 #   4 idle         120 s with nothing launched, all three recorders on: the honest-idle baseline for the meters
 #                  and the TAP
-#   5 joint        NOT_IMPLEMENTED, as in the studio kit
+#   5 joint        NOT_IMPLEMENTED: the joint profile has no GPU code
 #   - finish       redact.py on the run folder, then its SHA-256 manifest
 # This script prints no verdict.
 set -u

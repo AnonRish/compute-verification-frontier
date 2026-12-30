@@ -334,6 +334,45 @@ def test_bulk_measure_runs_on_the_cpu_path(ext, tmp_path):
     assert 0.0 <= res["bound"]["allowance_0_ms"]["missing_at_most"] <= 1.0
 
 
+SOLVER = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import tpow_v1 as T
+sys.stdin.readline(), sys.stdout.buffer.write(b"READY tpow-v1\\n"), sys.stdout.buffer.flush()
+for line in sys.stdin:
+    _, seed, first, n = line.split()
+    units = range(int(first), int(first) + int(n))
+    d = T.Model(T.TPOW_TINY, bytes.fromhex(seed)).digests(list(units))
+    out = b"".join(d[u] for u in units)
+    sys.stdout.buffer.write(out if sys.argv[2] == "honest" else bytes(len(out)))
+    sys.stdout.buffer.flush()
+"""
+
+
+@pytest.mark.parametrize("kind", ["honest", "zeros"])
+def test_joint_measure_runs_on_the_cpu_path_and_audits_the_solver(ext, tmp_path, kind):
+    """lucid_studio/joint_measure.py with a stand-in for Lucid's solver that speaks its protocol."""
+    pytest.importorskip("fcntl")
+    _, X = ext
+    studio = HERE.parent / "lucid_studio"
+    (tmp_path / "solver.py").write_text(SOLVER)
+    rates = {"link_bps": 6.3e10, "host_bps": 1.5e11, "regen_bps": 6e10, "cache_bytes": 0.0}
+    (tmp_path / "bulk.json").write_text(json.dumps({"bound": {"rates": rates}}))
+    r = subprocess.run([sys.executable, str(studio / "joint_measure.py"), "--cpu", "--seconds", "0.3", "--period", "0.1",
+                        "--ext-dir", str(Path(X.__file__).parent), "--out", str(tmp_path / "joint.json"),
+                        "--bulk-json", str(tmp_path / "bulk.json"),
+                        "--solver", sys.executable, str(tmp_path / "solver.py"), str(studio), kind], capture_output=True, text=True)
+    res = json.loads((tmp_path / "joint.json").read_text())
+    if kind == "zeros":
+        assert r.returncode == 5 and "TPoW units" in res["error"]
+        return
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert set(res["tpow"]) == {"alone", "resident", "challenged", "alone_again"}
+    assert all(p["audited"] == 16 and p["tops"] > 0 for p in res["tpow"].values())
+    assert all(x["answers"] >= 3 and x["walks_checked"] == 2 for x in res["answer"].values())
+    assert set(res["missing_at_most"]) == set(res["answer"]) == {"without_solver", "beside_solver"}
+
+
 @pytest.mark.gpu
 def test_bulk_check_cuda_matches_the_cpu_path(ext):
     torch, X = ext
