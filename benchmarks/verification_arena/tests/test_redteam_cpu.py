@@ -60,7 +60,7 @@ def test_an_honest_prover_answers_a_chained_session():
 
 
 def test_chained_answers_out_of_order_or_short_are_refused():
-    for edit in (lambda a: a[:-1], lambda a: [a[1], a[0], *a[2:]], lambda a: a + a[-1:]):
+    for edit in (lambda a: a[:-1], lambda a: a[::-1], lambda a: a + a[-1:]):       # a swap can be of two equal answers
         v = P.Verifier(k_log2=6, n_challenges=8, chained=True, hash_s=1e-6)
         st = v.start()
         p = P.HonestProver(st)

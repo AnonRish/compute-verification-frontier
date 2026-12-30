@@ -151,9 +151,10 @@ context, kernel scratch) is unknown.
 ## `kernels/`: CUDA and PyTorch C++
 
 `cvf_arena_cuda.cu` was first compiled and run on 2026-12-25, on a Colab T4: its labels, trees, gathers, chained answers
-and bulk reads equal the CPU path `[MEASURED_HW:Tesla T4:068d993]`. The attestation stream and the pointer chase compiled and
-have not run. No H200 or H100 has run any of it `[GPU_REQUIRED_UNRUN]`. This repository's own machine has no `nvcc`; there the
-tests cover everything that writes bytes:
+and bulk reads equal the CPU path `[MEASURED_HW:Tesla T4:068d993]`, and all three GPU tests pass
+`[MEASURED_HW:Tesla T4:f31ba9b]`. The attestation stream and the pointer chase compiled and have not run. No H200 or H100
+has run any of it `[GPU_REQUIRED_UNRUN]`. This repository's own machine has no `nvcc`; there the tests cover everything that
+writes bytes:
 
 | File | What | Tested |
 |---|---|---|
@@ -198,7 +199,8 @@ are refused `[SIMULATED_ONLY]`. B7 holds with lookup + step in place of lookup.
 takes 3.28 us: 0.43 to read the label and 2.85 to hash it. On these timings the rule before Phase 12 sets a deadline that
 allows 0.45 us a round, so an honest T4 would have failed it by a factor of 7. One core of that machine needs 0.79 us, so the
 corrected rule refuses. In volume the order is the other way round: the T4 reads its own memory at 253 GB/s, the
-machine's two cores read theirs at 13.9 GB/s, and the link carries 12.3 GB/s.
+machine's two cores read theirs at 13.9 GB/s, and the link carries 12.3 GB/s. A second session gave the same GPU and link
+timings to within 2.1% `[MEASURED_HW:Tesla T4:f31ba9b]`.
 
 **What follows.** How fast single reads are does not show that labels sit in GPU memory. GPU memory is ahead in volume,
 not in latency, and the arena's own challenge uses that: 4,224 chains of 1,200 rounds with 8 reads of 128 bytes are

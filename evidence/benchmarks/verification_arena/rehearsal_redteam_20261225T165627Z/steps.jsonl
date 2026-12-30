@@ -1,0 +1,8 @@
+{"step": "cpu_tests", "exit": 0, "utc": "2026-12-25T16:58:29Z"}
+{"step": "build_cuda", "exit": 0, "utc": "2026-12-25T16:59:34Z"}
+{"step": "gpu_tests", "exit": 0, "utc": "2026-12-25T16:59:40Z"}
+{"step": "measure_device", "exit": 0, "utc": "2026-12-25T17:01:06Z"}
+{"step": "build_host", "exit": 0, "utc": "2026-12-25T17:01:08Z"}
+{"step": "host_answer", "exit": 0, "utc": "2026-12-25T17:01:14Z"}
+{"step": "redteam", "exit": 1, "utc": "2026-12-25T17:01:18Z"}
+{"step": "redact", "exit": 0, "utc": "2026-12-25T17:01:18Z"}

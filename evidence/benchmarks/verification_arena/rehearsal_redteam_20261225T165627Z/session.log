@@ -1,0 +1,22 @@
+# cvf run_h200_redteam.sh  utc=20261225T165627Z  repo=f31ba9be7829f8ca0432700b47371c17b6a38900  dirty=0
+# gpu: Tesla T4
+Cuda compilation tools, release 13.2, V13.2.86
+Build cuda_13.2.r13.2/compiler.37953736_0
+## cpu_tests: python3 -m pytest -q <REPO_ROOT>/benchmarks/verification_arena/tests  start=2026-12-25T16:56:30Z
+## cpu_tests: exit=0 end=2026-12-25T16:58:29Z
+## build_cuda: bash -c cd '<HOME>/cvf-redteam-20261225T165627Z/kernels' && CVF_WITH_CUDA=1 python3 setup.py build_ext --inplace  start=2026-12-25T16:58:29Z
+## build_cuda: exit=0 end=2026-12-25T16:59:34Z
+## gpu_tests: env CVF_RUN_GPU=1 CVF_ARENA_EXT_DIR=<HOME>/cvf-redteam-20261225T165627Z/kernels python3 -m pytest -q -m gpu <REPO_ROOT>/benchmarks/verification_arena/tests  start=2026-12-25T16:59:34Z
+## gpu_tests: exit=0 end=2026-12-25T16:59:40Z
+## measure_device: python3 <REPO_ROOT>/benchmarks/verification_arena/redteam/measure_device.py --ext-dir <HOME>/cvf-redteam-20261225T165627Z/kernels --out <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z/device.json  start=2026-12-25T16:59:40Z
+## measure_device: exit=0 end=2026-12-25T17:01:06Z
+## build_host: c++ -O2 -std=c++17 -pthread <HOME>/cvf-redteam-20261225T165627Z/kernels/host_answer.cpp -o <HOME>/cvf-redteam-20261225T165627Z/host_answer  start=2026-12-25T17:01:06Z
+## build_host: exit=0 end=2026-12-25T17:01:08Z
+## host_answer: bash -c "$1" 26 > "$2" && cat "$2" _ <HOME>/cvf-redteam-20261225T165627Z/host_answer <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z/host.json  start=2026-12-25T17:01:08Z
+## host_answer: exit=0 end=2026-12-25T17:01:14Z
+## redteam: python3 <REPO_ROOT>/benchmarks/verification_arena/redteam/run_redteam.py --tau 7.402495776367979e-05 --lookup 4.3561282157897946e-07 --rtt 1.7008800506591798e-06 --theta 26066704.423565626 --step 2.84651837348938e-06 --host-round 7.7269e-07 --measured-on Tesla T4 --out <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z/redteam.json  start=2026-12-25T17:01:14Z
+## redteam: exit=1 end=2026-12-25T17:01:18Z
+no counter-configuration for this device: a host core answers a round from host memory in 7.73e-07 s and the device needs 3.28e-06 s: no timing rule shows that the labels are on the device
+counter-configuration does not separate: no counter-configuration
+## attest_serving: not run (pass the arena's baseline arguments, e.g. --model DIR)
+# done. Commit <REPO_ROOT>/evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z (append-only). Quote no number before checking every step's exit code.
