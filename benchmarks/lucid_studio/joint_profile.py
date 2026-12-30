@@ -285,7 +285,7 @@ def _verify(prof, signed, beacon_re, beacon_rm, beacon_rc, openings, window_s, p
                 probs.append(f"instance {i} node {q['node']}: path does not reach the instance root")
         if A.label(seed_i, v, [bytes.fromhex(p["label"]) for p in o["parents"]]) != bytes.fromhex(o["label"]):
             probs.append(f"instance {i} node {v}: label does not recompute from its parents")
-    attested = M * X.instance_bytes(kl)
+    attested = M * X.label_bytes(kl)                  # labels only: the trees are not attested (Phase 16)
     ok = not probs
     rho_c = n / (prof.r_max * window_s) if ok else 0.0
     rho_m = max(0.0, (attested - prof.borrow_bytes) / prof.hbm_bytes) if ok else 0.0

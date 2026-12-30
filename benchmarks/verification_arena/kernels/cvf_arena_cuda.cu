@@ -11,6 +11,8 @@
 //   cvf_cuda_attest_stream    a stream at the device's lowest priority, for running beside a serving engine
 //   cvf_cuda_answer_chain     one thread answers a chained session: read a label, hash it into the next challenge
 //   cvf_cuda_bulk_read        many threads read one buffer once: the bandwidth of the device's own memory
+//   cvf_cuda_slow_fill        the bulk check's arena: slow labels, one thread each
+//   cvf_cuda_bulk_walk        the bulk check's answer: one warp a walk
 #include <cuda_runtime.h>
 
 #include <chrono>
@@ -79,6 +81,40 @@ __global__ void bulk_kernel(const uint64_t* buf, uint64_t words, uint64_t lanes,
     if (lane < lanes) out[lane] = cvf::bulk_lane(buf, words, lanes, lane, key);
 }
 
+struct Key { uint8_t b[32]; };
+
+__global__ void slow_fill_kernel(Key seed, uint64_t first, uint64_t count, uint32_t cost, uint64_t* out) {
+    const uint64_t i = (uint64_t)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    uint32_t be[8];
+    uint64_t w[4];
+    cvf::slow_label(seed.b, first + i, cost, be);
+    cvf::label_words(be, w);
+    for (int j = 0; j < 4; ++j) out[4 * i + j] = w[j];
+}
+
+// One warp a walk: lane l folds words l, l + 32, ... of each granule, and two butterflies give every lane the XOR and
+// the sum of the 32 lanes, so the next address is the same in all of them. Granules from `split` on are read from host
+// (pinned host memory, over the link): a cheating prover's layout, for measuring what it costs.
+__global__ void walk_kernel(Key nonce, const uint64_t* dev, uint64_t granules, uint32_t words, uint64_t split,
+                            const uint64_t* host, uint64_t first, uint64_t walks, uint64_t steps, uint64_t* out) {
+    const uint64_t w = ((uint64_t)blockIdx.x * blockDim.x + threadIdx.x) / cvf::kWalkLanes;
+    const uint32_t lane = threadIdx.x % cvf::kWalkLanes;
+    if (w >= walks) return;                                            // whole warps: blockDim is a multiple of 32
+    uint64_t s = cvf::walk_start(nonce.b, first + w);
+    for (uint64_t r = 0; r < steps; ++r) {
+        const uint64_t g = cvf::granule_index(s, granules);
+        const uint64_t* p = g < split ? dev + g * words : host + (g - split) * words;
+        uint64_t x = cvf::lane_fold(s, p, words, lane), a = x;
+        for (int o = 16; o > 0; o >>= 1) {
+            x ^= __shfl_xor_sync(0xffffffffu, x, o);
+            a += __shfl_xor_sync(0xffffffffu, a, o);
+        }
+        s = cvf::step_combine(s, x, a);
+    }
+    if (lane == 0) out[w] = s;
+}
+
 // Runs launch() between two events on `stream` and returns the seconds between them, on the device's clock.
 template <class F>
 double timed_launch(cudaStream_t stream, const char* what, F launch) {
@@ -118,6 +154,38 @@ double cvf_cuda_bulk_read(const uint64_t* buf_dev, uint64_t words, uint64_t lane
     const unsigned threads = 256;
     return timed_launch(stream, "bulk_kernel", [&] {
         bulk_kernel<<<blocks_for(lanes, threads), threads, 0, stream>>>(buf_dev, words, lanes, key, out_dev);
+    });
+}
+
+double cvf_cuda_slow_fill(const uint8_t seed[32], uint64_t first, uint64_t count, uint32_t cost, uint64_t* out_dev,
+                          cudaStream_t stream) {
+    Key k;
+    for (int i = 0; i < 32; ++i) k.b[i] = seed[i];
+    const unsigned threads = 256;
+    const uint64_t chunk = 1ull << 24;                                 // short launches
+    return timed_launch(stream, "slow_fill_kernel", [&] {
+        for (uint64_t a = 0; a < count; a += chunk) {
+            const uint64_t c = count - a < chunk ? count - a : chunk;
+            slow_fill_kernel<<<blocks_for(c, threads), threads, 0, stream>>>(k, first + a, c, cost, out_dev + 4 * a);
+        }
+    });
+}
+
+double cvf_cuda_bulk_walk(const uint8_t nonce[32], const uint64_t* buf_dev, uint64_t granules, uint32_t words,
+                          uint64_t split, const uint64_t* rest_host, uint64_t first, uint64_t walks, uint64_t steps,
+                          uint64_t* out_dev, cudaStream_t stream) {
+    Key n;
+    for (int i = 0; i < 32; ++i) n.b[i] = nonce[i];
+    const uint64_t* rest = nullptr;
+    if (split < granules) {
+        void* dp = nullptr;
+        check(cudaHostGetDevicePointer(&dp, const_cast<uint64_t*>(rest_host), 0), "cudaHostGetDevicePointer");
+        rest = static_cast<const uint64_t*>(dp);
+    }
+    const unsigned threads = 256;
+    return timed_launch(stream, "walk_kernel", [&] {
+        walk_kernel<<<blocks_for(walks * cvf::kWalkLanes, threads), threads, 0, stream>>>(
+            n, buf_dev, granules, words, split, rest, first, walks, steps, out_dev);
     });
 }
 

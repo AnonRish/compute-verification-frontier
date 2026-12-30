@@ -50,12 +50,20 @@ def instance_bytes(k_log2: int) -> int:
     return (n + 2 * n - 1) * LABEL_BYTES
 
 
+def label_bytes(k_log2: int) -> int:
+    """Bytes of one instance that the challenges attest: its n labels. Its Merkle tree is not attested: the tree is a
+    function of the labels, so a prover that keeps only the roots of subtrees of 1,024 leaves (0.1% of the label
+    bytes) rebuilds any path with 2,047 hashes (README, "Merkle trees are not attested")."""
+    return (1 << k_log2) * LABEL_BYTES
+
+
 def fill_plan(attest_bytes: int, k_log2: int) -> dict:
-    """How many whole instances fill attest_bytes, and the bytes left over (which stay unattested)."""
+    """How many whole instances fill attest_bytes, and the bytes left over. kept_bytes: what an honest prover keeps,
+    labels and trees; attested_bytes: the labels only, which is what the challenges show."""
     per = instance_bytes(k_log2)
     m = attest_bytes // per
-    return {"k_log2": k_log2, "instances": m, "bytes_per_instance": per, "attested_bytes": m * per,
-            "left_over_bytes": attest_bytes - m * per}
+    return {"k_log2": k_log2, "instances": m, "bytes_per_instance": per, "kept_bytes": m * per,
+            "attested_bytes": m * label_bytes(k_log2), "left_over_bytes": attest_bytes - m * per}
 
 
 def instance_roots(master: bytes, m: int, k_log2: int) -> list:

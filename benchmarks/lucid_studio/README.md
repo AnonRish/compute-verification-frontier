@@ -113,7 +113,8 @@ Not run (`[GPU_REQUIRED_UNRUN]`). It takes the timings that the memory part's an
   timings it refused 24 `[SIMULATED_ONLY]` (`evidence/benchmarks/verification_arena/redteam_cpu.json`). That was before
   Phase 12, which added the hash and the host core: with a host round of 0.33 us or less it refuses all 45. So expect
   this run to report that no deadline works, as its rehearsal on a T4 did: an honest round took 3.28 us, and a host core
-  answered one in 0.79 us `[MEASURED_HW:Tesla T4:068d993]`. The bulk figures say what a rule on volume could show.
+  answered one in 0.79 us `[MEASURED_HW:Tesla T4:068d993]`. Since Phase 16 the same command also measures the bulk check
+  (`benchmarks/verification_arena/BULK.md`), a check on volume that states a bound instead of a deadline.
 - A deadline alone is not enough: the simulated ones are 7 to 23 ms `[SIMULATED_ONLY]`, and the beacon's round is 3 s
   (see "What it does not do").
 - This run leaves out the arena session (H200 only), attestation, the joint epoch, and the Lab kit's power and TAP

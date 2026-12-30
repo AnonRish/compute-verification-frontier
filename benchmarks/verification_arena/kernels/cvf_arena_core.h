@@ -8,6 +8,7 @@
 //   label(seed, v, parents)  = SHA-256("cvf-arena label v1" || seed || v as 8 bytes BE || parent labels in order)
 //   Merkle leaf / node       = SHA-256("cvf-arena merkle v1" || 0x00 || label) / (... || 0x01 || left || right)
 //   challenge(nonce, root, n, i) = prf_u64(nonce || root, "cvf-arena challenge v1", i, 0) mod n
+//   the bulk check's slow labels and walks          = cvf_arena_blue/bulk.py
 // and two additions for the exhaustive-attestation profile (cvf_arena_blue/exhaustive.py holds their Python
 // reference): instance seeds for filling memory with many graphs, and the verifier's link-noise blocks.
 //
@@ -328,8 +329,124 @@ CVF_HD inline uint64_t bulk_lane(const uint64_t* p, uint64_t words, uint64_t lan
     return t;
 }
 
+// ------------------------------------------------------------------------------------------------ the bulk check
+// Python reference, bound and assumptions: cvf_arena_blue/bulk.py and BULK.md. The arena holds slow labels: label i is
+// SHA-256 applied `cost` times, first to (domain, seed, i). A challenge is many walks over all of it. A walk's step reads
+// one whole granule, at an address its state gives, in 32 interleaved lanes: lane l mixes words l, l + 32, l + 64, ...
+// One warp of a GPU takes one walk, and its 32 threads read each 256 bytes of the granule together.
+#define CVF_SLOW "cvf slow v1"
+#define CVF_WALK "cvf walk v1"
+static const uint32_t kWalkLanes = 32;
+
+// SHA-256(dom || key || i as 8 bytes BE) for an 11-byte domain: 51 bytes, one block.
+CVF_HD inline void keyed_block(const char* dom, const uint8_t key[32], uint64_t i, uint32_t h[8]) {
+    uint8_t b[64];
+    for (int j = 0; j < 11; ++j) b[j] = (uint8_t)dom[j];
+    for (int j = 0; j < 32; ++j) b[11 + j] = key[j];
+    put_be64(b + 43, i);
+    b[51] = 0x80;
+    for (int j = 52; j < 62; ++j) b[j] = 0;
+    b[62] = (uint8_t)((51 * 8) >> 8); b[63] = (uint8_t)((51 * 8) & 0xff);
+    uint32_t w[16];
+    for (int j = 0; j < 16; ++j) w[j] = get_be32(b + 4 * j);
+    Sha256 s; sha256_init(s);
+    for (int j = 0; j < 8; ++j) h[j] = s.h[j];
+    sha256_words(h, w);
+}
+
+// Label i as eight big-endian words, after `cost` >= 1 compressions.
+CVF_HD inline void slow_label(const uint8_t seed[32], uint64_t i, uint32_t cost, uint32_t out[8]) {
+    keyed_block(CVF_SLOW, seed, i, out);
+    for (uint32_t c = 1; c < cost; ++c) {
+        uint32_t w[16], h[8] = {0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au, 0x510e527fu, 0x9b05688cu,
+                                0x1f83d9abu, 0x5be0cd19u};
+        for (int j = 0; j < 8; ++j) w[j] = out[j];
+        w[8] = 0x80000000u;
+        for (int j = 9; j < 15; ++j) w[j] = 0;
+        w[15] = 256;
+        sha256_words(h, w);
+        for (int j = 0; j < 8; ++j) out[j] = h[j];
+    }
+}
+
+CVF_HD inline uint32_t bswap32(uint32_t x) { return x << 24 | (x & 0xff00u) << 8 | (x >> 8 & 0xff00u) | x >> 24; }
+
+// The label's 32 bytes as four little-endian 8-byte words: how a walk reads them from memory.
+CVF_HD inline void label_words(const uint32_t be[8], uint64_t out[4]) {
+    for (int j = 0; j < 4; ++j) out[j] = (uint64_t)bswap32(be[2 * j + 1]) << 32 | bswap32(be[2 * j]);
+}
+
+CVF_HD inline uint64_t mul_hi64(uint64_t a, uint64_t b) {
+#if defined(__CUDA_ARCH__)
+    return __umul64hi(a, b);
+#else
+    const uint64_t al = (uint32_t)a, ah = a >> 32, bl = (uint32_t)b, bh = b >> 32;
+    const uint64_t x = al * bl, y = ah * bl + (x >> 32), z = al * bh + (uint32_t)y;
+    return ah * bh + (y >> 32) + (z >> 32);
+#endif
+}
+
+// The first state of walk j: the first 8 bytes, big-endian, of SHA-256("cvf walk v1" || nonce || j as 8 bytes BE).
+CVF_HD inline uint64_t walk_start(const uint8_t nonce[32], uint64_t j) {
+    uint32_t h[8];
+    keyed_block(CVF_WALK, nonce, j, h);
+    return (uint64_t)h[0] << 32 | h[1];
+}
+
+CVF_HD inline uint64_t walk_mix(uint64_t s, uint64_t w) {
+    s ^= w;
+    return ((s << 23) | (s >> 41)) * 0x9e3779b97f4a7c15ull;
+}
+
+CVF_HD inline uint64_t granule_index(uint64_t s, uint64_t granules) { return mul_hi64(s, granules); }
+
+// Lane l of one step over a granule of `words` 8-byte words (a multiple of 32).
+CVF_HD inline uint64_t lane_fold(uint64_t s, const uint64_t* p, uint32_t words, uint32_t l) {
+    uint64_t u = s + (uint64_t)(l + 1) * 0xd6e8feb86659fd93ull;
+#if defined(__CUDA_ARCH__)
+#pragma unroll 8
+#endif
+    for (uint32_t r = l; r < words; r += kWalkLanes) u = walk_mix(u, p[r]);   // the loads do not wait for the mixes
+    return u;
+}
+
+// The next state from the XOR and the sum (mod 2^64) of the 32 lanes.
+CVF_HD inline uint64_t step_combine(uint64_t s, uint64_t x, uint64_t a) { return walk_mix(walk_mix(s, x), a); }
+
+// One whole step, one lane after another.
+CVF_HD inline uint64_t granule_step(uint64_t s, const uint64_t* p, uint32_t words) {
+    uint64_t x = 0, a = 0;
+    for (uint32_t l = 0; l < kWalkLanes; ++l) { const uint64_t u = lane_fold(s, p, words, l); x ^= u; a += u; }
+    return step_combine(s, x, a);
+}
+
 // ------------------------------------------------------------------------------------------------ host-only reference
 #if !defined(__CUDA_ARCH__)
+// `steps` steps of a walk from state s over `granules` granules of `words` words. Granules below `split` are in buf; the
+// others are read from `rest` when it is given, and otherwise rebuilt from the seed into scratch (`words` words), as
+// the verifier does. An honest prover has split = granules.
+inline uint64_t bulk_walk_host(const uint64_t* buf, uint64_t granules, uint32_t words, uint64_t split,
+                               const uint64_t* rest, const uint8_t* seed, uint32_t cost, uint64_t s, uint64_t steps,
+                               uint64_t* scratch) {
+    for (uint64_t r = 0; r < steps; ++r) {
+        const uint64_t g = granule_index(s, granules);
+        const uint64_t* p;
+        if (g < split) {
+            p = buf + g * words;
+        } else if (rest) {
+            p = rest + (g - split) * words;
+        } else {
+            for (uint32_t j = 0; j < words / 4; ++j) {
+                uint32_t be[8];
+                slow_label(seed, g * (words / 4) + j, cost, be);
+                label_words(be, scratch + 4 * j);
+            }
+            p = scratch;
+        }
+        s = granule_step(s, p, words);
+    }
+    return s;
+}
 // Every label of m instances (seeds: m x 32 bytes) of n nodes, node-major (n x m x 32 bytes), one instance at a time.
 inline void label_instances(const uint8_t* seeds, uint64_t m, uint64_t n, uint8_t* labels) {
     for (uint64_t t = 0; t < m; ++t)

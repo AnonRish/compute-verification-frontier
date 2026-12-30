@@ -6,7 +6,7 @@ cvf_arena_core.h is the one source of every byte the CUDA kernels write. These t
 or c++, g++, clang++ or MSVC's cl on PATH) as core_selftest, and as the CPU path of the PyTorch extension (which
 also needs Python's headers), and require the
 same parents, labels, Merkle roots, challenges, chained challenges, instance roots and noise as protocol.py and
-exhaustive.py. Without a host compiler they skip, saying so; CI (ubuntu-latest) has g++. The `gpu`-marked
+exhaustive.py, and the same slow labels and walks as bulk.py. Without a host compiler they skip, saying so; CI (ubuntu-latest) has g++. The `gpu`-marked
 tests compare the CUDA kernels with the CPU path on a CUDA device (they pass on a T4) and are deselected unless
 CVF_RUN_GPU=1.
 """
@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -273,3 +274,82 @@ def test_cuda_kernels_match_the_cpu_path(ext):
     assert torch.equal(E.merkle_trees(lab_gpu).cpu(), E.merkle_trees(lab_cpu))
     idx = torch.tensor([0, 1, 1000, lab_cpu.reshape(-1, 32).shape[0] - 1], dtype=torch.int64)
     assert torch.equal(E.gather(lab_gpu, idx.cuda()).cpu(), E.gather(lab_cpu, idx))
+
+
+# ------------------------------------------------------------------------------------------------ the bulk check
+def _key(torch, b: bytes):
+    return torch.tensor(list(b), dtype=torch.uint8)
+
+
+def test_bulk_check_cpu_path_matches_the_python_reference(ext):
+    torch, X = ext
+    from cvf_arena_blue import bulk as B
+    for cost in (1, 3):
+        buf = torch.empty(4 * 24, dtype=torch.int64)
+        X.slow_fill(buf, _key(torch, SEED), cost, 500)
+        want = struct.unpack("<96Q", b"".join(B.slow_label(SEED, 500 + i, cost) for i in range(24)))
+        assert [v & B.MASK for v in buf.tolist()] == list(want)
+    for gb, cost, walks, steps, granules in ((256, 1, 3, 5, 17), (4096, 3, 2, 3, 9), (1024, 2, 5, 7, 64)):
+        sp = B.Spec(granules * gb, steps, walks, gb, cost)
+        arena = torch.empty(sp.granules * sp.words, dtype=torch.int64)
+        X.slow_fill(arena, _key(torch, SEED), cost, 0)
+        want = [B.run_walk(NONCE, j, sp, lambda g: B.granule_words(SEED, g, sp)) for j in range(walks)]
+
+        def got(buf=arena, n=walks, **kw):
+            r = X.bulk_walk(buf, sp.granules, sp.words, _key(torch, NONCE), n, steps, **kw)
+            return [v & B.MASK for v in r["states"].tolist()]
+        split = sp.granules // 3
+        assert got() == want
+        assert got(arena[: split * sp.words].contiguous(), rest=arena[split * sp.words:].contiguous()) == want
+        assert got(torch.empty(0, dtype=torch.int64), seed=_key(torch, SEED), cost=cost) == want
+        assert got(n=2, first=walks - 2) == want[-2:]
+
+
+def test_bulk_check_refuses_bad_arguments(ext):
+    torch, X = ext
+    a, k = torch.zeros(8 * 32, dtype=torch.int64), _key(torch, NONCE)
+    for call in (lambda: X.bulk_walk(a, 8, 48, k, 1, 1),                                  # words not a multiple of 32
+                 lambda: X.bulk_walk(a, 4, 32, k, 1, 1),                                  # buf larger than the arena
+                 lambda: X.bulk_walk(a, 9, 32, k, 1, 1),                                  # neither rest nor seed
+                 lambda: X.bulk_walk(a, 9, 32, k, 1, 1, rest=a, seed=k),                  # both
+                 lambda: X.bulk_walk(a, 9, 32, k, 1, 1, rest=a),                          # rest of the wrong size
+                 lambda: X.slow_fill(torch.zeros(6, dtype=torch.int64), k, 1, 0),         # not four words a label
+                 lambda: X.slow_fill(a, k, 0, 0)):                                        # cost 0
+        with pytest.raises(RuntimeError):
+            call()
+
+
+def test_bulk_measure_runs_on_the_cpu_path(ext, tmp_path):
+    _, X = ext
+    (tmp_path / "host.json").write_text(json.dumps({"bulk_bytes_per_s": 1e10, "bulk_cores": 2, "hash_s": 5e-7}))
+    (tmp_path / "device.json").write_text(json.dumps({"link": {"gbps": 12.0}}))
+    out = tmp_path / "bulk.json"
+    r = subprocess.run([sys.executable, str(HERE / "redteam" / "bulk_measure.py"), "--cpu", "--ext-dir",
+                        str(Path(X.__file__).parent), "--out", str(out), "--host-json", str(tmp_path / "host.json"),
+                        "--device-json", str(tmp_path / "device.json")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    res = json.loads(out.read_text())
+    assert "errors" not in res and res["cost"] == 4
+    assert all(res["cheaters"][f]["seconds"] > 0 for f in ("in_host_0.02", "in_host_0.10"))
+    assert 0.0 <= res["bound"]["allowance_0_ms"]["missing_at_most"] <= 1.0
+
+
+@pytest.mark.gpu
+def test_bulk_check_cuda_matches_the_cpu_path(ext):
+    torch, X = ext
+    from cvf_arena_blue import bulk as B
+    if not torch.cuda.is_available() or not X.with_cuda():
+        pytest.fail("CVF_RUN_GPU=1 but no CUDA device or no CUDA build is visible")
+    sp = B.Spec(1024 * 4096, steps=9, walks=96, granule_bytes=4096, cost=3)
+    host = torch.empty(sp.granules * sp.words, dtype=torch.int64)
+    X.slow_fill(host, _key(torch, SEED), sp.cost, 0)
+    dev = torch.empty_like(host, device="cuda")
+    X.slow_fill(dev, _key(torch, SEED), sp.cost, 0)
+    assert torch.equal(dev.cpu(), host)
+    want = X.bulk_walk(host, sp.granules, sp.words, _key(torch, NONCE), sp.walks, sp.steps)["states"]
+    assert torch.equal(X.bulk_walk(dev, sp.granules, sp.words, _key(torch, NONCE), sp.walks, sp.steps)["states"], want)
+    split = sp.granules - 100
+    rest = host[split * sp.words:].pin_memory()
+    got = X.bulk_walk(dev[: split * sp.words], sp.granules, sp.words, _key(torch, NONCE), sp.walks, sp.steps, rest=rest)
+    assert torch.equal(got["states"], want)
+

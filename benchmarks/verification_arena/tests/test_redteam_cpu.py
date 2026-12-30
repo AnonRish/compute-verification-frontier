@@ -324,6 +324,17 @@ def test_fill_plan_and_commitment():
     assert len(set(roots)) == 3 and X.commitment_root(roots) != X.commitment_root(roots[::-1])
 
 
+def test_the_merkle_tree_is_not_attested():
+    """A prover that drops a tree rebuilds the same root and every path from the labels alone, so only the labels
+    count as attested (Phase 16)."""
+    labels = [P.H(b"label", bytes([i])) for i in range(64)]
+    kept, rebuilt = P.Merkle(labels), P.Merkle(list(labels))
+    assert rebuilt.root == kept.root and all(rebuilt.path(i) == kept.path(i) for i in range(64))
+    plan = X.fill_plan(10 * X.instance_bytes(6) + 5, 6)
+    assert plan["kept_bytes"] == 10 * X.instance_bytes(6)
+    assert plan["attested_bytes"] == 10 * X.label_bytes(6) == 10 * 64 * 32
+
+
 def test_compute_floor_rules():
     f = X.ComputeFloor(honest_rate=100.0, margin=0.02, spot=0.01)
     assert f.judge(98, 1.0, 0)["accept"] and not f.judge(97, 1.0, 0)["accept"]

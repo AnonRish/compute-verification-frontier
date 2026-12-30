@@ -6,6 +6,7 @@
 #include <torch/extension.h>
 
 #include <chrono>
+#include <optional>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -229,6 +230,88 @@ pybind11::dict bulk_read(torch::Tensor buf, int64_t lanes, int64_t key) {
     return d;
 }
 
+const uint8_t* key32(const torch::Tensor& t, const char* name) {
+    TORCH_CHECK(!t.is_cuda() && t.scalar_type() == torch::kUInt8 && t.numel() == 32 && t.is_contiguous(), name,
+                ": CPU uint8 [32]");
+    return t.data_ptr<uint8_t>();
+}
+
+// Writes the slow labels first, first + 1, ... into buf (int64, four words each); returns the seconds.
+double slow_fill(torch::Tensor buf, torch::Tensor seed, int64_t cost, int64_t first) {
+    TORCH_CHECK(buf.scalar_type() == torch::kInt64 && buf.dim() == 1 && buf.is_contiguous() && buf.size(0) > 0 &&
+                    buf.size(0) % 4 == 0, "buf: contiguous int64 [4 x labels]");
+    TORCH_CHECK(cost >= 1 && cost < (1ll << 31) && first >= 0, "1 <= cost < 2^31, first >= 0");
+    const uint8_t* s = key32(seed, "seed");
+    uint64_t* out = reinterpret_cast<uint64_t*>(buf.data_ptr<int64_t>());
+    const uint64_t n = (uint64_t)buf.size(0) / 4;
+    if (buf.is_cuda()) {
+#if defined(CVF_WITH_CUDA)
+        return cvf_cuda_slow_fill(s, (uint64_t)first, n, (uint32_t)cost, out, at::cuda::getCurrentCUDAStream());
+#else
+        TORCH_CHECK(false, "built without CUDA [UNCOMPILED_NO_NVCC]");
+#endif
+    }
+    auto t0 = std::chrono::steady_clock::now();
+    for (uint64_t i = 0; i < n; ++i) {
+        uint32_t be[8];
+        cvf::slow_label(s, (uint64_t)first + i, (uint32_t)cost, be);
+        cvf::label_words(be, out + 4 * i);
+    }
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+}
+
+// Walks first .. first + walks - 1 of one bulk challenge: their last states, and the seconds. buf (int64) holds the
+// first granules of the arena; an honest prover's holds all `granules`. The others come from `rest` (CPU; pinned when
+// buf is on the device) or, on the CPU only, are rebuilt from `seed`, as the verifier does.
+pybind11::dict bulk_walk(torch::Tensor buf, int64_t granules, int64_t words, torch::Tensor nonce, int64_t walks,
+                         int64_t steps, std::optional<torch::Tensor> rest, std::optional<torch::Tensor> seed,
+                         int64_t cost, int64_t first) {
+    TORCH_CHECK(buf.scalar_type() == torch::kInt64 && buf.dim() == 1 && buf.is_contiguous(), "buf: contiguous int64");
+    TORCH_CHECK(words >= 32 && words % 32 == 0 && words <= (1 << 20) && buf.size(0) % words == 0,
+                "words: a multiple of 32, at most 2^20, that divides buf");
+    TORCH_CHECK(granules >= 1 && walks >= 1 && steps >= 1 && first >= 0, "granules, walks, steps >= 1; first >= 0");
+    const int64_t split = buf.size(0) / words;
+    TORCH_CHECK(split <= granules, "buf holds more granules than the arena");
+    const uint64_t* r = nullptr;
+    const uint8_t* s = nullptr;
+    if (split < granules) {
+        TORCH_CHECK(rest.has_value() != seed.has_value(), "the granules buf does not hold: give rest or seed, not both");
+        if (rest.has_value()) {
+            TORCH_CHECK(!rest->is_cuda() && rest->scalar_type() == torch::kInt64 && rest->is_contiguous() &&
+                            rest->numel() == (granules - split) * words, "rest: CPU int64, the granules buf does not hold");
+            TORCH_CHECK(!buf.is_cuda() || rest->is_pinned(), "a host buffer read by the device must be pinned");
+            r = reinterpret_cast<const uint64_t*>(rest->data_ptr<int64_t>());
+        } else {
+            TORCH_CHECK(!buf.is_cuda(), "the device path rebuilds nothing: give rest");
+            TORCH_CHECK(cost >= 1 && cost < (1ll << 31), "1 <= cost < 2^31");
+            s = key32(*seed, "seed");
+        }
+    }
+    const uint8_t* no = key32(nonce, "nonce");
+    const uint64_t* p = reinterpret_cast<const uint64_t*>(buf.data_ptr<int64_t>());
+    auto out = torch::empty({walks}, buf.options());
+    uint64_t* o = reinterpret_cast<uint64_t*>(out.data_ptr<int64_t>());
+    pybind11::dict d;
+    if (buf.is_cuda()) {
+#if defined(CVF_WITH_CUDA)
+        d["seconds"] = cvf_cuda_bulk_walk(no, p, (uint64_t)granules, (uint32_t)words, (uint64_t)split, r,
+                                          (uint64_t)first, (uint64_t)walks, (uint64_t)steps, o,
+                                          at::cuda::getCurrentCUDAStream());
+#else
+        TORCH_CHECK(false, "built without CUDA [UNCOMPILED_NO_NVCC]");
+#endif
+    } else {
+        std::vector<uint64_t> scratch(s ? (size_t)words : 0);
+        auto t0 = std::chrono::steady_clock::now();
+        for (int64_t i = 0; i < walks; ++i)
+            o[i] = cvf::bulk_walk_host(p, (uint64_t)granules, (uint32_t)words, (uint64_t)split, r, s, (uint32_t)cost,
+                                       cvf::walk_start(no, (uint64_t)(first + i)), (uint64_t)steps, scratch.data());
+        d["seconds"] = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    }
+    d["states"] = out.cpu();
+    return d;
+}
+
 // The attested fill of exhaustive attestation (cvf_arena_blue/exhaustive.py): m instances of 2^k_log2 labels from
 // one master seed, with their Merkle trees, on `device`. (3n - 1) x 32 bytes per instance; the roots are tree[-1].
 std::vector<torch::Tensor> fill_hbm(torch::Tensor master, int64_t m, int64_t k_log2, const std::string& device) {
@@ -249,7 +332,7 @@ bool with_cuda() {
 }  // namespace
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-    m.doc() = "cvf_arena_blue labelling, Merkle trees, link noise and gathers (CPU; CUDA with -DCVF_WITH_CUDA)";
+    m.doc() = "cvf_arena_blue labelling, Merkle trees, link noise, gathers, bulk check (CPU; CUDA with -DCVF_WITH_CUDA)";
     m.def("label_instances", &label_instances, "labels of m graph instances, node-major [n, m, 32]");
     m.def("merkle_trees", &merkle_trees, "Merkle levels [2n - 1, m, 32], leaves first, roots last");
     m.def("instance_seeds", &instance_seeds, "seeds of m instances from a 32-byte master seed");
@@ -266,5 +349,11 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
           pybind11::arg("on_device") = false);
     m.def("bulk_read", &bulk_read, "read a whole buffer once: the bandwidth of that memory",
           pybind11::arg("buf"), pybind11::arg("lanes"), pybind11::arg("key") = 1);
+    m.def("slow_fill", &slow_fill, "the bulk check's arena: slow labels from index `first`, four words each",
+          pybind11::arg("buf"), pybind11::arg("seed"), pybind11::arg("cost"), pybind11::arg("first") = 0);
+    m.def("bulk_walk", &bulk_walk, "walks of one bulk challenge: their last states",
+          pybind11::arg("buf"), pybind11::arg("granules"), pybind11::arg("words"), pybind11::arg("nonce"),
+          pybind11::arg("walks"), pybind11::arg("steps"), pybind11::arg("rest") = pybind11::none(),
+          pybind11::arg("seed") = pybind11::none(), pybind11::arg("cost") = 1, pybind11::arg("first") = 0);
     m.def("with_cuda", &with_cuda, "whether the CUDA path was compiled in");
 }

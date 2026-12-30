@@ -323,6 +323,8 @@ and `evidence/benchmarks/verification_arena/README.md`.
 | B7, found by the red team | with a label of a few lookups, a scattered reclaim of a few per cent is invisible to timing. `counter_config` refuses such a device (24 of 45 sweep points) | as above |
 | Label time on this CPU | 0.84-1.14 us per label with a kept parent table; 2.0-2.6 us with parents computed (two runs, one core) | `logs/core_selftest_bench.run1_5bf2c6a.log` `[MEASURED_CPU:5bf2c6a]` |
 | H200 runner (`redteam/run_h200_redteam.sh`) | one command: build, GPU tests, measure the device, red team at the measured timings, serving with and without attestation | rehearsed on a T4 in Phase 14; not run on an H200 or H100 `[GPU_REQUIRED_UNRUN]` |
+| Bulk check (Phase 16, `BULK.md`) | slow labels, walks of whole granules, and a bound on the share of the arena missing from the device, from the rates of the link, the host and hashing; CPU reference, C++ and CUDA, measurement step in the runner | tested on the CPU path; CUDA compiles for sm_75 and sm_90; never run on a GPU `[GPU_REQUIRED_UNRUN]` |
+| Merkle trees (Phase 16) | found not attested: a prover rebuilds any path from the labels. `fill_plan` and the joint profile now credit labels only, a third of what they credited | `benchmarks/verification_arena/README.md`, "Merkle trees are not attested" |
 
 ### Phase 6: silicon checks, the ct-bench diagnosis, SAIN contracts, coverage scorecard (2026-12-18)
 

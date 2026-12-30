@@ -37,4 +37,12 @@ double cvf_cuda_answer_chain(const uint8_t nonce[32], const uint8_t root[32], co
 // Seconds for `lanes` threads to read `words` 8-byte words between them (cvf::bulk_lane); out_dev: one value per lane.
 double cvf_cuda_bulk_read(const uint64_t* buf_dev, uint64_t words, uint64_t lanes, uint64_t key, uint64_t* out_dev,
                           cudaStream_t stream);
+// The bulk check (cvf_arena_blue/bulk.py). Seconds to write `count` slow labels from index `first`, four words each.
+double cvf_cuda_slow_fill(const uint8_t seed[32], uint64_t first, uint64_t count, uint32_t cost, uint64_t* out_dev,
+                          cudaStream_t stream);
+// Seconds for walks first .. first + walks - 1, one warp each. Granules from `split` on are read from rest_host,
+// pinned host memory; an honest prover has split = granules and no rest_host.
+double cvf_cuda_bulk_walk(const uint8_t nonce[32], const uint64_t* buf_dev, uint64_t granules, uint32_t words,
+                          uint64_t split, const uint64_t* rest_host, uint64_t first, uint64_t walks, uint64_t steps,
+                          uint64_t* out_dev, cudaStream_t stream);
 #endif

@@ -120,6 +120,13 @@ What the model says, at stated parameters `[SIMULATED_ONLY]`:
   reports unverified.
 - **Replacing only the filler F with DRSample+BRG labels does not change that.** A borrowing prover lends out W or K,
   which must stay fast to decode because vLLM reads weights and cache through them; the cheapest region sets B5.
+- **Merkle trees are not attested** (found in Phase 16). An honest instance keeps n labels and 2n - 1 tree nodes, so
+  two-thirds of its bytes are tree. A prover need not keep them: the tree is a function of the labels. Keeping only the
+  roots of subtrees of 1,024 leaves (0.1% of the label bytes), it rebuilds any path with 2,047 hashes, about 80 us at
+  the rate a T4 labels (26.1 million a second) `[SIMULATED_ONLY]`, far inside the protocol's 50 ms answer allowance.
+  Until Phase 16, `fill_plan`'s `attested_bytes` and the joint profile's memory credit counted the trees too, three
+  times the labels. They now count the labels only; `kept_bytes` is what an honest prover keeps. No bound or evasion
+  before Phase 16 covered this.
 - **In the exhaustive-attestation profile** (nothing served, all memory labels) B5 is bounded by the label rate
   instead: from 13 MB (k = 20, tau_seq = 3 us, theta = 1e9 labels/s) to 2.66 GB (k = 16, tau_seq = 0.1 us,
   theta = 1e11) over the sweep (`drs_sweep`). Which row an H200 is on is unknown.
@@ -137,7 +144,7 @@ frontier development". This module is one concrete reading of that sentence for 
 
 | Resource | How it is exhausted | Check |
 |---|---|---|
-| Memory | every attestable byte holds DRSample+BRG labels and Merkle trees of many instances, seeded from one master seed | challenges per instance, as above |
+| Memory | every attestable byte holds DRSample+BRG labels and Merkle trees of many instances, seeded from one master seed | challenges per instance, as above; they attest the labels only, a third of the bytes (see "Merkle trees are not attested"). The bulk check, [`BULK.md`](BULK.md), states a bound for the whole arena instead |
 | Link | the verifier streams noise windows over the inbound link into a ring on the device | the arena's link rule |
 | Compute | the verifier streams fresh graph seeds; the prover returns each graph's root | a floor on roots per second, and spot checks of a random fraction of the roots |
 
@@ -158,7 +165,7 @@ writes bytes:
 
 | File | What | Tested |
 |---|---|---|
-| `cvf_arena_core.h` | SHA-256, parents, labels, Merkle, challenges, chained challenges and answers, instance seeds, noise, bulk reads; `__host__ __device__` | byte-exact against `protocol.py` and `exhaustive.py`, through `core_selftest` |
+| `cvf_arena_core.h` | SHA-256, parents, labels, Merkle, challenges, chained challenges and answers, instance seeds, noise, bulk reads, the bulk check's slow labels and walks; `__host__ __device__` | byte-exact against `protocol.py` and `exhaustive.py`, through `core_selftest` |
 | `core_selftest.cpp` | a CLI over the core, plus a tau_seq bench | g++ 15.2 `-Wall -Wextra -Werror` (WSL), MSVC `/W4 /WX` (Windows) |
 | `cvf_arena_ext.cpp` + `setup.py` | the PyTorch extension: `fill_hbm`, `label_instances`, `merkle_trees`, `gather`, `noise_windows`, `link_saturate`, `chase`, `answer_chain`, `bulk_read` | the CPU path, built and checked against Python with MSVC; CI builds it with g++ |
 | `cvf_arena_cuda.cu` / `.h` | fill and Merkle kernels, gather, pinned-host `cudaMemcpyAsync` link saturation with a bounded number of windows in flight, a lowest-priority attestation stream, a pointer chase, a chained answer, a bulk read | equal to the CPU path on a T4; `@pytest.mark.gpu` tests and `measure_device.py` compare them on any CUDA device |
@@ -204,8 +211,9 @@ timings to within 2.1% `[MEASURED_HW:Tesla T4:f31ba9b]`.
 
 **What follows.** How fast single reads are does not show that labels sit in GPU memory. GPU memory is ahead in volume,
 not in latency, and the arena's own challenge uses that: 4,224 chains of 1,200 rounds with 8 reads of 128 bytes are
-5.19 GB in 3.8 ms (DESIGN.md:108, 138-139). A rule on volume is not built here. `measure_device.py` and `host_answer.cpp`
-record the bandwidths that one would need.
+5.19 GB in 3.8 ms (DESIGN.md:108, 138-139). Phase 16 builds a check on volume: [`BULK.md`](BULK.md). It states a bound on
+the share of the arena that can be missing, from the rates that `measure_device.py`, `host_answer.cpp` and
+`redteam/bulk_measure.py` measure.
 
 | Evasion | What it does |
 |---|---|
@@ -307,13 +315,15 @@ Every step's exit code and log is kept under `evidence/benchmarks/verification_a
 3. Builds the extension with `CVF_WITH_CUDA=1`, then runs the `gpu`-marked tests (CUDA bytes equal to the CPU path).
 4. Measures tau_seq, theta, lookup, step and rtt_host on the device, and the bandwidth of its memory and of the link
    (`measure_device.py`). It saves after every stage.
-5. Measures a host core answering the same challenges, and the bandwidth of host memory (`host_answer.cpp`). Then it
-   derives the counter-configuration from all of them, or refuses, and plays E1-E8 against it (`run_redteam.py`).
-6. With the arena's baseline arguments, clones the arena and runs deterministic vLLM serving (Qwen2.5-32B in the arena's environment,
+5. Measures a host core answering the same challenges, and the bandwidth of host memory (`host_answer.cpp`).
+6. Measures the bulk check: fills the free memory with slow labels, times the answer, measures walks over the link and
+   two cheaters that keep part of an arena in host memory, and gives the bound (`bulk_measure.py`, [`BULK.md`](BULK.md)).
+7. Derives the counter-configuration from steps 4 and 5, or refuses, and plays E1-E8 against it (`run_redteam.py`).
+8. With the arena's baseline arguments, clones the arena and runs deterministic vLLM serving (Qwen2.5-32B in the arena's environment,
    README.md:22) with and without the attestation kernels on a lowest-priority stream beside it, and requires
    identical tokens (`attest_serving.py`).
 
-On an H100, give no baseline arguments: step 6 is the arena's H200 setup.
+On an H100, give no baseline arguments: step 8 is the arena's H200 setup.
 
 `--rehearsal` runs the same steps on any NVIDIA GPU, to find faults in the script before a booked slot. Its folder is
 `rehearsal_redteam_<utc>`, and nothing in it is an H200 or H100 result. On a free Colab T4, in one `%%bash` cell:
@@ -335,7 +345,7 @@ Each step's exit code and log go to `evidence/benchmarks/verification_arena/<h20
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 112 tests (22 need a C++ compiler; GPU ones deselected)
+    python -m pytest -q benchmarks/verification_arena/tests            # 128 tests (25 need a C++ compiler; GPU ones deselected)
     python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
     python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json

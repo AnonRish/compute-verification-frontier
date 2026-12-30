@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One command on ONE rented H200 or H100: build the cvf_arena kernels with CUDA, measure the device, derive the blue
 # counter-configuration from what was measured, play the red-team evasions against it, and run deterministic serving
-# with the attestation kernels beside it. It also times this machine's own cores answering the same challenges (E8).
+# with the attestation kernels beside it. It also times this machine's own cores answering the same challenges (E8),
+# and measures the bulk check (BULK.md): the arena filled, its answer timed, and the bound on what can be missing.
 # Rehearsed on a T4; NOT RUN on an H200 or H100 yet [GPU_REQUIRED_UNRUN]. Every number this writes is
 # [MEASURED_HW:<gpu>:<sha>] only once its logs are committed under
 # evidence/benchmarks/verification_arena/<h200|h100|rehearsal>_redteam_<utc>/ (append-only, failures included).
@@ -56,6 +57,7 @@ step gpu_tests      env CVF_RUN_GPU=1 CVF_ARENA_EXT_DIR="$WORK/kernels" python3 
 step measure_device python3 "$HERE/measure_device.py" --ext-dir "$WORK/kernels" --out "$OUT/device.json"
 step build_host     c++ -O2 -std=c++17 -pthread "$WORK/kernels/host_answer.cpp" -o "$WORK/host_answer"
 step host_answer    bash -c '"$1" 26 > "$2" && cat "$2"' _ "$WORK/host_answer" "$OUT/host.json"      # 2 GiB of labels
+step bulk           python3 "$HERE/bulk_measure.py" --ext-dir "$WORK/kernels" --device-json "$OUT/device.json" --host-json "$OUT/host.json" --out "$OUT/bulk.json"
 if read -r TAU LOOKUP RTT THETA STEP HOST < <(python3 -c '
 import json, sys
 d, h = (json.load(open(p)) for p in sys.argv[1:])

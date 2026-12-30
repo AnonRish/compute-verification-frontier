@@ -112,7 +112,7 @@ def test_an_honest_epoch_is_credited():
     v = J.verify(prof, s, B_E, B_M, B_C, op, 60.0, pinned_public=_pub(_key()))
     assert v["accept"], v["problems"]
     assert v["rho_compute"] == pytest.approx(40 / (1000.0 * 60.0))
-    assert v["attested_bytes"] == 4 * (256 + 511) * 32
+    assert v["attested_bytes"] == 4 * 256 * 32                      # labels only, since Phase 16 (trees: 511 more each)
 
 
 def test_the_seed_is_bound_to_the_beacon_and_the_chip():
