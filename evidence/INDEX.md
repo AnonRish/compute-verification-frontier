@@ -34,6 +34,7 @@ This page links every folder under `evidence/`.
 | [`benchmarks/track4_redteam/`](benchmarks/track4_redteam/) | The red-team tests of `cvf_inspector_agent.py`, before and after the fixes | [`t4_after.log`](benchmarks/track4_redteam/t4_after.log) |
 | [`phase8_verifier/`](phase8_verifier/) | TA-REF and A27 in `cvf_inspector_agent.py`: the suites before and after, and the read behind `BUSY_FRAC` | [README](phase8_verifier/README.md) |
 | [`phase8_lucid/`](phase8_lucid/) | TPoW-v1 against Lucid's vectors, the joint-profile tests, and the folder the Lucid kits write their runs to | [README](phase8_lucid/README.md) |
+| [`phase19_pilot/`](phase19_pilot/) | An approved list of operations compiled to H100 machine code: the tests in WSL with nvcc 13.2, no GPU | [`approved_ops.run1.log`](phase19_pilot/approved_ops.run1.log) |
 
 ## Proofs and verifiers
 

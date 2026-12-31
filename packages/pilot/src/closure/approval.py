@@ -2,7 +2,14 @@
 suggested titration progression. Policy engine only: it checks a manifest, it does not judge safety cases."""
 from __future__ import annotations
 
+import hashlib
+import re
+import shutil
+import struct
+import subprocess
+import tempfile
 from dataclasses import dataclass, field
+from pathlib import Path
 
 STAGES = ("caps", "ad_hoc", "human_interpretable", "safety_case")
 
@@ -68,3 +75,78 @@ def stage_for_year(year: int) -> str:
 def record(chain, m: Manifest, d: Decision) -> str:
     return chain.append({"phase": "approval", "workload_id": m.workload_id, "code_sha256": m.code_sha256,
                          "approved": d.approved, "reasons": d.reasons})
+
+
+# ---- an approved list of operations as GPU machine code -------------------------------------------------------------------
+GPU_ARCH = "sm_90"                                        # H100, H200
+GPU_WIDTH = 16                                            # numbers in the row that one thread works on
+# Each operation changes the row v of W numbers. The two with weights read them from w and move on. A small set to show the mechanism.
+GPU_OPS = {
+    "matmul": "for (int i = 0; i < W; ++i) { t[i] = 0; for (int j = 0; j < W; ++j) t[i] += w[i * W + j] * v[j]; }\n"
+              "    for (int i = 0; i < W; ++i) v[i] = t[i];\n    w += W * W;",
+    "add_bias": "for (int i = 0; i < W; ++i) v[i] += w[i];\n    w += W;",
+    "relu": "for (int i = 0; i < W; ++i) v[i] = fmaxf(v[i], 0.0f);",
+    "silu": "for (int i = 0; i < W; ++i) v[i] = v[i] / (1.0f + expf(-v[i]));",
+    "gelu": "for (int i = 0; i < W; ++i) v[i] = 0.5f * v[i] * (1.0f + erff(v[i] * 0.70710678f));",
+    "softmax": "{ float m = v[0], s = 0; for (int i = 1; i < W; ++i) m = fmaxf(m, v[i]);\n"
+               "      for (int i = 0; i < W; ++i) s += v[i] = expf(v[i] - m); for (int i = 0; i < W; ++i) v[i] /= s; }",
+    "rms_norm": "{ float s = 0; for (int i = 0; i < W; ++i) s += v[i] * v[i];\n"
+                "      s = rsqrtf(s / W + 1e-6f); for (int i = 0; i < W; ++i) v[i] *= s; }",
+}
+
+
+def cuda_source(ops) -> str:
+    """One CUDA file with one kernel that applies these operations, in this order, to every row."""
+    ops = list(ops)
+    unknown = sorted({str(o) for o in ops if o not in GPU_OPS})
+    if unknown or not ops:
+        raise ValueError(f"REFUSE: not on the approved list: {unknown}" if unknown else "REFUSE: an empty list")
+    steps = "\n".join(f"    // {i}: {o}\n    {GPU_OPS[o]}" for i, o in enumerate(ops))
+    return (f"#define W {GPU_WIDTH}\n"
+            'extern "C" __global__ void approved(const float* in, const float* w, float* out, int rows) {\n'
+            "    int r = blockIdx.x * blockDim.x + threadIdx.x;\n    if (r >= rows) return;\n    float v[W], t[W];\n"
+            "    for (int i = 0; i < W; ++i) v[i] = in[(size_t)r * W + i];\n"
+            f"{steps}\n"
+            "    for (int i = 0; i < W; ++i) out[(size_t)r * W + i] = v[i];\n    (void)t; (void)w;\n}\n")
+
+
+def machine_code(cubin: bytes) -> list:
+    """(section name, bytes) of the code, its relocations and the constants it reads, in name order, from the 64-bit ELF file that nvcc writes. The other
+    sections (notes, symbols, debug data) can name the compiler's options and are left out."""
+    if cubin[:6] != b"\x7fELF\x02\x01":
+        raise ValueError("not a 64-bit little-endian ELF file")
+    start, = struct.unpack_from("<Q", cubin, 0x28)
+    size, count, names = struct.unpack_from("<HHH", cubin, 0x3A)
+    head = [struct.unpack_from("<IIQQQQ", cubin, start + i * size) for i in range(count)]
+    base = head[names][4]
+    out = []
+    for name, kind, _, _, at, length in head:
+        text = cubin[base + name:cubin.index(b"\0", base + name)].decode()
+        if text.startswith((".text", ".rel.text", ".rela.text", ".nv.constant")) and kind != 8:      # 8: a section without bytes in the file
+            out.append((text, cubin[at:at + length]))
+    if not any(n.startswith(".text") and code for n, code in out):
+        raise ValueError("no machine code in this file")
+    return sorted(out)
+
+
+def approved_machine_code(ops, nvcc=None, workdir=None) -> dict:
+    """The SHA-256 of the machine code that an approved list of operations compiles to, for an auditor to publish and a loader to compare with.
+
+    It says that this list, with this compiler, gives this code, and that anyone can repeat that. It does not say which code a GPU really
+    runs: for that something the operator doesn't control has to read the code that was loaded. Another version of nvcc gives another digest, so
+    the version is returned too. Two lists that the compiler turns into the same code share a digest, rightly: nvcc 13.2 does that with relu once or twice."""
+    source = cuda_source(ops)
+    exe = shutil.which(str(nvcc or "nvcc"))
+    if exe is None:
+        raise RuntimeError("REFUSE: no nvcc here, so nothing was compiled [UNCOMPILED_NO_NVCC]")
+    with tempfile.TemporaryDirectory(dir=workdir) as d:
+        src, out = Path(d) / "approved.cu", Path(d) / "approved.cubin"
+        src.write_text(source, encoding="utf-8", newline="\n")
+        subprocess.run([exe, "-cubin", f"-arch={GPU_ARCH}", "-O3", str(src), "-o", str(out)], check=True, capture_output=True, text=True)
+        sections = machine_code(out.read_bytes())
+    said = subprocess.run([exe, "--version"], check=True, capture_output=True, text=True).stdout
+    h = hashlib.sha256()
+    for name, code in sections:
+        h.update(len(name).to_bytes(8, "big") + name.encode() + len(code).to_bytes(8, "big") + code)
+    return {"sha256": h.hexdigest(), "arch": GPU_ARCH, "nvcc": re.search(r"V[\d.]+", said)[0],
+            "bytes": sum(len(c) for _, c in sections), "ops": list(ops)}
