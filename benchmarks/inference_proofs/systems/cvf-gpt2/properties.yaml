@@ -1,0 +1,114 @@
+# Statement facts of cvf-gpt2 (STANDARD.md §8.1), copied from this folder's README.md at the pin. Written by the system's
+# own author, not by a reviewer of the benchmark. No state is typed: the benchmark computes the steps from these facts.
+schema: "properties/2"
+system: "cvf-gpt2"
+configuration: "transparent-int8"
+upstream: {repo: "AnonRish/compute-verification-frontier", commit: "a95322bc391d8809cf4ccb0f75ab7c79c074a163"}
+read: "2026-12-30"
+level_statement:
+  sources_read: ["benchmarks/inference_proofs/systems/cvf-gpt2/README.md", "benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml", "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py"]
+  accept_is_model_reply:
+    value: true
+    quotes:
+      - {text: "The verifier accepts only if, for every i ≤ 512, y_i is the argmax (lowest index on ties) of the logits that **cvf-gpt2-q** computes from W, x and y_1..y_(i−1).", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L21-L23"}
+      - {text: "Here W is the committed weights, x the prompt and y the claimed reply.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L21"}
+verifiers:
+  run:
+    value: "cvfgpt2.proof.verify"
+    described: "the Python function the adapter's verify calls"
+    quotes: [{text: "The verifier (`cvfgpt2.proof.verify`) does the following.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L55"}]
+  stated:
+    value: "cvfgpt2.proof.verify"
+    quotes: [{text: "The verifier (`cvfgpt2.proof.verify`) does the following.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L55"}]
+notion:
+  quotes: [{text: "### Why it is sound (analytic, not machine-checked)", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L64"}]
+number_format:
+  weights:
+    value: "integer"
+    quotes: [{text: "Each Conv1D weight is quantized per output column to int8", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L27"}]
+  activations:
+    value: "fixed_point"
+    quotes:
+      - {text: "Every input of a weight product is quantized per position to 12 bits", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L28"}
+      - {text: "Attention uses fixed-point q, k and v (2^12) and probabilities (2^16)", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L29"}
+petals:
+  unforgeable:
+    sources_read: ["benchmarks/inference_proofs/systems/cvf-gpt2/README.md", "benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml", "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py"]
+    bound:
+      stated: {value: true, quotes: [{text: "Any classical prover that makes Q hash queries succeeds with probability at most Q · 2^-149 + Q² · 2^-256, with SHA-256 taken as a random oracle", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L70"}]}
+      expression: {value: "Q · 2^-149 + Q² · 2^-256", quotes: [{text: "Any classical prover that makes Q hash queries succeeds with probability at most Q · 2^-149 + Q² · 2^-256, with SHA-256 taken as a random oracle", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L70"}]}
+      terms: [149, 256]
+      q_powers: [1, 2]
+      basis:
+        value: "proved"
+        quotes:
+          - {text: "If A ≠ X W, one Freivalds check passes with probability at most 2/p, so all five pass with probability at most (2/p)^5 < 2^-149.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L67"}
+          - {text: "It agrees with the true one on fewer than k of the 4k evaluation points, so 309 distinct random columns all agree with probability below 4^-309.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L69"}
+        note: "read as: argued step by step in the README, for a commitment made by commit; it is no published theorem, and nobody outside the project has checked it"
+        plain: "The README argues each step of the bound in writing. No proof assistant and no outside reader has checked it."
+      unit: {value: "proof", quotes: [{text: "The bound is for one proof of one request.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L70"}]}
+      batch: {value: "not_said", quotes: []}
+      adversary: {value: "any_prover", quotes: [{text: "Any classical prover that makes Q hash queries", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L70"}]}
+      parameters:
+        value: "row"
+        quotes: [{text: "That rung is GPT-2 124M with a 512-token prompt and a 512-token greedy reply", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L4"}]
+        note: "read as: the README is about this rung's GPT-2 alone, and the bound does not depend on the request's length"
+      conditions_shown:
+        value: true
+        quotes:
+          - {text: "It checks every value's range: |E|, |P| ≤ 127 and |acc| ≤ d_in · 2047 · 127.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L58"}
+          - {text: "An intermediate that leaves this range stops both prover and verifier (`Inexact`). It is not rounded silently.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L38"}
+        note: "read as: the bound's conditions are the ranges, which the verifier checks on every proof; that its elementwise arithmetic is the same on every machine is tested, not proved (claim.yaml, assumptions)"
+      program: {value: "stated", quotes: [{text: "The verifier (`cvfgpt2.proof.verify`) does the following.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L55"}]}
+  machine_checked:
+    sources_read: ["benchmarks/inference_proofs/systems/cvf-gpt2/README.md", "benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml", "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py"]
+    formal:
+      reach: {value: "none", quotes: [{text: "An analytic bound is labelled *analytic*. No proof assistant checks this verifier.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L17"}]}
+      tool: {value: null, quotes: []}
+      toolchain: {value: null, quotes: []}
+      conclusion: {value: "not_stated", quotes: []}
+      theorem: null
+      theorem_url: null
+      trusted_base: {value: [], quotes: []}
+      axioms: []
+      input_code_unverified: {value: null, quotes: []}
+      scope_card:
+        soundness:
+          protocol: {value: "paper", quotes: [{text: "### Why it is sound (analytic, not machine-checked)", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L64"}]}
+          verifier_run: {value: "not_stated", quotes: []}
+          prover_run: {value: "not_stated", quotes: []}
+          bound: {value: "Q · 2^-149 + Q² · 2^-256", quotes: [{text: "succeeds with probability at most Q · 2^-149 + Q² · 2^-256", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L70"}]}
+        zero_knowledge:
+          protocol: {value: "not_stated", quotes: []}
+          verifier_run: {value: "not_stated", quotes: []}
+          prover_run: {value: "not_stated", quotes: []}
+        completeness:
+          protocol: {value: "not_stated", quotes: []}
+          verifier_run: {value: "not_stated", quotes: []}
+          prover_run: {value: "not_stated", quotes: []}
+  weights_hidden:
+    sources_read: ["benchmarks/inference_proofs/systems/cvf-gpt2/README.md", "benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml", "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py"]
+    hiding:
+      stated:
+        value: false
+        quotes:
+          - {text: "**What it does not do: it is not zero-knowledge.** A proof reveals the activations of the computation, and the weights can be solved from a few proofs", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L10-L11"}
+      verifier_gets_weights: {value: false, quotes: [{text: "The verifier runs on CPU without the weights.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L8"}]}
+      proof: {value: "none", quotes: []}
+      programs: {value: "not_stated", quotes: []}
+      visible_listed: {value: false, quotes: []}
+      visible: []
+  no_trusted_party:
+    sources_read: ["benchmarks/inference_proofs/systems/cvf-gpt2/README.md", "benchmarks/inference_proofs/systems/cvf-gpt2/claim.yaml", "benchmarks/inference_proofs/systems/cvf-gpt2/cvfgpt2/proof.py"]
+    trust:
+      rests_on: {value: "transparent", quotes: [{text: "Commitment is deterministic: there are no salts, no setup secret and no trusted key.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L111"}]}
+      publicly_checkable: {value: true, quotes: [{text: "Anyone with the two verifier files and a proof can check it.", url: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md#L8"}]}
+verifier_inputs:
+  program: "cvfgpt2.proof.verify"
+  reply: "record"
+  commit_record: ["assumptions.3"]
+  request: ["coverage.tokens_covered"]
+  proof: ["coverage.operations"]
+  decoding: ["coverage.policy.detail"]
+  unchecked: "not stated"
+  architecture: ["coverage.operations"]

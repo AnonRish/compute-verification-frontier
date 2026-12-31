@@ -9,7 +9,7 @@ contract: "adapter/1"
 upstream:
   repo: "AnonRish/compute-verification-frontier"
   url: "https://github.com/AnonRish/compute-verification-frontier"
-  commit: "0acfc724570edda79a14cbda460e6d0cacc99e91"  # the last commit that changes a file the image copies
+  commit: "a95322bc391d8809cf4ccb0f75ab7c79c074a163"  # the last commit that changes a file the image copies
 workloads: ["l1-gpt2-p512-o512"]
 # Every prover row runs on this one machine (STANDARD.md §4.6). cvf-gpt2 uses its CPUs only and would still be charged
 # for the H200 it holds.
@@ -23,4 +23,4 @@ proofs:
 forbidden_flags: ["--unsound-skip-"]  # the adapter refuses every control flag: cvf-gpt2 has no weakening switch
 p1_refusals:
   stops: ["weights-not-committed"]
-  source: "https://github.com/AnonRish/compute-verification-frontier/blob/0acfc724570edda79a14cbda460e6d0cacc99e91/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
+  source: "https://github.com/AnonRish/compute-verification-frontier/blob/a95322bc391d8809cf4ccb0f75ab7c79c074a163/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
