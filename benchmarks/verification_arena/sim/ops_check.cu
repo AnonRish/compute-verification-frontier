@@ -1,5 +1,5 @@
 // ops_check.cu: the instruction kinds that the arena's kernels use, one at a time, compared with the CPU. It exists because
-// GPGPU-Sim (4195dd4) got six of them wrong; accel_sim.patch fixes those. Built by setup_sim.sh.
+// GPGPU-Sim (4195dd4) got seven of them wrong; accel_sim.patch fixes those. Built by setup_sim.sh.
 #include <cuda_runtime.h>
 
 #include <cstdint>
@@ -65,6 +65,13 @@ __global__ void shuffle_kernel(const uint64_t* a, uint64_t* out, int k) {
     out[i] = r;
 }
 
+// A load and a store at `far`, past the first 4 GB. Nothing is allocated there: only the emulator allows that.
+__global__ void far_kernel(const uint64_t* a, uint64_t* far, uint64_t* out) {
+    const unsigned i = threadIdx.x;
+    out[i] = far[i];
+    far[kLanes + i] = a[i];
+}
+
 uint64_t shuffled(const uint64_t* a, int k, unsigned i) {
     const unsigned b = i & ~31u;
     if (k == 0) return a[i ^ 16];
@@ -98,6 +105,15 @@ int main() {
         for (int i = 0; i < kLanes; ++i) bad += out[i] != shuffled(a, k, (unsigned)i);
         report(sh[k], bad);
     }
-    printf("CVF instructions: %d of %d kinds wrong\n", wrong, kOps + 5);
+    uint64_t* far = d + (5ull << 30) / 8;                 // 5 GB further on
+    cudaMemcpy(far, a + kLanes, sizeof out, cudaMemcpyHostToDevice);
+    far_kernel<<<1, kLanes>>>(da, far, d);
+    int bad = 0;
+    cudaMemcpy(out, d, sizeof out, cudaMemcpyDeviceToHost);
+    for (int i = 0; i < kLanes; ++i) bad += out[i] != a[kLanes + i];
+    cudaMemcpy(out, far + kLanes, sizeof out, cudaMemcpyDeviceToHost);
+    for (int i = 0; i < kLanes; ++i) bad += out[i] != a[i];
+    report("load and store past 4 GB", bad);
+    printf("CVF instructions: %d of %d kinds wrong\n", wrong, kOps + 6);
     return wrong ? 1 : 0;
 }

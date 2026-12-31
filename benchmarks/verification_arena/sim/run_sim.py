@@ -40,7 +40,12 @@ FAST = ("SM75_RTX2060", 1, 0, {"gpgpu_ptx_sim_mode": "1"})  # executes the instr
 BYTES = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["answer", "1024", "200", "0"],
          ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "512", "8", "6"],
          # two blocks, a number of granules that is no power of two, and a granule that needs both loops of lane_fold and ends at their edge
-         ["label", "130", "16"], ["walk", "96", "480", "16", "3"], ["walk", "64", "96", "8", "3"]]
+         ["label", "130", "16"], ["walk", "96", "480", "16", "3"], ["walk", "64", "96", "8", "3"],
+         # as large as an H100 NVL's memory: 94 GB of 4 KiB granules, 80 GB of 1 KiB granules, the last labels of 94 GB, and a session over 94 GB
+         ["far_walk", "22949218", "512", "16", "128"], ["far_walk", "78125000", "128", "16", "64"],
+         ["fill", "2048", "8", "2937497856"], ["far_answer", "1048576", "2801", "200"]]
+CONTROLS = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "96", "8", "3"],
+            ["far_walk", "78125000", "128", "16", "64"], ["far_answer", "1048576", "2801", "200"]]    # one of each kind, with one byte changed
 TIMED = {"T4": [["answer", "4096", "100", "0"], ["bulk", "524288", "10240"]],
          "H100 NVL": [["answer", "4096", "100", "0"], ["bulk", "2097152", "22528"]]}
 
@@ -108,6 +113,11 @@ class Sim:
                 "wall_s": round(time.monotonic() - t, 1)}
 
 
+def as_expected(r: dict, want: str, code: int = 0) -> bool:
+    """The program's last line is the one wanted, and it ended with the exit code that goes with it."""
+    return bool(r["said"]) and r["said"][-1].endswith(want) and r["exit"] == code
+
+
 def git(*a) -> str:
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
@@ -129,7 +139,8 @@ def main(argv=None) -> int:
     built = tempfile.TemporaryDirectory(dir=sim.dir)      # removed when main returns
     sim.build(Path(built.name))
     res = {"schema": "cvf-arena-sim/1", "tag": "[SIMULATED_ONLY]", "commit": git("rev-parse", "HEAD"),
-           "tree": "clean" if not git("status", "--porcelain", "--untracked-files=no") else "modified",
+           "tree": ("no git checkout" if not git("rev-parse", "HEAD") else "clean" if not git("status", "--porcelain", "--untracked-files=no")
+                    else "modified"),
            "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bytes": [], "timed": []}
 
     def save():
@@ -137,11 +148,11 @@ def main(argv=None) -> int:
         a.out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     ok = True
-    for program, args, env, want in ([("ops_check", [], None, "0 of 21 kinds wrong")]
+    for program, args, env, want in ([("ops_check", [], None, "0 of 22 kinds wrong")]
                                      + [("emulator_check", x, None, "bytes equal the CPU path") for x in BYTES]
-                                     + [("emulator_check", BYTES[-1], {"CVF_FLIP": "1"}, "BYTES DIFFER")]):
+                                     + [("emulator_check", x, {"CVF_FLIP": "1"}, "BYTES DIFFER") for x in CONTROLS]):
         r = sim.run(program, args, FAST, a.limit, env)
-        r["as_expected"] = bool(r["said"]) and r["said"][-1].endswith(want)
+        r["as_expected"] = as_expected(r, want, 1 if env else 0)
         if env:
             r["control"] = "one byte of the CPU path's answer is changed: the check has to notice"
         ok &= r["as_expected"]
@@ -151,7 +162,7 @@ def main(argv=None) -> int:
         for name, chip in CHIPS.items():
             for args in TIMED[name]:
                 r = {"chip": name, "slice": f"1/{chip[1]}", "core_mhz": chip[2], **sim.run("emulator_check", args, chip, a.limit)}
-                r["as_expected"] = bool(r["said"]) and r["said"][-1].endswith("bytes equal the CPU path") and bool(r["cycles"])
+                r["as_expected"] = as_expected(r, "bytes equal the CPU path") and bool(r["cycles"])
                 if r["as_expected"]:
                     r.update(rate(args, r["cycles"], chip[2], chip[1]))
                 ok &= r["as_expected"]

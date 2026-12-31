@@ -1,7 +1,7 @@
 ---
 name: epistemic-auditor
 description: Independent auditor assigning 5-petal Claim Cards, Canary P001-P127 grades, and verifying zero unbacked claims.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: xhigh
 tools: Read, Glob, Grep, PowerShell
 ---

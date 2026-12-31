@@ -6,6 +6,7 @@ memory. The epoch itself is synthetic ([SIMULATED_ONLY]).
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -140,6 +141,14 @@ def test_a_point_outside_the_signature_group_is_refused(curve):
 def test_rounds_that_are_no_round_are_refused(curve, rnd):
     with pytest.raises(B.BeaconError):
         B.verify_round(B.QUICKNET, rnd, ROUND[1000]["signature"])
+
+
+def test_a_saved_check_says_what_ran_and_when(curve, tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["beacon.py", "check", "--out", str(tmp_path / "b.json")])
+    assert B.main() == 0
+    d = json.loads((tmp_path / "b.json").read_text(encoding="utf-8"))
+    assert d["ok"] and "commit" in d and re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ", d["started_utc"])
+    assert d["script_sha256"] == hashlib.sha256((HERE / "beacon.py").read_bytes()).hexdigest()
 
 
 # ------------------------------------------------------------------------------------------------ in the joint epoch

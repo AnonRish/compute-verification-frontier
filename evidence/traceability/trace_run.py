@@ -84,8 +84,8 @@ def trace(rows, outcomes, ext):
         elif r["status"] in ("implemented", "hardware-gated"):
             verdict = "traced" if res and all(v == "passed" for v in res.values()) else "NOT TRACED"
         else:                                             # partial / external / not-started
-            verdict = ("partial: cited tests pass" if res and all(v == "passed" for v in res.values())
-                       else "partial: no passing test" if not res or any(v != "passed" for v in res.values()) else "")
+            verdict = ("partial: no cited test" if not res else "partial: cited tests pass"
+                       if all(v == "passed" for v in res.values()) else "partial: a cited test did not pass or was skipped")
         out.append({"id": r["id"], "status": r["status"], "kind": r["kind"], "tests": res, "verdict": verdict})
     return out
 

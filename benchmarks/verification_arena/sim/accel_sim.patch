@@ -33,7 +33,7 @@ index 69d1eb74..500540d2 100644
      if (inst.isatomic()) inst.do_atomic(true);
      if (inst.op == BARRIER_OP || inst.op == MEMORY_BARRIER_OP)
 diff --git a/src/cuda-sim/instructions.cc b/src/cuda-sim/instructions.cc
-index f6324fbf..33e7f365 100644
+index f6324fbf..01678806 100644
 --- a/src/cuda-sim/instructions.cc
 +++ b/src/cuda-sim/instructions.cc
 @@ -1711,8 +1711,8 @@ void bfi_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
@@ -47,6 +47,15 @@ index f6324fbf..33e7f365 100644
    }
    thread->set_operand_value(dst, data, i_type, thread, pI);
  }
+@@ -3382,7 +3382,7 @@ void ld_exec(const ptx_instruction *pI, ptx_thread_info *thread) {
+   unsigned vector_spec = pI->get_vector();
+ 
+   memory_space *mem = NULL;
+-  addr_t addr = src1_data.u32;
++  addr_t addr = src1_data.u64;
+ 
+   decode_space(space, thread, src1, mem, addr);
+ 
 @@ -4355,9 +4355,10 @@ void mul_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
      case U64_TYPE:
        t.u64 = a.u64 * b.u64;
@@ -85,6 +94,15 @@ index f6324fbf..33e7f365 100644
  
    /*
    TODO: deal with predicates appropriately using the following pseudocode:
+@@ -5798,7 +5807,7 @@ void st_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
+   unsigned vector_spec = pI->get_vector();
+ 
+   memory_space *mem = NULL;
+-  addr_t addr = addr_reg.u32;
++  addr_t addr = addr_reg.u64;
+ 
+   decode_space(space, thread, dst, mem, addr);
+ 
 diff --git a/src/cuda-sim/ptx.l b/src/cuda-sim/ptx.l
 index 3d4bd50e..01196875 100644
 --- a/src/cuda-sim/ptx.l

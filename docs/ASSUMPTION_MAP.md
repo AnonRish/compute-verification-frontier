@@ -2,7 +2,7 @@
 
 Made by `packages/pilot/src/closure/assumption_map.py` from [`assumption_map.json`](assumption_map.json); don't edit it by hand. A check is listed only where a test shows it catching that activity. Most of these tests use toy models or simulated data, so the table is about what the checks rest on, not how well they work on real hardware.
 
-The last column lists every assumption whose failure *alone* can hide the activity from all the checks beside it: the ones that all of them share. [A Lean proof](../packages/zk-research/lean/ZkResearch/Compose.lean) shows that this rule is right for the table as written, if each check is sound while its own assumptions hold. It shows neither that, nor that the table is complete: an assumption that nobody wrote down is missing here too.
+The last column lists every assumption whose failure *alone* can hide the activity from all the checks beside it: the ones that all of them share. [A Lean proof](../packages/zk-research/lean/ZkResearch/Compose.lean) shows that this rule is right for the table as written, if each check is sound while its own assumptions hold. It shows neither that, nor that the table is complete: an assumption that nobody wrote down is missing here too. The rule takes the assumptions as separate facts: where another check would notice that one of them is broken, breaking it alone isn't enough, and the table lists it all the same.
 
 | Hidden activity | Checks that catch it | Each of these alone hides it |
 |---|---|---|

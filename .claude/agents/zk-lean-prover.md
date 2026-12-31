@@ -1,7 +1,7 @@
 ---
 name: zk-lean-prover
 description: Executes Track 2 — Lean 4 soundness + sub-100x ZK inference components (FlashProve-Next / autoresearch) + GPU Memory+Link Exhaustion.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: max
 isolation: worktree
 tools: Read, Write, Edit, PowerShell, Glob, Grep

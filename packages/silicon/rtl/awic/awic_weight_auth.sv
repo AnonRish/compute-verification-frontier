@@ -173,28 +173,43 @@ module awic_weight_auth #(
   // ----------------------------------------------------------------------------------------------
   logic f_past_valid = 1'b0;
   always_ff @(posedge clk) f_past_valid <= 1'b1;
-  initial assume (!rst_n);
+  // Start in reset, or as after a flipped bit: the state register at its unused encoding and every other register free.
+  // f_upset says that there has been no reset since the start.
+  initial assume (!rst_n || (state_q == 3'd7));
+  logic f_upset = 1'b1;
+  always_ff @(posedge clk) if (!rst_n) f_upset <= 1'b0;
+
+  // The comparison once more, straight from the digest and the reference, in the cycle in which the hasher is done.
+  logic f_match;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) f_match <= 1'b0;
+    else if ((state_q == WA_HASH) && sha_done) f_match <= (sha_digest == REF_DIGEST);
+  end
 
   always_comb begin
     if (rst_n) begin
       // Store writes happen only while loading or wiping, and a wipe writes zeros.
       if (wmem_we) assert ((state_q == WA_LOAD) || (state_q == WA_WIPE));
       if (wmem_we && (state_q == WA_WIPE)) assert (wmem_wdata == 8'h00);
-      // Lock-step: every byte written during LOAD is the byte the hasher consumes this cycle.
+      // Every byte written during LOAD comes from the load port in this cycle (the hasher's side: HASHER_PORTS below).
       if (wmem_we && (state_q == WA_LOAD)) assert (sha_valid && sha_ready && (wmem_wdata == wl_data));
       if (wmem_we && (state_q == WA_LOAD)) assert (wmem_waddr == load_cnt_q);
       assert (weights_ok == (state_q == WA_READY));
-      assert (state_q <= WA_LOCKED);
-      if (state_q == WA_READY) assert (digest_match_q);
+      assert (locked == ((state_q == WA_WIPE) || (state_q == WA_LOCKED)));
+      if (state_q == WA_READY) assert (digest_match_q && f_match);
+      if (state_q == WA_COMPARE) assert (digest_match_q == f_match);
       if (state_q == WA_LOAD) assert (load_cnt_q <= LAST_ADDR);
       // Non-vacuity: both outcomes of authentication are reachable.
-      cover (state_q == WA_READY);
-      cover (state_q == WA_LOCKED);
+      cover ((state_q == WA_READY) && !f_upset);
+      cover ((state_q == WA_LOCKED) && !f_upset);
     end
   end
 
   always_ff @(posedge clk) begin
     if (f_past_valid && rst_n && $past(rst_n)) begin
+      // No step leads to the unused encoding, and out of it there is only the wipe.
+      assert (state_q != 3'd7);
+      if ($past(state_q) == 3'd7) assert (state_q == WA_WIPE);
       // LOCKED is absorbing.
       if ($past(state_q) == WA_LOCKED) assert (state_q == WA_LOCKED);
       // READY is entered only from COMPARE with a matching digest.
@@ -229,6 +244,27 @@ module awic_weight_auth #(
       if (state_q == WA_WIPE) assert (wipe_cnt_q <= LAST_ADDR);
       if ((state_q == WA_WIPE) && (f_addr < wipe_cnt_q)) assert (f_zero);
       if (state_q == WA_LOCKED) assert (f_zero);
+    end
+  end
+`endif
+
+`ifdef HASHER_PORTS
+  // What the hasher is really given, and what it really answers. These wires take the names of u_sha's ports, and
+  // `flatten` in formal/awic_weight_auth.sby joins the two.
+  (* hierconn *) logic         \u_sha.start ;
+  (* hierconn *) logic         \u_sha.in_valid ;
+  (* hierconn *) logic [7:0]   \u_sha.in_byte ;
+  (* hierconn *) logic         \u_sha.in_last ;
+  (* hierconn *) logic         \u_sha.in_ready ;
+  (* hierconn *) logic         \u_sha.done ;
+  (* hierconn *) logic [255:0] \u_sha.digest ;
+  always_comb begin
+    if (rst_n) begin
+      // Lock-step, both ways: the hasher takes a byte exactly when LOAD stores one, and it is the same byte.
+      assert ((\u_sha.in_valid && \u_sha.in_ready ) == (wmem_we && (state_q == WA_LOAD)));
+      if (wmem_we && (state_q == WA_LOAD)) assert ((\u_sha.in_byte == wmem_wdata) && (\u_sha.in_last == wl_last));
+      assert (\u_sha.start == enter_load);
+      assert ((\u_sha.done == sha_done) && (\u_sha.digest == sha_digest));
     end
   end
 `endif

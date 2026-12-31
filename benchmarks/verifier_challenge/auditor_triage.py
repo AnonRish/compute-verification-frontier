@@ -15,6 +15,9 @@ a stream is flagged. Exit 2: usage.
    verdict is "accept" and its evidence is pinned by a 64-lowercase-hex SHA-256. The check reports the residual it
    cannot see into, as GPU-seconds and as a FLOP ceiling (residual x peak FLOP/s: an upper bound that assumes 100% of
    peak). At a 90% threshold, up to 10% of the metered compute is unverified and could hold training or RL rollouts.
+   A job's GPU-seconds are its own claim. Jobs and meter may differ by 2%, and no more is counted as verified than the
+   meter saw. That the evidence covers the GPU-seconds a job claims is checked elsewhere: a verified job that claims
+   too many hides that much other work.
 
    With --lag-days L the weights must also be old enough: admitted at least L days before the metered period starts.
    That needs a start time from the meter (`metered.period_start`) and, for each whitelisted commitment, an object
@@ -146,8 +149,9 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90, lag_
     if declared > metered * 1.02:
         out["problems"].append(f"declared {declared:.6g} GPU-s exceeds metered {metered:.6g} by > 2%: double counting "
                                "or a meter that misses devices")
-    share = verified / metered
-    resid = metered - verified
+    counted = min(verified, metered)
+    share = counted / metered
+    resid = metered - counted
     out.update(metered_gpu_s=metered, metering_source=met.get("source"), verified_share=share,
                residual_gpu_s=resid, undeclared_gpu_s=max(metered - declared, 0.0),
                residual_share=resid / metered)
@@ -163,7 +167,9 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90, lag_
     out["statement"] = (f"{share:.1%} of metered compute ran whitelisted weights {old}under an accepted, pinned "
                         f"verification; {resid / metered:.1%} ({resid:.6g} GPU-s) is unverified and could hold "
                         "training or RL rollouts" + (f", at most {out['residual_flop_ceiling']:.3g} FLOP"
-                                                     if "residual_flop_ceiling" in out else ""))
+                                                     if "residual_flop_ceiling" in out else "")
+                        + (f"; the verified jobs claim {verified - metered:.6g} GPU-s more than the meter saw, which do "
+                           "not count" if verified - metered > 1e-9 * metered else ""))
     return out
 
 

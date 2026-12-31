@@ -232,7 +232,9 @@ def token_choice_ceiling_bits(costs, mean_cost: float) -> dict:
     most beta * E[cost] + log sum_j exp(-beta * cost_j) (Gibbs). Added over the positions, and with the budget, that is a ceiling for every
     beta, so a badly found beta is still a ceiling, only a looser one. The best beta is found by bisection: there the choice
     p_j ~ exp(-beta * cost_j) spends the budget and reaches it. `costs` has to list every token the verifier would accept: one that is left out
-    is not covered. A little is added for rounding, so that the number isn't below what a sender can reach."""
+    is not covered. A little is added for rounding, so that the number isn't below what a sender can reach.
+    `costs` are taken as fixed. In a language model they depend on the tokens sent before. There the number from one transcript is an estimate, and
+    a ceiling needs, at each position, the costs after every beginning that could have been sent."""
     cost = [np.asarray(c, dtype=float) for c in costs]
     if not cost or not 0 <= mean_cost < math.inf or any(c.ndim != 1 or c.size == 0 or not np.isfinite(c).all() or c.min() < 0 for c in cost):
         raise ValueError("costs: one non-empty list of finite costs >= 0 for each position; mean_cost finite and >= 0")

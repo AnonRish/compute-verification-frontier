@@ -1,7 +1,7 @@
 ---
 name: merge-architect
 description: Federates AnonRish/plan-a-closure and AnonRish/ai-hardware-governance directly on main before parallel worktrees spawn.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Write, Edit, PowerShell, Glob, Grep
 ---

@@ -436,7 +436,7 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.FP2.Counter.instReprSt
 #print axioms ZkResearch.FP2.Counter.instDecidableEqStep
 #print axioms ZkResearch.FP2.Counter.instReprStep
--- lean/ZkResearch/Compose.lean: 19 declarations
+-- lean/ZkResearch/Compose.lean: 23 declarations
 #print axioms ZkResearch.Compose.Check
 #print axioms ZkResearch.Compose.World
 #print axioms ZkResearch.Compose.SoundIn
@@ -445,13 +445,17 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.Compose.hits_of_undetected
 #print axioms ZkResearch.Compose.undetected_of_hits
 #print axioms ZkResearch.Compose.hidden_iff
+#print axioms ZkResearch.Compose.hidden_iff_linked
 #print axioms ZkResearch.Compose.single_iff
 #print axioms ZkResearch.Compose.hits_of_cons
 #print axioms ZkResearch.Compose.weight
+#print axioms ZkResearch.Compose.weight_mono
+#print axioms ZkResearch.Compose.undetected_le_hits
+#print axioms ZkResearch.Compose.undetected_le
 #print axioms ZkResearch.Compose.brokenWeight
 #print axioms ZkResearch.Compose.brokenWeight_cons
 #print axioms ZkResearch.Compose.le_brokenWeight_one
-#print axioms ZkResearch.Compose.undetected_le
+#print axioms ZkResearch.Compose.some_le_brokenWeight
 #print axioms ZkResearch.Compose.hides
 #print axioms ZkResearch.Compose.hides_iff
 #print axioms ZkResearch.Compose.singles

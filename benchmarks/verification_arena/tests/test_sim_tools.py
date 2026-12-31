@@ -69,6 +69,7 @@ def test_rates_leave_out_the_launch_and_scale_the_slice():
 def test_the_byte_check_covers_every_mode_of_the_driver():
     modes = set(re.findall(r'if \(k == "(\w+)"\)', (SIM / "emulator_check.cu").read_text(encoding="utf-8")))
     assert modes == {k[0] for k in R.BYTES}
+    assert modes == {k[0] for k in R.CONTROLS}                              # and a changed byte has to be noticed in each
 
 
 def fake():
@@ -122,6 +123,14 @@ def test_the_byte_runs_reach_what_the_red_team_found_untested():
     assert any(words > 256 and words % 256 > 192 for _, words, _, _ in walks)           # both loops of lane_fold, one read short of eight
     assert any(g & (g - 1) for g, _, _, _ in walks) and any(n > 8 for _, _, n, _ in walks)
     assert any(int(k[1]) > 128 for k in R.BYTES if k[0] == "label")
+
+
+def test_a_program_that_ends_badly_is_not_as_expected():
+    good = {"said": ["walk: bytes equal the CPU path"], "exit": 0}
+    assert R.as_expected(good, "bytes equal the CPU path")
+    assert not any(R.as_expected({**good, "exit": x}, "bytes equal the CPU path") for x in (1, 139, -6, "timeout"))
+    assert not R.as_expected({"said": [], "exit": 0}, "bytes equal the CPU path")
+    assert R.as_expected({"said": ["walk: BYTES DIFFER"], "exit": 1}, "BYTES DIFFER", 1)
 
 
 def test_a_run_uses_programs_compiled_from_this_checkout(tmp_path, monkeypatch):

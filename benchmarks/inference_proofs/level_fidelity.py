@@ -199,6 +199,7 @@ def main(argv: list[str]) -> int:
     judged, why = judge(ref, prompts, rung, sets)
     res = {"schema": "cvf-gpt2-level-fidelity/1", "commit": a.commit,
            "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+           "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
            "model_digest": Pf.model_digest(a.model), "prompts_digest": rung.scored.prompts_digest,
            "stored_reference": dict(rung.scored.identity), "judge": judged, "judge_refused": why, "result": None,
            "platform": platform.processor() or platform.machine(), "python": platform.python_version(),

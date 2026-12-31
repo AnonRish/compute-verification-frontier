@@ -294,7 +294,7 @@ def main() -> int:
     a = ap.parse_args()
     commit = _git("rev-parse", "HEAD")
     meta = {"schema": "cvf-label-audit/1", "commit": commit, "working_tree_dirty": bool(_git("status", "--porcelain")),
-            "host": f"{platform.processor()} / {platform.platform()}"}
+            "started_utc": f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "host": f"{platform.processor()} / {platform.platform()}"}
     if a.cmd == "loho":
         ds = Path(a.dataset).resolve()
         dsc = _git("rev-parse", "HEAD", cwd=ds)

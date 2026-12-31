@@ -242,6 +242,7 @@ def main(argv=None) -> int:
            "commit": git("rev-parse", "HEAD"),
            "working_tree_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
            "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+           "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
            "tag": f"[MEASURED_CPU_OVER_PUBLIC_HW:{K.DATASET}]", "python": platform.python_version(),
            "numpy": np.__version__, "scikit_learn": sklearn.__version__, "trees": TREES, "alpha": ALPHA,
            "features_vs_published": {"traces": n, "max_rel": worst}, "windows": {r: len(X) for r, X in F5.items()},

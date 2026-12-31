@@ -25,7 +25,7 @@ fetch https://github.com/accel-sim/accel-sim-framework "$ACCEL_SHA" "$DIR/accel-
 fetch https://github.com/accel-sim/gpgpu-sim_distribution "$GPGPU_SHA" "$DIR/accel-sim/gpu-simulator/gpgpu-sim"
 fetch https://github.com/pybind/pybind11 "$PYBIND_SHA" "$DIR/accel-sim/gpu-simulator/extern/pybind11"
 G=$DIR/accel-sim/gpu-simulator/gpgpu-sim
-git -C "$G" apply --check --reverse "$HERE/accel_sim.patch" 2>/dev/null || git -C "$G" apply "$HERE/accel_sim.patch"
+git -C "$G" apply --check --reverse "$HERE/accel_sim.patch" 2>/dev/null || { git -C "$G" checkout -q -- . && git -C "$G" apply "$HERE/accel_sim.patch"; }  # an older patch goes first
 export CUDA_INSTALL_PATH=$CU PATH="$CU/bin:$DIR/venv/bin:$PATH"; unset PS1
 set +eu; source "$DIR/accel-sim/gpu-simulator/setup_environment.sh" > "$DIR/environment.log" 2>&1; set -eu
 cmake -S "$DIR/accel-sim/gpu-simulator" -B "$DIR/accel-sim/gpu-simulator/build" > "$DIR/build.log" 2>&1

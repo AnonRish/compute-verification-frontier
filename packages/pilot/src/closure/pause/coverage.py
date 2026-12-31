@@ -137,7 +137,7 @@ ROWS = [
        [P + "fab.custody_balance"], [TF + "test_custody_and_litho_reconciliation"]),
     _r("HP-3.3.4e", f"{HP} > 3.3.4 and 5.3.1", "Find undeclared clean-room facilities: imagery, HVAC, gas by-products, substation metering, intelligence", "software", "partial",
        [X + "continental-load-registry/track3_bound.py::compute_track3_bound", X + "ai-2040-verification/undeclared_compute.py::covert_facility_mw"],
-       [X + "continental-load-registry/tests/test_track3_bound.py::test_open_population_stays_unknown"], ["continental-load-registry", "ai-2040-verification"],
+       [X + "continental-load-registry/tests/test_track3_bound.py::test_open_population_stays_unknown", T + "test_script_rows.py::test_the_cited_scripts_do_what_their_rows_say"], ["continental-load-registry", "ai-2040-verification"],
        note="Substation metering has a public-grid analogue (a residual-load bound that stays 'unknown' while the population is open) and a conversion from a number of GPUs to megawatts, which finds nothing by itself; satellite imagery, HVAC and gas monitoring are not implemented."),
     # ---- 3.4-3.6 transition, exit, institutions ------------------------------------------------------------------------------
     _r("HP-3.3.5", f"{HP} > 3.6 and 3.3.3", "Inspectors on site at data centres, fabs and seals; physical and digital defence of the regime's own infrastructure", "physical", "physical"),

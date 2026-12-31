@@ -766,3 +766,13 @@ def test_the_exported_envelope_schema_refuses_a_64_hex_with_a_trailing_newline(w
     (bad["streams"] if where == "stream" else bad["artifacts"])[0]["sha256"] += "\n"
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(bad, EE.JSON_SCHEMA)
+
+
+@pytest.mark.parametrize("claimed,status", [(1000.0, "PASS"), (1020.0, "PASS"), (1021.0, "FAIL")])
+def test_no_more_counts_as_verified_than_the_meter_saw(claimed, status):    # RB01 of phase18_isolated
+    wl, cases = ES.ledgers()
+    led = {"metered": {"gpu_seconds": 1000.0}, "peak_flops_per_gpu_s": 1e15,
+           "jobs": [{**cases[0][1]["jobs"][0], "gpu_seconds": claimed}]}
+    res = AT.whitelist_check(led, wl)
+    assert (res["status"], res["verified_share"], res["residual_gpu_s"], res["residual_flop_ceiling"]) == (status, 1, 0, 0)
+    assert ("more than the meter saw" in res["statement"]) == (claimed > 1000)

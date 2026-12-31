@@ -61,6 +61,17 @@ def test_red_team_flags_every_substitution_it_samples_and_never_the_honest_serve
     assert all(v["log_ok"] and v["sample_ok"] for v in res.values())
 
 
+def test_the_tolerance_has_room_on_both_sides():
+    """A thousand honest answers stay within half of it, and a thousand of each substitution are off by more than twice as much."""
+    m = ToyLM(seed=0)
+    src = G.Recomputer(m, G.red_team(m, n_requests=8)["tolerance"])
+    reqs = np.random.default_rng(3).integers(0, 64, (1000, 12))
+    for name, respond in G._adversaries(m).items():
+        rng = np.random.default_rng(1)
+        errors = [src.error(q, a) for i in range(0, 1000, 8) for q, a in zip(reqs[i:i + 8], respond(reqs[i:i + 8], rng))]
+        assert max(errors) <= src.tol / 2 if name == "honest" else min(errors) > 2 * src.tol, name
+
+
 def test_changes_below_the_honest_numerical_spread_pass_recomputation():
     m = ToyLM(seed=0)
     tol = G.red_team(m, n_requests=40, seed=1)["tolerance"]

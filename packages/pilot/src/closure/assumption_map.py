@@ -81,7 +81,8 @@ def to_markdown(d: dict) -> str:
             "checks rest on, not how well they work on real hardware.", "",
             "The last column lists every assumption whose failure *alone* can hide the activity from all the checks beside it: the ones that all of them share. "
             "[A Lean proof](../packages/zk-research/lean/ZkResearch/Compose.lean) shows that this rule is right for the table as written, if each check is sound while its own assumptions hold. It shows neither that, nor "
-            "that the table is complete: an assumption that nobody wrote down is missing here too.", "",
+            "that the table is complete: an assumption that nobody wrote down is missing here too. The rule takes the assumptions as separate facts: where another check "
+            "would notice that one of them is broken, breaking it alone isn't enough, and the table lists it all the same.", "",
             "| Hidden activity | Checks that catch it | Each of these alone hides it |", "|---|---|---|"]
     for v, cell in d["hidden"].items():
         found = [f"{link(c['name'], c['code'])} ({link('test', c['catches'][v])})" for c in d["checks"] if v in c["catches"]]

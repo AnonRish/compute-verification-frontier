@@ -27,7 +27,9 @@ import functools
 import hashlib
 import json
 import struct
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -137,7 +139,7 @@ def main() -> int:
             print(f"REFUSED: {e}"); return 1
         print(json.dumps({"round": r["round"], "randomness": out.hex(), "unix_time": round_time(QUICKNET, r["round"])}))
         return 0
-    ka, rows = known_answers(), []
+    ka, rows, started = known_answers(), [], time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     for r in ka["rounds"]:
         chain = QUICKNET if r["chain"] == "quicknet" else ka["chains"][r["chain"]]
         try:
@@ -149,8 +151,14 @@ def main() -> int:
     print(f"{sum(x['verifies'] for x in rows)}/{len(rows)} known rounds verify; chain hash "
           f"{'as pinned' if chain_hash(QUICKNET) == QUICKNET['hash'] else 'DIFFERS'}")
     if a.out:
-        Path(a.out).write_text(json.dumps({"schema": "cvf-beacon-check/1", "chain_hash": chain_hash(QUICKNET),
-                                           "rounds": rows, "ok": ok}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        def git(*c):
+            return subprocess.run(["git", "-C", str(HERE), *c], capture_output=True, text=True).stdout.strip()
+
+        doc = {"schema": "cvf-beacon-check/1", "commit": git("rev-parse", "HEAD"),
+               "working_tree_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+               "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "started_utc": started,
+               "chain_hash": chain_hash(QUICKNET), "rounds": rows, "ok": ok}
+        Path(a.out).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 0 if ok else 1
 
 

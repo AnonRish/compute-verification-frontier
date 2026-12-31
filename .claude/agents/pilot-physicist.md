@@ -1,7 +1,7 @@
 ---
 name: pilot-physicist
 description: Executes Track 1 — preregistered H100/H200 closure, DC-bus accounting, cross-GPU bit-exactness, and GPU training replay.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 isolation: worktree
 tools: Read, Write, Edit, PowerShell, Glob, Grep

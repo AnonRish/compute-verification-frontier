@@ -6,14 +6,17 @@ Every check in this repository rests on something it cannot prove (`ASSUMPTIONS.
 without assuming that checks fail independently.
 
 A check is two lists: the violations it catches and the assumptions it rests on. That a check is sound while its own
-assumptions hold is a hypothesis here (`SoundIn`). It is not proved for any check of this repository.
+assumptions hold is a hypothesis here (`SoundIn`). It is not proved for any check of this repository. It leaves a check no
+chance to miss: one that draws at random has to list "the draw is not an unlucky one" as an assumption.
 
 * `hidden_iff`: a set of broken assumptions can hide a violation from every check exactly when it breaks an assumption of each
-  check that catches the violation. Both directions: the "if" gives a world in which it happens, so the bound is exact.
-* `single_iff`: one broken assumption is enough exactly when every check that catches the violation rests on it. Ten checks
-  that share one assumption are worth one check.
-* `undetected_le`: for any chances, however correlated, a violation goes undetected at most as often as some assumption of
-  any one check that catches it is broken. No independence is used.
+  check that catches the violation. "Can" means that no other tie between assumptions and violations is known.
+* `hidden_iff_linked`: the same where breaking an assumption is itself a violation that other checks look for. Then the set has
+  to hide those violations too. Without such ties `hidden_iff` can call a set enough that is not, and never the other way round.
+* `single_iff`: by the rule of `hidden_iff`, one broken assumption is enough exactly when every check that catches the
+  violation rests on it. Ten checks that share one assumption are worth one check.
+* `undetected_le_hits`, `undetected_le`: for any chances, however correlated, a violation goes undetected at most as often as an
+  assumption of every check that catches it is broken, and so at most as often as some assumption of any one of them is.
 * `singles`, `hides`: the same as programs, proved equal to the statements, for the table in `docs/`.
 
 Core Lean only, no Mathlib.
@@ -61,7 +64,7 @@ theorem undetected_of_hits {cs : List (Check V A)} {broken : A → Prop} {v : V}
   obtain ⟨a, ha, hb⟩ := h c hc hu
   exact hold a ha hb
 
-/-- **The combination is exactly as strong as the assumptions it does not share.** -/
+/-- **The combination is exactly as strong as the assumptions it does not share.** Any world counts here. -/
 theorem hidden_iff {cs : List (Check V A)} {broken : A → Prop} {v : V} :
     (∃ w : World V A, w.broken = broken ∧ (∀ c, c ∈ cs → SoundIn w c) ∧ Undetected cs w v) ↔ Hits cs broken v := by
   constructor
@@ -69,7 +72,26 @@ theorem hidden_iff {cs : List (Check V A)} {broken : A → Prop} {v : V} :
     exact hits_of_undetected sound h
   · exact undetected_of_hits
 
-/-- One broken assumption hides `v` exactly when every check that catches `v` rests on it. -/
+/-- The same when some worlds are ruled out: `link a u` says that breaking `a` is, or brings about, the violation `u`. -/
+theorem hidden_iff_linked {cs : List (Check V A)} {link : A → V → Prop} {broken : A → Prop} {v : V} :
+    (∃ w : World V A, w.broken = broken ∧ (∀ a u, link a u → w.broken a → w.occurs u) ∧
+      (∀ c, c ∈ cs → SoundIn w c) ∧ Undetected cs w v) ↔
+    Hits cs broken v ∧ ∀ a u, link a u → broken a → Hits cs broken u := by
+  constructor
+  · rintro ⟨w, rfl, tie, sound, h⟩
+    exact ⟨hits_of_undetected sound h, fun a u hl hb => hits_of_undetected sound ⟨tie a u hl hb, h.2⟩⟩
+  · rintro ⟨hv, hu⟩
+    refine ⟨⟨broken, fun u => u = v ∨ ∃ a, link a u ∧ broken a, fun _ => True⟩, rfl, fun a u hl hb => Or.inr ⟨a, hl, hb⟩,
+      ?_, Or.inl rfl, fun _ _ => trivial⟩
+    intro c hc hold _ u hcu occurs
+    have hit : Hits cs broken u := by
+      rcases occurs with rfl | ⟨a, hl, hb⟩
+      · exact hv
+      · exact hu a u hl hb
+    obtain ⟨a, ha, hb⟩ := hit c hc hcu
+    exact hold a ha hb
+
+/-- One broken assumption hits every check that catches `v` exactly when all of them rest on it. -/
 theorem single_iff {cs : List (Check V A)} {a : A} {v : V} :
     Hits cs (fun b => b = a) v ↔ ∀ c, c ∈ cs → v ∈ c.catches → a ∈ c.rests := by
   constructor
@@ -92,6 +114,31 @@ open Classical
 /-- The weight of the scenarios in which `p` is true. A scenario is a world with a whole-number weight. -/
 noncomputable def weight (ps : List (Nat × World V A)) (p : World V A → Prop) : Nat :=
   ps.foldr (fun x s => (if p x.2 then x.1 else 0) + s) 0
+
+theorem weight_mono {ps : List (Nat × World V A)} {p q : World V A → Prop} (h : ∀ x, x ∈ ps → p x.2 → q x.2) :
+    weight ps p ≤ weight ps q := by
+  induction ps with
+  | nil => exact Nat.le_refl _
+  | cons x ps ih =>
+    refine Nat.add_le_add ?_ (ih fun y hy => h y (List.mem_cons_of_mem x hy))
+    by_cases hp : p x.2
+    · rw [ite_eq_left hp, ite_eq_left (h x (List.mem_cons_self ..) hp)]
+      exact Nat.le_refl _
+    · rw [ite_eq_right hp]
+      exact Nat.zero_le _
+
+/-- **However the failures are correlated**, a violation goes undetected at most as often as the broken assumptions include one
+of every check that catches it. -/
+theorem undetected_le_hits {cs : List (Check V A)} {v : V} (ps : List (Nat × World V A))
+    (sound : ∀ x, x ∈ ps → ∀ c, c ∈ cs → SoundIn x.2 c) :
+    weight ps (fun w => Undetected cs w v) ≤ weight ps (fun w => Hits cs w.broken v) :=
+  weight_mono fun x hx h => hits_of_undetected (sound x hx) h
+
+/-- So it goes undetected at most as often as some assumption of `c` is broken, for every check `c` that catches it. -/
+theorem undetected_le {cs : List (Check V A)} {v : V} (ps : List (Nat × World V A))
+    (sound : ∀ x, x ∈ ps → ∀ c, c ∈ cs → SoundIn x.2 c) {c : Check V A} (hc : c ∈ cs) (hv : v ∈ c.catches) :
+    weight ps (fun w => Undetected cs w v) ≤ weight ps (fun w => ∃ a, a ∈ c.rests ∧ w.broken a) :=
+  weight_mono fun x hx h => hits_of_undetected (sound x hx) h c hc hv
 
 /-- The summed weights of the assumptions in a list being broken. -/
 noncomputable def brokenWeight (ps : List (Nat × World V A)) (as : List A) : Nat :=
@@ -118,24 +165,21 @@ theorem le_brokenWeight_one {x : Nat × World V A} {as : List A} {a : A} (ha : a
       omega
     · exact Nat.le_trans (ih h) (Nat.le_add_left _ _)
 
-/-- **However the failures are correlated**, a violation goes undetected at most as often as an assumption of `c` is broken,
-for every check `c` that catches it. Take the best such check for the bound. -/
-theorem undetected_le {cs : List (Check V A)} {v : V} (ps : List (Nat × World V A))
-    (sound : ∀ x, x ∈ ps → ∀ c, c ∈ cs → SoundIn x.2 c) {c : Check V A} (hc : c ∈ cs) (hv : v ∈ c.catches) :
-    weight ps (fun w => Undetected cs w v) ≤ brokenWeight ps c.rests := by
+/-- That some assumption of a list is broken weighs at most the sum over the list. The sum needs only the chance of each one
+alone. It can be far too large when the same cause breaks several. -/
+theorem some_le_brokenWeight (ps : List (Nat × World V A)) (as : List A) :
+    weight ps (fun w => ∃ a, a ∈ as ∧ w.broken a) ≤ brokenWeight ps as := by
   induction ps with
   | nil => exact Nat.zero_le _
   | cons x ps ih =>
     rw [brokenWeight_cons]
-    have rest := ih (fun y hy => sound y (List.mem_cons_of_mem x hy))
-    have first : (if Undetected cs x.2 v then x.1 else 0) ≤ brokenWeight [x] c.rests := by
-      by_cases h : Undetected cs x.2 v
-      · obtain ⟨a, ha, hb⟩ := hits_of_undetected (sound x (List.mem_cons_self ..)) h c hc hv
-        rw [ite_eq_left h]
-        exact le_brokenWeight_one ha hb
-      · rw [ite_eq_right h]
-        exact Nat.zero_le _
-    exact Nat.add_le_add first rest
+    refine Nat.add_le_add ?_ ih
+    by_cases h : ∃ a, a ∈ as ∧ x.2.broken a
+    · rw [ite_eq_left h]
+      obtain ⟨a, ha, hb⟩ := h
+      exact le_brokenWeight_one ha hb
+    · rw [ite_eq_right h]
+      exact Nat.zero_le _
 
 end
 

@@ -249,7 +249,7 @@ def cmd_score(a) -> int:
     ds_commit = subprocess.run(["git", "-C", str(ds), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     rng = random.Random(a.seed)
     out = {"schema": "cvf-trace-score/2", "commit": commit, "working_tree_dirty": dirty, "dataset": str(a.dataset_name),
-           "dataset_commit": ds_commit, "tamper_seed": a.seed, "host": f"{platform.processor()} / {platform.platform()}",
+           "dataset_commit": ds_commit, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)), "tamper_seed": a.seed, "host": f"{platform.processor()} / {platform.platform()}",
            "tag": (f"[MEASURED_CPU:{platform.processor()}:{commit[:7]}] over captured H100 logs "
                    f"([MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@{ds_commit[:7]}] by the dataset's authors)"),
            "profiles": list(PROFILES), "runs": {}, "honest": [],

@@ -1,5 +1,6 @@
 # AWIC weight-lock FSM: store writes only in LOAD/WIPE, lock-step write/hash, exact image length,
-# READY only after a matching digest, LOCKED absorbing, test_mode forces wipe+lock.
+# READY only after a matching digest, LOCKED absorbing, test_mode forces wipe+lock, and the unused state encoding leads
+# to the wipe. HASHER_PORTS and flatten: the properties also see what the hasher's own ports carry.
 # prove: k-induction at the production parameters (832-byte image).
 # cover: reachability of READY and LOCKED with a 4-byte image (non-vacuity).
 
@@ -18,8 +19,11 @@ smtbmc z3
 
 [script]
 read -formal stub_sha256_stream.sv
-read -formal awic_weight_auth.sv
+read -formal -DHASHER_PORTS awic_weight_auth.sv
 cover: chparam -set IMAGE_BYTES 4 -set AW 2 awic_weight_auth
+hierarchy -top awic_weight_auth
+proc
+flatten
 prep -top awic_weight_auth
 async2sync
 

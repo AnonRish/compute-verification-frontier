@@ -44,10 +44,12 @@ Third, descriptive only: the distance to the claimed class. decide() takes the n
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import platform
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -220,7 +222,7 @@ def main() -> int:
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--dataset-commit", default="", help="the dataset's revision, if --dataset is not a git clone")
     ap.add_argument("--out", required=True)
-    a = ap.parse_args()
+    a, started = ap.parse_args(), time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     ds = Path(a.dataset).resolve()
     runs = sorted(p for p in (ds / "runs").iterdir() if (p / "workload_labels.jsonl").is_file())
     if len(runs) != 2:
@@ -228,7 +230,8 @@ def main() -> int:
     dirs = [direction(runs[0], runs[1]), direction(runs[1], runs[0])]
     commit, dsc = _git("rev-parse", "HEAD"), a.dataset_commit or _git("rev-parse", "HEAD", cwd=ds)
     res = {"schema": "cvf-hidden-share/1", "commit": commit,
-           "working_tree_dirty": bool(_git("status", "--porcelain")),
+           "working_tree_dirty": bool(_git("status", "--porcelain")), "started_utc": started,
+           "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
            "host": f"{platform.processor() or platform.machine()} / {platform.system()}", "dataset_commit": dsc,
            "tag": "[SIMULATED_ONLY] mixtures of recordings tagged [MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@"
                   f"{dsc[:7]}] by the dataset's authors; the windows_as_recorded and *_as_recorded entries mix nothing",

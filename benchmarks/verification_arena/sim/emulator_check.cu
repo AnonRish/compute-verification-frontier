@@ -3,10 +3,15 @@
 //   emulator_check label  INSTANCES NODES          the sequential labels
 //   emulator_check answer NODES ROUNDS HASHED      one thread answers a chained session
 //   emulator_check bulk   WORDS LANES              many threads read one buffer once
-//   emulator_check fill   LABELS COST              the bulk check's slow labels
+//   emulator_check fill   LABELS COST [FIRST]      the bulk check's slow labels, from label FIRST on
 //   emulator_check walk   GRANULES WORDS WALKS STEPS   the bulk check's walks
+//   emulator_check far_walk    GRANULES WORDS WALKS STEPS   the same walks over a buffer as large as a real GPU's memory
+//   emulator_check far_answer  NODES INSTANCES ROUNDS       a chained session of the last instance, over labels as large as that
+// The two far checks write only what the CPU path reads. The emulator stores just that; everywhere else it reads 0.
 // With CVF_FLIP=1 one byte of the CPU path's answer is changed first, so the comparison has to fail.
 #include "cvf_arena_cuda.cu"
+
+#include <sys/mman.h>
 
 #include <cstdio>
 #include <cstdlib>
@@ -57,12 +62,12 @@ int main(int c, char** v) {
         cvf_cuda_bulk_read(d, w, n, 99, o, 0);
         return verdict("bulk", back(o, n), cpu);
     }
-    if (k == "fill") {                                    // fill COUNT COST
-        uint64_t n = A(v, 2); uint32_t cost = (uint32_t)A(v, 3);
+    if (k == "fill") {                                    // fill COUNT COST [FIRST]
+        uint64_t n = A(v, 2), first = c > 4 ? A(v, 4) : 0; uint32_t cost = (uint32_t)A(v, 3);
         std::vector<uint64_t> cpu(4 * n);
-        for (uint64_t i = 0; i < n; ++i) { uint32_t be[8]; cvf::slow_label(seed, i, cost, be); cvf::label_words(be, &cpu[4 * i]); }
+        for (uint64_t i = 0; i < n; ++i) { uint32_t be[8]; cvf::slow_label(seed, first + i, cost, be); cvf::label_words(be, &cpu[4 * i]); }
         uint64_t* o = dev<uint64_t>(4 * n);
-        cvf_cuda_slow_fill(seed, 0, n, cost, o, 0);
+        cvf_cuda_slow_fill(seed, first, n, cost, o, 0);
         return verdict("fill", back(o, 4 * n), cpu);
     }
     if (k == "walk") {                                    // walk GRANULES WORDS WALKS STEPS
@@ -78,6 +83,38 @@ int main(int c, char** v) {
         check(cudaMemcpy(d, h.data(), 8 * g * w, cudaMemcpyHostToDevice), "copy");
         cvf_cuda_bulk_walk(nonce, d, g, w, g, nullptr, 0, n, st, o, 0);
         return verdict("walk", back(o, n), cpu);
+    }
+    if (k == "far_walk") {                                // far_walk GRANULES WORDS WALKS STEPS
+        uint64_t g = A(v, 2); uint32_t w = (uint32_t)A(v, 3); uint64_t n = A(v, 4), st = A(v, 5);
+        uint64_t* o = dev<uint64_t>(n); uint64_t* d = dev<uint64_t>(w);     // d: where the buffer begins. Nothing lies behind it
+        std::vector<uint64_t> h(w), cpu(n);
+        for (uint64_t j = 0; j < n; ++j) {
+            uint64_t s = cvf::walk_start(nonce, j);
+            for (uint64_t r = 0; r < st; ++r) {
+                const uint64_t at = cvf::granule_index(s, g) * w;
+                for (uint32_t i = 0; i < w; ++i) h[i] = (at + i) * 0x9e3779b97f4a7c15ull;
+                check(cudaMemcpy(d + at, h.data(), 8 * w, cudaMemcpyHostToDevice), "copy");
+                s = cvf::granule_step(s, h.data(), w);
+            }
+            cpu[j] = s;
+        }
+        cvf_cuda_bulk_walk(nonce, d, g, w, g, nullptr, 0, n, st, o, 0);
+        return verdict("far_walk", back(o, n), cpu);
+    }
+    if (k == "far_answer") {                              // far_answer NODES INSTANCES ROUNDS
+        uint64_t n = A(v, 2), m = A(v, 3), q = A(v, 4), t = m - 1;
+        void* p = mmap(nullptr, 32 * n * m, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+        if (p == MAP_FAILED) return 2;
+        uint8_t* h = static_cast<uint8_t*>(p); std::vector<int64_t> cpu(q + 1);
+        int64_t* o = dev<int64_t>(q + 1); uint8_t* d = dev<uint8_t>(32);
+        for (uint64_t r = 0; r <= q; ++r) {               // the chain up to round r names the label that the next round reads
+            cvf::answer_chain(nonce, root, h, n, m, t, 1, r, true, cpu.data());
+            const uint64_t at = ((uint64_t)cpu[r] * m + t) * 32;
+            cvf::instance_seed(seed, at, h + at);
+            check(cudaMemcpy(d + at, h + at, 32, cudaMemcpyHostToDevice), "copy");
+        }
+        cvf_cuda_answer_chain(nonce, root, d, false, n, m, t, 1, q, true, o, 0);
+        return verdict("far_answer", back(o, q + 1), cpu);
     }
     return 2;
 }

@@ -1,7 +1,7 @@
 ---
 name: red-team-breaker
 description: Pure adversarial red-team agent breaking Track 1 closure, Track 2 ZK provers, and VerificationArena memory exhaustion.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: max
 isolation: worktree
 tools: Read, Write, Edit, PowerShell, Glob, Grep

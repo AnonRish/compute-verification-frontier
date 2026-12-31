@@ -148,11 +148,14 @@ def _adversaries(model: ToyLM, lora=0.5, quant=0.05, noise=0.05) -> dict:
 
 
 def red_team(model: ToyLM = None, n_requests: int = 400, frac_bad: float = 0.25, epsilon: float = 0.1, alpha: float = 0.01,
-             batch: int = 8, seed: int = 0, adversaries=None) -> dict:
+             batch: int = 8, seed: int = 0, adversaries=None, margin: float = 4.0) -> dict:
     """Serve n_requests through a gateway in provider-sized batches; a fraction frac_bad is answered by the adversary.
-    Report what the sampled recomputation check caught, next to the sampling bound."""
+    Report what the sampled recomputation check caught, next to the sampling bound.
+
+    The tolerance is `margin` times what alpha of the honest answers exceed. Without a margin the check flags honest answers too, as
+    often as alpha says: how often it happens in a run depends on how numpy's matrix library rounds. A change below the margin passes."""
     model = model or ToyLM(seed=seed)
-    tol = conformal_tolerance(measure_reproducibility(model, n_requests=100, seed=seed + 7)["diffs"], alpha)
+    tol = conformal_tolerance(measure_reproducibility(model, n_requests=100, seed=seed + 7)["diffs"], alpha, margin)
     advs = adversaries or _adversaries(model)
     reqs = _requests(n_requests, model.E.shape[0], seed=seed + 3)
     wh = toy_weights_hash(model)
