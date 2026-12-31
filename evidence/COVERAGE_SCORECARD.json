@@ -1,9 +1,9 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "126e9d88b0f9482115252233ca3114dfebb3fa26",
+  "commit": "1ee2123a34143d1f57436cd09071b91a8e681df6",
   "tree": "clean",
-  "utc": "2026-12-31T11:17:33+00:00",
+  "utc": "2026-12-31T22:52:11+00:00",
   "python": "3.12.10",
   "traceability_commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
   "traceability_tree": "clean"
@@ -694,7 +694,7 @@
     "title": "Proof-of-learning / proof-of-training-transcript",
     "canary_status": "Started",
     "workspace_status": "Analyzed",
-    "here": "A script that replays training segments of a small language model. No test in the suites; a check run by hand accepts an honest segment and refuses six changed ones (evidence/phase19_pilot/script_rows.run1.log)",
+    "here": "A script that replays training segments of a small language model. A test on a toy model accepts an honest segment and refuses six changed ones (packages/pilot/tests/test_script_rows.py)",
     "path": "packages/pilot/external/ai-2040-verification/proof_of_learning.py",
     "missing": "a real run",
     "area": "C11"
