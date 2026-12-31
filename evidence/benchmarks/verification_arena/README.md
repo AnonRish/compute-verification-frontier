@@ -103,7 +103,7 @@ Deadline: about 0.050 s, the verifier's own clock, 32 challenges per session. Me
 (196,607 = 65,536 labels + 131,071 Merkle nodes.)
 
 **What it shows:**
-- **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10. The faster rebuilder is about 12x over the deadline in run 5 and 3.7x in run 6.
+- **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10. The faster rebuilder is about 12x over the deadline in run 5 and 3.7x in run 6. The CPU and the settings are the same in both, and why run 6 is faster is not known, so the margin is not a constant of this CPU.
   - Regression `evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` asserts it: FAIL at `77fbc4c` (`R07_before_after.log`). The PASS in that log ran on uncommitted changes; the commit-pinned PASS is `evidence/redteam/regressions/run_all.8643a1f.log` (corrected after audit K60).
 - **n = 2^14 is not enough.** At 16384 the FastRebuilder passes every session in run 5 and 6 of 10 in run 6. Hence 2^16.
 - **Not a bound on every prover.** A native or GPU rebuilder with SHA extensions (well under 0.67 us per hash) could rebuild 196,607 hashes inside 0.05 s, and nothing here bounds that. The deadline is set by the verifier's *Python* label time, not by a lower bound on the fastest prover.

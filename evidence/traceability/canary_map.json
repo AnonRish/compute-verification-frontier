@@ -561,7 +561,7 @@
    "id": "P095",
    "title": "Hidden concurrent compute on declared hardware",
    "canary_status": "Started",
-   "workspace_status": "Started",
+   "workspace_status": "Analyzed",
    "here": "How much training can sit beside inference before the label audit sees it, from mixtures of published H100 recordings (Phase 18)",
    "path": "evidence/benchmarks/verifier_challenge/README.md",
    "missing": "a real mixed run"

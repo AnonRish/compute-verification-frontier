@@ -78,8 +78,9 @@ on an H100 or H200 by this project.
    - TPoW-v1 is restated from its specification and matches Lucid's known-answer vectors bit for bit on CPU.
    - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. It is a candidate design for
      the memory gap that `INTEGRATION.md` section 10 names; its soundness depends on a deadline not yet measured on
-     HBM ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)). Its verifier now checks the signature on the
-     public randomness that picks the seed and the challenges, a step upstream lists as open.
+     HBM ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)). Since Phase 18 its verifier can
+     take the public random rounds themselves and check their signatures (`joint_profile.verify_rounds`). Upstream's
+     security review lists that check as open.
    - Two kits are written but not run (`[GPU_REQUIRED_UNRUN]`):
      - 8 GPUs with confidential computing on;
      - 4 GPUs with wall power meters and 100G network TAPs.
@@ -181,7 +182,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 **Not shown**
 - The proofs cover the pure decision function, not file I/O, the operating system's random source or the Lean compiler.
 - The verifier reads inputs and outputs in the clear: it is not zero-knowledge and not succinct, and it covers one operation, not a model. The earlier `cvf-lookup` verifier proves hard-SiLU (h-swish), not true SiLU.
-- `cvf-gpt2` proves and verifies the Inference Proofs GPT-2 rung (512 + 512 tokens) on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify 67.3 s and 67.7 s without the model folder, 513 MB per proof `[MEASURED_CPU:f88f08e]`. It is transparent, not zero-knowledge; the proved model is `cvf-gpt2-q` (GPT-2 with int8 weights, 12-bit activations and fixed-point attention), not FP32 GPT-2; its soundness level is analytic, not machine-checked; and the benchmark's own `validate` still fails its `image` rule. Phase 18 brought the entry up to the benchmark's rules of December 2026. Its fidelity check, estimated on a CPU (the benchmark itself has not run it): it would pass. Its token is GPT-2's own choice at 81.7% of the positions outside loops, against a bar of 66.6% `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]`.
+- `cvf-gpt2` proves and verifies the Inference Proofs GPT-2 rung (512 + 512 tokens) on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify 67.3 s and 67.7 s without the model folder, 513 MB per proof `[MEASURED_CPU:f88f08e]`. It is transparent, not zero-knowledge; the proved model is `cvf-gpt2-q` (GPT-2 with int8 weights, 12-bit activations and fixed-point attention), not FP32 GPT-2; its soundness level is analytic, not machine-checked; and the benchmark's own `validate` still fails its `image` rule. Phase 18 brought the entry up to the benchmark's rules of December 2026. The benchmark itself has not run its fidelity check. A CPU estimate passes, with our judge and a saved copy of one prompt text whose live version no longer matches the benchmark's pin: the token is GPT-2's own choice at 81.7% of the positions outside loops, against a bar of 66.6% `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]`.
 
 **Evidence:** [`track4_bf16/README.md`](evidence/track4_bf16/README.md), [`phase4_expsig/`](evidence/phase4_expsig/README.md), [`phase4_trig/`](evidence/phase4_trig/README.md), [`phase4_cvfgpt2/`](evidence/phase4_cvfgpt2/README.md), Claim Cards (d) and (e) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md), [`BENCHMARK_READINESS.md`](evidence/benchmarks/BENCHMARK_READINESS.md)
 
@@ -200,7 +201,8 @@ Each row says what has been established, how, and the largest gap that remains. 
   mixed a host's own honest training recordings into its honest inference recording. With nothing else hidden, training
   that takes up to 7 to 44% of the time passes, depending on the host and the job. With links, memory and PCIe traffic
   hidden too, it is up to 52 to 84%. Checking two-minute windows catches one solid block above 8 to 11%, but not
-  training spread evenly, and flags 5 of 86 honest windows. `[SIMULATED_ONLY]` mixes, at `cb275dc`, over
+  training spread evenly. These are `[SIMULATED_ONLY]` mixes, at `cb275dc`. On the recordings as they are, such windows
+  flag 5 of 86 honest ones `[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]`. Both are over
   `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` ([results](evidence/benchmarks/verifier_challenge/README.md)).
   No real mixed run has been tested.
 - Every check reads the prover's own nvidia-smi and DCGM data. A prover who controls the host can write consistent, plausible streams, and values that are rewritten and re-hashed are not detected (0/28).

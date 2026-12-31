@@ -174,7 +174,8 @@ was checked. With `--lag-days 90` the weights must also have been admitted at le
 starts. The proof is an outside record, such as a transparency log's inclusion proof, pinned by its SHA-256. The tests cover
 the exact boundary (90 days pass, one second less fails), a missing or unpinned record, a meter without a start time
 (UNDECIDABLE), and a job that claims a later start (ignored). `[SIMULATED_ONLY]` ledgers. Whether the outside record is
-genuine is not checked here. All tests of this folder at `cb275dc`: 149 passed, 1 xfailed (`logs/pytest.run9_cb275dc.log`)
+genuine is not checked here. All tests of this folder at `cb275dc`: 149 passed, 1 xfailed (`logs/pytest.run9_cb275dc.log`, which
+holds the counts and not the names of the tests)
 `[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]`.
 
 **Traffic (a stream is flagged at 2 of 4 heuristics):**
@@ -390,7 +391,8 @@ Phase 8 addendum).
 The dataset's lies relabel whole phases. A prover that hides training would mix it into real serving, and no public
 recording holds such a mix. `hidden_share.py` makes mixes from two real recordings of one host: its honest inference
 phase, and one of its three honest training phases for 0 to 100% of the time, in steps of 1%. The label audit is
-imported unchanged. The design was fixed before any mix was computed (the script's docstring).
+imported unchanged. The design was fixed in the script's docstring at `a95322b`, before the
+recorded run at `cb275dc`.
 
 **The audit misses a large share.** The table gives the largest training share that still passes as inference, as a range
 over two hosts and three training jobs. Pure training is always flagged.

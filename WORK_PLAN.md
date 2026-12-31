@@ -62,7 +62,7 @@ the GitHub Actions runs to finish green.
 | ID | Latest audit status | Plan status | Phase | Note |
 |---|---|---|---|---|
 | A1, A8 | NARROWED / OPEN | `PARTIAL` | 3 | Red-team isolation is by instruction only. A read log for new red-team work is CPU-doable; OS-level isolation is not |
-| A2 | OPEN | `PASS` | 2 | The oracle runs `run_all.py` and the benchmark suites when their code has uncommitted changes. Not re-audited |
+| A2 | OPEN | `PASS` | 2 | The oracle runs `run_all.py` and the benchmark suites when their code has uncommitted changes (`.claude/hooks/verify_oracle.py`). Not re-audited |
 | A3 | OPEN | `PARTIAL` | - | Windows relinks differ in 2 timestamp bytes (F51); Linux builds reproduce. Not planned |
 | A4 | RUN; PARTIAL | `PARTIAL` | 4 | `cvf-bf16`: the exp and sigmoid traces carry `exe_sha256`, the reproducible build's `45a93265...`, in two clean runs at `620aa79`. `cvf-lookup` was traced once, at `1e45a37`; its SHA-256 is in that run's log, not in the trace. Not re-audited |
 | A5, A6, A7, A9-A11, A13, A15, A23, A26 | CLOSED | `PASS` | - | |
@@ -70,7 +70,7 @@ the GitHub Actions runs to finish green.
 | A14 | OPEN | `PASS` | - | `8f0083f` is kept by the tag `redteam-phase6-8f0083f`, which is on `origin` (`git ls-remote --tags origin`, Phase 0). Not re-audited |
 | A16 | OPEN (narrowed) | `PASS` | 2 | R07 passes on a clean tree in a committed log, `evidence/redteam/regressions/runs/run_all.b175a99.log`. Not re-audited |
 | A17 | OPEN | `PASS` | 4 | `availability: research` (since `f88f08e`); `upstream.commit` and every source pinned to `0acfc72`, on the public `origin` once Phase 4 is pushed; `reviewed_by: []`, because nobody has reviewed it. Not re-audited |
-| A18 | OPEN (low) | `PASS` | 2 | Fixed at `77fbc4c`, and tested with `jsonschema`. Not re-audited |
+| A18 | OPEN (low) | `PASS` | 2 | Fixed at `77fbc4c`, and tested with `jsonschema` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py`). Not re-audited |
 | A19 | OPEN | `PASS` | 2 | `run_all.py --log` saves a log with the commit, tree state, UTC time and command. Not re-audited |
 | A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample; needs new telemetry (published traces may help) |
 | A21, A22 | MOSTLY CLOSED | `PARTIAL` | 3, 18 | The arena's timing file now names its provers, its tree state and its start time (run 6). Still no start time in the label-audit and trace-score JSONs. Not re-audited |
@@ -91,9 +91,9 @@ the GitHub Actions runs to finish green.
 | T4-OPERAND | OPEN by design | `GPU_REQUIRED` | - |
 | T2-SILU | OPEN spec gap for `cvf-lookup`; closed for `cvf-bf16` | `PARTIAL` | 4 |
 | BRG fidelity | OPEN (narrowed) | `PARTIAL` | 5 |
-| packages/silicon RTL, eBPF | "OPEN_NO_TOOLS" in Phase 2C; since then 36/36 SBY tasks ran in WSL (`68e1c8d`), and CI loads the eBPF program through the kernel's own checker | `PARTIAL` (eBPF never on a NIC) | 1, 6 |
+| packages/silicon RTL, eBPF | "OPEN_NO_TOOLS" in Phase 2C; since then 36/36 SBY tasks ran in WSL (`68e1c8d`) and 40/40 in CI at `00b88f7`, where the eBPF program was also loaded through the kernel's own checker ([log](evidence/phase6_silicon/ci_00b88f7.log)) | `PARTIAL` (eBPF never on a NIC) | 1, 6 |
 | T5-FW quorum | tested in Phase 18, no break found (the builder's random tests, not an isolated red team) | `PARTIAL` | 18 |
-| GPU/HBM pebbling, T3 parallel recompute | OPEN_UNTESTED_ON_GPU / NOT_RUN | `GPU_REQUIRED` (bound B2 holds for any number of processors, but the label time in it has to be measured on the device) | 5 |
+| GPU/HBM pebbling, T3 parallel recompute | OPEN_UNTESTED_ON_GPU / NOT_RUN | `GPU_REQUIRED` (bound B2, in `benchmarks/verification_arena/README.md`, holds for any number of processors, but the label time in it has to be measured on the device) | 5 |
 
 **Naming.** The upgrade request asks for `R04_time_channel_slope_poison.py`. `R04` is already
 `R04_f70_busy_floor_allowlist_omit.py`, and IDs are never reused, so the slope-poisoning regression is **`R08`**.
@@ -107,10 +107,10 @@ never reported as if it were.
 |---|---|---|---|
 | P018 (Area C03) | Telemetry read-path integrity | `GPU_REQUIRED` | No authenticated read path has run on hardware |
 | P019 (Area C03) | Bounding compute from power and analog measurement | `GPU_REQUIRED` | Simulation and a frozen kit only |
-| P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | CPU over published H200 traces (Phase 3, `kimpson_monitor.json`): training windows ranked above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%); still no own run |
-| Area C11 (5 problems, IDs not supplied) | Verifiable computation, ZK | `PARTIAL` | `cvf-bf16` Lean-proved; not ZK, one operation |
+| P022 (Area C03) | Training-run power signature | `GPU_REQUIRED` | CPU over published H200 traces (Phase 3, `kimpson_monitor.json`): training windows ranked above all others, but the calibrated false-alarm rate does not transfer (10.1% for 1%). Phase 18: the paper's one-class check, re-implemented, gives the paper's figures ([results](evidence/benchmarks/public_h200/README.md)); still no own run |
+| Area C11 (P088 to P092) | Verifiable computation, ZK | `PARTIAL` | `cvf-bf16` Lean-proved; not ZK, one operation |
 | Area C08, C10 | Roots of trust; replay | `PARTIAL` / `GPU_REQUIRED` | RTL proofs; GEMM determinism kit not run |
-| The published list, P001-P127 (Phase 18) | [canaryinstitute.ai](https://canaryinstitute.ai/research/open-problems/) | `PARTIAL` | 63 touched (11 started, 48 analyzed, 4 blocked), 64 not addressed, none solved: [`evidence/COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
+| The published list, P001-P127 (Phase 18) | [canaryinstitute.ai](https://canaryinstitute.ai/research/open-problems/) | `PARTIAL` | 63 touched (10 started, 49 analyzed, 4 blocked), 64 not addressed, none solved: [`evidence/COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
 
 ### AI Security Forum RFDs (`packages/pilot/external/aisecurity-rfds/docs/STATUS.md`)
 
@@ -163,8 +163,8 @@ and `frontier-verify`.
 | Published H100 traces (`jasminexli/verifier-challenge-traces`) | `external_bench/` (ignored) at `0f53155` | used | `PASS` as input | 3 |
 | Published H200 corpora (Kimpson on Zenodo; Gargiulo and Kulp on Hugging Face) | `data_cache/` (ignored), checked by checksum | detectors and cross-checks | `PASS` as input | 3, 8, 18 |
 | AVO `workload-detectors` | `evidence/benchmarks/avo_workload_detectors/` | 3 detector cards in its template at `1c1c0b0`, which has no trace format or scoring code; nothing submitted | `PARTIAL` | 3, 8 |
-| Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | A transparent prover and verifier, not zero-knowledge. On GPT-2 at 512 + 512, both proofs accepted and C1/C6 rejected `[MEASURED_CPU:f88f08e]`. The benchmark's own checks on the tiny twin, at its rules of December 2026: 0 failing steps (run 5) | `PASS` on CPU. The level's own fidelity check is `GPU_REQUIRED` (not run); an estimate on a CPU: it would pass, at 81.7% against a bar of 66.6%. No image is built | 4, 18 |
-| FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU, exp, sigmoid, cos and sin tables Lean-proved over all 65,536 codes; byte-level soundness for all five (cos and sin since Phase 18) | `PASS` for the five tables. FlashProve's committer binding and scale-file block zeroing (Priority B (ii)): `OPEN`, not attempted (Phase 4 log) | 4 |
+| Inference Proofs (`cvf-gpt2`) | `benchmarks/inference_proofs/` | A transparent prover and verifier, not zero-knowledge. On GPT-2 at 512 + 512, both proofs accepted and C1/C6 rejected `[MEASURED_CPU:f88f08e]`. The benchmark's own checks on the tiny twin, at its rules of December 2026: 0 failing steps (run 5) | `PASS` on CPU. The level's own fidelity check is `GPU_REQUIRED` (not run); an estimate on a CPU, with our judge, passes at 81.7% against a bar of 66.6% `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]`. No image is built | 4, 18 |
+| FlashProve (`cvf-bf16`, `cvf-lookup`) | `packages/zk-research/` | SiLU, exp, sigmoid, cos and sin tables Lean-proved over all 65,536 codes; byte-level soundness for all five (cos and sin since Phase 18) | `PASS` for the five tables. FlashProve's committer binding and scale-file block zeroing (Priority B (ii)): `OPEN`, not attempted (Phase 4 log) | 4, 18 |
 | VerificationArena (`cvf-pebbling`) | `benchmarks/verification_arena/`, `crates/pebbling` | Phase 5: kernels, chained challenges, bounds B1-B7, an exhaustive-attestation profile and a red team. The defaults stop 2 of 9 evasions; the derived counter-configuration stops 9 of 9 `[SIMULATED_ONLY]`. Phase 12: that rule left out two costs, and with them no simulated timing has a deadline beside a host core at 0.33 us a round | Half storage: closed in simulation only. B7 (scattered reclaim with a cheap label) is refused, not solved. CUDA kernels run on a T4 only (Phase 14); H200 and H100 timings and HBM `GPU_REQUIRED` | 5 |
 | Apart AI Verification Grand Challenge, tracks 1-4 | spread over the above | a fuzzer for track 2 and a red team of the track 4 inspector; no entry submitted | `PARTIAL` | 3, 4 |
 | SAIF, Side Channel Cloud, AISTOF | `evidence/*_BRIEF.md`, `APPLY_FOR_COMPUTE.md`, `scripts/` | briefs signed off with residuals; kit frozen, not run | `GPU_REQUIRED` | 7 |
@@ -405,3 +405,19 @@ No GPU ran in this phase. Nothing frozen in `FREEZE_v4.json` changed.
 | Requests | `APPLY_FOR_COMPUTE.md`: Lucid Research Access and Lab Access sections with report outlines; Side Channel Cloud and AVO updates; AISTOF narrowed to multi-node NVLink or InfiniBand and extra H200 hours | `evidence/APPLY_FOR_COMPUTE.md` |
 | README and CLAUDE.md | "What is uniquely new here" at the top; the policy table stays below the results and figures; figures redrawn at the end, byte-identical (no figure's input changed). The tag table and CLAUDE.md rule 1 now list every tag in use (`MEASURED_CPU_OVER_PUBLIC_HW`, `GPU_REQUIRED_UNRUN`, `UNCOMPILED_NO_NVCC` were missing); CLAUDE.md gains the one-job-at-a-time WSL rule | `README.md`, `CLAUDE.md` |
 | Not done | No GPU work. The joint epoch has no GPU code. The answer deadline of the memory part is unmeasured. The RFC 6962 code has no external known-answer roots. No isolated red team re-attacked TA-REF or A27 | - |
+
+### Phase 18: the work that needs no GPU (2026-12-30 and 31)
+
+No GPU ran in this phase. Nothing frozen in `FREEZE_v4.json` changed. Phases 9 to 17 have no entry here; their results are in
+the tables above and in the pages under `evidence/`.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| cos and sin | A byte verifier for both, with the theorems, controls, mutation battery and trace that exp and sigmoid have | [`phase4_trig/`](evidence/phase4_trig/README.md) |
+| `cvf-gpt2` | Brought to the benchmark's rules of December 2026, and its fidelity check estimated on a CPU | [`phase4_cvfgpt2/`](evidence/phase4_cvfgpt2/README.md) |
+| Hidden training | Mixes of real recordings show how much training the label audit misses `[SIMULATED_ONLY]` | [`verifier_challenge/`](evidence/benchmarks/verifier_challenge/README.md) |
+| Kimpson's one-class check | Re-implemented. Run 1 had two days mixed up; run 2 gives the paper's figures | [`public_h200/`](evidence/benchmarks/public_h200/README.md) |
+| Lucid | The beacon's signature can be checked, and the RFC 6962 code agrees with outside vectors | [`phase8_lucid/`](evidence/phase8_lucid/README.md) |
+| Firmware | Random tests of the signed messages | [`RESIDUALS.md`](evidence/redteam/RESIDUALS.md) |
+| Canary | The published list of 127 problems mapped | [`COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
+| Audit | Findings F149 to F163. Still open: Canary's files are not pinned (K104), `beacon_check.json` and the two pytest logs have no header (K109, K110), and four result files have no start time (K112) | [`AUDIT_REPORT.md`](evidence/AUDIT_REPORT.md) |

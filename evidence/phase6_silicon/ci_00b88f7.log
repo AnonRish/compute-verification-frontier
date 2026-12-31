@@ -1,0 +1,48 @@
+# Extract of GitHub Actions run 52946263556 (Silicon formal, commit 00b88f72d1d8fbc29ad1673d14ebd5ddb149e190), jobs "Silicon gate 2" and "eBPF compile and kernel verifier load": passed.
+# Lines selected with grep from 'gh run view 52946263556 --log'; nothing else changed.
+2026-12-31T10:41:49.0948666Z [gate 2] sby_awic_weight_auth_prove   PASS  PASS (0 s)
+2026-12-31T10:41:49.5375611Z [gate 2] sby_awic_weight_auth_cover   PASS  PASS (0 s)
+2026-12-31T10:41:50.2003437Z [gate 2] sby_awic_batch_gate_prove    PASS  PASS (1 s)
+2026-12-31T10:41:53.2587594Z [gate 2] sby_awic_batch_gate_cover    PASS  PASS (3 s)
+2026-12-31T10:41:55.1677863Z [gate 2] sby_awic_core_prove          PASS  PASS (2 s)
+2026-12-31T10:42:32.1918772Z [gate 2] sby_awic_core_cover          PASS  PASS (37 s)
+2026-12-31T10:42:35.2515672Z [gate 2] sby_awic_top_prove           PASS  PASS (3 s)
+2026-12-31T10:42:35.9090492Z [gate 2] sby_sealed_link_prove        PASS  PASS (1 s)
+2026-12-31T10:42:36.4807630Z [gate 2] sby_sealed_link_cover        PASS  PASS (1 s)
+2026-12-31T10:42:37.6857317Z [gate 2] sby_hwic_kv_die_prove        PASS  PASS (1 s)
+2026-12-31T10:42:55.9054611Z [gate 2] sby_hwic_kv_die_cover        PASS  PASS (18 s)
+2026-12-31T10:42:56.6558320Z [gate 2] sby_flexheg_zeroize_fsm_prove PASS  PASS (1 s)
+2026-12-31T10:42:57.2094074Z [gate 2] sby_flexheg_zeroize_fsm_cover PASS  PASS (1 s)
+2026-12-31T10:42:58.5046035Z [gate 2] sby_monotonic_counter_prove  PASS  PASS (1 s)
+2026-12-31T10:42:58.9024515Z [gate 2] sby_monotonic_counter_cover  PASS  PASS (0 s)
+2026-12-31T10:44:05.8594843Z [gate 2] sby_pod_rate_limiter_prove   PASS  PASS (67 s)
+2026-12-31T10:44:06.5168998Z [gate 2] sby_pod_rate_limiter_cover   PASS  PASS (1 s)
+2026-12-31T10:44:30.9675228Z [gate 2] sby_cycle_lease_core_prove   PASS  PASS (24 s)
+2026-12-31T10:44:32.8649052Z [gate 2] sby_cycle_lease_core_cover   PASS  PASS (2 s)
+2026-12-31T10:44:33.4864730Z [gate 2] sby_cycle_auth_gate_prove    PASS  PASS (1 s)
+2026-12-31T10:44:34.4419584Z [gate 2] sby_cycle_auth_gate_cover    PASS  PASS (1 s)
+2026-12-31T10:44:35.1925179Z [gate 2] sby_acg1_receiver_prove      PASS  PASS (1 s)
+2026-12-31T10:44:36.5586167Z [gate 2] sby_acg1_receiver_cover      PASS  PASS (1 s)
+2026-12-31T10:46:11.7446320Z [gate 2] sby_vcad_meter_prove         PASS  PASS (95 s)
+2026-12-31T10:46:12.9576804Z [gate 2] sby_vcad_meter_cover         PASS  PASS (1 s)
+2026-12-31T10:46:14.2958495Z [gate 2] sby_link_latency_floor_prove PASS  PASS (1 s)
+2026-12-31T10:46:14.6705422Z [gate 2] sby_link_latency_floor_cover PASS  PASS (0 s)
+2026-12-31T10:46:15.2625062Z [gate 2] sby_op_limits_gate_prove     PASS  PASS (1 s)
+2026-12-31T10:49:03.6756599Z [gate 2] sby_op_limits_gate_prove_rate PASS  PASS (168 s)
+2026-12-31T10:49:04.2154255Z [gate 2] sby_op_limits_gate_cover     PASS  PASS (1 s)
+2026-12-31T10:49:05.1836146Z [gate 2] sby_guaranteeable_mem_ctrl_prove PASS  PASS (1 s)
+2026-12-31T10:49:08.5319540Z [gate 2] sby_guaranteeable_mem_ctrl_cover PASS  PASS (3 s)
+2026-12-31T10:49:09.5194383Z [gate 2] sby_conf_net_logger_prove    PASS  PASS (1 s)
+2026-12-31T10:49:10.2443499Z [gate 2] sby_conf_net_logger_cover    PASS  PASS (1 s)
+2026-12-31T10:50:22.5032339Z [gate 2] sby_act_tile_prove           PASS  PASS (72 s)
+2026-12-31T10:50:23.0865939Z [gate 2] sby_act_tile_cover           PASS  PASS (1 s)
+2026-12-31T10:50:24.8611648Z [gate 2] sby_verif_native_tile_prove  PASS  PASS (2 s)
+2026-12-31T10:51:03.1987186Z [gate 2] sby_verif_native_tile_cover  PASS  PASS (38 s)
+2026-12-31T10:51:14.1917402Z [gate 2] sby_gov_compose_prove        PASS  PASS (11 s)
+2026-12-31T10:51:39.3592423Z [gate 2] sby_gov_compose_cover        PASS  PASS (25 s)
+2026-12-31T10:51:39.3646460Z gate 2: 51/51 checks PASS
+2026-12-31T10:15:33.4035653Z 63b5223ec9fcab585cce645a8113b87f09237ffe5ac9458ec56c223c130b0aef  /home/runner/work/_temp/pod_limiter.bpf.o
+2026-12-31T10:15:33.4443901Z 113: sched_cls  name hwgov_egress  tag db3e77c786df7639
+2026-12-31T10:15:33.4444640Z 	loaded_at 2026-12-31T10:15:33+0000  uid 0
+2026-12-31T10:15:33.4445219Z 	xlated 920B  jited 503B  memlock 4096B  map_ids 29,30,31
+2026-12-31T10:15:33.4446089Z 	btf_id 122

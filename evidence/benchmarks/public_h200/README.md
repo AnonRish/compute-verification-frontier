@@ -123,6 +123,8 @@ the values. This run recomputes all 300 rows first: the largest relative differe
   (seed 0). With idle added to the threshold the paper reports no alarm on idle and no episode seen. Of our twenty seeds, 19 raise no alarm on idle and 14 see no episode.
 - **What to compare.** Our logistic regression above, set to 1%, flags 10.1% of the windows without training on the
   same test day, and 0 of 170 windows with training beside serving at 25%. It learned from training as well; this check did not.
+  The two rates are not comparable: the 10.1% counts steady GEMM and memory-bound runs as windows without training, and this
+  check flags 340 of 340 windows of each.
 - **What it does not show.** One GPU, one probe, and one recording for each share of training. The paper used one fixed
   seed and does not give it, so the last column shows how much the seed matters.
 - **Run 1 was wrong, and the mistake was ours.** At `cb275dc` the script set the threshold on a recording of the test day and

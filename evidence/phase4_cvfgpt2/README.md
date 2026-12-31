@@ -31,7 +31,7 @@ The machine had an Intel CPU with 16 logical processors, 31.6 GiB of RAM, Python
 
 - **Model:** `openai-community/gpt2` at revision 607a30d.
 - **Prompts:** two 512-token windows of `gutenberg-1342` at offsets 16,834 and 96,092 (`random.Random(1342)`). These are
-  not the level's `beacon-window/1` prompts: that stream needs a drand round the level has not fixed.
+  not the level's `beacon-window/1` prompts: that stream needs a drand round the level had not fixed then.
 
 All values below are `[MEASURED_CPU:f88f08e]`.
 
@@ -97,7 +97,7 @@ stored replies and scores of eight copies, and its scoring code. Ours are the re
 
 `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]` (`runs/level-fidelity-cb275dc/`). It is an estimate: nothing was proved in it, and the check
 itself is the benchmark's to run (`[GPU_REQUIRED_UNRUN]`). Project Gutenberg changed one of the eight texts behind the
-prompts, Pride and Prejudice, on 21 December 2026, and a first attempt stopped for that reason (`wsl_fidelity.attempt1.log`).
+prompts, Pride and Prejudice, on 21 December 2026 (its server's Last-Modified date), and a first attempt stopped for that reason (`wsl_fidelity.attempt1.log`).
 This run read a copy saved on 17 December, whose SHA-256 is the one that the benchmark pins. Anyone who repeats the run
 needs that text too.
 

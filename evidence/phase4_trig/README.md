@@ -58,8 +58,9 @@ sigmoid. Its verdict is `decideBytesCos` or `decideBytesSin`, two more instances
   - `_rejects_zero_mult`: a row of multiplicity 0 is rejected.
   - `decideBytesCos_true_cos`, `decideBytesSin_true_sin` (in `real/`): the outputs of an accepted claim are within the
     bound above of the real cos and sin.
-- **Audit:** all 407 core declarations answer, and none uses another axiom. This run does not build `real/`. CI's job
-  `real` builds and audits it on every push.
+- **Audit:** all 407 entries of the core audit answer, and none uses another axiom. This run does not build `real/`. CI's job
+  `real` built and audited it at `cb275dc`: 2,701 declarations, both theorems above among them, and no other axiom
+  ([`ci_real_cb275dc.log`](ci_real_cb275dc.log), an extract of GitHub Actions run 52894487072).
 - **Tables:** both dumped files hash to the pins in the Lean source, and their entries hash to what the independent
   reference gave in run 1.
 - **Controls** C1-C8, P1 and P2: 10 of 10 as expected for each function. Tamper: 3 of 3 trials and 512 of 512 positions

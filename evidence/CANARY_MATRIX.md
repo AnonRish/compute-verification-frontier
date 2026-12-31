@@ -241,12 +241,13 @@ None is `Done`. No problem moved to `Failed`: the time-channel breaks are breaks
 
 Written by the builder, not an audit verdict. Sections 1 to 5 stay as written. Their "catalogue not in repo" is superseded:
 the Canary Institute publishes the list, with each problem's own status, at
-<https://canaryinstitute.ai/research/open-problems/> (CSV files; read 2026-12-30, as of 2026-10-27).
+<https://canaryinstitute.ai/research/open-problems/> (CSV files; read 2026-12-30, as of 2026-10-27). The files are neither stored nor pinned by hash here, so the list's own
+statuses cannot be checked from this repository.
 
 - **The map is [`traceability/canary_map.json`](traceability/canary_map.json).** One row for each problem this
   repository touches: our status, what is here, one file to open, and what is still missing.
   [`COVERAGE_SCORECARD.md`](COVERAGE_SCORECARD.md) prints it and refuses a row whose file does not exist.
-- **63 of the 127 problems are touched: 11 `Started`, 48 `Analyzed`, 4 `Blocked`. None is solved.** The other 64 are
+- **63 of the 127 problems are touched: 10 `Started`, 49 `Analyzed`, 4 `Blocked`. None is solved.** The other 64 are
   listed as not addressed.
 - **`Started` needs a run on something real:** recordings of real GPUs, a real model, real public data, or a GPU. A
   design, a proof about RTL, a model or a simulation is `Analyzed`, however large. By this rule the silicon work is
@@ -255,7 +256,9 @@ the Canary Institute publishes the list, with each problem's own status, at
   pre-registered and has not run.
 - **It is our own reading of each title and description.** Nobody at the Canary Institute has checked it. The page
   states no licence, so only the titles of the problems touched here are repeated.
-- **Where our status is ahead of the list's:** the list calls P071 (detecting fabricated logs) posed, with no public
-  work. The label audit and the telemetry checks bear on it: false labels and dropped or injected samples are caught on
+- **Where our status is ahead of the list's:** four problems. P051 (sampling randomness) is `Started` here only because six
+  published drand signatures were checked; no live session used them. P055 (keys and roots of trust) is `Analyzed`, on a
+  simulated PUF. P062 (attacks on the verification apparatus) is `Started`, on attacks by AI agents on our own checks. The
+  list calls P071 (detecting fabricated logs) posed, with no public work. The label audit and the telemetry checks bear on it: false labels and dropped or injected samples are caught on
   published H100 recordings, and values rewritten consistently are not
   ([results](benchmarks/verifier_challenge/README.md)).
