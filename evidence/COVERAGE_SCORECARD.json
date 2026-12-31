@@ -1,9 +1,9 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+  "commit": "126e9d88b0f9482115252233ca3114dfebb3fa26",
   "tree": "clean",
-  "utc": "2026-12-31T03:55:47+00:00",
+  "utc": "2026-12-31T11:17:33+00:00",
   "python": "3.12.10",
   "traceability_commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
   "traceability_tree": "clean"
@@ -12,9 +12,9 @@
   "n": 127,
   "counts": {
    "NOT_ADDRESSED": 64,
-   "Analyzed": 48,
+   "Analyzed": 49,
    "Blocked": 4,
-   "Started": 11
+   "Started": 10
   },
   "source": "https://canaryinstitute.ai/research/open-problems/ and its problems.csv and problem_status.csv, as of 2026-10-27, read 2026-12-30",
   "note": "Our reading of each title and statement; nobody at the Canary Institute has checked it. The page states no licence, so only the titles of problems this repository touches are repeated.",
@@ -758,7 +758,7 @@
     "id": "P095",
     "title": "Hidden concurrent compute on declared hardware",
     "canary_status": "Started",
-    "workspace_status": "Started",
+    "workspace_status": "Analyzed",
     "here": "How much training can sit beside inference before the label audit sees it, from mixtures of published H100 recordings (Phase 18)",
     "path": "evidence/benchmarks/verifier_challenge/README.md",
     "missing": "a real mixed run",
@@ -1079,8 +1079,9 @@
     "title": "Workload classification and anomaly detection",
     "n": 6,
     "counts": {
-     "Started": 3,
-     "NOT_ADDRESSED": 3
+     "Started": 2,
+     "NOT_ADDRESSED": 3,
+     "Analyzed": 1
     }
    },
    {
