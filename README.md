@@ -62,9 +62,11 @@ on an H100 or H200 by this project.
      - Kimpson corpus: this repository's logistic-regression monitor alarms on 10.1% of negative windows at its 1%
        threshold. That is not Kimpson's own detector, a one-class isolation forest fitted to declared work only. For it,
        the paper reports at least 99.9% of prohibited-training windows flagged (development data), and test false
-       positives of 0.6% on decode and 0.1% on idle (arXiv:2611.29982 v1, section 3.1; not re-run here). Crest and band
-       normalisation do not rescue the cross-signal check: bands catch every spoof, but they also flag 119 of 300
-       honest traces `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
+       positives of 0.6% on decode and 0.1% on idle (arXiv:2611.29982 v1, section 3.1). Phase 18 re-implements it on the
+       same recordings: it flags 0.6% of declared decode and 0.1% of declared idle windows, 100.0% of windows with training beside serving at 25%, and sees 188 of 188 hidden training episodes
+       `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`. Crest and band normalisation do not rescue the cross-signal check:
+       bands catch every spoof, but they also flag 119 of 300 honest traces
+       `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`.
      - Gargiulo and Kulp: diluted LoRA stays open for this repository's detectors. The paper's own second test, a
        rescue rule keyed to the optimizer update's signature (arXiv:2609.00309 v2, Appendix A.1), reports diluted-LoRA detection
        of 90-100% (genuine detector), 98-100% (unseen strategy) and 100% (unseen model), at 0.6 to 2.5 points more
@@ -76,7 +78,8 @@ on an H100 or H200 by this project.
    - TPoW-v1 is restated from its specification and matches Lucid's known-answer vectors bit for bit on CPU.
    - A joint epoch adds a cvf-pebbling memory commitment to TPoW's tensor-core occupancy. It is a candidate design for
      the memory gap that `INTEGRATION.md` section 10 names; its soundness depends on a deadline not yet measured on
-     HBM ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)).
+     HBM ([`benchmarks/lucid_studio/`](benchmarks/lucid_studio/README.md)). Its verifier now checks the signature on the
+     public randomness that picks the seed and the challenges, a step upstream lists as open.
    - Two kits are written but not run (`[GPU_REQUIRED_UNRUN]`):
      - 8 GPUs with confidential computing on;
      - 4 GPUs with wall power meters and 100G network TAPs.
@@ -157,7 +160,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 | Area | Established | How | Largest open gap |
 |---|---|---|---|
 | Proof-checked verifiers | Soundness, and the error bounds of five bf16 tables (SiLU, exp, sigmoid, cos, sin), are machine-checked using only Lean's standard axioms; no false accept in the CPU test battery | `LEAN_PROVED`, `MEASURED_CPU` | Covers single operations' decision functions, not file I/O, the compiler or a whole model; not zero-knowledge |
-| Telemetry audit | On a published two-host H100 dataset, every label lie flagged and no honest phase flagged; dropped, cut, injected and reordered samples caught | `MEASURED_CPU` over third-party `MEASURED_HW` | The lies changed labels, not workloads; rewritten values pass; every check reads the prover's own telemetry |
+| Telemetry audit | On a published two-host H100 dataset, every label lie flagged and no honest phase flagged; dropped, cut, injected and reordered samples caught | `MEASURED_CPU` over third-party `MEASURED_HW` | The lies changed labels, not workloads: training mixed into inference passes up to a large share (Phase 18, simulated mixes of the real recordings); rewritten values pass; every check reads the prover's own telemetry |
 | Power-trace workload detection | On two published H200 corpora, training and inference separate well offline (AUROC 0.9996 on one) | `MEASURED_CPU_OVER_PUBLIC_HW` | At its 1% threshold our logistic-regression monitor (not Kimpson's own detector) alarms on 10.1% of negative windows, and misses training hidden beside serving; the replay and cross-signal checks fail as checks; diluted LoRA stays open for our detectors (Phase 8: nonlinear detectors and pooling), while the paper's own rescue rule reports 90-100% |
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
@@ -178,7 +181,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 **Not shown**
 - The proofs cover the pure decision function, not file I/O, the operating system's random source or the Lean compiler.
 - The verifier reads inputs and outputs in the clear: it is not zero-knowledge and not succinct, and it covers one operation, not a model. The earlier `cvf-lookup` verifier proves hard-SiLU (h-swish), not true SiLU.
-- `cvf-gpt2` proves and verifies the Inference Proofs GPT-2 rung (512 + 512 tokens) on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify 67.3 s and 67.7 s without the model folder, 513 MB per proof `[MEASURED_CPU:f88f08e]`. It is transparent, not zero-knowledge; the proved model is `cvf-gpt2-q` (GPT-2 with int8 weights, 12-bit activations and fixed-point attention), not FP32 GPT-2; its soundness level is analytic, not machine-checked; and the benchmark's own `validate` still fails its `image` rule.
+- `cvf-gpt2` proves and verifies the Inference Proofs GPT-2 rung (512 + 512 tokens) on CPU: commit 298.6 s, prove 84.5 s and 77.8 s, verify 67.3 s and 67.7 s without the model folder, 513 MB per proof `[MEASURED_CPU:f88f08e]`. It is transparent, not zero-knowledge; the proved model is `cvf-gpt2-q` (GPT-2 with int8 weights, 12-bit activations and fixed-point attention), not FP32 GPT-2; its soundness level is analytic, not machine-checked; and the benchmark's own `validate` still fails its `image` rule. Phase 18 brought the entry up to the benchmark's rules of December 2026. Its fidelity check, estimated on a CPU (the benchmark itself has not run it): it would pass. Its token is GPT-2's own choice at 81.7% of the positions outside loops, against a bar of 66.6% `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]`.
 
 **Evidence:** [`track4_bf16/README.md`](evidence/track4_bf16/README.md), [`phase4_expsig/`](evidence/phase4_expsig/README.md), [`phase4_trig/`](evidence/phase4_trig/README.md), [`phase4_cvfgpt2/`](evidence/phase4_cvfgpt2/README.md), Claim Cards (d) and (e) in [`CLAIM_CARDS/README.md`](evidence/CLAIM_CARDS/README.md), [`BENCHMARK_READINESS.md`](evidence/benchmarks/BENCHMARK_READINESS.md)
 
@@ -193,10 +196,13 @@ Each row says what has been established, how, and the largest gap that remains. 
 - `cvf_inspector_agent.py` offers these checks through the Verifier Challenge's `inspect(commitment, records)` interface and fails closed on anything it cannot evaluate. The author's own AI red-team agent broke it 11 ways (6 wrong verdicts, 5 crashes); all 11 are fixed and their reproducers pass. `[MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]` (two over the dataset, nine `[SIMULATED_ONLY]`). Its suite, with the red-team tests, gives 122 passed and 1 expected failure at `803571a`. The Phase 3 break (a tampered reference plus omitted honest jobs) is closed in software by Phase 8's signed reference and whole-capture coverage check. The remaining strict `xfail` is a phase folder deleted without a capture key ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md), Phase 8 addendum) `[SIMULATED_ONLY]`. CI re-runs it.
 
 **Not shown**
-- The dataset's lies change labels, not workloads: training throttled or shaped to look like inference has not been tested on real traces.
-  In a synthetic test, the label audit misses it. It calls fully shaped training `CONSISTENT`, and also training that keeps its NVLink
-  all-reduce but shapes everything else. Only keeping PCIe traffic as well gets it caught `[SIMULATED_ONLY]`
-  (`test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
+- **Training mixed into inference passes the label audit.** The dataset's lies change labels, not workloads, so Phase 18
+  mixed a host's own honest training recordings into its honest inference recording. With nothing else hidden, training
+  that takes up to 7 to 44% of the time passes, depending on the host and the job. With links, memory and PCIe traffic
+  hidden too, it is up to 52 to 84%. Checking two-minute windows catches one solid block above 8 to 11%, but not
+  training spread evenly, and flags 5 of 86 honest windows. `[SIMULATED_ONLY]` mixes, at `cb275dc`, over
+  `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` ([results](evidence/benchmarks/verifier_challenge/README.md)).
+  No real mixed run has been tested.
 - Every check reads the prover's own nvidia-smi and DCGM data. A prover who controls the host can write consistent, plausible streams, and values that are rewritten and re-hashed are not detected (0/28).
 - Two hosts only, and the cadence constants were chosen after measuring these 28 streams, so the 0/28 is in-sample.
 - Leaving a job, or a busy GPU, out of the records is caught when the capture still holds its telemetry (Phase 8, `capture_time_coverage`). It is still missed if the prover also deletes that phase folder from the capture and no capture key binds it: the remaining A27 strict `xfail` ([`RESIDUALS.md`](evidence/redteam/RESIDUALS.md)).
@@ -213,7 +219,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 - Kimpson corpus: our continuous monitor (an L2 logistic regression, not Kimpson's one-class detector) reaches AUROC 1.0 over 2,040 test windows and catches 192 of 192 hidden episodes (median delay 0.98 s). `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`
 
 **Not shown**
-- At the threshold set for 1%, our monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. Both figures hold at once: inside the test split the score ranks every training window above every negative window (AUROC 1.0), but the 1% threshold, set on one calibration run per condition, does not transfer to other sessions. Our logistic regression on the paper's 300-window replication set gives TPR 0.000 at 1% FPR. Kimpson's own detector was not re-run.
+- At the threshold set for 1%, our monitor alarms on **10.1%** of negative test windows, and training run beside serving at 25% is flagged in **0 of 170** windows. Both figures hold at once: inside the test split the score ranks every training window above every negative window (AUROC 1.0), but the 1% threshold, set on one calibration run per condition, does not transfer to other sessions. Our logistic regression on the paper's 300-window replication set gives TPR 0.000 at 1% FPR. For Kimpson's own kind of detector on the same recordings, see the [Phase 18 table](evidence/benchmarks/public_h200/README.md).
 - The NVML replay check (6/19 honest runs flagged, 1/19 replays caught) and the cross-signal check (20/100 honest flagged, 20/100 spoofed caught) fail as checks; their replays and swaps are `[SIMULATED_ONLY]`.
 - Both corpora are AC-coupled current on one GPU's auxiliary conductors: no DC, so no power or energy, and this project captured none of it (`[GPU_REQUIRED_UNRUN]`).
 
@@ -485,7 +491,7 @@ Contact: [open an issue](https://github.com/AnonRish/compute-verification-fronti
 | Leave-one-host-out | Calibrating on one host's honest data and testing on the other host |
 | Wilson interval | A confidence interval for a proportion that stays sensible at small counts |
 | Pebbling, DRSample, BRG | Memory-hard graph constructions: a prover that does not store the graph's labels must recompute many of them. BRG adds bit-reversal edges |
-| Canary P018, P019, P022 | Open-problem IDs in an outside catalogue: an authenticated telemetry read path, bounding compute from power measurements, and a training run's power signature. All are Blocked here pending hardware |
+| Canary P001 to P127 | The Canary Institute's [open problems in verifying AI agreements](https://canaryinstitute.ai/research/open-problems/). This repository touches 63 of them and solves none ([list](evidence/COVERAGE_SCORECARD.md)). P018, P019 and P022 (a telemetry read path, bounding compute from power, and a training run's power signature) are Blocked here pending hardware |
 | FlexHEG | Flexible Hardware-Enabled Guarantees: on-chip guarantee processors that enforce agreed rules |
 | VCAD, RCP1 | Verified Compute Allocation Disclosures, and RCP1, the signed hardware-telemetry receipt shared by `packages/silicon` and `packages/contracts` |
 | Claim Card, petals | The Inference Proofs format for stating what a verification system claims. Its petals rate Integrity, Confidentiality, Fidelity, Formally verified and Trust assumptions |

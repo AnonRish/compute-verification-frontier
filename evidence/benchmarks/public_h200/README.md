@@ -29,6 +29,8 @@ benchmark README reproduces the files.
 | `kimpson_monitor.json`, `kimpson_monitor.log` | Zenodo 23521636 v1.0.0: core panel (24 runs), episodes (7), the evasion runs (8) and the two 4 h negative runs, every file checked against `dataset/SHA256SUMS` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` |
 | `kimpson_cross.json`, `kimpson_cross.log` | the same core-panel and episode runs, with their NVML streams | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; replay and swap `[SIMULATED_ONLY]` substitutions into it |
 | `dilute_eval.json`, `dilute_eval.log` (Phase 8; run 1, interrupted: `dilute_eval.run1_FAILED_interrupted_exit4.log`) | `simgar/h200-power-workload-traces-10MHz_5s` @ `bcd3f8d` (feature tables only) | `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]` |
+| `kimpson_oneclass.json`, `kimpson_oneclass.log` (Phase 18, run 2, `2547d42`) | the monitor's runs and one more, `panel-serving-prefill` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` |
+| `kimpson_oneclass.run1_cb275dc.MIXED_DAYS.json`, `.log` (Phase 18, run 1) | the same. **Not evidence about the detector:** our script had the calibration day and a test day mixed up | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]` |
 | `kimpson_crosssignal.json`, `kimpson_crosssignal.log` (Phase 8) | Zenodo 23521636 v1.0.0, `results-replication.tar` | `[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]`; the spoofs `[SIMULATED_ONLY]` |
 
 **Both corpora are AC-coupled Rogowski current on the PCIe auxiliary conductors of one H200 NVL: no DC, so no
@@ -80,7 +82,52 @@ Section 3.2 shows it failing silently when the reference is incomplete or corrup
 - at alpha = 5%, adding 18 training windows to the 340 calibration windows takes its detection of the unthrottled
   run to zero.
 
-This repository has not run that detector. These figures are the paper's, read on 2026-12-19.
+These figures are the paper's, read on 2026-12-19. Phase 18 re-implements the detector (next section).
+
+## Kimpson's one-class check, re-implemented (`oneclass`, Phase 18)
+
+`benchmarks/public_h200/eval_oneclass.py`, at `2547d42`, in 126 minutes on this CPU. It learns declared work only: decode, prefill
+and idle recordings of the development days. No code of the paper was read or run. The features' formulas are not in the
+paper. They were worked out from their names and from ten of the 300 five-second traces for which the dataset publishes
+the values. This run recomputes all 300 rows first: the largest relative difference is 8e-13.
+
+| Complete reference | Paper | Here, seed 0 | Here, seeds 0 to 19 |
+|---|---|---|---|
+| Threshold | 0.629 | 0.631 | 0.622 to 0.641 |
+| Declared decode windows flagged, test day | 0.6% | 2 of 340 (0.6%) | 0.6% |
+| Declared idle windows flagged, test day | 0.1% | 4 of 5994 (0.1%) | 0.1 to 0.2% |
+| Training beside serving at 25% and 50%, windows flagged (a development day) | 100% | 100.0% and 100.0% | 100.0% and 100.0% |
+| Alarms on declared decode, in 0.475 h | 0 | 0 | 0 |
+| Alarms on declared idle, in 8.35 h | 1 | 0 | 0 to 2 |
+| Hidden training episodes seen, of 188 | 188 | 188 | 188 |
+| Episodes that begin with the alarm already on | 47 | 47 | 46 to 47 |
+| Median delay | 3.0 s | 3.0 s | 3.0 to 4.0 s |
+
+| Smaller reference | Paper | Here, seed 0 | Here, seeds 0 to 19 |
+|---|---|---|---|
+| **No prefill:** declared prefill windows flagged | 100% | 100.0% | 100.0% |
+| Declared idle windows flagged | not given | 0.1% | 0.0 to 0.1% |
+| **Decode alone,** for the fit and the threshold: threshold | 0.569 | 0.569 | 0.566 to 0.586 |
+| Declared idle windows flagged | 100% | 100.0% | 100.0% |
+| Training beside serving at 25% and 50%, windows flagged | 100% | 100.0% and 100.0% | 100.0% and 100.0% |
+| Episodes that begin with the alarm already on, of 188 | 164 | 164 | 134 to 165 |
+| **Decode alone for the fit, idle added to the threshold:** threshold | 0.786 | 0.786 | 0.771 to 0.795 |
+| Training beside serving at 25% and 50%, windows flagged | 0% | 0.0% and 0.0% | 0.0% and 0.0% |
+| Episodes seen, of 188 | 0 | 0 | 0 to 187 |
+| Alarms on declared decode | 0 | 0 | 0 |
+| Alarms on declared idle | 0 | 0 | 0 to 1 |
+| Declared idle windows flagged | not given | 0.0% | 0.0% |
+
+- **Agreement.** For the complete reference the paper's figure lies within the range of our twenty seeds in 10 of 10 comparisons.
+- **A forest that has not seen idle can hardly tell idle windows apart.** It gives the 5,994 idle windows of the test day only 244 different scores
+  (seed 0). With idle added to the threshold the paper reports no alarm on idle and no episode seen. Of our twenty seeds, 19 raise no alarm on idle and 14 see no episode.
+- **What to compare.** Our logistic regression above, set to 1%, flags 10.1% of the windows without training on the
+  same test day, and 0 of 170 windows with training beside serving at 25%. It learned from training as well; this check did not.
+- **What it does not show.** One GPU, one probe, and one recording for each share of training. The paper used one fixed
+  seed and does not give it, so the last column shows how much the seed matters.
+- **Run 1 was wrong, and the mistake was ours.** At `cb275dc` the script set the threshold on a recording of the test day and
+  tested on one of the calibration day. It flagged 30.3 to 37.3% of the idle windows. The counts and the hours were the same, so
+  no check noticed. The script now compares its lists with the dataset's index and refuses any other split.
 
 ## NVML replay check (`cross`)
 

@@ -1,0 +1,55 @@
+commit cb275dcd221bc58fdacd68a390ead7db34163f39, tar dcc6535b1a8d3d1c64c1da5fb2c1ddb151d7dada4ea684a3c59f265ac0ae7c12
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+16
+{
+  "beacon": {
+    "round": 33867489,
+    "seed": "0xf12fe018f4f30a15"
+  },
+  "files": {
+    "baseline": "sha256:a0dcf37d046b645415cc0d39e3adb7a64bbaca03363c50fb6f3b6d6d0a70c414",
+    "kl-texts": "sha256:343851a28e08382c635f889397bc74ba134ef6442f3bec9a68b190799b8559a3",
+    "prompts": "sha256:bd61e348490726b3418533c19a4a2539727fc6bcc0af05dd8905461aa9bb83a9",
+    "slot-1": "sha256:b81cbea921b0c884a644bc3bc81964c6a916b3912caaf15bfba200dc0c46a7fd",
+    "slot-2": "sha256:f8331e3ec3bf39383a796c58d2cd7703e22870204d85cb680b85730f723d57c7",
+    "slot-3": "sha256:f5fc359adc6783bbd88c115864c2bf6f1f63cfb5bdf24e5f545b1239d41d6c96"
+  },
+  "level": {
+    "constants": {
+      "baseline": "sha256:b870e57771473be2b6eb6f5f67e135061c202ba6a854d89883cbfc08854d4b2c",
+      "fidelity": "sha256:78f44129bdbfc05ed89922e907a0eaf0d9fe2675556ca4ee5f28d630dcf63aca",
+      "prompts": "sha256:710f96c83324920705bcace22c51bfdad3880da45e3b9f67ef3bb9ad497c9eff",
+      "request": "sha256:b6ae878ed270bd05589628ed1d5b5351d23db14f19eac24b5e93b5b8aa661daf"
+    },
+    "digest": "sha256:e75b18b6e6ab167f9726a7470a879da8e66278166cda4038d12e8a0e7575fce5",
+    "id": "L1",
+    "rung": "gpt-2"
+  },
+  "rung": "gpt-2",
+  "tokenizer_workload": "l1-gpt2-p512-o512",
+  "tokenizers_version": "0.23.3"
+}
+reference: stored 99.90 %, ours 100.00 %; 1 of 7680 top tokens differ so far
+reference-2: stored 99.90 %, ours 100.00 %; 1 of 7680 top tokens differ so far
+q8_0: stored 87.03 %, ours 87.03 %; 1 of 14848 top tokens differ so far
+q4_k_m: stored 73.58 %, ours 73.58 %; 2 of 22016 top tokens differ so far
+q3_k_s: stored 66.62 %, ours 66.62 %; 2 of 29184 top tokens differ so far
+q2_k: stored 51.81 %, ours 51.81 %; 2 of 36352 top tokens differ so far
+drop-every-4th-block: stored 49.05 %, ours 49.05 %; 2 of 43520 top tokens differ so far
+smaller-model: stored 65.41 %, ours 65.41 %; 2 of 50688 top tokens differ so far
+reply 1 of 15: 162 s
+reply 2 of 15: 148 s
+reply 3 of 15: 156 s
+reply 4 of 15: 134 s
+reply 5 of 15: 148 s
+reply 6 of 15: 128 s
+reply 7 of 15: 131 s
+reply 8 of 15: 141 s
+reply 9 of 15: 237 s
+reply 10 of 15: 257 s
+reply 11 of 15: 224 s
+reply 12 of 15: 179 s
+reply 13 of 15: 168 s
+reply 14 of 15: 212 s
+reply 15 of 15: 279 s
+81.72 % of 733 fresh positions, 95 % interval 78.65 to 84.93; bar q3_k_s at 66.62 %, p 0.000061: held; Fidelity step: Partly met

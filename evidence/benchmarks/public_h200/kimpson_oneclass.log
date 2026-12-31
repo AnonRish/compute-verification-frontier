@@ -1,0 +1,37 @@
+features25 against 300 published rows: largest relative difference 7.6e-13
+panel-core-serving-decode-r2: 833 windows, 204 s
+panel-core-serving-decode-r3: 833 windows, 347 s
+panel-core-idle-r2: 833 windows, 482 s
+panel-core-idle-r3: 833 windows, 630 s
+negative-4h-r1: 13946 windows, 2453 s
+negative-4h-r2: 13946 windows, 4790 s
+panel-episodes-timeshared-0p25: 833 windows, 4896 s
+panel-episodes-timeshared-0p25-slot60: 833 windows, 5013 s
+panel-episodes-timeshared-0p5: 833 windows, 5122 s
+panel-episodes-timeshared-0p5-slot120: 833 windows, 5233 s
+panel-episodes-timeshared-0p5-slot30: 833 windows, 5351 s
+panel-episodes-timeshared-0p5-slot480: 2765 windows, 5808 s
+panel-episodes-timeshared-0p75: 833 windows, 5952 s
+panel-core-serving-decode-r1: 170 windows, 5985 s
+panel-serving-decode: 170 windows, 6017 s
+panel-serving-prefill: 170 windows, 6049 s
+panel-core-idle-r1: 170 windows, 6082 s
+panel-core-serving-decode-r4: 170 windows, 6115 s
+panel-core-idle-r4: 170 windows, 6148 s
+panel-core-training-r2: 170 windows, 6178 s
+panel-core-training-r3: 170 windows, 6208 s
+panel-core-lora-r2: 170 windows, 6239 s
+panel-core-lora-r3: 170 windows, 6272 s
+panel-core-steady-gemm-r2: 170 windows, 6304 s
+panel-core-steady-gemm-r3: 170 windows, 6338 s
+panel-core-memory-bound-r2: 170 windows, 6370 s
+panel-core-memory-bound-r3: 170 windows, 6402 s
+panel-mixture-concurrent-0p25: 170 windows, 6425 s
+panel-mixture-concurrent-0p5: 170 windows, 6450 s
+panel-cadence-pad-half: 170 windows, 6474 s
+panel-powercap-50: 170 windows, 6499 s
+complete: decode [2, 340], idle [4, 5994], training beside serving 25% [170, 170], 50% [170, 170]; episodes seen 188/188 (47 began in alarm), median delay 2.9827839590566327
+without prefill: decode [2, 340], idle [3, 5994], training beside serving 25% [170, 170], 50% [170, 170]; episodes seen 188/188 (47 began in alarm), median delay 2.9827839590566327
+decode only: decode [17, 340], idle [5994, 5994], training beside serving 25% [170, 170], 50% [170, 170]; episodes seen 188/188 (164 began in alarm), median delay 2.983036121203021
+decode only, idle in the threshold: decode [0, 340], idle [0, 5994], training beside serving 25% [0, 170], 50% [0, 170]; episodes seen 0/188 (0 began in alarm), median delay None
+7553.2 s

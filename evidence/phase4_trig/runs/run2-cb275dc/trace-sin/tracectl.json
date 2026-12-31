@@ -1,0 +1,19 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/sin_bf16_table.safetensors"
+  ],
+  "events": 14
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/sin_bf16_table.safetensors"
+  ],
+  "events": 18
+ },
+ "model_sha256": "68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb",
+ "model_sha256_is_pinned": true,
+ "pass": true
+}

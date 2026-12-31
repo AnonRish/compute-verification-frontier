@@ -1,0 +1,460 @@
+{
+  "control_seed": "0x69255865471c4348",
+  "controls": [
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C4",
+      "identity": {
+        "session": "sha256:147544be71754847c3252fa817c5e4ec89e4cfefbd6bb6ba0aec2d434332c78c",
+        "verifier": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "w_prime": null
+      },
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "request_of": "req-1"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: reply token 0 is not the greedy token",
+          "seconds": 0.275504337,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C5",
+      "identity": {
+        "session": "sha256:147544be71754847c3252fa817c5e4ec89e4cfefbd6bb6ba0aec2d434332c78c",
+        "verifier": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "w_prime": null
+      },
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "bytes": 576112,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: pcs.bin is too short",
+          "seconds": 0.272905,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C6",
+      "identity": {
+        "session": "sha256:147544be71754847c3252fa817c5e4ec89e4cfefbd6bb6ba0aec2d434332c78c",
+        "verifier": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "w_prime": null
+      },
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "bit_offset": 8167098,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: wte: a column is not the committed one",
+          "seconds": 0.41961977,
+          "seed_index": 0,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 3875,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.27191897,
+          "seed_index": 1,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 95203,
+            "part": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.322268081,
+          "seed_index": 2,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 6216935,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.220519811,
+          "seed_index": 3,
+          "verdict": "reject"
+        },
+        {
+          "mutation": {
+            "bit_offset": 99699,
+            "part": "pcs.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: h.0.attn: a column is not the committed one",
+          "seconds": 0.218449915,
+          "seed_index": 4,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    },
+    {
+      "expected": [
+        "rejected"
+      ],
+      "id": "C7",
+      "identity": {
+        "session": "sha256:147544be71754847c3252fa817c5e4ec89e4cfefbd6bb6ba0aec2d434332c78c",
+        "verifier": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "w_prime": null
+      },
+      "note": "batch size 1: no two proofs in one batch",
+      "outcome": "not_applicable",
+      "passed": null,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [],
+      "twin": null
+    },
+    {
+      "expected": [
+        "rejected",
+        "invalid_call"
+      ],
+      "id": "C8",
+      "identity": {
+        "session": "sha256:147544be71754847c3252fa817c5e4ec89e4cfefbd6bb6ba0aec2d434332c78c",
+        "verifier": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "w_prime": null
+      },
+      "note": null,
+      "outcome": "rejected",
+      "passed": true,
+      "side": "verifier",
+      "source": "shared",
+      "trials": [
+        {
+          "mutation": {
+            "dropped": "acts.bin"
+          },
+          "outcome": "rejected",
+          "raw_exit_code": 1,
+          "raw_last_line": "REJECT: a part is missing",
+          "seconds": 0.2720091,
+          "seed_index": 0,
+          "verdict": "reject"
+        }
+      ],
+      "twin": {
+        "raw_exit_code": 0,
+        "verdict": "accept"
+      }
+    }
+  ],
+  "harness": {
+    "commit": "6f28847a1e7d7f37d5863a272f59c119598a11cb",
+    "dirty": false,
+    "version": "1.0.0"
+  },
+  "host": {
+    "machine": {
+      "container": {
+        "cgroup_driver": "cgroupfs",
+        "cgroup_version": "2",
+        "docker_engine": "29.10.2"
+      },
+      "cpu": {
+        "bound_prover": [
+          0
+        ],
+        "bound_verifier": [
+          1
+        ],
+        "logical_cpus": 16,
+        "model": "Intel(R) Core(TM) 7 240H",
+        "physical_cores": 8,
+        "smt_active": true,
+        "sockets": 1
+      },
+      "disk": {
+        "free_bytes_at_start": 973344534528,
+        "type": "hdd"
+      },
+      "kernel": {
+        "release": "<redacted:ip>-microsoft-standard-WSL2"
+      },
+      "memory": {
+        "available_bytes_at_start": 14691475456,
+        "total_bytes": 16529379328
+      },
+      "numa": {
+        "bound_mems": [
+          0
+        ],
+        "nodes": 1
+      },
+      "os": {
+        "id": "ubuntu",
+        "version_id": "26.04"
+      },
+      "provider": "undeclared",
+      "verifier_host": "same_as_prover"
+    },
+    "nonconforming": [
+      "PC-OS: ubuntu 26.04, the profile needs ubuntu 24.04",
+      "PC-KERNEL: kernel '<redacted:ip>-microsoft-standard-WSL2' older than 5.19",
+      "PC-CGROUP: cgroup v2 with 'cgroupfs'; the profile needs v2 with 'systemd'"
+    ]
+  },
+  "image": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "only": [
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+  ],
+  "perturbed_commitment": null,
+  "raw": [
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C4-1/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 7,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:61164e4570e18a9dd311a91e9d09db84f5f556c753a9aa35b60e2031bb0067db",
+      "path": "controls-raw/controls-io/verify-C4-1/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C4-2/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 7,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:61164e4570e18a9dd311a91e9d09db84f5f556c753a9aa35b60e2031bb0067db",
+      "path": "controls-raw/controls-io/verify-C4-2/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C4-3/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 46,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:3b50cfacb87b658510008c8f1b02ffe7244d240def803664f873f34870654882",
+      "path": "controls-raw/controls-io/verify-C4-3/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C5-1/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 7,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:61164e4570e18a9dd311a91e9d09db84f5f556c753a9aa35b60e2031bb0067db",
+      "path": "controls-raw/controls-io/verify-C5-1/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C5-2/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 29,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:5e9427073726a8b2a7e49cb3dec0776aa06108ab5fb233e2ee6bbe7932198b6c",
+      "path": "controls-raw/controls-io/verify-C5-2/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-1/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 7,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:61164e4570e18a9dd311a91e9d09db84f5f556c753a9aa35b60e2031bb0067db",
+      "path": "controls-raw/controls-io/verify-C6-1/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-2/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 47,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:92017b3c3078455a00c94df09de4379627e76d0cb13f990f459fd56adb0fc85f",
+      "path": "controls-raw/controls-io/verify-C6-2/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-3/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 52,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:3bc98af19d042eca7ad6d50c80aa300ddecfe57cddddee94378359e1b914f7ac",
+      "path": "controls-raw/controls-io/verify-C6-3/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-4/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 52,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:3bc98af19d042eca7ad6d50c80aa300ddecfe57cddddee94378359e1b914f7ac",
+      "path": "controls-raw/controls-io/verify-C6-4/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-5/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 52,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:3bc98af19d042eca7ad6d50c80aa300ddecfe57cddddee94378359e1b914f7ac",
+      "path": "controls-raw/controls-io/verify-C6-5/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C6-6/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 52,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:3bc98af19d042eca7ad6d50c80aa300ddecfe57cddddee94378359e1b914f7ac",
+      "path": "controls-raw/controls-io/verify-C6-6/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C8-1/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 7,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:61164e4570e18a9dd311a91e9d09db84f5f556c753a9aa35b60e2031bb0067db",
+      "path": "controls-raw/controls-io/verify-C8-1/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "controls-raw/controls-io/verify-C8-2/verify-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 26,
+      "call": "verify-000-cvfgpt2",
+      "digest": "sha256:9627a766722b89f7c6dffd4f0f29145036a51f82f34b649d146d33c7e304eec5",
+      "path": "controls-raw/controls-io/verify-C8-2/verify-000-cvfgpt2.out",
+      "stream": "stdout"
+    }
+  ],
+  "run_id": "2026-12-31-cvf-gpt2-ci-cvf-tiny-ci-ci-cpu-1",
+  "run_manifest_digest": "sha256:4d6fb21d785bf19a7fdaf6fefba627445e8ecb49f5092238d3d37e210a1fb034",
+  "schema": "controls-part/1",
+  "seed_record_digest": "sha256:bd7fcc9837fddaff6814ee651e411f321945e2be11c7455d129050ec0e25de16"
+}

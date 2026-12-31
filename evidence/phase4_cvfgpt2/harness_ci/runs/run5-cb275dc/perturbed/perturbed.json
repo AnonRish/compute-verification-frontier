@@ -1,0 +1,122 @@
+{
+  "change": "one int8 code of one h.0.attn.c_attn weight, its column's scale unchanged",
+  "commitment": {
+    "commitment_id": "cvf-gpt2-d25f79edcd5e536cb9b7fb1c1526b8cf367bbd19b93f509a40cb5cdefe97f39d",
+    "prover_files": [
+      {
+        "bytes": 32736,
+        "digest": "sha256:e2f07864b62bd2177a40e406be19b149c870fd1259b0c7f06d6fce16f02af303",
+        "name": "m000.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:620326efc44df79782758dfadfc1e24c419974602b5c5db2a32d17c0ab1d9db2",
+        "name": "m001.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:412f57bf42ee5f39820739d7d1c057e5ef000291868bd5b002195697495c1521",
+        "name": "m002.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:f013f3c9720309c357e5576756767642bf605263e426065df6f09c7dd7d28321",
+        "name": "m003.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:1c97dd78721da21e560c050e55b59630e504a20785fb55e6c09a7b98a416423a",
+        "name": "m004.tree.bin"
+      },
+      {
+        "bytes": 8160,
+        "digest": "sha256:f86e696e5e942f58affb6ad0f36b8534ec56ca74caf4eebcbb263a785e04bbf2",
+        "name": "m005.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:8fe694de0422537188beae60f90b4ad45da921adeae2eed65b33077f4c2f6c86",
+        "name": "m006.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:d3857c85bbbfdff660c311f38efb0ae4a697dbe641295ecdc066dd086f6717e5",
+        "name": "m007.tree.bin"
+      },
+      {
+        "bytes": 32736,
+        "digest": "sha256:3f1d816d33f16a8788099bafff02bb49650f8d643e8f3b2848b37bab4509e66d",
+        "name": "m008.tree.bin"
+      },
+      {
+        "bytes": 16352,
+        "digest": "sha256:c6c1e31c77227b04502fa5e70ea8a22356967c0bb6e7eed81df93940c6b5597f",
+        "name": "m009.tree.bin"
+      },
+      {
+        "bytes": 169,
+        "digest": "sha256:9467eb962914634e0ae88fdddbd89119fdd8453bcdfefcb6c1b9aa8928e5335d",
+        "name": "pk.json"
+      },
+      {
+        "bytes": 1841,
+        "digest": "sha256:d25f79edcd5e536cb9b7fb1c1526b8cf367bbd19b93f509a40cb5cdefe97f39d",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ],
+    "verifier_files": [
+      {
+        "bytes": 1841,
+        "digest": "sha256:d25f79edcd5e536cb9b7fb1c1526b8cf367bbd19b93f509a40cb5cdefe97f39d",
+        "name": "vk.json"
+      },
+      {
+        "bytes": 13056,
+        "digest": "sha256:a050d5473eea402ed74ff52dd875ad399ab339f1dafb88dcf43b4814f021ac55",
+        "name": "vk_params.bin"
+      }
+    ]
+  },
+  "harness_version": "1.0.0",
+  "image": "local/in-process@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "model_digest": "sha256:d8843e2ae8cd2f1162bbf714f629b90b3525c16512e8f11b35023a9d8fcf34e8",
+  "perturbation": {
+    "digest_tool": null,
+    "digest_w": "sha256:639a43c9123852e60f1d5c55cdbbbfa117b7142301408e13523511e9591e52d2",
+    "digest_w_prime": "sha256:d8843e2ae8cd2f1162bbf714f629b90b3525c16512e8f11b35023a9d8fcf34e8",
+    "index": 0,
+    "new": 71,
+    "old": 70,
+    "tensor": "h.0.attn.c_attn.weight",
+    "unit": "one int8 code of the committed weight (column scale unchanged)"
+  },
+  "raw": [
+    {
+      "bytes": 0,
+      "call": "commit-000-cvfgpt2",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "raw/io/commit-000-cvfgpt2.err",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 74,
+      "call": "commit-000-cvfgpt2",
+      "digest": "sha256:2d05a6e0f7ee7e02d501f0a3aac90a86a76c5029eb9c3632d4865a744b6729ff",
+      "path": "raw/io/commit-000-cvfgpt2.out",
+      "stream": "stdout"
+    }
+  ],
+  "release": "v0.1",
+  "schema": "perturbed-commitment/1",
+  "source_model_digest": "sha256:639a43c9123852e60f1d5c55cdbbbfa117b7142301408e13523511e9591e52d2",
+  "system": "cvf-gpt2-ci",
+  "workload": {
+    "id": "cvf-tiny-ci",
+    "version": 1
+  }
+}

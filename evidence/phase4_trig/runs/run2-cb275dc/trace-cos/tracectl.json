@@ -1,0 +1,19 @@
+{
+ "write_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/cos_bf16_table.safetensors"
+  ],
+  "events": 14
+ },
+ "read_model": {
+  "exit": 0,
+  "weight_like_opens": [
+   "<dir>/model/cos_bf16_table.safetensors"
+  ],
+  "events": 18
+ },
+ "model_sha256": "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916",
+ "model_sha256_is_pinned": true,
+ "pass": true
+}

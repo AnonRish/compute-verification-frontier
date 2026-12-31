@@ -1,0 +1,13 @@
+L1.yaml: ok sha256:ba88637d3fc7932ec2e7b68d1d2390dfeb643114cfb0f1f9f94543a196ba63b0
+  llama-4-maverick request: sha256:b6ae878ed270bd05589628ed1d5b5351d23db14f19eac24b5e93b5b8aa661daf
+  llama-4-maverick prompts: sha256:26c8086f5c5a35c9f8ea88d279419b9caa52d4b2238d8b7e0c80e3d0acb52360
+  llama-4-maverick baseline: sha256:b870e57771473be2b6eb6f5f67e135061c202ba6a854d89883cbfc08854d4b2c
+  llama-4-maverick fidelity: sha256:5b608970ab8117ee715f7b43d2a4ecedf84bf4a6fd28c4117c0475f3edfe0cdb
+  llama-3.1-8b request: sha256:b6ae878ed270bd05589628ed1d5b5351d23db14f19eac24b5e93b5b8aa661daf
+  llama-3.1-8b prompts: sha256:710f96c83324920705bcace22c51bfdad3880da45e3b9f67ef3bb9ad497c9eff
+  llama-3.1-8b baseline: sha256:b870e57771473be2b6eb6f5f67e135061c202ba6a854d89883cbfc08854d4b2c
+  llama-3.1-8b fidelity: sha256:63bcdb8017ca61a9555c98a97d29458923416dd9cf4134621879c9f7bb09bcaa
+  gpt-2 request: sha256:b6ae878ed270bd05589628ed1d5b5351d23db14f19eac24b5e93b5b8aa661daf
+  gpt-2 prompts: sha256:710f96c83324920705bcace22c51bfdad3880da45e3b9f67ef3bb9ad497c9eff
+  gpt-2 baseline: sha256:b870e57771473be2b6eb6f5f67e135061c202ba6a854d89883cbfc08854d4b2c
+  gpt-2 fidelity: sha256:78f44129bdbfc05ed89922e907a0eaf0d9fe2675556ca4ee5f28d630dcf63aca

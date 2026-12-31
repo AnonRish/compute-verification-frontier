@@ -1,9 +1,9 @@
 {
  "header": {
   "tag": "[MEASURED_CPU]",
-  "commit": "0216b504bd626f7290c2335fbcda3397c250dfea",
-  "tree": "modified",
-  "utc": "2026-12-17T00:21:03+00:00",
+  "commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+  "tree": "clean",
+  "utc": "2026-12-31T03:54:26+00:00",
   "python": "3.12.10",
   "platform": "Windows"
  },
@@ -15,7 +15,7 @@
   "n": 132,
   "pytest_returncode": 0,
   "pytest_tail": [
-   "132 passed in 121.41s (0:02:01)"
+   "132 passed in 78.03s (0:01:18)"
   ],
   "outcomes": {
    "tests/test_approval_captrade.py::test_approval_stages_and_lists": "passed",
@@ -258,6 +258,7 @@
    "seconds": 18.1
   }
  },
+ "external_suites_run": "run at `0216b50`; the vendored code has not changed since",
  "hardwired_pause_printed_numbers": {
   "OK": 111,
   "WORDING": 3,

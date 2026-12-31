@@ -1,0 +1,161 @@
+{
+ "schema": "cvf-arena-pruning/3",
+ "commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+ "working_tree_dirty": false,
+ "started_utc": "2026-12-31T03:40:27Z",
+ "seconds": 141.3,
+ "settings": {
+  "k": [
+   14,
+   16
+  ],
+  "keep": [
+   1,
+   2,
+   4,
+   0,
+   -1
+  ],
+  "sessions": 10
+ },
+ "hash_costs": {
+  "verifier_hash_s": 4.524000105448067e-06,
+  "raw_sha256_call_s": 6.716145004611463e-07,
+  "note": "verifier_hash_s: the verifier's own Python label time, which sets the deadline. raw_sha256_call_s: one hashlib SHA-256 call on a label-sized input, best of 3 x 200000; a rebuilder with no Python graph overhead pays about this per label."
+ },
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows-11-10.0.26300-SP0",
+ "python": "3.12.10",
+ "tag": "[MEASURED_CPU:Intel64 Family 6 Model 186 Stepping 2, GenuineIntel:cb275dc]",
+ "rows": [
+  {
+   "n": 16384,
+   "keep_every": 1,
+   "prover": "HonestProver",
+   "sessions": 10,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "elapsed_s_median": 0.0005115999956615269,
+   "elapsed_s_max": 0.0006521999603137374,
+   "deadline_s_last": 0.050290879979729655,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 16384,
+   "keep_every": 2,
+   "prover": "SpacePruner",
+   "sessions": 10,
+   "mean": 171.2,
+   "min": 143,
+   "max": 211,
+   "elapsed_s_median": 0.002806350006721914,
+   "elapsed_s_max": 0.0031603999668732285,
+   "deadline_s_last": 0.05028809599578381,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 16384,
+   "keep_every": 4,
+   "prover": "SpacePruner",
+   "sessions": 10,
+   "mean": 96387.6,
+   "min": 83143,
+   "max": 114749,
+   "elapsed_s_median": 1.3461641499889083,
+   "elapsed_s_max": 1.8064455999992788,
+   "deadline_s_last": 0.05035596799105406,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 16384,
+   "keep_every": 0,
+   "prover": "Rebuilder",
+   "sessions": 10,
+   "mean": 49151,
+   "min": 49151,
+   "max": 49151,
+   "elapsed_s_median": 0.22718315006932244,
+   "elapsed_s_max": 0.40745269996114075,
+   "deadline_s_last": 0.05075606398284436,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 16384,
+   "keep_every": -1,
+   "prover": "FastRebuilder",
+   "sessions": 10,
+   "mean": 49151,
+   "min": 49151,
+   "max": 49151,
+   "elapsed_s_median": 0.04472454998176545,
+   "elapsed_s_max": 0.1255079999100417,
+   "deadline_s_last": 0.05029020797461271,
+   "rejected_on_time": 4
+  },
+  {
+   "n": 65536,
+   "keep_every": 1,
+   "prover": "HonestProver",
+   "sessions": 10,
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "elapsed_s_median": 0.0006831999635323882,
+   "elapsed_s_max": 0.0013132999883964658,
+   "deadline_s_last": 0.05029583998024464,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 65536,
+   "keep_every": 2,
+   "prover": "SpacePruner",
+   "sessions": 10,
+   "mean": 177.6,
+   "min": 136,
+   "max": 236,
+   "elapsed_s_median": 0.0032838499755598605,
+   "elapsed_s_max": 0.004503300064243376,
+   "deadline_s_last": 0.05029488001018763,
+   "rejected_on_time": 0
+  },
+  {
+   "n": 65536,
+   "keep_every": 4,
+   "prover": "SpacePruner",
+   "sessions": 10,
+   "mean": 421479.4,
+   "min": 357628,
+   "max": 508701,
+   "elapsed_s_median": 6.753446550050285,
+   "elapsed_s_max": 12.367966699996032,
+   "deadline_s_last": 0.05040684800595045,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 65536,
+   "keep_every": 0,
+   "prover": "Rebuilder",
+   "sessions": 10,
+   "mean": 196607,
+   "min": 196607,
+   "max": 196607,
+   "elapsed_s_median": 0.6708356500021182,
+   "elapsed_s_max": 1.3223916999995708,
+   "deadline_s_last": 0.050304223969578746,
+   "rejected_on_time": 10
+  },
+  {
+   "n": 65536,
+   "keep_every": -1,
+   "prover": "FastRebuilder",
+   "sessions": 10,
+   "mean": 196607,
+   "min": 196607,
+   "max": 196607,
+   "elapsed_s_median": 0.18613785004708916,
+   "elapsed_s_max": 0.27596109989099205,
+   "deadline_s_last": 0.05037852801382542,
+   "rejected_on_time": 10
+  }
+ ]
+}

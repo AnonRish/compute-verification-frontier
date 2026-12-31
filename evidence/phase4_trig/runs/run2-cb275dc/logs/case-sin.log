@@ -1,0 +1,11 @@
+{
+ "n": 4096,
+ "files": [
+  "claimed.bin",
+  "commit.txt",
+  "proof/meta.bin",
+  "proof/mult.bin",
+  "request.bin"
+ ],
+ "proof_bytes": 31776
+}

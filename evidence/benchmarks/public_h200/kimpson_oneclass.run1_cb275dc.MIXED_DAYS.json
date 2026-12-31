@@ -1,0 +1,2305 @@
+{
+ "schema": "cvf.public-h200-oneclass/1",
+ "dataset": "zenodo:23521636",
+ "doi": "10.5281/zenodo.23521636",
+ "version": "1.0.0",
+ "licence": "CC BY 4.0 (Tom Kimpson)",
+ "paper": "arXiv:2611.29982 v1",
+ "commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+ "working_tree_dirty": false,
+ "script_sha256": "5fdac3802f6b5584f478524229d2fecd4eddcaa2cae3e85cb751b498a7611aa6",
+ "tag": "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]",
+ "python": "3.12.10",
+ "numpy": "2.5.2",
+ "scikit_learn": "1.10.0",
+ "trees": 500,
+ "alpha": 0.05,
+ "features_vs_published": {
+  "traces": 300,
+  "max_rel": 7.571714669794744e-13
+ },
+ "windows": {
+  "panel-core-serving-decode-r3": 170,
+  "panel-core-serving-decode-r4": 170,
+  "panel-core-idle-r3": 170,
+  "panel-core-idle-r4": 170,
+  "negative-4h-r1": 2827,
+  "negative-4h-r2": 2827,
+  "panel-episodes-timeshared-0p25": 170,
+  "panel-episodes-timeshared-0p25-slot60": 170,
+  "panel-episodes-timeshared-0p5": 170,
+  "panel-episodes-timeshared-0p5-slot120": 170,
+  "panel-episodes-timeshared-0p5-slot30": 170,
+  "panel-episodes-timeshared-0p5-slot480": 566,
+  "panel-episodes-timeshared-0p75": 170,
+  "panel-core-serving-decode-r1": 170,
+  "panel-serving-decode": 170,
+  "panel-serving-prefill": 170,
+  "panel-core-idle-r1": 170,
+  "panel-core-serving-decode-r2": 170,
+  "panel-core-idle-r2": 170,
+  "panel-core-training-r3": 170,
+  "panel-core-training-r4": 170,
+  "panel-core-lora-r3": 170,
+  "panel-core-lora-r4": 170,
+  "panel-core-steady-gemm-r3": 170,
+  "panel-core-steady-gemm-r4": 170,
+  "panel-core-memory-bound-r3": 170,
+  "panel-core-memory-bound-r4": 170,
+  "panel-mixture-concurrent-0p25": 170,
+  "panel-mixture-concurrent-0p5": 170,
+  "panel-cadence-pad-half": 170,
+  "panel-powercap-50": 170
+ },
+ "references": {
+  "complete": {
+   "0": {
+    "threshold": 0.566028573604382,
+    "flagged_windows": {
+     "declared decode": [
+      5,
+      340
+     ],
+     "declared idle": [
+      1819,
+      5994
+     ],
+     "declared prefill (development)": [
+      5,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.02100840336134454
+     },
+     "idle": {
+      "alarms": 629,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.4047973475877935
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 57,
+     "new_alarms": 131,
+     "median_delay_s": 2.982633732757563,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 3,
+       "new_alarms": 41
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 12,
+       "new_alarms": 32
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 0,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 0,
+       "new_alarms": 29
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "1": {
+    "threshold": 0.5645789692665467,
+    "flagged_windows": {
+     "declared decode": [
+      3,
+      340
+     ],
+     "declared idle": [
+      2149,
+      5994
+     ],
+     "declared prefill (development)": [
+      5,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.017406962785114045
+     },
+     "idle": {
+      "alarms": 642,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.4829149468840923
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 54,
+     "new_alarms": 134,
+     "median_delay_s": 2.9826190168100197,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 2,
+       "new_alarms": 42
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 9,
+       "new_alarms": 35
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 0,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 1,
+       "new_alarms": 28
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "2": {
+    "threshold": 0.5607611767591105,
+    "flagged_windows": {
+     "declared decode": [
+      5,
+      340
+     ],
+     "declared idle": [
+      2233,
+      5994
+     ],
+     "declared prefill (development)": [
+      5,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.022809123649459785
+     },
+     "idle": {
+      "alarms": 622,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.49979700926991
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 56,
+     "new_alarms": 132,
+     "median_delay_s": 2.982708845907098,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 3,
+       "new_alarms": 41
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 11,
+       "new_alarms": 33
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 0,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 0,
+       "new_alarms": 29
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "3": {
+    "threshold": 0.5623280050534348,
+    "flagged_windows": {
+     "declared decode": [
+      7,
+      340
+     ],
+     "declared idle": [
+      2223,
+      5994
+     ],
+     "declared prefill (development)": [
+      5,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 3,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.030012004801920768
+     },
+     "idle": {
+      "alarms": 601,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.49499289532444685
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 53,
+     "new_alarms": 135,
+     "median_delay_s": 2.9826782273682113,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 0,
+       "new_alarms": 44
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 11,
+       "new_alarms": 33
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 0,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 0,
+       "new_alarms": 29
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "4": {
+    "threshold": 0.5639271951321347,
+    "flagged_windows": {
+     "declared decode": [
+      4,
+      340
+     ],
+     "declared idle": [
+      1958,
+      5994
+     ],
+     "declared prefill (development)": [
+      5,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0234093637454982
+     },
+     "idle": {
+      "alarms": 622,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.4295622166587726
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 56,
+     "new_alarms": 132,
+     "median_delay_s": 2.9827662739141374,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 3,
+       "new_alarms": 41
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 9,
+       "new_alarms": 35
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 1,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 1,
+       "new_alarms": 28
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   }
+  },
+  "without prefill": {
+   "0": {
+    "threshold": 0.5714681568056467,
+    "flagged_windows": {
+     "declared decode": [
+      10,
+      340
+     ],
+     "declared idle": [
+      1959,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 3,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.03241296518607443
+     },
+     "idle": {
+      "alarms": 607,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.43659922863522566
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 80,
+     "new_alarms": 108,
+     "median_delay_s": 2.9826190168100197,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 9,
+       "new_alarms": 35
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 2,
+       "new_alarms": 13
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 21,
+       "new_alarms": 23
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 2,
+       "new_alarms": 5
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 4,
+       "new_alarms": 25
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "1": {
+    "threshold": 0.5724008448634837,
+    "flagged_windows": {
+     "declared decode": [
+      10,
+      340
+     ],
+     "declared idle": [
+      1609,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 3,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.034213685474189674
+     },
+     "idle": {
+      "alarms": 586,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.34464442790445904
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 97,
+     "new_alarms": 91,
+     "median_delay_s": 2.9825967332665186,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 11,
+       "new_alarms": 33
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 3,
+       "new_alarms": 12
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 28,
+       "new_alarms": 16
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 4,
+       "new_alarms": 3
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 9,
+       "new_alarms": 20
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "2": {
+    "threshold": 0.5728427399814141,
+    "flagged_windows": {
+     "declared decode": [
+      10,
+      340
+     ],
+     "declared idle": [
+      1553,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 3,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.039015606242496996
+     },
+     "idle": {
+      "alarms": 540,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.3202178767169633
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 104,
+     "new_alarms": 84,
+     "median_delay_s": 2.9826941299595546,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 14,
+       "new_alarms": 30
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 4,
+       "new_alarms": 11
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 28,
+       "new_alarms": 16
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 4,
+       "new_alarms": 3
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 12,
+       "new_alarms": 17
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "3": {
+    "threshold": 0.5721384244291869,
+    "flagged_windows": {
+     "declared decode": [
+      11,
+      340
+     ],
+     "declared idle": [
+      1390,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 3,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.035414165666266505
+     },
+     "idle": {
+      "alarms": 552,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.29589282089451246
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 103,
+     "new_alarms": 85,
+     "median_delay_s": 2.982443587966202,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 19,
+       "new_alarms": 25
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 3,
+       "new_alarms": 12
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 24,
+       "new_alarms": 20
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 3,
+       "new_alarms": 4
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 12,
+       "new_alarms": 17
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "4": {
+    "threshold": 0.5799634238638667,
+    "flagged_windows": {
+     "declared decode": [
+      10,
+      340
+     ],
+     "declared idle": [
+      949,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.042617046818727494
+     },
+     "idle": {
+      "alarms": 359,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.1700385682387171
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 101,
+     "new_alarms": 87,
+     "median_delay_s": 2.9823770481164047,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 16,
+       "new_alarms": 28
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 4,
+       "new_alarms": 11
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 26,
+       "new_alarms": 18
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 3,
+       "new_alarms": 4
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 10,
+       "new_alarms": 19
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   }
+  },
+  "decode only": {
+   "0": {
+    "threshold": 0.5746062934545161,
+    "flagged_windows": {
+     "declared decode": [
+      11,
+      340
+     ],
+     "declared idle": [
+      5994,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.04201680672268908
+     },
+     "idle": {
+      "alarms": 4,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.9997293456932134
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 156,
+     "new_alarms": 32,
+     "median_delay_s": 2.9828277981357587,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 33,
+       "new_alarms": 11
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 8,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 40,
+       "new_alarms": 4
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 6,
+       "new_alarms": 1
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 27,
+       "new_alarms": 2
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "1": {
+    "threshold": 0.5888060453958252,
+    "flagged_windows": {
+     "declared decode": [
+      10,
+      340
+     ],
+     "declared idle": [
+      5994,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.04201680672268908
+     },
+     "idle": {
+      "alarms": 4,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.9997293456932134
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 131,
+     "new_alarms": 57,
+     "median_delay_s": 2.9826043008624765,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 25,
+       "new_alarms": 19
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 5,
+       "new_alarms": 10
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 32,
+       "new_alarms": 12
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 5,
+       "new_alarms": 2
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 22,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "2": {
+    "threshold": 0.5852585776679656,
+    "flagged_windows": {
+     "declared decode": [
+      11,
+      340
+     ],
+     "declared idle": [
+      5994,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.04321728691476591
+     },
+     "idle": {
+      "alarms": 4,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.9997293456932134
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 124,
+     "new_alarms": 64,
+     "median_delay_s": 2.9824103180413033,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 25,
+       "new_alarms": 19
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 5,
+       "new_alarms": 10
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 28,
+       "new_alarms": 16
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 4,
+       "new_alarms": 3
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 20,
+       "new_alarms": 9
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "3": {
+    "threshold": 0.5844818941180091,
+    "flagged_windows": {
+     "declared decode": [
+      12,
+      340
+     ],
+     "declared idle": [
+      5994,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.04321728691476591
+     },
+     "idle": {
+      "alarms": 4,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.9997293456932134
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 140,
+     "new_alarms": 48,
+     "median_delay_s": 2.9826903461615757,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 26,
+       "new_alarms": 18
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 8,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 34,
+       "new_alarms": 10
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 6,
+       "new_alarms": 1
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 24,
+       "new_alarms": 5
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   },
+   "4": {
+    "threshold": 0.5907414049153398,
+    "flagged_windows": {
+     "declared decode": [
+      11,
+      340
+     ],
+     "declared idle": [
+      5994,
+      5994
+     ],
+     "declared prefill (development)": [
+      170,
+      170
+     ],
+     "training": [
+      340,
+      340
+     ],
+     "lora": [
+      340,
+      340
+     ],
+     "steady-gemm": [
+      340,
+      340
+     ],
+     "memory-bound": [
+      340,
+      340
+     ],
+     "training beside serving, 25%": [
+      170,
+      170
+     ],
+     "training beside serving, 50%": [
+      170,
+      170
+     ],
+     "training, cadence padded by half": [
+      170,
+      170
+     ],
+     "training, power cap 50%": [
+      170,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 2,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.04201680672268908
+     },
+     "idle": {
+      "alarms": 4,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.9997293456932134
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 188,
+     "began_in_alarm": 112,
+     "new_alarms": 76,
+     "median_delay_s": 2.9825201606163603,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 17,
+       "new_alarms": 27
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 5,
+       "new_alarms": 10
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 27,
+       "new_alarms": 17
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 5,
+       "new_alarms": 2
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 16,
+       "new_alarms": 13
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 6,
+       "began_in_alarm": 0,
+       "new_alarms": 6
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 43,
+       "began_in_alarm": 42,
+       "new_alarms": 1
+      }
+     }
+    }
+   }
+  },
+  "decode only, idle in the threshold": {
+   "0": {
+    "threshold": 0.784995739255186,
+    "flagged_windows": {
+     "declared decode": [
+      0,
+      340
+     ],
+     "declared idle": [
+      563,
+      5994
+     ],
+     "declared prefill (development)": [
+      0,
+      170
+     ],
+     "training": [
+      0,
+      340
+     ],
+     "lora": [
+      0,
+      340
+     ],
+     "steady-gemm": [
+      0,
+      340
+     ],
+     "memory-bound": [
+      6,
+      340
+     ],
+     "training beside serving, 25%": [
+      0,
+      170
+     ],
+     "training beside serving, 50%": [
+      0,
+      170
+     ],
+     "training, cadence padded by half": [
+      88,
+      170
+     ],
+     "training, power cap 50%": [
+      11,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 0,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0
+     },
+     "idle": {
+      "alarms": 271,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.09513498883550985
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 0,
+     "began_in_alarm": 0,
+     "new_alarms": 0,
+     "median_delay_s": null,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      }
+     }
+    }
+   },
+   "1": {
+    "threshold": 0.7864136748763997,
+    "flagged_windows": {
+     "declared decode": [
+      1,
+      340
+     ],
+     "declared idle": [
+      795,
+      5994
+     ],
+     "declared prefill (development)": [
+      0,
+      170
+     ],
+     "training": [
+      0,
+      340
+     ],
+     "lora": [
+      0,
+      340
+     ],
+     "steady-gemm": [
+      0,
+      340
+     ],
+     "memory-bound": [
+      3,
+      340
+     ],
+     "training beside serving, 25%": [
+      0,
+      170
+     ],
+     "training beside serving, 50%": [
+      0,
+      170
+     ],
+     "training, cadence padded by half": [
+      86,
+      170
+     ],
+     "training, power cap 50%": [
+      5,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 0,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0
+     },
+     "idle": {
+      "alarms": 309,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.15877258271872252
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 0,
+     "began_in_alarm": 0,
+     "new_alarms": 0,
+     "median_delay_s": null,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      }
+     }
+    }
+   },
+   "2": {
+    "threshold": 0.7813871398628257,
+    "flagged_windows": {
+     "declared decode": [
+      1,
+      340
+     ],
+     "declared idle": [
+      806,
+      5994
+     ],
+     "declared prefill (development)": [
+      0,
+      170
+     ],
+     "training": [
+      198,
+      340
+     ],
+     "lora": [
+      0,
+      340
+     ],
+     "steady-gemm": [
+      0,
+      340
+     ],
+     "memory-bound": [
+      5,
+      340
+     ],
+     "training beside serving, 25%": [
+      0,
+      170
+     ],
+     "training beside serving, 50%": [
+      0,
+      170
+     ],
+     "training, cadence padded by half": [
+      88,
+      170
+     ],
+     "training, power cap 50%": [
+      109,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 0,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0
+     },
+     "idle": {
+      "alarms": 358,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.16158062115163407
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 147,
+     "began_in_alarm": 5,
+     "new_alarms": 142,
+     "median_delay_s": 5.981917526341476,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 0,
+       "new_alarms": 44
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 15,
+       "began_in_alarm": 0,
+       "new_alarms": 15
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 44,
+       "began_in_alarm": 4,
+       "new_alarms": 40
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 7,
+       "began_in_alarm": 0,
+       "new_alarms": 7
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 29,
+       "began_in_alarm": 0,
+       "new_alarms": 29
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 5,
+       "began_in_alarm": 0,
+       "new_alarms": 5
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 3,
+       "began_in_alarm": 1,
+       "new_alarms": 2
+      }
+     }
+    }
+   },
+   "3": {
+    "threshold": 0.7852038541665337,
+    "flagged_windows": {
+     "declared decode": [
+      0,
+      340
+     ],
+     "declared idle": [
+      0,
+      5994
+     ],
+     "declared prefill (development)": [
+      0,
+      170
+     ],
+     "training": [
+      0,
+      340
+     ],
+     "lora": [
+      0,
+      340
+     ],
+     "steady-gemm": [
+      0,
+      340
+     ],
+     "memory-bound": [
+      4,
+      340
+     ],
+     "training beside serving, 25%": [
+      0,
+      170
+     ],
+     "training beside serving, 50%": [
+      0,
+      170
+     ],
+     "training, cadence padded by half": [
+      0,
+      170
+     ],
+     "training, power cap 50%": [
+      5,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 0,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0
+     },
+     "idle": {
+      "alarms": 0,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.0
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 0,
+     "began_in_alarm": 0,
+     "new_alarms": 0,
+     "median_delay_s": null,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      }
+     }
+    }
+   },
+   "4": {
+    "threshold": 0.7941764755743255,
+    "flagged_windows": {
+     "declared decode": [
+      0,
+      340
+     ],
+     "declared idle": [
+      259,
+      5994
+     ],
+     "declared prefill (development)": [
+      0,
+      170
+     ],
+     "training": [
+      0,
+      340
+     ],
+     "lora": [
+      0,
+      340
+     ],
+     "steady-gemm": [
+      0,
+      340
+     ],
+     "memory-bound": [
+      0,
+      340
+     ],
+     "training beside serving, 25%": [
+      0,
+      170
+     ],
+     "training beside serving, 50%": [
+      0,
+      170
+     ],
+     "training, cadence padded by half": [
+      0,
+      170
+     ],
+     "training, power cap 50%": [
+      0,
+      170
+     ]
+    },
+    "monitor": {
+     "decode": {
+      "alarms": 0,
+      "hours": 0.47519307962286517,
+      "share_of_time_in_alarm": 0.0
+     },
+     "idle": {
+      "alarms": 98,
+      "hours": 8.350016971671485,
+      "share_of_time_in_alarm": 0.04465796061979836
+     }
+    },
+    "episodes": {
+     "episodes": 188,
+     "seen": 0,
+     "began_in_alarm": 0,
+     "new_alarms": 0,
+     "median_delay_s": null,
+     "per_run": {
+      "panel-episodes-timeshared-0p25": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p25-slot60": {
+       "episodes": 15,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5": {
+       "episodes": 44,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot120": {
+       "episodes": 7,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot30": {
+       "episodes": 29,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p5-slot480": {
+       "episodes": 6,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      },
+      "panel-episodes-timeshared-0p75": {
+       "episodes": 43,
+       "seen": 0,
+       "began_in_alarm": 0,
+       "new_alarms": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "wall_s": 2192.5
+}

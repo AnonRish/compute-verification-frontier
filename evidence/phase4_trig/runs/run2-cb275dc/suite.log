@@ -1,0 +1,116 @@
+
+== environment  (03:47:55)
+Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION_ID="26.04"
+nproc: 16
+               total        used        free      shared  buff/cache   available
+Mem:     16529379328  1830666240  2704556032    67481600 12365152256 14698713088
+model name	: Intel(R) Core(TM) 7 240H
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+tar sha256: dcc6535b1a8d3d1c64c1da5fb2c1ddb151d7dada4ea684a3c59f265ac0ae7c12
+
+== 1. core build (bridge/wsl_lean_build.sh, from the tarball)  (03:48:04)
+-- core build exit: 0
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f587ff46000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007f587ff41000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007f587fe1b000)
+cvf-bf16 sha256: 1a2a6957a108833be5a4a263a616cb2c325aeebdfdff1c844b825c391d0a028d
+
+== 2. axiom audits  (03:48:29)
+-- audit core (lean) exit: 0
+-- audit main (lean) exit: 0
+ "missing": 0
+}
+-- audit core (axiom_audit.py check) exit: 0
+-- audit core (axiom_check.py) exit: 0
+407 declarations listed, 407 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+ "missing": 0
+}
+-- audit mainbf16 (axiom_audit.py check) exit: 0
+-- audit mainbf16 (axiom_check.py) exit: 0
+1 declarations listed, 1 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+
+== 3. tables  (03:48:30)
+-- dump cos exit: 0
+cos: file ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916  entries 282240e14f9791311017fa9b219a821e4b2f336eba955573991f8fc692e192e3
+-- cos file = the pin in the Lean source exit: 0
+-- cos entries = the independent reference exit: 0
+-- dump sin exit: 0
+sin: file 68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb  entries 134bbae0262fa4323d5739a2bb22f3f33b10be772ea7ff6cb0b74d49eef67b04
+-- sin file = the pin in the Lean source exit: 0
+-- sin entries = the independent reference exit: 0
+
+== 4. harness, cos: setup, controls, tamper, timing  (03:48:35)
+-- cos setup exit: 0
+-- cos controls exit: 0
+-- cos tamper exit: 0
+-- cos timing exit: 0
+
+== 4. harness, sin: setup, controls, tamper, timing  (03:49:35)
+-- sin setup exit: 0
+-- sin controls exit: 0
+-- sin tamper exit: 0
+-- sin timing exit: 0
+
+== 5. mutation battery, cos  (03:50:39)
+-- cos case64 exit: 0
+-- cos case512 exit: 0
+-- cos flips n=64 (exhaustive) exit: 0
+-- cos flips n=512 (4096 sampled) exit: 0
+-- cos families exit: 0
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}
+
+== 5. mutation battery, sin  (03:52:34)
+-- sin case64 exit: 0
+-- sin case512 exit: 0
+-- sin flips n=64 (exhaustive) exit: 0
+-- sin flips n=512 (4096 sampled) exit: 0
+-- sin families exit: 0
+ "zero-mult-row-2^16": {
+  "reject": 1
+ }
+}
+
+== 6. no-weights trace (opentrace)  (03:54:19)
+/var/tmp/cvf18/trigfn/tools/opentrace.c: In function 'resolve.constprop':
+/var/tmp/cvf18/trigfn/tools/opentrace.c:99:28: warning: '__builtin___snprintf_chk' output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf18/trigfn/tools/opentrace.c:15:
+In function 'snprintf',
+    inlined from 'resolve.constprop' at /var/tmp/cvf18/trigfn/tools/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: '__builtin___snprintf_chk' output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+-- gcc opentrace exit: 0
+opentrace.c sha256: 4a5ae5b19d4e25f759ed61f4b666a2f3019fbe0b2c71a94b756a1acad2ee5a8a
+-- cos case (no model in it) exit: 0
+weight-like files under the case: 0
+{"command": "opentrace trace.jsonl -- cvf-bf16 verify-fn cos <commit> request.bin claimed.bin proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf18/trigfn/trace-cos/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.bin", "commit.txt", "proof", "proof/meta.bin", "proof/mult.bin", "request.bin"], "result": {"cmd": "/var/tmp/cvf18/trigfn/tools/opentrace /var/tmp/cvf18/trigfn/trace-cos/trace/opentrace.jsonl -- /var/tmp/cvf18/trigfn/b/packages/zk-research/.lake/build/bin/cvf-bf16 verify-fn cos ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916 request.bin claimed.bin proof", "exit": 0, "wall_s": 0.4602, "cpu_user_s": 0.4333, "cpu_sys_s": 0.0209, "children_maxrss_kib_so_far": 20808, "last_lines": ["YES"], "stderr_last": [""]}, "events": 20, "footer": {"traced_command_exit": 0, "events": 20, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf18/trigfn/b/packages/zk-research/.lake/build/bin/cvf-bf16"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "case_files_opened_are_exactly_the_four_inputs": true, "weight_like_paths": [], "gpu_device_or_driver_paths": [], "exe_sha256": "1a2a6957a108833be5a4a263a616cb2c325aeebdfdff1c844b825c391d0a028d", "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.14.4", "nproc": 16, "
+-- cos trace exit: 0
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/cos_bf16_table.safetensors"], "events": 14}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/cos_bf16_table.safetensors"], "events": 18}, "model_sha256": "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916", "model_sha256_is_pinned": true, "pass": true}
+-- cos tracectl (positive control) exit: 0
+-- sin case (no model in it) exit: 0
+weight-like files under the case: 0
+{"command": "opentrace trace.jsonl -- cvf-bf16 verify-fn sin <commit> request.bin claimed.bin proof", "env": {"PATH": "/usr/bin:/bin", "CUDA_VISIBLE_DEVICES": "", "HOME": "/var/tmp/cvf18/trigfn/trace-sin/trace", "LC_ALL": "C"}, "case_listing_before_run": ["claimed.bin", "commit.txt", "proof", "proof/meta.bin", "proof/mult.bin", "request.bin"], "result": {"cmd": "/var/tmp/cvf18/trigfn/tools/opentrace /var/tmp/cvf18/trigfn/trace-sin/trace/opentrace.jsonl -- /var/tmp/cvf18/trigfn/b/packages/zk-research/.lake/build/bin/cvf-bf16 verify-fn sin 68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb request.bin claimed.bin proof", "exit": 0, "wall_s": 0.4648, "cpu_user_s": 0.422, "cpu_sys_s": 0.0343, "children_maxrss_kib_so_far": 19852, "last_lines": ["YES"], "stderr_last": [""]}, "events": 19, "footer": {"traced_command_exit": 0, "events": 19, "processes_and_threads": 3}, "execs": ["/var/tmp/cvf18/trigfn/b/packages/zk-research/.lake/build/bin/cvf-bf16"], "paths_opened_ok": ["/dev/urandom", "/etc/ld.so.cache", "/proc/sys/vm/overcommit_memory", "/sys/devices/system/cpu/online", "/sys/kernel/mm/transparent_hugepage/enabled", "/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libdl.so.2", "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libpthread.so.0", "/usr/lib/x86_64-linux-gnu/librt.so.1", "<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "paths_attempted_failed": ["/proc/version_signature"], "case_files_opened": ["<case>/claimed.bin", "<case>/proof/meta.bin", "<case>/proof/mult.bin", "<case>/request.bin"], "case_files_opened_are_exactly_the_four_inputs": true, "weight_like_paths": [], "gpu_device_or_driver_paths": [], "exe_sha256": "1a2a6957a108833be5a4a263a616cb2c325aeebdfdff1c844b825c391d0a028d", "env_record": {"kernel": "6.18.33.2-microsoft-standard-WSL2", "machine": "x86_64", "os": "Ubuntu 26.04 LTS", "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0", "python": "3.14.4", "nproc": 16, "c
+-- sin trace exit: 0
+{"write_model": {"exit": 0, "weight_like_opens": ["<dir>/model/sin_bf16_table.safetensors"], "events": 14}, "read_model": {"exit": 0, "weight_like_opens": ["<dir>/model/sin_bf16_table.safetensors"], "events": 18}, "model_sha256": "68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb", "model_sha256_is_pinned": true, "pass": true}
+-- sin tracectl (positive control) exit: 0
+
+== 7. forbidden tokens  (03:54:25)
+-- scan exit: 0
+-- scan positive control exit: 0
+#   build-core.log
+# build-log hits: 0
+
+== done: 0 failing step(s)

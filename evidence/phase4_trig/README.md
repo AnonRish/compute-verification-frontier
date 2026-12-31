@@ -23,6 +23,7 @@ The builds made while the proofs were written, failures included, are in `dev/`.
 | Run | Tree | Result |
 |---|---|---|
 | `runs/run1-7065e1e/` | 7065e1e | 0 failing steps |
+| `runs/run2-cb275dc/` (Phase 18, `wsl_trigfn.sh`) | cb275dc | 0 failing steps: the byte verifier, without `real/` (below) |
 
 ## The theorems `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`
 
@@ -43,8 +44,32 @@ what the range reduction is for.
 Not claimed:
 
 - The tables are not claimed to be correctly rounded. The theorems give the bound and its tight constant.
-- Unlike exp and sigmoid (`decideBytesExp`, `decideBytesSig`), cos and sin have no byte verifier. So there are no
-  controls, mutation battery or verify-without-weights trace for them: nothing reads these tables yet.
+- At 7065e1e cos and sin had no byte verifier, unlike exp and sigmoid. They have one since Phase 18 (next section).
+
+## The byte verifier (Phase 18)
+
+`cvf-bf16 verify-fn cos|sin` decides from the raw bytes of the request, the claim and the proof, as it does for exp and
+sigmoid. Its verdict is `decideBytesCos` or `decideBytesSin`, two more instances of `ZkResearch.decideBytesFn`.
+
+- **Theorems** `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`:
+  - `decideBytesCos_sound`, `decideBytesSin_sound`: a claim that is not the table applied to the request is accepted on at
+    most a 2^-128 fraction of the challenge triples.
+  - `_unique_whp`: two proofs of one claim that are each accepted more often than that are equal byte for byte.
+  - `_rejects_zero_mult`: a row of multiplicity 0 is rejected.
+  - `decideBytesCos_true_cos`, `decideBytesSin_true_sin` (in `real/`): the outputs of an accepted claim are within the
+    bound above of the real cos and sin.
+- **Audit:** all 407 core declarations answer, and none uses another axiom. This run does not build `real/`. CI's job
+  `real` builds and audits it on every push.
+- **Tables:** both dumped files hash to the pins in the Lean source, and their entries hash to what the independent
+  reference gave in run 1.
+- **Controls** C1-C8, P1 and P2: 10 of 10 as expected for each function. Tamper: 3 of 3 trials and 512 of 512 positions
+  rejected, and the honest proof accepted.
+- **Mutation battery:** 20,881 calls for each function, and none was accepted.
+- **Verify without weights:** the traced verifier opens the four case files and nothing that looks like a model, and no GPU
+  path. The positive control passes.
+- **Verifier CPU time,** median of 7 at n = 512 / 4,096 / 65,536: cos 0.08 / 0.46 / 5.12 s, sin 0.07 / 0.59 / 5.47 s.
+
+`runs/run2-cb275dc/` `[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]`.
 
 ## How the proof works
 
@@ -181,6 +206,10 @@ No system in inference-proofs uses these tables, and no pull request has been op
 git -c core.autocrlf=false -c core.eol=lf archive --format=tar 7065e1e packages/zk-research packages/contracts \
     evidence/track4_bf16 evidence/phase4_trig .github/scripts/axiom_check.py > trig.tar
 bash evidence/phase4_trig/wsl_trig.sh trig.tar WORK MATHLIB_PACKAGES OUT
+
+# Phase 18, the byte verifier; no Mathlib needed
+git -c core.autocrlf=false archive --format=tar cb275dc > trigfn.tar
+bash evidence/phase4_trig/wsl_trigfn.sh trigfn.tar WORK OUT
 ```
 
 `MATHLIB_PACKAGES` is a `real/.lake/packages` folder at the manifest's revisions, hard-linked into place. Only the

@@ -36,6 +36,9 @@
       called `CONSISTENT`, and so is training that keeps its NVLink all-reduce but shapes everything else
       (narrowly: 3.69 against 3.77). Keeping PCIe traffic as well gets it caught. The real 6/6 and 0/8 above are
       unchanged; this is a synthetic failure mode, not a result on your traces `[SIMULATED_ONLY]` (`test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
+    - Update (Phase 18, 2026-12-30): mixes of your own recordings put a number on it. Hidden training passes L4
+      when it takes up to 7 to 44% of the time, depending on the host and the job, and up to 52 to 84% when links, memory and
+      PCIe traffic are hidden too `[SIMULATED_ONLY]`, at `cb275dc` ([results](benchmarks/verifier_challenge/README.md)).
   - L3 and L4 share one trust root, the prover's own nvidia-smi and DCGM;
   - only two hosts.
 
@@ -114,6 +117,11 @@ The same post points to verifierchallenge.org as one prize design "focused on te
     left visible it is still `CONSISTENT`, narrowly (3.69 against 3.77), because two NVLink features of ten do not move
     the nearest centroid. With PCIe traffic kept too, it is caught. The signatures are synthetic, no GPU ran, and no
     real trace was shaped `[SIMULATED_ONLY]` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py::test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY`).
+  - Update (Phase 18, 2026-12-30): we mixed each host's honest training recordings into its honest inference recording, one
+    percent at a time. Hidden training passes L4 when it takes up to 7 to 44% of the time, depending on the host and the job, and up to 52 to 84% when links, memory and
+    PCIe traffic are hidden too.
+    Two-minute windows find a solid block above 8 to 11%, not training spread evenly, and flag 5 of 86 honest windows. The mixes are
+    `[SIMULATED_ONLY]`, at `cb275dc`: your v0.2 interleaved phases would test this for real.
 - **2 hosts.** Every interval above is wide.
 - **I6 (our rate check against hidden co-running work) is UNDECIDABLE on your data.** It needs verified-work units and verifier-set load levels, which the dataset does not carry.
 

@@ -13,6 +13,7 @@ Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU, 
 | `pruning_cost.run3_72cc12b.CONTAMINATED_concurrent_load.json` | run 3 at `72cc12b` (overlay graph, n = 2^14 and 2^16). **Not evidence**: it ran while the builder ran other CPU work | `[MEASURED_CPU:Intel64 Family 6 Model 186:72cc12b]`, contaminated |
 | `pruning_cost.run4_fa6a1d6.PRUNER_DICT_COPY_ARTIFACT.json` | run 4. **Not evidence for m = 2 and m = 4**: the SpacePruner copied its kept-label dict on every lookup, which inflated its time (fixed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:fa6a1d6]`, artifact |
 | `pruning_cost.run5_79a4184.json` | **run 5, current**: overlay graph, fixed pruner, 10 sessions per row, run alone, 336 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]` |
+| `pruning_cost.run6_cb275dc.json` (Phase 18) | run 6: run 5's settings again, run alone, 141 s. Each row now names its prover, and the file records the tree state and the start time (audit gap A21). Rejected on time, run 5 against now: FastRebuilder at n = 16384, keep -1: 0 of 10, now 4 of 10. The faster rebuilder without labels takes 0.186 s (median) against a deadline of 0.050 s | `[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]` |
 | `logs/pytest.run3_b4c762c.log` | 31 passed (arena code last changed at `79cda04`) | `[MEASURED_CPU:Intel64 Family 6 Model 186:b4c762c]` |
 | `capacity.json` | Phase 5 capacity bounds at `5bf2c6a`: the arena's reported numbers with file:line, exact graph depths (n = 4096), and the B1-B7 sweeps | `exact`: `[MEASURED_CPU:Intel64 Family 6 Model 186:5bf2c6a]`; `model`: `[SIMULATED_ONLY]` |
 | `redteam_cpu.json`, `logs/redteam_cpu.log` | **Before Phase 12: the model leaves out the hash between two chained reads and E8, so its accepted deadline shows nothing about a device.** E1-E7 against the defaults and the counter-configuration, 5 sessions each, 6 min 27 s, exit 0. `working_tree_dirty` is true because the evidence files being written and the README were uncommitted; no code file differed from `5bf2c6a` | `[SIMULATED_ONLY]` (real verifier, simulated time, a test-input Device) |
@@ -102,8 +103,8 @@ Deadline: about 0.050 s, the verifier's own clock, 32 challenges per session. Me
 (196,607 = 65,536 labels + 131,071 Merkle nodes.)
 
 **What it shows:**
-- **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10, about 12x over the deadline for the faster rebuilder.
+- **F99 is closed only for these two rebuilders, on this CPU, at n = 2^16.** Storing no labels is rejected 10/10. The faster rebuilder is about 12x over the deadline in run 5 and 3.7x in run 6.
   - Regression `evidence/redteam/regressions/R07_f99_zero_storage_deadline.py` asserts it: FAIL at `77fbc4c` (`R07_before_after.log`). The PASS in that log ran on uncommitted changes; the commit-pinned PASS is `evidence/redteam/regressions/run_all.8643a1f.log` (corrected after audit K60).
-- **n = 2^14 is not enough.** At 16384 the FastRebuilder passes every session. Hence 2^16.
+- **n = 2^14 is not enough.** At 16384 the FastRebuilder passes every session in run 5 and 6 of 10 in run 6. Hence 2^16.
 - **Not a bound on every prover.** A native or GPU rebuilder with SHA extensions (well under 0.67 us per hash) could rebuild 196,607 hashes inside 0.05 s, and nothing here bounds that. The deadline is set by the verifier's *Python* label time, not by a lower bound on the fastest prover.
 - **Half storage still passes.** Keeping 1 label in 2 is accepted 10/10 at both sizes (about 170 recomputations). The protocol bounds storage only below about 1/2 to 1/4 of the labels, and only for this pruner.

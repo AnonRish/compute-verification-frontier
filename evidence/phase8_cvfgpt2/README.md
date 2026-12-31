@@ -116,6 +116,9 @@ left as it ran, because `drift_head.json` pins its SHA-256 (`6a878021...`).
   part. An int10 head fits the field and would cut the logit error by 60%, but it changes the commitment, the
   circuit's range checks and the Claim Card. It also does not make the greedy reply follow FP32's (section 3). Phase
   8 does not change the format.
+- **Phase 18:** the check described next was replaced in December 2026 by one that counts agreement token by token, which a
+  reply that drifts early can pass. An estimate of it is in
+  [`phase4_cvfgpt2/`](../phase4_cvfgpt2/README.md#fidelity).
 - **The level's own fidelity check has not run** (`[GPU_REQUIRED_UNRUN]`). It is a paired sign-flip test of
   `matched_prefix` against llama.cpp's F32 reference, with honest and damaged controls, in the benchmark's fidelity
   job, which is priced on `h200`.

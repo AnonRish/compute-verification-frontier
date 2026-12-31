@@ -1,0 +1,64 @@
+{
+  "contract": "adapter/1",
+  "phases": [
+    {
+      "name": "load",
+      "seconds": 0.0022637899965047836
+    },
+    {
+      "name": "generation",
+      "seconds": 0.01132030802546069
+    },
+    {
+      "name": "proving",
+      "seconds": 0.14212235197192058
+    }
+  ],
+  "proofs": [
+    {
+      "claimed_output": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "parts": [
+        "acts.bin",
+        "pcs.bin"
+      ],
+      "proof_id": "req-0",
+      "request_index": 0
+    },
+    {
+      "claimed_output": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "parts": [
+        "acts.bin",
+        "pcs.bin"
+      ],
+      "proof_id": "req-1",
+      "request_index": 1
+    },
+    {
+      "claimed_output": [
+        39,
+        43,
+        43,
+        43
+      ],
+      "parts": [
+        "acts.bin",
+        "pcs.bin"
+      ],
+      "proof_id": "req-2",
+      "request_index": 2
+    }
+  ],
+  "schema": "adapter-out/1",
+  "subcommand": "prove",
+  "warnings": []
+}

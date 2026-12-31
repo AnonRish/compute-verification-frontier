@@ -1,0 +1,139 @@
+{
+  "what": "prover: Python process_time around prove() (reads model, hashes it, writes proof); verifier: child process CPU (user+kernel) of `cvf-bf16 verify`, whole process",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "processor": "",
+  "rows": [
+    {
+      "n": 512,
+      "distinct_rows": 510,
+      "proof_bytes": 4128,
+      "verdicts": [
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "prover_cpu_s": {
+        "n": 7,
+        "median": 0.012142649000000005,
+        "min": 0.010840908999999996,
+        "max": 0.013557013000000007,
+        "stdev": 0.0009687274686786924
+      },
+      "verifier_cpu_s": {
+        "n": 7,
+        "median": 0.06655199999999999,
+        "min": 0.063094,
+        "max": 0.08953500000000003,
+        "stdev": 0.010335937942095884
+      },
+      "verifier_wall_s": {
+        "n": 7,
+        "median": 0.06715750496368855,
+        "min": 0.0640504079638049,
+        "max": 0.09119901998201385,
+        "stdev": 0.010568435280008958
+      },
+      "verifier_peak_rss_bytes": [
+        28196864,
+        28196864,
+        28196864,
+        28196864,
+        28196864,
+        28196864,
+        28196864
+      ]
+    },
+    {
+      "n": 4096,
+      "distinct_rows": 3986,
+      "proof_bytes": 31936,
+      "verdicts": [
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "prover_cpu_s": {
+        "n": 7,
+        "median": 0.018705624000000032,
+        "min": 0.016242988000000014,
+        "max": 0.049590036999999976,
+        "stdev": 0.01195409036328995
+      },
+      "verifier_cpu_s": {
+        "n": 7,
+        "median": 0.5864210000000001,
+        "min": 0.5297129999999997,
+        "max": 1.054868,
+        "stdev": 0.22417822256293357
+      },
+      "verifier_wall_s": {
+        "n": 7,
+        "median": 0.5895375219988637,
+        "min": 0.53303314500954,
+        "max": 1.0567808359628543,
+        "stdev": 0.22415180351443376
+      },
+      "verifier_peak_rss_bytes": [
+        29003776,
+        29097984,
+        29118464,
+        29118464,
+        29118464,
+        29118464,
+        29118464
+      ]
+    },
+    {
+      "n": 65536,
+      "distinct_rows": 41406,
+      "proof_bytes": 331296,
+      "verdicts": [
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "prover_cpu_s": {
+        "n": 7,
+        "median": 0.06569369400000002,
+        "min": 0.0498235239999999,
+        "max": 0.095487822,
+        "stdev": 0.015656112843642357
+      },
+      "verifier_cpu_s": {
+        "n": 7,
+        "median": 5.4737269999999985,
+        "min": 4.981451,
+        "max": 6.273998999999999,
+        "stdev": 0.49296495939086743
+      },
+      "verifier_wall_s": {
+        "n": 7,
+        "median": 5.47879381099483,
+        "min": 4.986596731003374,
+        "max": 6.277057986997534,
+        "stdev": 0.4935040425231369
+      },
+      "verifier_peak_rss_bytes": [
+        47046656,
+        47046656,
+        47046656,
+        47046656,
+        47046656,
+        47046656,
+        47046656
+      ]
+    }
+  ]
+}

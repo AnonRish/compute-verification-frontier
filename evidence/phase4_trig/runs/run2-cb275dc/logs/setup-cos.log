@@ -1,0 +1,13 @@
+{
+  "commitment": "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916",
+  "perturbed_commitment": "1e946c7a77d79a16b871b4b2003bb17eaf1e291a1deb949230cea2e406481c75",
+  "perturbation": {
+    "file": "cos_bf16_table.safetensors",
+    "tensor": "table",
+    "dtype": "BF16",
+    "before": "803f",
+    "after": "813f"
+  },
+  "model_bytes": 131152,
+  "dump_table_wall_s": 2.106721343996469
+}

@@ -169,6 +169,14 @@ mean share of busy time.
 | FAIL | 85%; undeclared compute (meter 25% higher); evidence unpinned on 20%; reject verdicts on 15%; over-declared; one job listed twice; two jobs sharing one evidence hash |
 | UNDECIDABLE | no meter |
 
+**The age of the weights (`--lag-days`, Phase 18).** The name promised a deployment lag, but until now only the whitelist
+was checked. With `--lag-days 90` the weights must also have been admitted at least 90 days before the metered period
+starts. The proof is an outside record, such as a transparency log's inclusion proof, pinned by its SHA-256. The tests cover
+the exact boundary (90 days pass, one second less fails), a missing or unpinned record, a meter without a start time
+(UNDECIDABLE), and a job that claims a later start (ignored). `[SIMULATED_ONLY]` ledgers. Whether the outside record is
+genuine is not checked here. All tests of this folder at `cb275dc`: 149 passed, 1 xfailed (`logs/pytest.run9_cb275dc.log`)
+`[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]`.
+
 **Traffic (a stream is flagged at 2 of 4 heuristics):**
 
 | Group | Stream kind | Flagged |
@@ -377,6 +385,37 @@ Not closed: a reference already wrong when signed; rows forged to read idle (the
 deleted phase folder without a capture key; Ed25519 against a quantum adversary (`evidence/redteam/RESIDUALS.md`,
 Phase 8 addendum).
 
+## Phase 18: training hidden beside inference (`hidden_share.py`)
+
+The dataset's lies relabel whole phases. A prover that hides training would mix it into real serving, and no public
+recording holds such a mix. `hidden_share.py` makes mixes from two real recordings of one host: its honest inference
+phase, and one of its three honest training phases for 0 to 100% of the time, in steps of 1%. The label audit is
+imported unchanged. The design was fixed before any mix was computed (the script's docstring).
+
+**The audit misses a large share.** The table gives the largest training share that still passes as inference, as a range
+over two hosts and three training jobs. Pure training is always flagged.
+
+| What else the prover hides | Spread evenly, whole phase | One block, whole phase | Spread evenly, 2-minute windows | One block, 2-minute windows |
+|---|---|---|---|---|
+| nothing | 7 to 44% | 49 to 50% | 7 to 40% | 8% |
+| the links between GPUs (one GPU per job) | 33 to 62% | 49 to 54% | 33 to 61% | 8 to 9% |
+| memory use as well | 51 to 82% | 50 to 68% | 50 to 81% | 8 to 11% |
+| PCIe traffic as well | 52 to 84% | 50 to 70% | 51 to 82% | 8 to 11% |
+
+`[SIMULATED_ONLY]` mixes, computed at `cb275dc`, over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` (`hidden_share.json`).
+
+- **Why about half for a block.** The audit takes each signal's median over the phase. A block shorter than half of it
+  hardly moves a median.
+- **Two-minute windows close that case and no other.** They find a solid block above 8 to 11%, but do no better against
+  training spread evenly. They also cost false alarms: on the recordings as they are, 5 of 86 honest windows are flagged
+  (Wilson 95%: 2.5 to 12.9%), in 3 of the 8 honest phases, against 0 of 8 for whole phases. None of the three is an
+  inference phase. Of the lies, 31 of 36 windows are flagged, in all 6 phases. `[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]` over the same
+  recordings.
+- **A limit on the distance to the claimed class** was the third question, and this data cannot answer it: the honest phase
+  farthest from its own class is the inference phase itself, so the limit sits at zero training by construction.
+- **What the mixes leave out.** Switching costs nothing in them, and a GPU that really does both would show its own
+  effects on clocks, power limits and memory. Two hosts and three small training jobs. A real mixed run is still needed.
+
 ## Commands
 
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir>          # about 400 s
@@ -385,5 +424,6 @@ Phase 8 addendum).
     python -I benchmarks/verifier_challenge/heldout_i6.py run --prereg <prereg.json> --out <results.json>   # about 200 s
     python -I benchmarks/verifier_challenge/trace_import.py score --dataset <verifier-challenge-traces clone> --out <json>  # about 90 s
     python -I benchmarks/verifier_challenge/label_audit.py loho --dataset <verifier-challenge-traces clone> --out <json>
+    python -I benchmarks/verifier_challenge/hidden_share.py --dataset <verifier-challenge-traces clone> --out <json>  # about 15 s
     python -I benchmarks/verifier_challenge/cvf_inspector_agent.py loho --dataset <verifier-challenge-traces clone> --out <json>
     python -I benchmarks/verifier_challenge/inspector.py --envelope <envelope.json> --cadence-profile nvidia_smi_1hz

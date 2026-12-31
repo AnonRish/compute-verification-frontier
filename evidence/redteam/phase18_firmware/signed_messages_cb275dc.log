@@ -1,0 +1,41 @@
+commit cb275dcd221bc58fdacd68a390ead7db34163f39, clean tree; FLEXHEG_FUZZ_ROUNDS=20; Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling subtle v2.6.1
+   Compiling quote v1.0.47
+   Compiling semver v1.0.28
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling zeroize v1.9.1
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling rustc_version v0.4.1
+   Compiling generic-array v0.14.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling hmac v0.12.1
+   Compiling syn v2.0.119
+   Compiling hkdf v0.12.4
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling flexheg-fw v0.1.0 (<REPO_ROOT>\packages\silicon\firmware\flexheg)
+    Finished `release` profile [optimized] target(s) in 22.61s
+     Running tests\signed_messages.rs (<REPO_ROOT>\data_cache\phase18\target\release\build\flexheg-fw/60468272b6f4e56c\out\signed_messages-60468272b6f4e56c.exe)
+
+running 6 tests
+test a_list_parses_only_at_its_exact_length ... ok
+test a_signature_counts_for_one_kind_of_message_only ... ok
+test one_changed_bit_or_length_is_refused_and_the_original_accepted ... ok
+test random_bytes_are_refused ... ok
+test random_leases_orders_faults_and_power_cuts_follow_the_rules has been running for over 60 seconds
+test the_quorum_counts_each_party_with_a_valid_signature_once has been running for over 60 seconds
+test the_quorum_counts_each_party_with_a_valid_signature_once ... ok
+test random_leases_orders_faults_and_power_cuts_follow_the_rules ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 125.40s
+

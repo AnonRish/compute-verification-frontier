@@ -1,0 +1,16 @@
+/var/tmp/cvf18/harness/optional/controls-seed.json 0x69255865471c4348
+controls: no perturbed commitment for cvf-tiny-ci, so C3 and P1 do not apply; iproofs controls --prepare-perturbed cvf-tiny-ci makes one
+[rep 1/1] controls verify twin trial 0  00:00:00  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:00  exit 0  1 s
+[rep 1/1] controls verify C4 trial 0  00:00:00  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:01  exit 0  0 s
+[rep 1/1] controls verify C5 trial 0  00:00:01  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify C6 trial 0  00:00:02  exit 0  0 s
+[rep 1/1] controls verify C6 trial 1  00:00:02  exit 0  0 s
+[rep 1/1] controls verify C6 trial 2  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 3  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C6 trial 4  00:00:03  exit 0  0 s
+[rep 1/1] controls verify twin trial 0  00:00:03  exit 0  0 s
+[rep 1/1] controls verify C8 trial 0  00:00:04  exit 0  0 s
+/var/tmp/cvf18/harness/optional/controls-part-69255865471c4348-df7369d4a7ab.json

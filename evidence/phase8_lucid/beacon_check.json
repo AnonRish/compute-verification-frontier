@@ -1,0 +1,37 @@
+{
+ "schema": "cvf-beacon-check/1",
+ "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+ "rounds": [
+  {
+   "chain": "quicknet",
+   "round": 980,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 1000,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 1021,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 12040883,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 33867489,
+   "verifies": true
+  },
+  {
+   "chain": "walkthrough",
+   "round": 38,
+   "verifies": true
+  }
+ ],
+ "ok": true
+}

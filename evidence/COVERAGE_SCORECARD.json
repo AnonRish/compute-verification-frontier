@@ -1,1319 +1,1115 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "878978f3801a105813b9e5f9dce368dcdc98e060",
+  "commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
   "tree": "clean",
-  "utc": "2026-12-30T19:19:09+00:00",
+  "utc": "2026-12-31T03:55:47+00:00",
   "python": "3.12.10",
-  "traceability_commit": "0216b504bd626f7290c2335fbcda3397c250dfea",
-  "traceability_tree": "modified"
+  "traceability_commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+  "traceability_tree": "clean"
  },
  "canary": {
   "n": 127,
   "counts": {
-   "NOT_IN_REPO": 124,
-   "Blocked": 3
+   "NOT_ADDRESSED": 64,
+   "Analyzed": 48,
+   "Blocked": 4,
+   "Started": 11
   },
+  "source": "https://canaryinstitute.ai/research/open-problems/ and its problems.csv and problem_status.csv, as of 2026-10-27, read 2026-12-30",
+  "note": "Our reading of each title and statement; nobody at the Canary Institute has checked it. The page states no licence, so only the titles of problems this repository touches are repeated.",
   "rows": [
    {
     "id": "P001",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C01",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P002",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Tamper-respondent enclosures",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "A tamper trip erases the keys: the state machine is proved and the firmware tested with simulated sensors; the enclosures are CAD drafts",
+    "path": "packages/silicon/rtl/flexheg/flexheg_zeroize_fsm.sv",
+    "missing": "nothing built or attacked",
+    "area": "C01"
    },
    {
     "id": "P003",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C01",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P004",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C01",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P005",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C01",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P006",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C01",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P007",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Ruling out secret chip production",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Wafer mass balance, sampling and a lithography-machine census, as calculations",
+    "path": "packages/pilot/src/closure/pause/fab.py",
+    "missing": "no fab data",
+    "area": "C02"
    },
    {
     "id": "P008",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C02",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P009",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Production oversight of chips and mechanism components",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Production records tied to counted exposures, on made-up data",
+    "path": "packages/silicon/src/hwgov/fab.py",
+    "missing": "no fab data",
+    "area": "C02"
    },
    {
     "id": "P010",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Chip identity and fingerprinting",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Keys bound to a simulated PUF",
+    "path": "packages/silicon/firmware/flexheg/src/puf.rs",
+    "missing": "no real PUF measured",
+    "area": "C02"
    },
    {
     "id": "P011",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C02",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P012",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C02",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P013",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Designer backdoors and hidden functionality",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "A netlist auditor that looks for hidden offload and bypass paths, tried on planted ones",
+    "path": "packages/silicon/src/hwgov/audit/rules.py",
+    "missing": "no outside design audited",
+    "area": "C02"
    },
    {
     "id": "P014",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Design-flow and fab-process integrity",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Proof that a netlist equals its RTL; planted netlist edits are rejected",
+    "path": "packages/silicon/src/hwgov/eda/equivalence.py",
+    "missing": "stops at the netlist: no layout, no fab",
+    "area": "C02"
    },
    {
     "id": "P015",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C02",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P016",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C02",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P017",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Legacy installed base and retrofit",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "How fast taps could be installed, as arithmetic on Plan A's figures",
+    "path": "packages/pilot/src/closure/retrofit.py",
+    "missing": "no site",
+    "area": "C02"
    },
    {
     "id": "P018",
-    "area": "C03",
-    "title_as_supplied": "Telemetry read-path integrity and accuracy",
+    "title": "Telemetry read-path integrity and accuracy",
     "canary_status": "Analyzed",
     "workspace_status": "Blocked",
-    "plan_status": "GPU_REQUIRED",
-    "note": "No authenticated power or clock read path has run on hardware. RTL telemetry proofs exist, but the composed proof runs without the telemetry observer (W5).",
-    "source": "evidence/CANARY_MATRIX.md"
+    "here": "Meters that sign their readings, proved in RTL; the composed proof leaves the telemetry observer out (W5)",
+    "path": "evidence/CANARY_MATRIX.md",
+    "missing": "no authenticated power or clock reading has run on hardware",
+    "area": "C03"
    },
    {
     "id": "P019",
-    "area": "C03",
-    "title_as_supplied": "Bounding compute from power and analog measurement",
+    "title": "Bounding compute from power and analog measurement",
     "canary_status": "Started",
     "workspace_status": "Blocked",
-    "plan_status": "GPU_REQUIRED",
-    "note": "Simulation and a frozen H100/H200 kit only; the time-channel results are [SIMULATED_ONLY].",
-    "source": "evidence/CANARY_MATRIX.md"
+    "here": "Energy and busy-time accounting in simulation, and a frozen H100/H200 kit; of eight short runs on free T4 GPUs none passed [MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]",
+    "path": "evidence/runs_t4/README.md",
+    "missing": "an H100 or H200 with an independent DC power meter",
+    "area": "C03"
    },
    {
     "id": "P020",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Side-channel defences at scale",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "What noise and pacing buy against timing channels, and what a warden detects, simulated",
+    "path": "packages/pilot/external/covert-timing-warden/README.md",
+    "missing": "no shielding, no cluster",
+    "area": "C03"
    },
    {
     "id": "P021",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Trustworthiness and leakage of monitoring sensors and data",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "Two checks of a GPU's telemetry against a second signal, on published H200 recordings: both fail as checks",
+    "path": "evidence/benchmarks/public_h200/README.md",
+    "missing": "a check that works; an own sensor",
+    "area": "C03"
    },
    {
     "id": "P022",
-    "area": "C03",
-    "title_as_supplied": "Training-run power signature",
+    "title": "Training-run power signature",
     "canary_status": "Started",
     "workspace_status": "Blocked",
-    "plan_status": "GPU_REQUIRED",
-    "note": "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all others, but our logistic regression's calibrated false-alarm rate does not transfer (10.1% for 1%; not Kimpson's own detector) [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636].",
-    "source": "evidence/CANARY_MATRIX.md"
+    "here": "No own training trace. On published H200 recordings training windows rank above all others, but our monitor's 1% false-alarm threshold gives 10.1% [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]",
+    "path": "evidence/benchmarks/public_h200/README.md",
+    "missing": "an own recording at chip, rack or facility level",
+    "area": "C03"
    },
    {
     "id": "P023",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Residual covert-channel capacity out of monitored compute",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Upper bounds for timing channels on a tapped link, simulated",
+    "path": "packages/pilot/src/closure/traffic.py",
+    "missing": "no tapped link",
+    "area": "C04"
    },
    {
     "id": "P024",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Data in and out of sealed verification environments",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "One-way transfer of signed weights between two programs on one machine",
+    "path": "packages/pilot/external/weight-diode/README.md",
+    "missing": "no hardware diode",
+    "area": "C04"
    },
    {
     "id": "P025",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Digital perimeters, egress accounting and inference-site architecture",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A traffic limiter for a pod's edge; CI loads it through a real kernel's checker",
+    "path": "packages/silicon/netgw/pod_limiter.bpf.c",
+    "missing": "never attached to a network card",
+    "area": "C04"
    },
    {
     "id": "P026",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Location verification of chips",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Distance bounds from timed, signed answers, simulated",
+    "path": "packages/silicon/src/hwgov/location.py",
+    "missing": "no field measurement",
+    "area": "C05"
    },
    {
     "id": "P027",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Enforcing and attesting cluster composition and interconnect limits",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A hardware limiter for a pod's traffic, and an encrypted link between two chips of one toy model, both proved in RTL",
+    "path": "packages/silicon/rtl/interconnect/pod_rate_limiter.sv",
+    "missing": "no hardware",
+    "area": "C05"
    },
    {
     "id": "P028",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P029",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P030",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P031",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Line-rate capture and hashing hardware",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A hash-chain frame logger in RTL, checked against a reference program",
+    "path": "packages/pilot/external/tap-logger-rtl/README.md",
+    "missing": "no FPGA, no line rate",
+    "area": "C05"
    },
    {
     "id": "P032",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Tap trust under mutual distrust",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Keyed canary frames that show a tap is still in place, simulated",
+    "path": "packages/pilot/src/closure/tapwatch.py",
+    "missing": "no tap",
+    "area": "C05"
    },
    {
     "id": "P033",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Reproducibility and canonical definition of tapped traffic",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "TCP overlaps on which a tap and its endpoint can disagree, and a reader that flags them",
+    "path": "packages/pilot/external/packet-forge/README.md",
+    "missing": "made-up captures only",
+    "area": "C05"
    },
    {
     "id": "P034",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Attributing captured traffic to declared workloads",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Every captured byte must belong to a declared exchange, on made-up captures",
+    "path": "packages/pilot/src/closure/traffic.py",
+    "missing": "no real capture",
+    "area": "C05"
    },
    {
     "id": "P035",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P036",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P037",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C05",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P038",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P039",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Power accounting at declared facilities",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Declared work compared with metered power, simulated",
+    "path": "packages/silicon/src/hwgov/telemetry/reconcile.py",
+    "missing": "no facility data",
+    "area": "C06"
    },
    {
     "id": "P040",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P041",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P042",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P043",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P044",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P045",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P046",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P047",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P048",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C06",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P049",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Bounding unmonitored and undeclared compute",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Chip-stock accounting with uncertainty, checked against Plan A's printed figures",
+    "path": "packages/pilot/external/compute-ledger/README.md",
+    "missing": "no real declaration",
+    "area": "C07"
    },
    {
     "id": "P050",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C07",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P051",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Sampling procedures and sampling randomness",
+    "canary_status": "Analyzed",
+    "workspace_status": "Started",
+    "here": "Public randomness checked by its signature, on real drand rounds (Phase 18)",
+    "path": "benchmarks/lucid_studio/beacon.py",
+    "missing": "not used in a live session",
+    "area": "C07"
    },
    {
     "id": "P052",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Sampled audit and recomputation rates",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "How much to recompute to catch a given share of cheating, as exact formulas",
+    "path": "packages/pilot/external/assurance-curves/README.md",
+    "missing": "no deployment",
+    "area": "C07"
    },
    {
     "id": "P053",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C07",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P054",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Inspection-game modelling of the regime",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "When inspection deters, in closed form and in simulation",
+    "path": "packages/pilot/src/closure/treaty/deterrence.py",
+    "missing": "parameters are the proposals'",
+    "area": "C07"
    },
    {
     "id": "P055",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Keys and hardware roots of trust",
+    "canary_status": "Posed",
+    "workspace_status": "Analyzed",
+    "here": "Device keys derived from a simulated PUF and erased on tamper",
+    "path": "packages/silicon/firmware/flexheg/src/hsm.rs",
+    "missing": "no extraction attack on real hardware",
+    "area": "C08"
    },
    {
     "id": "P056",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Secure boot and firmware integrity",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Firmware that refuses to go back to an older version, with simulated fuses",
+    "path": "packages/silicon/firmware/flexheg/src/counter.rs",
+    "missing": "no secure boot on a chip",
+    "area": "C08"
    },
    {
     "id": "P057",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Governance of mechanism firmware and rule updates",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Updates and rules need a quorum and never go back: random tests against a second copy of the rules (Phase 18)",
+    "path": "packages/silicon/firmware/flexheg/tests/signed_messages.rs",
+    "missing": "no real issuer",
+    "area": "C08"
    },
    {
     "id": "P058",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C08",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P059",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C08",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P060",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C08",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P061",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Verifiable memory wipes and memory challenges",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "Memory challenges on a CPU and, twice, on a free T4 [MEASURED_HW:Tesla T4:f31ba9b]: a CPU core answers single reads faster than the GPU, so that deadline rule fails",
+    "path": "evidence/benchmarks/verification_arena/README.md",
+    "missing": "the replacement bulk check on an H100 or H200",
+    "area": "C08"
    },
    {
     "id": "P062",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Integrity and attack surface of the verification apparatus",
+    "canary_status": "Analyzed",
+    "workspace_status": "Started",
+    "here": "Our own verifiers attacked by AI agents; each confirmed break is fixed and kept as a test",
+    "path": "evidence/redteam/REDTEAM_REPORT.md",
+    "missing": "an attack by people outside the project",
+    "area": "C08"
    },
    {
     "id": "P063",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Composing trust across parties and components",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Contracts between the hardware blocks, checked in Lean and by an SMT solver",
+    "path": "packages/silicon/specs/gov_contracts.json",
+    "missing": "cryptography stubbed; nothing built",
+    "area": "C08"
    },
    {
     "id": "P064",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Robustness of on-chip governance mechanisms",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "The governance blocks' formal checks, with the cryptography stubbed",
+    "path": "evidence/phase6_silicon/README.md",
+    "missing": "no physical attack",
+    "area": "C09"
    },
    {
     "id": "P065",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C09",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P066",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Guarantee processor and verification co-hardware",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "The area and timing the governance logic adds, from synthesis",
+    "path": "packages/silicon/src/hwgov/eda/overhead.py",
+    "missing": "no silicon",
+    "area": "C09"
    },
    {
     "id": "P067",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Chip operating licences and off-switches: the on-chip mechanism",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Signed, time-limited cycle leases with a hardware gate, proved and simulated",
+    "path": "packages/silicon/rtl/flexheg/cycle_auth_gate.sv",
+    "missing": "no silicon",
+    "area": "C09"
    },
    {
     "id": "P068",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Licence issuance and key governance",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "A licence server for one issuer or a quorum",
+    "path": "packages/silicon/src/hwgov/annexc/authz_server.py",
+    "missing": "who should hold the keys",
+    "area": "C09"
    },
    {
     "id": "P069",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Hardware enforcement of permitted use",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Inference-only chip designs, and an estimate of the training they could still do",
+    "path": "packages/silicon/src/hwgov/awic/residual_capacity.py",
+    "missing": "no silicon",
+    "area": "C09"
    },
    {
     "id": "P070",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Compute metering and trusted time",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "On-chip meters that sign their readings, proved in RTL",
+    "path": "packages/silicon/rtl/flexheg/vcad_hw_telemetry.sv",
+    "missing": "no silicon; no trusted clock",
+    "area": "C09"
    },
    {
     "id": "P071",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Detecting fabricated logs",
+    "canary_status": "Posed",
+    "workspace_status": "Started",
+    "here": "False labels and edited streams caught on published H100 recordings; values rewritten consistently pass",
+    "path": "evidence/benchmarks/verifier_challenge/README.md",
+    "missing": "a log source the operator cannot write",
+    "area": "C09"
    },
    {
     "id": "P072",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Challenge-response timing checks",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "Answer times measured on a free T4 [MEASURED_HW:Tesla T4:f31ba9b]: a deadline on single reads does not separate the GPU from a CPU",
+    "path": "evidence/benchmarks/verification_arena/README.md",
+    "missing": "the replacement bulk check on an H100 or H200",
+    "area": "C09"
    },
    {
     "id": "P073",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C09",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P074",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C09",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P075",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C09",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P076",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C09",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P077",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Cross-hardware bit-exact replay and emulation",
+    "canary_status": "Started",
+    "workspace_status": "Blocked",
+    "here": "A pre-registered test of identical matrix products across GPUs",
+    "path": "evidence/track4_hw/PREREGISTRATION.md",
+    "missing": "two or more H100/H200 GPUs",
+    "area": "C10"
    },
    {
     "id": "P078",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Compute accounting: MFU, HFU and declared operations",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "The efficiency slack a set of fixed settings leaves, as a reading of a probe",
+    "path": "packages/pilot/src/closure/slack_left.py",
+    "missing": "an H100 or H200 probe",
+    "area": "C10"
    },
    {
     "id": "P079",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Independent verification of declared training-compute totals",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Random pieces of a declared run recomputed, on toy work",
+    "path": "packages/silicon/src/hwgov/recompute.py",
+    "missing": "a real run",
+    "area": "C10"
    },
    {
     "id": "P080",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Bit-exact training replay",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Training segments replayed from certified seeds, on a toy model",
+    "path": "packages/silicon/src/hwgov/training_proofs.py",
+    "missing": "a GPU",
+    "area": "C10"
    },
    {
     "id": "P081",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Bit-exact inference replay (same hardware class)",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A reproducibility test and a tolerance that holds its false-alarm rate, on a CPU",
+    "path": "packages/pilot/src/closure/repro.py",
+    "missing": "a GPU serving stack",
+    "area": "C10"
    },
    {
     "id": "P082",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Statistical inference verification (TOPLOC / DiFR family)",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Reference code for both families, tested on a CPU",
+    "path": "packages/pilot/external/fides/README.md",
+    "missing": "a production model",
+    "area": "C10"
    },
    {
     "id": "P083",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C10",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P084",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Inference verification on evolving architectures",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Recomputation checks for mixture-of-experts and speculative decoding, on toy models",
+    "path": "packages/pilot/src/closure/frontier.py",
+    "missing": "a production model",
+    "area": "C10"
    },
    {
     "id": "P085",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C10",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P086",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C10",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P087",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C10",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P088",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Proof-of-learning / proof-of-training-transcript",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A script that replays training segments of a small language model",
+    "path": "packages/pilot/external/ai-2040-verification/proof_of_learning.py",
+    "missing": "a real run",
+    "area": "C11"
    },
    {
     "id": "P089",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Zero-knowledge proofs of training and inference",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "A proof of GPT-2's 512-token reply checked without the weights [MEASURED_CPU:f88f08e], and Lean-checked tables for five functions; neither hides the weights",
+    "path": "evidence/phase4_cvfgpt2/README.md",
+    "missing": "zero knowledge; a small proof; a larger model",
+    "area": "C11"
    },
    {
     "id": "P090",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Proof-of-work and proof of declared non-AI use",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "A checker for declared cryptocurrency mining",
+    "path": "packages/silicon/src/hwgov/pow.py",
+    "missing": "no miner's records",
+    "area": "C11"
    },
    {
     "id": "P091",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Verifiable confidential computing via network commitments",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Committing to captured traffic by hash and opening one group later",
+    "path": "packages/pilot/src/closure/taphash.py",
+    "missing": "no network hardware",
+    "area": "C11"
    },
    {
     "id": "P092",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Confidentiality and information leakage of verification",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Zero-knowledge disclosures from a compute ledger, with prototype cryptography",
+    "path": "packages/silicon/src/hwgov/vcad/zk_vcad.py",
+    "missing": "an audit of the cryptography",
+    "area": "C11"
    },
    {
     "id": "P093",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Workload-type classification from power and telemetry",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "Training told from inference on published H200 power and H100 counter recordings",
+    "path": "evidence/benchmarks/public_h200/README.md",
+    "missing": "thresholds that carry over to a new session; an adversary on real hardware",
+    "area": "C12"
    },
    {
     "id": "P094",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C12",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P095",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Hidden concurrent compute on declared hardware",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "How much training can sit beside inference before the label audit sees it, from mixtures of published H100 recordings (Phase 18)",
+    "path": "evidence/benchmarks/verifier_challenge/README.md",
+    "missing": "a real mixed run",
+    "area": "C12"
    },
    {
     "id": "P096",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C12",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P097",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C12",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P098",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "AI-enabled verification",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "An automatic inspector, broken 11 ways by an AI agent and fixed [MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]; planted instructions no longer reach its output",
+    "path": "evidence/redteam/phase7_agent/REPORT.md",
+    "missing": "an attack by people outside the project",
+    "area": "C12"
    },
    {
     "id": "P099",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Hardware scope and chip classification",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Which chips count, by total processing performance, as rules",
+    "path": "packages/silicon/src/hwgov/treaty/ccc.py",
+    "missing": "-",
+    "area": "C13"
    },
    {
     "id": "P100",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Compute-threshold definitions and loopholes",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "The proposals' compute thresholds as rules, and how fast unseen compute reaches them",
+    "path": "packages/pilot/src/closure/treaty/thresholds.py",
+    "missing": "-",
+    "area": "C13"
    },
    {
     "id": "P101",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Run lineage, splitting and laundering",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "Split runs caught by certified starting points, on a toy model",
+    "path": "packages/silicon/src/hwgov/training_proofs.py",
+    "missing": "a real run",
+    "area": "C13"
    },
    {
     "id": "P102",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Low-communication distributed training versus bandwidth",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "How much bandwidth distributed training needs, as arithmetic",
+    "path": "packages/silicon/src/hwgov/interconnect/bandwidth.py",
+    "missing": "no measurement",
+    "area": "C13"
    },
    {
     "id": "P103",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C13",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P104",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C13",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P105",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Model identity across evaluation and deployment",
+    "canary_status": "Started",
+    "workspace_status": "Analyzed",
+    "here": "A signed chain from training to deployment, as a protocol model",
+    "path": "packages/silicon/src/hwgov/tee_chain.py",
+    "missing": "a real enclave",
+    "area": "C13"
    },
    {
     "id": "P106",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "On-site physical inspection capacity and practice",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Sample sizes for inspecting a chip registry",
+    "path": "packages/pilot/src/closure/treaty/inspection.py",
+    "missing": "no inspection",
+    "area": "C14"
    },
    {
     "id": "P107",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P108",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P109",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P110",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P111",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P112",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P113",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C14",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P114",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "End-to-end pilots, demonstrations and red-team exercises",
+    "canary_status": "Started",
+    "workspace_status": "Started",
+    "here": "Eight short runs on free T4 GPUs, none passed [MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11], and an AI red team of our own checks",
+    "path": "evidence/runs_t4/README.md",
+    "missing": "a run on data-centre hardware with another party",
+    "area": "C14"
    },
    {
     "id": "P115",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P116",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P117",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P118",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Translating treaty commitments into checkable rules",
+    "canary_status": "Analyzed",
+    "workspace_status": "Analyzed",
+    "here": "Two draft agreements and the SAIN Plan written as rules a program applies",
+    "path": "packages/pilot/src/closure/treaty/fli_articles.py",
+    "missing": "-",
+    "area": "C15"
    },
    {
     "id": "P119",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P120",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P121",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P122",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P123",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P124",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P125",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P126",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    },
    {
     "id": "P127",
-    "area": null,
-    "title_as_supplied": null,
-    "canary_status": null,
-    "workspace_status": "NOT_IN_REPO",
-    "plan_status": "NOT_IN_REPO",
-    "note": "catalogue not vendored: no title or mapping is invented",
-    "source": "evidence/CANARY_MATRIX.md"
+    "area": "C15",
+    "workspace_status": "NOT_ADDRESSED"
    }
   ],
   "areas": [
    {
+    "id": "C01",
+    "title": "Tamper evidence, seals, enclosures and containment",
+    "n": 6,
+    "counts": {
+     "NOT_ADDRESSED": 5,
+     "Analyzed": 1
+    }
+   },
+   {
+    "id": "C02",
+    "title": "Chip identity, design-to-silicon assurance and supply chain",
+    "n": 11,
+    "counts": {
+     "Analyzed": 6,
+     "NOT_ADDRESSED": 5
+    }
+   },
+   {
     "id": "C03",
-    "title_as_supplied": "Power and telemetry (P018, P019, P022)",
-    "workspace_status": "Blocked",
-    "note": "Blocked on hardware for all three problems.",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Side channels, on-device power measurement and telemetry integrity",
+    "n": 5,
+    "counts": {
+     "Blocked": 3,
+     "Analyzed": 1,
+     "Started": 1
+    }
+   },
+   {
+    "id": "C04",
+    "title": "Covert channels, egress and sealed-environment data flow",
+    "n": 3,
+    "counts": {
+     "Analyzed": 3
+    }
+   },
+   {
+    "id": "C05",
+    "title": "Taps, line-rate capture and interconnect attestation",
+    "n": 12,
+    "counts": {
+     "Analyzed": 6,
+     "NOT_ADDRESSED": 6
+    }
+   },
+   {
+    "id": "C06",
+    "title": "Grid and facility sensing, undeclared-facility detection",
+    "n": 11,
+    "counts": {
+     "NOT_ADDRESSED": 10,
+     "Analyzed": 1
+    }
+   },
+   {
+    "id": "C07",
+    "title": "Material accountancy, sampling and inspection games",
+    "n": 6,
+    "counts": {
+     "Analyzed": 3,
+     "NOT_ADDRESSED": 2,
+     "Started": 1
+    }
    },
    {
     "id": "C08",
-    "title_as_supplied": "Roots of trust / TEEs",
-    "workspace_status": "Started",
-    "note": "RTL level: SBY proofs, Lean contracts and firmware tests; nothing on an FPGA or silicon.",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Roots of trust, secure boot, firmware and TEEs",
+    "n": 9,
+    "counts": {
+     "Analyzed": 4,
+     "NOT_ADDRESSED": 3,
+     "Started": 2
+    }
+   },
+   {
+    "id": "C09",
+    "title": "On-chip enforcement, licences, metering and logging",
+    "n": 13,
+    "counts": {
+     "Analyzed": 6,
+     "NOT_ADDRESSED": 5,
+     "Started": 2
+    }
    },
    {
     "id": "C10",
-    "title_as_supplied": "Replay / determinism",
-    "workspace_status": "Blocked",
-    "note": "The GEMM determinism step of the frozen kit has not run (no GPU).",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Replay, determinism and compute accounting",
+    "n": 11,
+    "counts": {
+     "Blocked": 1,
+     "Analyzed": 6,
+     "NOT_ADDRESSED": 4
+    }
    },
    {
     "id": "C11",
-    "title_as_supplied": "Verifiable computation, ZK",
-    "workspace_status": "Started",
-    "note": "Lean-proved bf16 lookup verifiers; not zero-knowledge, not a model-level relation. Problem IDs inside C11 were not supplied.",
-    "source": "evidence/CANARY_MATRIX.md"
+    "title": "Verifiable computation, ZK proofs and network commitments",
+    "n": 5,
+    "counts": {
+     "Analyzed": 4,
+     "Started": 1
+    }
+   },
+   {
+    "id": "C12",
+    "title": "Workload classification and anomaly detection",
+    "n": 6,
+    "counts": {
+     "Started": 3,
+     "NOT_ADDRESSED": 3
+    }
+   },
+   {
+    "id": "C13",
+    "title": "Distributed training, run lineage and model provenance",
+    "n": 7,
+    "counts": {
+     "Analyzed": 5,
+     "NOT_ADDRESSED": 2
+    }
+   },
+   {
+    "id": "C14",
+    "title": "Inspection practice and verification institutions",
+    "n": 9,
+    "counts": {
+     "Analyzed": 1,
+     "NOT_ADDRESSED": 7,
+     "Started": 1
+    }
+   },
+   {
+    "id": "C15",
+    "title": "Institutional and framing questions",
+    "n": 13,
+    "counts": {
+     "NOT_ADDRESSED": 12,
+     "Analyzed": 1
+    }
    }
   ]
  },

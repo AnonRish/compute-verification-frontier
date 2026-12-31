@@ -13,7 +13,7 @@ Before the numbers, what this is not:
   not FP32 GPT-2, and §Fidelity measures how far apart the two are.
 - **The soundness level is analytic.** No proof assistant checks this verifier: it is Python and numpy.
 - **Nothing here ran on a GPU.** The level's fidelity check runs in the benchmark's GPU job and was not run
-  (`[GPU_REQUIRED_UNRUN]`).
+  (`[GPU_REQUIRED_UNRUN]`). Phase 18 estimates it on a CPU (§Fidelity).
 
 ## The field
 
@@ -82,11 +82,30 @@ That check runs in the benchmark's fidelity job, priced on `h200`. It was not ru
 level's bar is unknown: `[GPU_REQUIRED_UNRUN]`. A matched prefix of 6 and 0 tokens on two prompts suggests it is at
 risk. Two prompts are too few to say more.
 
+**Phase 18: the check has changed, and here is an estimate of it.** Since `b7b2a05` (December 2026) the level no longer
+scores the matched prefix. It asks, at each position of the reply that is not part of a repeated loop, whether the token
+is the original model's choice, and the 15 replies must score above those of the best damaged copy of GPT-2, llama.cpp's
+Q3_K_S file. `benchmarks/inference_proofs/level_fidelity.py` runs that test on a CPU with the benchmark's prompts, its
+stored replies and scores of eight copies, and its scoring code. Ours are the replies and the FP32 GPT-2 that judges them.
+
+| | |
+|---|---|
+| Check of our judge: on the benchmark's stored replies it differs from the benchmark's own at | 2 of 50,688 positions (0.00%); the limit was 0.5% |
+| cvf-gpt2-q agrees with GPT-2 at | 81.7% of 733 positions outside loops (95% interval 78.6 to 84.9%) |
+| The bar, Q3_K_S | 66.6% |
+| Result | **It would pass.** The benchmark's own test puts it above the bar (p < 0.0001), and its Fidelity step would read "Partly met" |
+
+`[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]` (`runs/level-fidelity-cb275dc/`). It is an estimate: nothing was proved in it, and the check
+itself is the benchmark's to run (`[GPU_REQUIRED_UNRUN]`). Project Gutenberg changed one of the eight texts behind the
+prompts, Pride and Prejudice, on 21 December 2026, and a first attempt stopped for that reason (`wsl_fidelity.attempt1.log`).
+This run read a copy saved on 17 December, whose SHA-256 is the one that the benchmark pins. Anyone who repeats the run
+needs that text too.
+
 ## The benchmark's own checks (`harness_ci/`)
 
 `harness_ci/wsl_harness.sh` runs the benchmark's tooling on cvf-gpt2 inside WSL2 Ubuntu 26.04:
 
-- the export `inference-proofs` at 25769c4;
+- the export `inference-proofs` at 25769c4 (runs 1 to 4) or b7b2a05 (run 5);
 - uv 0.12.5 and the benchmark's own lockfile;
 - numpy 2.5.2 from the wheel that `inputs.lock` names.
 
@@ -99,6 +118,7 @@ image is built (RFC-0014 B7). Each run is a `git archive` of the commit named.
 | `run2-79fa1cc` | 79fa1cc | 0 | The harness's copy of the run files matched only empty files: GNU find rounds `-size -1M` up to whole MiB. `run/` was copied by hand (`NOTE.md`). C3 and P1 were `not_applicable` because no perturbed commitment was prepared. |
 | `run3-36e04ef` | 36e04ef | 0 | See below. |
 | `run4-9f58c4b` | 9f58c4b | 0 | The same checks once the card is pinned to 0acfc72 (40 zeros until then). The tree with a placeholder image validates with 0 failures, so every source passes INV-CLAIM-3 at the pin. Every other result is as in run 3 (`NOTE.md`). |
+| `run5-cb275dc` (Phase 18) | cb275dc | 0 | The first run at the benchmark's rules of December 2026 (`b7b2a05`), with the card pinned to a95322b and a `properties.yaml`. The tree with a placeholder image validates with 0 failures, and `level check` accepts cvf-gpt2 on the GPT-2 rung (both in the scratch tree only). 22 adapter tests pass. C1, C2, C3 and P1, the controls a row needs, pass, and so do C4, C5, C6 and C8. The traced verifier opens no model file. |
 
 Run 3 in detail:
 
@@ -152,6 +172,8 @@ python -I evidence/phase4_cvfgpt2/measure_cpu.py DATA_CACHE WORK OUT.json
 python -I evidence/phase4_cvfgpt2/first_token_margin.py DATA_CACHE WORK OUT.json FIRST_TOKEN.json
 # the benchmark's checks, in WSL2 (see the header of harness_ci/wsl_harness.sh)
 bash evidence/phase4_cvfgpt2/harness_ci/wsl_harness.sh TAR COMMIT BENCH WHEEL WORK OUT
+# the level's fidelity check, estimated in WSL2 (about an hour; see the header of harness_ci/wsl_fidelity.sh)
+bash evidence/phase4_cvfgpt2/harness_ci/wsl_fidelity.sh TAR COMMIT BENCH WHEEL MODEL WORK OUT
 # the fuzzer
 python -I benchmarks/inference_proofs/track2_fuzz/track2_fuzz.py evidence/phase4_cvfgpt2/track2_fuzz.json --flips 1000 --rewrites 500
 ```
