@@ -75,6 +75,7 @@ This page links every folder under `evidence/`.
 | [`redteam/phase4/`](redteam/phase4/) | The black-box red team, the R03 fix ([`blue_fix/`](redteam/phase4/blue_fix/README.md)), and the F70, F76 and F89 checks and fixes | [`REDTEAM_REPORT_PHASE4.md`](redteam/phase4/REDTEAM_REPORT_PHASE4.md) |
 | [`redteam/phase6/`](redteam/phase6/) | RP6a and RP6b on the benchmark adapters, with reproducers before and after the fix | [`FINDINGS.md`](redteam/phase6/FINDINGS.md) |
 | [`redteam/phase7_agent/`](redteam/phase7_agent/) | The agent red team's 11 breaks (RA01-RA11) | [`REPORT.md`](redteam/phase7_agent/REPORT.md) |
+| [`redteam/phase18_isolated/`](redteam/phase18_isolated/) | The isolated red team of Phase 18: RB01, and what held | [README](redteam/phase18_isolated/README.md) |
 
 ## Gates, traceability and plans
 

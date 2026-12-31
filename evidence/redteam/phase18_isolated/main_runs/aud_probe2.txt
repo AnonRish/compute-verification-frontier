@@ -1,0 +1,8 @@
+top evidence_sha256 + nested verdict       verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+evidence_sha256             verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+evidence                    verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+evidence_pin                verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+pin                         verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+sha256                      verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+nested verdict+evidence_sha256 prefixed    verified=0.0 status=FAIL reason={'verification none/accept': 950.0}
+[exit 0]

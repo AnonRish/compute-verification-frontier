@@ -1,0 +1,18 @@
+=== legit PASS ===
+one verified job 950/1000                    exit=0 status=PASS share=0.95 problems=[]
+
+=== verified_share > 100% within 2% declared slack ===
+one verified job 1015/1000                   exit=0 status=PASS share=1.015 problems=[]  <<< PASS when should FAIL  <<< verified_share > 100% and PASS
+one verified job 1020/1000 (==1.02)          exit=0 status=PASS share=1.02 problems=[]  <<< PASS when should FAIL  <<< verified_share > 100% and PASS
+one verified job 1021/1000 (>1.02)           exit=1 status=FAIL share=1.021 problems=['declared 1021 GPU-s exceeds metered 1000 by > 2%: double counting or a meter that misses devices']
+
+=== lag edges with genuinely-verified job (whitelist honest) ===
+lag90 admitted 2025-11-01 (old)              exit=0 status=PASS share=0.95 problems=[]
+lag90 admitted 2026-05-22 (young)            exit=1 status=FAIL share=0.0 problems=[]
+lag90 admitted exactly 90d before            exit=0 status=PASS share=0.95 problems=[]
+lag90 admitted_by MISSING (auditor file mistake) exit=1 status=FAIL share=0.0 problems=[]
+lag90 admission_sha256 malformed             exit=1 status=FAIL share=0.0 problems=[]
+
+=== non-dict verification (robustness) ===
+verification=string -> FAIL exit 1
+[exit 0]

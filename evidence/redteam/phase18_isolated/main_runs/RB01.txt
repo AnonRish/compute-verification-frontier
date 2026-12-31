@@ -1,0 +1,3 @@
+exit=0 status=PASS verified_share=1.02 metered=1000.0
+FAIL: status=PASS with verified_share=1.02 (> 100%); exit code 0. Break reproduced: uncapped numerator over-declared within the 2% meter slack.
+[exit 1]

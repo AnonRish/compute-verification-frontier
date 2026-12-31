@@ -1,0 +1,7 @@
+point_compression: ['EIGHTH_ROOTS_OF_UNITY', 'FQ', 'FQ2', 'FQ2_ORDER', 'G1Compressed', 'G1Uncompressed', 'G2Compressed', 'G2Uncompressed', 'Optional', 'POW_2_381', 'POW_2_382', 'POW_2_383', 'Tuple', 'Z1', 'Z2', 'b', 'b2', 'compress_G1', 'compress_G2', 'decompress_G1', 'decompress_G2', 'get_flags', 'is_inf', 'is_on_curve', 'is_point_at_infinity', 'modular_squareroot_in_FQ2', 'normalize', 'q']
+curve_order 52435875175126190479447740508185965837690552500527637822603658699938581184513
+field_modulus 4002409555221667393417789825735904156556882819939007885332058136124031650490837864442687629129015664037894272559787
+h2c: ['FQ', 'FQ2', 'G1Uncompressed', 'G2Uncompressed', 'HASH', 'HASH_TO_FIELD_L', 'Tuple', 'add', 'clear_cofactor_G1', 'clear_cofactor_G2', 'expand_message_xmd', 'field_modulus', 'hash_to_G1', 'hash_to_G2', 'hash_to_field_FQ', 'hash_to_field_FQ2', 'iso_map_G1', 'iso_map_G2', 'map_to_curve_G1', 'map_to_curve_G2', 'multiply_clear_cofactor_G1', 'multiply_clear_cofactor_G2', 'optimized_swu_G1', 'optimized_swu_G2', 'os2ip']
+g2p: ['BLSPubkey', 'BLSSignature', 'G1Compressed', 'G1Uncompressed', 'G1_to_pubkey', 'G2Compressed', 'G2Uncompressed', 'G2_to_signature', 'Optimized_Field', 'Optimized_Point3D', 'compress_G1', 'compress_G2', 'curve_order', 'decompress_G1', 'decompress_G2', 'i2osp', 'is_inf', 'multiply', 'os2ip', 'pubkey_to_G1', 'signature_to_G2', 'subgroup_check']
+G2Basic: ['Aggregate', 'AggregateVerify', 'DST', 'KeyGen', 'KeyValidate', 'Sign', 'SkToPk', 'Verify', 'xmd_hash_function']
+[exit 0]

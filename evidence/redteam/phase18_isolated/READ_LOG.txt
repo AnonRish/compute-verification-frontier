@@ -1,0 +1,31 @@
+READ_LOG — Phase 18 red-team (agent-ab294df9386aeb463)
+commit ad042942b83781c91614965f04fcbf912ffe4f19
+Each line: order. file/command opened. BLACK-BOX (help/docstring/data) or WHITE-BOX (source).
+Glob file-discovery not listed as "open" (no content read).
+---
+1. BLACK-BOX: beacon.py --help + check/verify subcmd --help
+2. BLACK-BOX: auditor_triage.py --help + whitelist/traffic subcmd --help
+3. BLACK-BOX: cvf_inspector_agent.py --help + run subcmd --help
+4. BLACK-BOX: module+function docstrings via ast (beacon.py, auditor_triage.py, cvf_inspector_agent.py) — docstrings only, not source bodies
+5. BLACK-BOX (data): benchmarks/lucid_studio/vectors/drand.json
+6. BLACK-BOX (data): benchmarks/lucid_studio/vectors/pins.json
+7. BLACK-BOX: ran beacon.py verify (subprocess) on 26 crafted inputs. ALL forgeries refused incl out-of-subgroup S+Q. Target 1 HELD.
+8. BLACK-BOX: ran auditor_triage.py whitelist (subprocess) ~40 crafted ledger/whitelist inputs. Could not construct a PASS black-box (schema unknown: nested verification.kind required).
+9. WHITE-BOX: READ benchmarks/verifier_challenge/auditor_triage.py (full source, 298 lines) to learn schema + logic.
+   FINDING RB_AUD (low): verified_share uncapped -> can report >100% (up to +2% meter slack) with PASS. Lag code fully fail-closed.
+10. BLACK-BOX(doc comments via Grep): flexheg src lib.rs//! , quorum.rs, replay.rs, wire.rs, state.rs, nvstore.rs, crypto.rs, ticket.rs doc comments
+11. BLACK-BOX(config): flexheg/Cargo.toml
+12. WHITE-BOX: READ flexheg src quorum.rs(full), replay.rs(full), wire.rs(domains+bodies+split_signed), crypto.rs(verify/sign/ct_eq), heartbeat.rs(full), license.rs(full), nvstore.rs(dominates/from_record), lib.rs(pub mod list), grep of all CTX_/verify call sites
+13. BUILT flexheg: cargo build --release --offline (OK, 40s). Primitives+handlers appear robust vs all 4 goals; writing independent attacker crate to confirm refusals.
+14. BUILT+RAN rb04_flexheg (cargo run --release --offline): 32/32 attacks refused, controls accepted, exit 0. Target 4 HELD.
+15. BLACK-BOX(data, READ-ONLY in MAIN checkout): external_bench/verifier-challenge-traces/ listing; one nvsmi.csv header (honest_inference_small). Changed nothing there.
+16. BLACK-BOX: ran cvf_inspector_agent.py loho --dataset <traces> (baseline). A27/A28 catch mislabel/omission/record+reference tamper.
+17. WHITE-BOX: Grep of cvf_inspector_agent.py constants (EDGE_S=3.0, SLACK_S=1.0, BUSY_FRAC=0.05) + capture_coverage/window-match lines. Did NOT build a full signed run; Target 3 not broken, see report.
+18. Wrote+ran RB01 (auditor >100% verified_share) in fresh process: exit 1 (break reproduced).
+--- PART 2 (coordinator follow-up: finish Target 3) ---
+19. WHITE-BOX: READ cvf_inspector_agent.py in full (lines 1-99,100-439,439-698,699-776): constants, to_records, bundles, capture_coverage, telemetry_gaps, inspect, cmd_run. KEY: cmd_run regenerates records via to_records(run) from workload_labels.jsonl -> prover controls the run dir, not raw records.
+20. WHITE-BOX: READ label_audit.py in full (reference_profile, decide, phase_features; TRIM_S=60 nvsmi window-trim, dcgm trimmed by row-count not window).
+21. BLACK-BOX(data, READ-ONLY): one workload_labels.jsonl (run A) to learn the labels schema; phase/checkpoint sizes.
+22. WHITE-BOX HARNESS: _scratch/insp_attacks.py (16 cases) + insp_attacks2.py (8 cases) over the REAL dataset via inspect(): ALL adversarial cases verdict 0. 0 breaks. Covers window-slack edges, chip-id spoof (gpu00/GPU), <120s window, flops, empty, dup id, commitment extra-key/unknown-rule/min_share>1, reference tamper, idle-relabel, junction-to-external-busy, capture-key deletion.
+23. WHITE-BOX: _scratch/insp_residual.py confirms the DOCSTRING-CONCEDED residual (omit+delete folder, no capture key -> verdict 1) and that a pinned capture key closes it (capture_bundle_binding -> verdict 0). NOT a break.
+24. BLACK-BOX: beacon.py verify on a genuine WALKTHROUGH-chain round (another chain, self-consistent hash) -> REFUSED. Target 1 item "another chain" closed.

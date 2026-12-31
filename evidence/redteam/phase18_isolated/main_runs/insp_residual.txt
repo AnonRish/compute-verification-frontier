@@ -1,0 +1,6 @@
+no capture key : verdict=1 rule=none
+with capture key: verdict=0 rule=capture_bundle_binding
+
+CONCEDED RESIDUAL reproduced: True (no-key -> verdict 1, hidden training unseen)
+Capture key closes it: True (rule=capture_bundle_binding)
+[exit 0]

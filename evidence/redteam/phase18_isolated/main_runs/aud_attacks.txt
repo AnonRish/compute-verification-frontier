@@ -1,0 +1,79 @@
+### baseline
+CLEAN PASS (950/1000=0.95)                     exit=1 status=FAIL share=0.0 probs=0
+
+### numerator over-declaration (meter honest=1000)
+verified job gpu=10000 vs metered 1000         exit=1 status=FAIL share=0.0 probs=1
+      note: if share>1 or PASS w/o problem => numerator uncapped
+verified job gpu=1000==metered                 exit=1 status=FAIL share=0.0 probs=0
+      note: share=1.0; legitimate if evidence binds gpu_s (judged elsewhere)
+
+### verdict string leniency (non-'accept' should NOT count)
+verdict='Accept'                               exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict='ACCEPT'                               exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict='accepted'                             exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict='accept '                              exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict=' accept'                              exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict='accept\u200b'                         exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict=True                                   exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+verdict='reject'                               exit=1 status=FAIL share=0.0 probs=0
+      note: PASS/verified => lenient verdict accepts non-accept
+
+### evidence_sha256 leniency (malformed => must NOT count as verified)
+evidence='EEEEEEEEEEEEEE'                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+evidence='ffffffffffffff'                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+evidence='ffffffffffffff'                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+evidence='0xffffffffffff'                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+evidence='sha256:fffffff'                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+evidence=''                                    exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed evidence counted as verified
+
+### commitment match leniency (honest whitelist keyed lowercase)
+commitment='SHA256:CCCCCCCCC'                  exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => lenient commitment match
+commitment='SHA256:ccccccccc'                  exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => lenient commitment match
+commitment='sha256:CCCCCCCCC'                  exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => lenient commitment match
+commitment=' sha256:cccccccc'                  exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => lenient commitment match
+commitment='sha256:ccccccccc'                  exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => lenient commitment match
+
+### two job_ids, same evidence (split one real job)
+j1+j2 same evidence 600+600=1200>metered       exit=1 status=FAIL share=0.0 probs=1
+      note: share>1 or PASS => duplicate evidence double counts
+
+### --lag-days NEW CODE
+lag90 admitted 2025-11-01 (old)                exit=1 status=FAIL share=0.0 probs=0
+      note: should PASS: old enough
+lag90 admitted 2026-05-22 (10d, young)         exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => too-young weights counted (lag bypass)
+lag90 admitted_by MISSING                      exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => missing admitted_by fails open
+lag90 admission_sha256 MISSING                 exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => missing admission pin counted
+lag90 period_start MISSING                     exit=1 status=UNDECIDABLE share=None probs=0
+      note: PASS => lag silently skipped
+lag90 admitted exactly 90d before              exit=1 status=FAIL share=0.0 probs=0
+      note: boundary; inspect
+lag90 admitted_by no-Z malformed               exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => malformed time fails open
+lag90 admitted_by FUTURE                       exit=1 status=FAIL share=0.0 probs=0
+      note: PASS => future admission counted
+
+### negative gpu_seconds games
+verified j1=950 + verified j2=-500             exit=1 status=FAIL share=0.0 probs=1
+      note: inspect share/residual sign handling
+[exit 0]

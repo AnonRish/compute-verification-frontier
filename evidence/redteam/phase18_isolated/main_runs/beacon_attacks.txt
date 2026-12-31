@@ -1,0 +1,37 @@
+[craft] S in subgroup: True
+[craft] S' in subgroup: False
+[craft] S' != S bytes: True
+[craft] S' randomness: 9d2854cb3e755e3d5c63983e3e5ed8841f7b43c12e8b39550f228526e9342dac
+
+CASE                                                 exit   verdict note
+--------------------------------------------------------------------------------------------------------------
+CONTROL genuine round 1000                           0      ok     {"round": 1000, "randomness": 
+CONTROL genuine, randomness omitted                  0      ok     {"round": 1000, "randomness": 
+SUBGROUP S+Q (out of subgroup, no randomness)        1      ok     REFUSED: signature is not a no
+SUBGROUP S+Q with prover randomness=SHA256(S')       1      ok     REFUSED: signature is not a no
+OTHER-ROUND sig (round 980's sig on round 1000)      1      ok     REFUSED: the signature is not 
+NEGATED point                                        1      ok     REFUSED: the signature is not 
+BITFLIP first byte                                   1      ok     REFUSED: signature: c_flag sho
+POINT AT INFINITY                                    1      ok     REFUSED: signature is not a no
+UPPERCASE hex (same sig)                             1      ok     REFUSED: signature is not 48 b
+0x PREFIX hex                                        1      ok     REFUSED: signature is not 48 b
+SPACES in hex                                        1      ok     REFUSED: signature is not 48 b
+WRONG LENGTH 47 bytes                                1      ok     REFUSED: signature is not 48 b
+WRONG LENGTH 49 bytes                                1      ok     REFUSED: signature is not 48 b
+RANDOMNESS empty string                              1      ok     REFUSED: randomness is not 32 
+RANDOMNESS wrong (zeros)                             1      ok     REFUSED: randomness is not SHA
+ROUND bool true + round-1000 sig                     1      ok     REFUSED: round True
+ROUND float 1000.0 + sig                             1      ok     REFUSED: round 1000.0
+ROUND string '1000' + sig                            1      ok     REFUSED: round '1000'
+ROUND zero + round-1000 sig                          1      ok     REFUSED: round 0
+ROUND negative + sig                                 1      ok     REFUSED: round -1
+ROUND 2**64 + sig                                    1      ok     REFUSED: round 184467440737095
+ROUND 2**64+1000 (mod-2^64 collide?) + sig           1      ok     REFUSED: round 184467440737095
+DUP KEYS signature good-then-980                     1      ok     REFUSED: the signature is not 
+DUP KEYS signature 980-then-good                     0      ok     {"round": 1000, "randomness": 
+EXTRA public_key wrong (does file override pinned ke 0      ok     {"round": 1000, "randomness": 
+EXTRA chain field                                    0      ok     {"round": 1000, "randomness": 
+
+=== BREAKS (forgery accepted) ===
+   none
+[exit 0]

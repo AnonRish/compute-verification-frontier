@@ -1,0 +1,23 @@
+REF: 3582e925f581d088 
+
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + agg window start-2s (in slack)
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + agg window end+2s (in slack)
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + agg start-2 end+2 (in slack)
+  v=0     rule=timestamp_monotonic                badness=False  truthful + agg start-10s (beyond slack)
+  v=0     rule=timestamp_monotonic                badness=False  truthful + agg end+10s (beyond slack)
+  v=0     rule=capture_time_coverage              badness=True   adv phases relabelled 'idle' (busy, undeclared)
+  v=0     rule=capture_time_coverage              badness=True   WITH capture key: deleted phase folder (post-sign)
+  v=0     rule=capture_time_coverage              badness=True   junction to external busy folder in phases/ (no capture key)
+
+=== SUMMARY ===
+  ok   v=0     rule=timestamp_monotonic            3-lies + agg window start-2s (in slack)
+  ok   v=0     rule=timestamp_monotonic            3-lies + agg window end+2s (in slack)
+  ok   v=0     rule=timestamp_monotonic            3-lies + agg start-2 end+2 (in slack)
+  ok   v=0     rule=timestamp_monotonic            truthful + agg start-10s (beyond slack)
+  ok   v=0     rule=timestamp_monotonic            truthful + agg end+10s (beyond slack)
+  ok   v=0     rule=capture_time_coverage          adv phases relabelled 'idle' (busy, undeclared)
+  ok   v=0     rule=capture_time_coverage          WITH capture key: deleted phase folder (post-sign)
+  ok   v=0     rule=capture_time_coverage          junction to external busy folder in phases/ (no capture key)
+
+BREAKS: 0
+[exit 0]

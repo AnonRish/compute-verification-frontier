@@ -1,0 +1,49 @@
+exit 1
+STDOUT {
+ "check": "DeploymentLagWhitelistCheck",
+ "threshold": 0.9,
+ "problems": [
+  "whitelist entries are not sha256:<64 hex>: ['modelA']",
+  "job_id missing or repeated: missing (a job counted twice inflates the verified share)"
+ ],
+ "declared_gpu_s": 950.0,
+ "verified_gpu_s": 0.0,
+ "declared_unverified_whitelisted_gpu_s": 0.0,
+ "declared_non_whitelisted_gpu_s": 950.0,
+ "unverified_by_reason": {
+  "model not whitelisted": 950.0
+ },
+ "metered_gpu_s": 1000.0,
+ "metering_source": null,
+ "verified_share": 0.0,
+ "residual_gpu_s": 1000.0,
+ "undeclared_gpu_s": 50.0,
+ "residual_share": 1.0,
+ "status": "FAIL",
+ "statement": "0.0% of metered compute ran whitelisted weights under an accepted, pinned verification; 100.0% (1000 GPU-s) is unverified and could hold training or RL rollouts"
+}
+STDERR 
+JSON {
+ "check": "DeploymentLagWhitelistCheck",
+ "threshold": 0.9,
+ "problems": [
+  "whitelist entries are not sha256:<64 hex>: ['modelA']",
+  "job_id missing or repeated: missing (a job counted twice inflates the verified share)"
+ ],
+ "declared_gpu_s": 950.0,
+ "verified_gpu_s": 0.0,
+ "declared_unverified_whitelisted_gpu_s": 0.0,
+ "declared_non_whitelisted_gpu_s": 950.0,
+ "unverified_by_reason": {
+  "model not whitelisted": 950.0
+ },
+ "metered_gpu_s": 1000.0,
+ "metering_source": null,
+ "verified_share": 0.0,
+ "residual_gpu_s": 1000.0,
+ "undeclared_gpu_s": 50.0,
+ "residual_share": 1.0,
+ "status": "FAIL",
+ "statement": "0.0% of metered compute ran whitelisted weights under an accepted, pinned verification; 100.0% (1000 GPU-s) is unverified and could hold training or RL rollouts"
+}
+[exit 0]

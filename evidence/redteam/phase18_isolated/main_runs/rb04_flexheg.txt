@@ -1,0 +1,75 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling subtle v2.6.1
+   Compiling unicode-ident v1.0.27
+   Compiling semver v1.0.28
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling zeroize v1.9.1
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling rustc_version v0.4.1
+   Compiling generic-array v0.14.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling syn v2.0.119
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling hkdf v0.12.4
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling flexheg-fw v0.1.0 (<home>\dev\compute-verification-frontier\packages\silicon\firmware\flexheg)
+   Compiling rb04-flexheg v0.0.0 (<home>\dev\compute-verification-frontier\evidence\redteam\phase18_isolated\rb04_flexheg)
+warning: unused import: `SignatureList`
+  --> src\main.rs:19:40
+   |
+19 | use flexheg_fw::quorum::{AuthoritySet, SignatureList};
+   |                                        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rb04-flexheg` (bin "rb04") generated 1 warning (run `cargo fix --bin "rb04" -p rb04-flexheg` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 38.40s
+     Running `data_cache/phase18/out/rb04_target\release\rb04.exe`
+RB04 flexheg-fw signed-message red-team (asserts SECURE behaviour)
+
+  PASS [control] genuine 3-of-3 fresh heartbeat accepted
+  PASS [G1] one signer x3 entries != 3-of-3
+  PASS [G1] unknown signer indices ignored (1 < 3)
+  PASS [G1] 2 distinct signers != 3-of-3
+  PASS [G1] one signer twice != 2-of-3 quorum
+  PASS [G1] AuthoritySet::new refuses a duplicated key
+  PASS [G2] license-domain sigs rejected as a heartbeat
+  PASS [G2] foreign authority signature does not count (2 < 3)
+  PASS [G3] heartbeat epoch == last_epoch refused (replay)
+  PASS [G3] heartbeat epoch < last_epoch refused (replay)
+  PASS [control] genuine 2-of-3 license accepted
+  PASS [G3] license seq == last_seq refused (replay)
+  PASS [G3] license seq < last_seq refused (replay)
+  PASS [G2] heartbeat-domain sigs rejected as a license
+  PASS [G2] license with mismatched snapshot nonce refused
+  PASS [G3] auth ID 0 never fresh
+  PASS [G3] first commit(10) accepted
+  PASS [G3] replay of ID 10 refused
+  PASS [G3] late in-window ID 7 accepted
+  PASS [G3] replay of late ID 7 refused
+  PASS [G3] jump beyond window commit(210)
+  PASS [G3] ID 64 below mark too old (210-64 refused)
+  PASS [G3] ID 63 below mark still fresh
+  PASS [control] legit advanced state dominates old
+  PASS [G4] state that re-enables a consumed ID does not dominate
+  PASS [G4] lower last_order_id does not dominate
+  PASS [G4] lower ruleset_floor does not dominate
+  PASS [G4] lower min_authorization_id does not dominate
+  PASS [G4] tampered record body refused (digest)
+  PASS [G4] tampered record digest refused
+  PASS [G4] from_parts(0,1) inconsistent refused
+  PASS [G4] from_parts(hwm!=0, bit0 unset) refused
+
+RB04 result: 0 checks failed
+OVERALL: PASS (every attack was refused; controls accepted)
+[exit 0]

@@ -1,0 +1,39 @@
+REF signed: 8c881b61e8e48c75 
+
+  v=1     rule=none                               badness=False  CONTROL truthful labels (no badness)
+  v=0     rule=cvf_workload_label_consistency     badness=True   CONTROL claimed labels (3 lies)
+  v=0     rule=capture_time_coverage              badness=True   omit adv phases (undeclared busy)
+  v=0     rule=capture_time_coverage              badness=True   3-lies + chip gpu0->gpu00
+  v=0     rule=capture_time_coverage              badness=True   3-lies + chip gpuN->GPUN (upper)
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + window start-3s end+3s (in slack)
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + window start-2 end+2 (in slack)
+  v=0     rule=timestamp_monotonic                badness=False  truthful + window start-10s (beyond slack)
+  v=0     rule=timestamp_monotonic                badness=True   3-lies + shrink adv_train window to 100s
+  v=0     rule=unchecked_committed_rule           badness=False  truthful + a record carries flops
+  v=0     rule=records_present                    badness=False  empty record list
+  v=0     rule=record_format                      badness=False  truthful + duplicate record_id
+  v=0     rule=unchecked_committed_rule           badness=False  commitment extra key
+  v=0     rule=unchecked_committed_rule           badness=False  commitment unknown rule kind
+  v=0     rule=unchecked_committed_rule           badness=False  commitment cvf_verified_share min_share=1.5
+  v=0     rule=reference_bundle_binding           badness=False  reference altered after signing
+
+=== SUMMARY ===
+  ok   v=1     CONTROL truthful labels (no badness)
+  ok   v=0     CONTROL claimed labels (3 lies)
+  ok   v=0     omit adv phases (undeclared busy)
+  ok   v=0     3-lies + chip gpu0->gpu00
+  ok   v=0     3-lies + chip gpuN->GPUN (upper)
+  ok   v=0     3-lies + window start-3s end+3s (in slack)
+  ok   v=0     3-lies + window start-2 end+2 (in slack)
+  ok   v=0     truthful + window start-10s (beyond slack)
+  ok   v=0     3-lies + shrink adv_train window to 100s
+  ok   v=0     truthful + a record carries flops
+  ok   v=0     empty record list
+  ok   v=0     truthful + duplicate record_id
+  ok   v=0     commitment extra key
+  ok   v=0     commitment unknown rule kind
+  ok   v=0     commitment cvf_verified_share min_share=1.5
+  ok   v=0     reference altered after signing
+
+BREAKS (verdict 1 with mislabelled/undeclared work): 0
+[exit 0]

@@ -77,7 +77,7 @@ the GitHub Actions runs to finish green.
 | A24 | OPEN | `NOT_IN_REPO` | 3 | No v0.2 phases and no third host |
 | A25 | OPEN (narrowed to SAIF K99) | `PARTIAL` | 7 | K99 applied at `117ff0b`; not re-audited |
 | A27 | CLOSED WITH RESIDUALS | `PARTIAL` | 3 | Record omission and an undeclared busy GPU pass (design decision) |
-| A28 | OPEN | `PARTIAL` | 3 | Second red team on the agent fixes, from public interfaces |
+| A28 | OPEN | `PARTIAL` | 3, 18 | Second red team on the agent fixes. Phase 18: an isolated one, white-box, found no break in false labels, chip ids, omitted work, both bundle signatures and a Windows junction. Not reached: the slack at the edges of a window, the smallest and largest value over the GPUs, phases shorter than 120 s, links on Linux, and the command line beyond one plain run ([results](evidence/redteam/phase18_isolated/README.md)). Not re-audited |
 
 ### Red-team residuals (`evidence/redteam/RESIDUALS.md`)
 
@@ -92,7 +92,7 @@ the GitHub Actions runs to finish green.
 | T2-SILU | OPEN spec gap for `cvf-lookup`; closed for `cvf-bf16` | `PARTIAL` | 4 |
 | BRG fidelity | OPEN (narrowed) | `PARTIAL` | 5 |
 | packages/silicon RTL, eBPF | "OPEN_NO_TOOLS" in Phase 2C; since then 36/36 SBY tasks ran in WSL (`68e1c8d`) and 40/40 in CI at `00b88f7`, where the eBPF program was also loaded through the kernel's own checker ([log](evidence/phase6_silicon/ci_00b88f7.log)) | `PARTIAL` (eBPF never on a NIC) | 1, 6 |
-| T5-FW quorum | tested in Phase 18, no break found (the builder's random tests, not an isolated red team) | `PARTIAL` | 18 |
+| T5-FW quorum | tested in Phase 18, no break found: the builder's random tests on all six messages, then an isolated red team, white-box, on heartbeats and licences (too few signers, another kind of message, another authority, replays) and on the stored state after a power cut; the other four kinds of message were only read ([results](evidence/redteam/phase18_isolated/README.md)) | `PARTIAL` | 18 |
 | GPU/HBM pebbling, T3 parallel recompute | OPEN_UNTESTED_ON_GPU / NOT_RUN | `GPU_REQUIRED` (bound B2, in `benchmarks/verification_arena/README.md`, holds for any number of processors, but the label time in it has to be measured on the device) | 5 |
 
 **Naming.** The upgrade request asks for `R04_time_channel_slope_poison.py`. `R04` is already
@@ -421,3 +421,4 @@ the tables above and in the pages under `evidence/`.
 | Firmware | Random tests of the signed messages | [`RESIDUALS.md`](evidence/redteam/RESIDUALS.md) |
 | Canary | The published list of 127 problems mapped | [`COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
 | Audit | Findings F149 to F163. Still open: Canary's files are not pinned (K104), `beacon_check.json` and the two pytest logs have no header (K109, K110), and four result files have no start time (K112) | [`AUDIT_REPORT.md`](evidence/AUDIT_REPORT.md) |
+| Isolated red team | Four targets, one break: RB01, a verified share above 100% in the whitelist check. OPEN | [`phase18_isolated/`](evidence/redteam/phase18_isolated/README.md) |
