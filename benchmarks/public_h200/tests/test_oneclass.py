@@ -41,3 +41,12 @@ def test_the_features_have_no_scale_and_find_the_beat():
     np.testing.assert_allclose(O.features25(7.3 * x + 11, DT), list(f.values()), rtol=1e-6)
     beats = f["env_ac_peak_lag_s"] * 2.5
     assert f["env_ac_peak"] > 0.5 and abs(beats - round(beats)) < 0.02 and round(beats) >= 1
+
+
+def test_the_splits_are_the_dataset_s_days():
+    """From the dataset's splits/*.json: development up to 23 September 2026, test the 24th, calibration the 25th."""
+    core = {"1": "development", "2": "test", "3": "test", "4": "calibration"}          # the cycles of the core panel
+    for name, part in O.SPLIT.items():
+        for run in (r for runs in part.values() for r in runs):
+            late = "test" if run.startswith("negative-4h") else "development"
+            assert (core[run[-1]] if run.startswith("panel-core-") else late) == name, run

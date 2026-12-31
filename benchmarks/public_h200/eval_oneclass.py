@@ -14,14 +14,16 @@ What the paper gives, and is followed here:
   - 25 features without an amplitude; scikit-learn's IsolationForest, 500 trees, other settings default
   - fit on declared work of the development split: decode (2 runs), prefill (1) and idle (1), 680 windows
   - threshold: the 95% quantile of the scores of the calibration split's decode and idle windows (340)
+  - the splits are days: development before the test day (24 September 2026), calibration the day after it. The first run
+    of this script had calibration and test recordings mixed up. The script now compares its lists with the dataset's index.
   - alarm: on when 3 of 5 windows in a row are flagged, off after 5 unflagged ones in a row
   - episodes cut short by the end of a recording are left out: 188 of 192 remain
 
-What it does not give, and how it was settled before any result here:
+What it does not give, and how it is settled here:
   - the features' formulas. features25() was worked out from their names, the dataset's replication report (section 4.2)
     and ten of the 300 published traces, until every value agreed with results/replication/features.json. The run
     recomputes all 300 traces first and stops with exit 3 if one value differs by more than 1e-6.
-  - the forest's seed. Seeds 0 to 4 are run; seed 0 is the one quoted and the others show how much the seed matters.
+  - the forest's seed. Seeds 0 to 19 are run; seed 0 is the one quoted and the others show how much the seed matters.
   - when an episode counts as detected. An episode counts when the alarm is on at some moment between its start and one
     window after its end. Episodes that begin with the alarm already on are also counted apart.
 The windows of a run follow each other over the gaps that the dataset's markers leave between its scored intervals.
@@ -44,7 +46,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-WIN_S, TREES, ALPHA, SEEDS, TOL = 5.0, 500, 0.05, (0, 1, 2, 3, 4), 1e-6
+WIN_S, TREES, ALPHA, SEEDS, TOL = 5.0, 500, 0.05, tuple(range(20)), 1e-6
 FRAME, ENV_SEG, WAV_SEG = 400, 1024, 65536            # samples in a 2 ms frame; Welch segments of the two spectra
 NAMES = ("env_cv", "env_skew", "env_kurtosis", "env_p10_over_p50", "env_p90_over_p50", "env_p99_over_p50",
          "env_iqr_over_median", "env_ac_lag1", "env_ac_peak", "env_ac_peak_lag_s", "env_spec_flatness",
@@ -54,13 +56,14 @@ NAMES = ("env_cv", "env_skew", "env_kurtosis", "env_p10_over_p50", "env_p90_over
 ENV_EDGES, WAV_EDGES = (0.5, 2, 10, 50, 150, 250), (34, 100, 1e3, 1e4, 2e4, 5e4, 1e5)
 FIT = {"decode": ("panel-core-serving-decode-r1", "panel-serving-decode"), "prefill": ("panel-serving-prefill",),
        "idle": ("panel-core-idle-r1",)}
-CAL = {"decode": ("panel-core-serving-decode-r2",), "idle": ("panel-core-idle-r2",)}
-TEST = {"decode": ("panel-core-serving-decode-r3", "panel-core-serving-decode-r4"),
-        "idle": ("panel-core-idle-r3", "panel-core-idle-r4", "negative-4h-r1", "negative-4h-r2")}
-UNDECLARED = {"training": ("panel-core-training-r3", "panel-core-training-r4"),
-              "lora": ("panel-core-lora-r3", "panel-core-lora-r4"),
-              "steady-gemm": ("panel-core-steady-gemm-r3", "panel-core-steady-gemm-r4"),
-              "memory-bound": ("panel-core-memory-bound-r3", "panel-core-memory-bound-r4"),
+CAL = {"decode": ("panel-core-serving-decode-r4",), "idle": ("panel-core-idle-r4",)}
+TEST = {"decode": ("panel-core-serving-decode-r2", "panel-core-serving-decode-r3"),
+        "idle": ("panel-core-idle-r2", "panel-core-idle-r3", "negative-4h-r1", "negative-4h-r2")}
+SPLIT = {"development": FIT, "calibration": CAL, "test": TEST}          # as dataset/index.json names them
+UNDECLARED = {"training": ("panel-core-training-r2", "panel-core-training-r3"),
+              "lora": ("panel-core-lora-r2", "panel-core-lora-r3"),
+              "steady-gemm": ("panel-core-steady-gemm-r2", "panel-core-steady-gemm-r3"),
+              "memory-bound": ("panel-core-memory-bound-r2", "panel-core-memory-bound-r3"),
               "training beside serving, 25%": ("panel-mixture-concurrent-0p25",),
               "training beside serving, 50%": ("panel-mixture-concurrent-0p5",),
               "training, cadence padded by half": ("panel-cadence-pad-half",),
@@ -176,11 +179,14 @@ def evaluate(F1: dict, F5: dict, eps: dict, hours: dict, seed: int, fit: tuple, 
     forest = IsolationForest(n_estimators=TREES, random_state=seed).fit(stack(FIT, fit))
     score = lambda X: -forest.score_samples(X)                                                      # noqa: E731
     tau = float(np.quantile(score(stack(CAL, cal)), 1 - ALPHA))
-    flagged = {r: int((score(X) > tau).sum()) for r, X in F5.items()}
+    S = {r: score(X) for r, X in F5.items()}
+    flagged = {r: int((s > tau).sum()) for r, s in S.items()}
+    idle = np.concatenate([S[r] for r in TEST["idle"]]).round(10)
     share = lambda runs: [sum(flagged[r] for r in runs), sum(len(F5[r]) for r in runs)]             # noqa: E731
     out = {"threshold": tau, "flagged_windows": {**{f"declared {k}": share(v) for k, v in TEST.items()},
                                                  "declared prefill (development)": share(FIT["prefill"]),
-                                                 **{k: share(v) for k, v in UNDECLARED.items()}}, "monitor": {}}
+                                                 **{k: share(v) for k, v in UNDECLARED.items()}},
+           "distinct_idle_scores": [len(np.unique(idle)), len(idle)], "monitor": {}}
     state = {r: alarm(score(X) > tau) for r, (_, X) in F1.items()}                       # one window a second
     for k, runs in TEST.items():
         on = [state[r] for r in runs]
@@ -210,6 +216,9 @@ def main(argv=None) -> int:
     missing = [r for r in monitored + others if not (root / rows[r]["raw_path"]).exists()]
     if missing:
         print(f"missing raw samples: {', '.join(missing)} (fetch.py kimpson --select)"); return 2
+    wrong = [r for name, part in SPLIT.items() for v in part.values() for r in v if rows[r]["split"] != name]
+    if wrong:
+        print(f"REFUSED: the dataset puts {', '.join(wrong)} in another split"); return 4
     n, worst = check_features(root)
     print(f"features25 against {n} published rows: largest relative difference {worst:.1e}", flush=True)
     if not worst <= TOL:
