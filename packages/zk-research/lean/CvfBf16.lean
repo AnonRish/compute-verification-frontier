@@ -8,8 +8,9 @@ ZkResearch.Bf16, ZkResearch.Bytes, ZkResearch.Bf16Verifier). `MainBf16.lean` onl
   cvf-bf16 dump-table OUT_FILE      the canonical table as a safetensors file (BF16, 65536 entries)
   cvf-bf16 verify-fn FN COMMITMENT REQUEST_FILE CLAIMED_OUTPUT_FILE PROOF_DIR
   cvf-bf16 dump-table-fn FN OUT_FILE
-      the same for the table of FN = exp (`Bf16.expTable`) or sigmoid (`Bf16.sigTable`); the
-      verdict is `ZkResearch.decideBytesExp` or `ZkResearch.decideBytesSig`
+      the same for the table of FN = exp (`Bf16.expTable`), sigmoid (`Bf16.sigTable`), cos
+      (`Bf16.cosTable`) or sin (`Bf16.sinTable`); the verdict is `ZkResearch.decideBytesExp`,
+      `decideBytesSig`, `decideBytesCos` or `decideBytesSin`
 
 The verdict is `ZkResearch.decideBytes` applied to the bytes of REQUEST_FILE,
 CLAIMED_OUTPUT_FILE, PROOF_DIR/meta.bin and PROOF_DIR/mult.bin and to three challenges drawn from
@@ -97,9 +98,11 @@ structure FnSpec where
 def fnSpec : String → Option FnSpec
   | "exp" => some ⟨Bf16.expTable, decideBytesExp, fnFraming expPinnedHex expPinnedWords⟩
   | "sigmoid" => some ⟨Bf16.sigTable, decideBytesSig, fnFraming sigPinnedHex sigPinnedWords⟩
+  | "cos" => some ⟨Bf16.cosTable, decideBytesCos, fnFraming cosPinnedHex cosPinnedWords⟩
+  | "sin" => some ⟨Bf16.sinTable, decideBytesSin, fnFraming sinPinnedHex sinPinnedWords⟩
   | _ => none
 
-/-- `verify-fn`: as `verifyCmd`, with the verdict `s.decide` (`decideBytesExp` or `decideBytesSig`). -/
+/-- `verify-fn`: as `verifyCmd`, with the verdict `s.decide` (`decideBytesExp` and its siblings). -/
 def verifyFnCmd (s : FnSpec) (commitArg reqPath claimPath proofDir : String) : IO UInt32 := do
   let some req ← readBytes reqPath | invalid "request file unreadable"
   let some claim ← readBytes claimPath | invalid "claimed output file unreadable"
@@ -145,14 +148,15 @@ def run (args : List String) : IO UInt32 := do
   | ["verify-fn", fn, c, req, claim, dir] =>
     match fnSpec fn with
     | some s => verifyFnCmd s c req claim dir
-    | none => invalid "FN must be exp or sigmoid"
+    | none => invalid "FN must be exp, sigmoid, cos or sin"
   | ["dump-table-fn", fn, out] =>
     match fnSpec fn with
     | some s => IO.FS.writeBinFile out (tableBytesOf s.table); return 0
-    | none => invalid "FN must be exp or sigmoid"
+    | none => invalid "FN must be exp, sigmoid, cos or sin"
   | _ =>
     IO.eprintln ("usage: cvf-bf16 verify COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table OUT" ++
-      " | verify-fn FN COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table-fn FN OUT (FN: exp, sigmoid)")
+      " | verify-fn FN COMMITMENT REQUEST CLAIMED_OUTPUT PROOF_DIR | dump-table-fn FN OUT" ++
+      " (FN: exp, sigmoid, cos, sin)")
     return 2
 
 end CvfBf16

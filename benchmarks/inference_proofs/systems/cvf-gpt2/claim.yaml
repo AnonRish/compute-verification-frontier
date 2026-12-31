@@ -1,4 +1,4 @@
-# Claim card (RFC-0002) for cvf-gpt2. Every value is stated in README.md (and the code it names) at the pinned commit.
+# Claim card (STANDARD.md §4.4) for cvf-gpt2. Every value is stated in README.md (and the code it names) at the pin.
 # The sources are pinned to 0acfc72, the last commit that changes a file the image copies (cvfgpt2/ is f88f08e's).
 schema: "claim/1"
 system: "cvf-gpt2"
@@ -17,8 +17,8 @@ security:
   level: >-
     Analytic, not machine-checked. For one Fiat-Shamir attempt: a wrong weight product survives its five Freivalds
     checks with probability at most (2/p)^5 < 2^-149 (p = 2013265921), and a wrong commitment answer survives its
-    309 opened columns with probability below 4^-309 = 2^-618. A prover making Q hash queries succeeds with probability
-    at most about Q * 2^-149, plus the probability of a SHA-256 collision.
+    309 opened columns with probability below 4^-309 = 2^-618. A classical prover making Q hash queries succeeds with
+    probability at most Q * 2^-149 + Q^2 * 2^-256, the second term for a SHA-256 collision. For one proof of one request.
   model: {assumption: "SHA-256 is collision resistant (Merkle binding) and is modelled as a random oracle (Fiat-Shamir)", adversary: "classical"}
   setup: "transparent"
 zero_knowledge:
@@ -34,7 +34,7 @@ assumptions:
   - "SHA-256 is collision resistant: binding of the Merkle commitment to each matrix"
   - "SHA-256 behaves as a random oracle: the Fiat-Shamir challenges are unpredictable before the values they bind (acts.bin, then the commitment answers) are fixed"
   - "Post-quantum: only a hash function is assumed (no discrete logarithm, factoring or pairing). Security against a quantum adversary is not stated: this Fiat-Shamir transform is not analysed in the quantum random-oracle model."
-  - "The commitment is made by `commit` over the published weights (the benchmark's commit step); the verifier trusts the commitment record it is given (RFC-0005)"
+  - "The commitment is made by `commit` over the published weights (the benchmark's commit step); the verifier trusts the commitment record it is given (systems/README.md §4)"
   - "The verifier's arithmetic is exact as README.md argues: integer-valued float64 products below 2^53, integer sums, and IEEE-754 elementwise operations. This is tested on two architectures of model, not proved."
 assumptions_not_stated: false
 coverage:

@@ -12,10 +12,10 @@ Formats (all little endian, decoded by the proved functions of ZkResearch/Bytes.
   proof/meta.bin             12 u32 words: "cvfb", "f16" + version 1, n, d, the 32 commitment bytes
   proof/mult.bin             d entries (u32 row, u32 multiplicity), rows strictly increasing, mult >= 1
 
-The same runs for the exp and sigmoid tables (Phase 4, Priority A): `--fn exp` or `--fn sigmoid`
+The same runs for the other tables: `--fn exp` or `--fn sigmoid` (Phase 4, Priority A), `--fn cos` or `--fn sin` (Phase 18)
 (before the subcommand). The model is then `exp_bf16_table.safetensors` or
 `sigmoid_bf16_table.safetensors` (written by `cvf-bf16 dump-table-fn FN`), and the verifier is
-`cvf-bf16 verify-fn FN`, whose verdict is `ZkResearch.decideBytesExp` or `decideBytesSig`
+`cvf-bf16 verify-fn FN`, whose verdict is `ZkResearch.decideBytesExp`, `decideBytesSig`, `decideBytesCos` or `decideBytesSin`
 (ZkResearch/Bf16FnVerifier.lean). The default, `--fn silu`, is the Step 4.1 behaviour unchanged.
 
 Subcommands (run from anywhere; paths are explicit):
@@ -157,13 +157,13 @@ def silu_f32_truncated(c: int) -> int:
 
 
 def fn_f32_truncated(c: int) -> int:
-    """P2's prover for exp and sigmoid: the function in binary32 arithmetic, then bf16 by truncation
+    """P2's prover for the other tables: the function in binary32 arithmetic, then bf16 by truncation
     (round toward zero). Special values as in the committed table."""
     if FN == "silu":
         return silu_f32_truncated(c)
     e, m = (c >> 7) & 0xFF, c & 0x7F
     if e == 0xFF:
-        if m:
+        if m or FN in ("cos", "sin"):
             return 0x7FC0
         return (0x7F80 if c == 0x7F80 else 0) if FN == "exp" else (0x3F80 if c == 0x7F80 else 0)
 
@@ -180,7 +180,10 @@ def fn_f32_truncated(c: int) -> int:
             return math.inf
 
     x = bf16_value(c)
-    y = exp32(x) if FN == "exp" else f32(1.0 / f32(1.0 + exp32(-x)))
+    if FN in ("cos", "sin"):
+        y = f32(math.cos(x) if FN == "cos" else math.sin(x))
+    else:
+        y = exp32(x) if FN == "exp" else f32(1.0 / f32(1.0 + exp32(-x)))
     return struct.unpack("<I", struct.pack("<f", y))[0] >> 16
 
 
@@ -408,7 +411,7 @@ def make_case(work: Path, out_dir: Path, n: int = 4096) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fn", choices=["silu", "exp", "sigmoid"], default="silu")
+    ap.add_argument("--fn", choices=["silu", "exp", "sigmoid", "cos", "sin"], default="silu")
     ap.add_argument("cmd", choices=["setup", "controls", "tamper", "timing", "case"])
     ap.add_argument("work", type=Path)
     ap.add_argument("out", type=Path, nargs="?")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recomputation a space-pruning prover pays under cvf_arena_blue, in label hash evaluations per session.
 
-    python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
+    python benchmarks/verification_arena/pruning_cost.py --k 14 16 --keep 1 2 4 0 -1 --out <a new file>
 
 For n = 2^k nodes and 32 challenges, a prover that keeps every m-th label answers correctly but recomputes the rest
 from kept ancestors after the reveal; keep 0 is the Rebuilder, which stores no labels at all and rebuilds every label
@@ -35,7 +35,8 @@ def main() -> int:
     ap.add_argument("--keep", type=int, nargs="+", default=[1, 2, 4, 8, 0, -1])
     ap.add_argument("--sessions", type=int, default=10)
     a = ap.parse_args()
-    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    git = lambda *c: subprocess.run(["git", "-C", str(HERE), *c], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    commit, dirty = git("rev-parse", "HEAD"), bool(git("status", "--porcelain", "--untracked-files=no"))
     rows, t0 = [], time.time()
     for k in a.k:
         for m in a.keep:
@@ -51,7 +52,8 @@ def main() -> int:
                 times.append(res["elapsed_s"])
                 deadline = res["deadline_s"]
                 rejected += not res["accept"]
-            rows.append({"n": 1 << k, "keep_every": m, "sessions": a.sessions, "mean": statistics.mean(costs),
+            rows.append({"n": 1 << k, "keep_every": m, "prover": type(p).__name__, "sessions": a.sessions,
+                         "mean": statistics.mean(costs),
                          "min": min(costs), "max": max(costs), "elapsed_s_median": statistics.median(times),
                          "elapsed_s_max": max(times), "deadline_s_last": deadline, "rejected_on_time": rejected})
             print(json.dumps(rows[-1]), flush=True)
@@ -68,7 +70,9 @@ def main() -> int:
                          "raw_sha256_call_s: one hashlib SHA-256 call on a label-sized input, best of 3 x 200000; "
                          "a rebuilder with no Python graph overhead pays about this per label.")}
     print(json.dumps(out_hash), flush=True)
-    out = {"schema": "cvf-arena-pruning/2", "commit": commit, "seconds": round(time.time() - t0, 1), "hash_costs": out_hash,
+    out = {"schema": "cvf-arena-pruning/3", "commit": commit, "working_tree_dirty": dirty,
+           "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)), "seconds": round(time.time() - t0, 1),
+           "settings": {"k": a.k, "keep": a.keep, "sessions": a.sessions}, "hash_costs": out_hash,
            "host": f"{platform.processor()} / {platform.platform()}", "python": platform.python_version(),
            "tag": f"[MEASURED_CPU:{platform.processor()}:{commit[:7]}]", "rows": rows}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,9 @@
 * `sinTable_correct`: NaN, +Inf, -Inf ↦ 0x7FC0; every finite code has a finite entry within the same
   bound of sin x (at ±0 the entry is the code itself, exact);
 * `sinTable_tight` (988299/1000000) and `sinTable_attained` (988298/1000000 at 0x7C85, where the
-  entry lies above the enclosure: `upperOK`, `upper_between`).
+  entry lies above the enclosure: `upperOK`, `upper_between`);
+* `decideBytesCos_true_cos`, `decideBytesSin_true_sin` (Phase 18): end to end on raw bytes, as
+  `decideBytesExp_true_exp`.
 
 Ingredients: `ZkReal.Trig` (enclosure and checker soundness), `ZkReal.AllCodesCos` and
 `ZkReal.AllCodesSin` (the kernel's evaluation of the checkers on all codes, `decide +kernel`),
@@ -21,6 +23,7 @@ import ZkReal.AllCodesCos
 import ZkReal.AllCodesSin
 import ZkReal.Theorem
 import ZkReal.ExpSig
+import ZkResearch.Bf16FnVerifier
 
 namespace ZkReal
 
@@ -201,5 +204,51 @@ theorem sinTable_attained :
   push_cast at key
   rw [div_mul_eq_mul_div, div_le_iff₀ (by norm_num)]
   linarith
+
+/-! ### On raw bytes (Phase 18) -/
+
+section RawBytes
+
+open ZkResearch
+
+/-- **End to end, on raw bytes (cos).** If `cvf-bf16 verify-fn cos` (`decideBytesCos`) accepts on
+more than a 2^-128 fraction of the p^3 challenge triples, the claim decodes to xs.map cosTable,
+so every claimed output satisfies `cosTable_correct`. -/
+theorem decideBytesCos_true_cos (commitArg : String) (req claim metaB mult : List UInt8)
+    (h : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesCos commitArg req claim metaB mult)).length *
+        2 ^ 128) :
+    ∃ xs : List ℕ, Bytes.decodeCodes req = some xs ∧
+      Bytes.decodeCodes claim = some (xs.map cosTable) ∧
+      ∀ x ∈ xs, x < 65536 ∧
+        (isNaN x = true → cosTable x = canonNaN) ∧
+        (x = posInf → cosTable x = canonNaN) ∧
+        (x = negInf → cosTable x = canonNaN) ∧
+        (isFin x = true → isFin (cosTable x) = true ∧
+          |bf16val (cosTable x) - Real.cos (bf16val x)| ≤ |Real.cos (bf16val x)| / 2 ^ 8 + 1 / 2 ^ 120) := by
+  obtain ⟨xs, hx, hy⟩ := decideBytesCos_sound' commitArg req claim metaB mult h
+  refine ⟨xs, hx, hy, fun x hxm => ?_⟩
+  have hlt := (Bytes.decodeCodes_some hx).2 x hxm
+  exact ⟨hlt, cosTable_correct x hlt⟩
+
+/-- **End to end, on raw bytes (sin).** The same for sin. -/
+theorem decideBytesSin_true_sin (commitArg : String) (req claim metaB mult : List UInt8)
+    (h : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesSin commitArg req claim metaB mult)).length *
+        2 ^ 128) :
+    ∃ xs : List ℕ, Bytes.decodeCodes req = some xs ∧
+      Bytes.decodeCodes claim = some (xs.map sinTable) ∧
+      ∀ x ∈ xs, x < 65536 ∧
+        (isNaN x = true → sinTable x = canonNaN) ∧
+        (x = posInf → sinTable x = canonNaN) ∧
+        (x = negInf → sinTable x = canonNaN) ∧
+        (isFin x = true → isFin (sinTable x) = true ∧
+          |bf16val (sinTable x) - Real.sin (bf16val x)| ≤ |Real.sin (bf16val x)| / 2 ^ 8 + 1 / 2 ^ 120) := by
+  obtain ⟨xs, hx, hy⟩ := decideBytesSin_sound' commitArg req claim metaB mult h
+  refine ⟨xs, hx, hy, fun x hxm => ?_⟩
+  have hlt := (Bytes.decodeCodes_some hx).2 x hxm
+  exact ⟨hlt, sinTable_correct x hlt⟩
+
+end RawBytes
 
 end ZkReal

@@ -9,7 +9,8 @@ The matrices (closure.coverage.ROWS: AI 2040 Plan A, 79 requirements; closure.pa
 test_pause_claims.py). That check does not run anything. This script:
   1. runs the structural validators;
   2. runs every cited test under packages/pilot/tests in one pytest process (JUnit XML);
-  3. reads the vendored tests' outcomes from a fresh `closure external test --json` run (cited per repository);
+  3. reads the vendored tests' outcomes from a saved `closure external test --json` run (cited per repository), and
+     says whether the vendored code has changed since that run;
   4. re-derives the 114 printed numbers of the Hardwired Pause paper (closure.pause.paper_claims);
   5. writes TRACEABILITY.json and TRACEABILITY.md: per requirement, its status and the outcome of each cited test.
 A requirement is "traced" when it is implemented or hardware-gated and every cited test passed, or when it is
@@ -22,6 +23,7 @@ import argparse
 import datetime as dt
 import json
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -111,7 +113,12 @@ def main() -> int:
     local = {t for r in rows_a + rows_h for t in r["tests"] if not t.startswith("external/")}
     outcomes, rc, tail = run_pilot_tests(local)
     raw = json.loads(Path(a.external).read_text(encoding="utf-8"))
-    raw = raw["results"] if isinstance(raw, dict) else raw           # {meta, results} as saved in evidence, or a bare list
+    sweep = re.search(r":([0-9a-f]{7,40})\]", raw["meta"]["tag"]).group(1) if isinstance(raw, dict) else None
+    since = sweep and git("diff", "--name-only", sweep, "HEAD", "--", "packages/pilot/external",
+                          ":!packages/pilot/external/README.md")
+    vendored = ("run now" if sweep is None else f"run at `{sweep}`; the vendored code has "
+                + ("not changed since" if since == "" else "**changed since**"))
+    raw = raw["results"] if isinstance(raw, dict) else raw       # {meta, results} as saved in evidence, or a bare list
     ext = {r["repo"]: r["cited"] for r in raw}
     ext_meta = {r["repo"]: {k: r[k] for k in ("status", "passed", "skipped", "failures", "errors", "seconds")}
                 for r in raw}
@@ -121,7 +128,7 @@ def main() -> int:
     doc = {"header": head, "structural_errors": struct,
            "pilot_cited_tests": {"n": len(local), "pytest_returncode": rc, "pytest_tail": tail,
                                  "outcomes": dict(sorted(outcomes.items()))},
-           "external_suites": ext_meta, "hardwired_pause_printed_numbers": {
+           "external_suites": ext_meta, "external_suites_run": vendored, "hardwired_pause_printed_numbers": {
                **cs, "not_ok": {c.id: {"status": c.status, "note": c.note} for c in claims if c.status != "OK"}},
            "plan_a": {"n": len(ta), "verdicts": counts(ta), "rows": ta},
            "hardwired_pause": {"n": len(th), "verdicts": counts(th), "rows": th}}
@@ -134,7 +141,7 @@ def main() -> int:
           f"Structural check (every cited function and test exists): Plan A {len(struct['plan_a'])} error(s), "
           f"Hardwired Pause {len(struct['hardwired_pause'])} error(s).", "",
           f"Cited tests in `packages/pilot/tests`: {len(local)} (pytest exit {rc}: {' '.join(tail)}). Vendored "
-          f"suites (fresh `closure external test` run): "
+          f"suites (`closure external test`, {vendored}): "
           + ", ".join(f"{k} {v['status']}" for k, v in sorted(ext_meta.items())) + ".", "",
           f"Hardwired Pause printed numbers re-derived: {cs['total']} (OK {cs['OK']}, WORDING {cs['WORDING']}, "
           f"INCONSISTENT {cs['INCONSISTENT']}). WORDING means the number reproduces under the reading stated in the "
@@ -152,7 +159,7 @@ def main() -> int:
     bad = [r["id"] for r in ta + th if r["verdict"] == "NOT TRACED"]
     print(f"plan_a {counts(ta)}; hardwired_pause {counts(th)}; printed numbers {cs}; structural "
           f"{sum(map(len, struct.values()))} error(s); NOT TRACED: {bad or 'none'}")
-    return 1 if bad or any(struct.values()) or cs["INCONSISTENT"] else 0
+    return 1 if bad or any(struct.values()) or cs["INCONSISTENT"] or "**" in vendored else 0
 
 
 if __name__ == "__main__":

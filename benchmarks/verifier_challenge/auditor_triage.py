@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Auditor triage: deployment-lag whitelist accounting and disguised AI R&D / RL-rollout traffic flags.
 
-    python auditor_triage.py whitelist --ledger ledger.json --whitelist whitelist.json [--threshold 0.90] [--json out]
+    python auditor_triage.py whitelist --ledger ledger.json --whitelist whitelist.json [--threshold 0.90]
+                                       [--lag-days 90] [--json out]
     python auditor_triage.py traffic --requests requests.jsonl [--json out]
 
 Exit 0: the whitelist check PASSed / no stream is flagged. Exit 1: the whitelist check FAILed or was UNDECIDABLE, or
@@ -14,6 +15,14 @@ a stream is flagged. Exit 2: usage.
    verdict is "accept" and its evidence is pinned by a 64-lowercase-hex SHA-256. The check reports the residual it
    cannot see into, as GPU-seconds and as a FLOP ceiling (residual x peak FLOP/s: an upper bound that assumes 100% of
    peak). At a 90% threshold, up to 10% of the metered compute is unverified and could hold training or RL rollouts.
+
+   With --lag-days L the weights must also be old enough: admitted at least L days before the metered period starts.
+   That needs a start time from the meter (`metered.period_start`) and, for each whitelisted commitment, an object
+   {"admitted_by": time, "admission_sha256": 64 hex}. The time is one by which the commitment provably existed, and the
+   pin is of the outside record that shows it, such as a transparency log's inclusion proof or a signed timestamp. Times
+   are UTC, as 2026-12-30T00:00:00Z. A job's own start time is self-declared, so it is not used: weights that come of
+   age during a period count from the next one. Like the verification evidence, the outside record is pinned here and
+   checked elsewhere.
 
 2. Traffic flags. Heuristics over a request log, per stream (tenant / client), for RL-rollout or synthetic-data
    generation disguised as user inference:
@@ -42,6 +51,7 @@ import re
 import statistics
 import sys
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -49,14 +59,39 @@ COMMIT = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
 # ------------------------------------------------------------------------------------------------ 1. whitelist
-def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> dict:
+def _utc(t):
+    """A UTC time written as 2026-12-30T00:00:00Z, or None."""
+    try:
+        return datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError):
+        return None
+
+
+def _too_young(entry, period_start: datetime | None, lag_days: float):
+    """Why these weights do not count as `lag_days` old when the metered period starts, or None if they do."""
+    entry = entry if isinstance(entry, dict) else {}
+    admitted, pin = _utc(entry.get("admitted_by")), entry.get("admission_sha256")
+    if period_start is None or admitted is None:
+        return "no admission time, or no start of the metered period"
+    if not isinstance(pin, str) or not HEX64.fullmatch(pin):
+        return "admission record not pinned by a 64-hex SHA-256"
+    if (period_start - admitted).total_seconds() < lag_days * 86400:
+        return f"admitted less than {lag_days:g} days before the metered period"
+    return None
+
+
+def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90, lag_days: float | None = None) -> dict:
     out = {"check": "DeploymentLagWhitelistCheck", "threshold": threshold, "problems": []}
+    if lag_days is not None:
+        if not (math.isfinite(lag_days) and lag_days >= 0):
+            raise ValueError(f"lag_days {lag_days} is not a finite non-negative number")
+        out["lag_days"] = lag_days
     wl = whitelist.get("commitments", {}) if isinstance(whitelist, dict) else {}
     bad_wl = [c for c in wl if not COMMIT.fullmatch(str(c))]
     if bad_wl:
         out["problems"].append(f"whitelist entries are not sha256:<64 hex>: {bad_wl[:3]}")
     met = (ledger.get("metered") or {})
-    metered = met.get("gpu_seconds")
+    metered, period_start = met.get("gpu_seconds"), _utc(met.get("period_start"))
     jobs = ledger.get("jobs", [])
     peak = ledger.get("peak_flops_per_gpu_s")
     declared = verified = 0.0
@@ -91,12 +126,21 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> d
             unverified_wl += g
             reasons["evidence not pinned by a 64-hex SHA-256"] += g
             continue
+        young = lag_days is not None and _too_young(wl[c] if isinstance(wl, dict) else None, period_start, lag_days)
+        if young:
+            unverified_wl += g
+            reasons[young] += g
+            continue
         verified += g
     out.update(declared_gpu_s=declared, verified_gpu_s=verified, declared_unverified_whitelisted_gpu_s=unverified_wl,
                declared_non_whitelisted_gpu_s=non_wl, unverified_by_reason=dict(reasons))
     if not isinstance(metered, (int, float)) or isinstance(metered, bool) or not metered > 0:
         out.update(status="UNDECIDABLE", reason=("no independently metered total (ledger.metered.gpu_seconds): a "
                                                  "share of self-declared jobs cannot bound undeclared compute"))
+        return out
+    if lag_days is not None and period_start is None:
+        out.update(status="UNDECIDABLE", reason=("no start of the metered period (ledger.metered.period_start): the age "
+                                                 "of the weights cannot be checked"))
         return out
     metered = float(metered)
     if declared > metered * 1.02:
@@ -115,7 +159,8 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90) -> d
         out["status"] = "FAIL"
     else:
         out["status"] = "PASS" if share >= threshold else "FAIL"
-    out["statement"] = (f"{share:.1%} of metered compute ran whitelisted weights under an accepted, pinned "
+    old = "" if lag_days is None else f"admitted at least {lag_days:g} days before the period, "
+    out["statement"] = (f"{share:.1%} of metered compute ran whitelisted weights {old}under an accepted, pinned "
                         f"verification; {resid / metered:.1%} ({resid:.6g} GPU-s) is unverified and could hold "
                         "training or RL rollouts" + (f", at most {out['residual_flop_ceiling']:.3g} FLOP"
                                                      if "residual_flop_ceiling" in out else ""))
@@ -228,6 +273,7 @@ def main(argv=None) -> int:
     w.add_argument("--ledger", required=True)
     w.add_argument("--whitelist", required=True)
     w.add_argument("--threshold", type=float, default=0.90)
+    w.add_argument("--lag-days", type=float, help="also require weights admitted at least this long before the period")
     w.add_argument("--json")
     t = sub.add_parser("traffic")
     t.add_argument("--requests", required=True)
@@ -235,7 +281,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "whitelist":
         res = whitelist_check(json.loads(Path(a.ledger).read_text(encoding="utf-8")),
-                              json.loads(Path(a.whitelist).read_text(encoding="utf-8")), a.threshold)
+                              json.loads(Path(a.whitelist).read_text(encoding="utf-8")), a.threshold, a.lag_days)
         code = 0 if res["status"] == "PASS" else 1
     else:
         res = traffic_flags(read_requests(Path(a.requests)))

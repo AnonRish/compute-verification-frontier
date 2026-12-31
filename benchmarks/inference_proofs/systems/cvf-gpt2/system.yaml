@@ -1,7 +1,7 @@
-# cvf-gpt2 (RFC-0005): a transparent CPU prover and verifier for GPT-2 (124M) at 512 + 512 tokens, every reply token
-# checked. The proof system is cvfgpt2/ in this directory of compute-verification-frontier at upstream.commit.
+# cvf-gpt2: a transparent CPU prover and verifier for GPT-2 (124M) at 512 + 512 tokens, every reply token checked (the
+# fields: the benchmark's systems/README.md §5). The proof system is cvfgpt2/ in this directory of compute-verification-frontier at upstream.commit.
 # README.md has the statement, the soundness argument, what a proof does NOT hide (it is not zero-knowledge) and the
-# measured CPU costs. No image is built or pushed yet (RFC-0014 B7), so `image` is absent.
+# measured CPU costs. No image is built or pushed yet (the benchmark's images workflow does that), so `image` is absent.
 schema: "system/1"
 name: "cvf-gpt2"
 kind: "prover"
@@ -11,18 +11,16 @@ upstream:
   url: "https://github.com/AnonRish/compute-verification-frontier"
   commit: "0acfc724570edda79a14cbda460e6d0cacc99e91"  # the last commit that changes a file the image copies
 workloads: ["l1-gpt2-p512-o512"]
-# The prover and verifier run on CPU (README.md §Costs); the id is the one systems/deepprove proposes for this rung.
-profile: "prover-cpu-hosted"
+# Every prover row runs on this one machine (STANDARD.md §4.6). cvf-gpt2 uses its CPUs only and would still be charged
+# for the H200 it holds.
+profile: "prover-h200-hosted"
 deterministic_proofs: true   # no salt and no randomness: a proof is a function of the weights, the request and the reply
-incremental_proofs: true     # every reply is generated first (AD-4 marks), then each proof is released as it is made
+incremental_proofs: true     # every reply is generated first (between the marks), then each proof is released as it is made
 proofs:
   granularity: "request"
   tokens_covered: "prompt_plus_output"
-  steady_boundary: "first_proof"
-  steady_approximate: false
   verify_reads: "all"        # verify reads acts.bin and pcs.bin whole
 forbidden_flags: ["--unsound-skip-"]  # the adapter refuses every control flag: cvf-gpt2 has no weakening switch
 p1_refusals:
   stops: ["weights-not-committed"]
   source: "https://github.com/AnonRish/compute-verification-frontier/blob/0acfc724570edda79a14cbda460e6d0cacc99e91/benchmarks/inference_proofs/systems/cvf-gpt2/README.md"
-timeouts_s: {commit: 3600, prove: 14400, verify: 3600}

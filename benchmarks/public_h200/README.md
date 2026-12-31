@@ -18,7 +18,8 @@ power is a separate, software-reported source and is never derived from the curr
 | `eval_kimpson.py` | Kimpson corpus. `replication`: the 300 five-second traces, with this script's own features and a cross-signal check. `monitor`: continuous monitoring, giving detection delay on hidden training episodes and false alarms per monitored hour. `cross`: whether NVML power moves second by second with the probe, and whether replayed or swapped NVML streams can be told apart |
 | `eval_dilute.py` | Phase 8, Gargiulo and Kulp: nonlinear (degree-2) and three-class detectors beside the linear baseline, and the pooling of the 10 captures of a label (Fisher and CUSUM), all inside the held-out folds. Its linear naive and aware runs must equal `features_eval.json`, or it stops |
 | `eval_crosssignal.py` | Phase 8, Kimpson: the cross-signal bound with crest-factor and band-share covariates; its `rms` set must equal `kimpson_replication.json`'s check |
-| `requirements.txt` | numpy, scipy and pyarrow (pyarrow only for the parquet tables) |
+| `eval_oneclass.py` | Phase 18, Kimpson: his own kind of detector (arXiv:2611.29982), an isolation forest that learns declared work only, with his 25 features, his threshold rule and his alarm rule. The features are recomputed for his 300 published traces first, and the script stops if one value differs |
+| `requirements.txt` | numpy, scipy, pyarrow (only for the parquet tables) and scikit-learn (only for `eval_oneclass.py`) |
 
     python fetch.py simgar
     python fetch.py kimpson --parts replication
@@ -29,9 +30,11 @@ power is a separate, software-reported source and is never derived from the curr
     python eval_kimpson.py cross --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200
     python eval_dilute.py --data ../../data_cache/simgar_h200 --out ../../evidence/benchmarks/public_h200        # Phase 8
     python eval_crosssignal.py --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200  # Phase 8
+    python fetch.py kimpson --select results-panel.tar:panel-serving-prefill                                       # 360 MB
+    python eval_oneclass.py --data ../../data_cache/kimpson_h200/x --out ../../evidence/benchmarks/public_h200     # Phase 18, about an hour
 
-Every detector here is this repository's own L2 logistic regression baseline. None of them is either paper's
-classifier. Thresholds, folds and the regularisation (lambda = 0.01) were fixed in the code before any result was
+Every detector here but `eval_oneclass.py`'s is this repository's own L2 logistic regression baseline, not either
+paper's classifier. Thresholds, folds and the regularisation (lambda = 0.01) were fixed in the code before any result was
 read. Nothing was retuned after a result was seen; the two failures below are reported as they came out.
 
 ## Gargiulo and Kulp: 930 genuine and 680 adversarial 5 s windows `[MEASURED_CPU_OVER_PUBLIC_HW:hf:simgar/h200-power-workload-traces-10MHz_5s@bcd3f8d]`

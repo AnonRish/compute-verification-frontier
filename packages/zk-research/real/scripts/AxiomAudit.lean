@@ -1719,7 +1719,7 @@ Every declaration must depend on no axioms beyond propext, Classical.choice, Quo
 #print axioms ZkReal.bf16val_of_magU_zero
 #print axioms ZkReal.checkCos_sound
 #print axioms ZkReal.checkSin_sound
--- lean/ZkReal/TrigTheorem.lean: 15 declarations
+-- lean/ZkReal/TrigTheorem.lean: 17 declarations
 #print axioms ZkReal.upperOK
 #print axioms ZkReal.upperOK_real
 #print axioms ZkReal.upper_between
@@ -1735,6 +1735,8 @@ Every declaration must depend on no axioms beyond propext, Classical.choice, Quo
 #print axioms ZkReal.sinE7C85
 #print axioms ZkReal.sin_7C85_facts
 #print axioms ZkReal.sinTable_attained
+#print axioms ZkReal.decideBytesCos_true_cos
+#print axioms ZkReal.decideBytesSin_true_sin
 -- lean/ZkReal/AllCodesCos.lean: 257 declarations
 #print axioms ZkReal.uptoCos_000
 #print axioms ZkReal.uptoCos_001

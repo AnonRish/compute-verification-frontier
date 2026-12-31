@@ -351,8 +351,8 @@ a free Colab T4, in one cell:
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 130 tests (27 need a C++ compiler; GPU ones deselected)
-    python benchmarks/verification_arena/pruning_cost.py --out evidence/benchmarks/verification_arena/pruning_cost.json
+    python -m pytest -q benchmarks/verification_arena/tests            # 131 tests (27 need a C++ compiler; GPU ones deselected)
+    python benchmarks/verification_arena/pruning_cost.py --k 14 16 --keep 1 2 4 0 -1 --out <a new file>   # run 6's settings
     python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json
     bash benchmarks/verification_arena/run_h200_arena.sh               # on the H200 box only

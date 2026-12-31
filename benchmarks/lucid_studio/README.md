@@ -4,7 +4,8 @@
   can stay parked in HBM between filler epochs (`INTEGRATION.md` section 10). This folder adds a memory commitment to
   the same epoch.
 - **Check it.** `python -I benchmarks/lucid_studio/tpow_v1.py check --out tpow.json` (bit-exact against Lucid's two
-  vector files, under a minute), then `python -m pytest -q benchmarks/lucid_studio/tests`.
+  vector files, under a minute), then `python -m pytest -q benchmarks/lucid_studio/tests`. The beacon's signature check
+  needs `pip install py_ecc`; without it those tests are skipped.
 - **Biggest limitation.** CPU only. No GPU has run the joint epoch or either kit, and the memory part's answer
   deadline, which needs the GPU's own label time, is unmeasured. The request is in
   [`APPLY_FOR_COMPUTE.md`](../../evidence/APPLY_FOR_COMPUTE.md), sections 6 and 7.
@@ -26,6 +27,8 @@ Merkle trees and the exhaustive fill plan, all in `benchmarks/verification_arena
 | `tpow_v1.py` | TPoW-v1 on a CPU, restated from `SPEC.md` alone, with no upstream code. `python -I tpow_v1.py check` compares it with Lucid's known-answer vectors |
 | `vectors/` | `tpow-v1.json` and `tpow-tiny.json`, copied unchanged (Apache-2.0); `pins.json` holds their SHA-256 and the upstream commit |
 | `joint_profile.py` | The joint epoch. It follows `INTEGRATION.md` 5.1-5.4 as written: the seed, the RFC 6962 tree, the claim nonce SHA-256(claim), the challenge indices and the credit. It adds a memory commitment over the arena's labels, under the new tags `cvf-pebbling/i1M` and `cvf-pebbling/i1C`. The verifier recomputes the opened units and labels |
+| `beacon.py` | The check of the beacon's own signature (BLS12-381, drand quicknet), which `INTEGRATION.md` 5.4 step 2 asks for: a beacon value counts only if the round's signature verifies under the pinned public key. `python -I beacon.py check` runs it on six published rounds |
+| `vectors/drand.json`, `vectors/rfc6962.json` | Outside known answers: five quicknet rounds, one of them the round that picks the prompts of Inference Proofs' Level 1, and one round of an older chain with the same scheme; 9 tree roots and 98 inclusion cases of an RFC 6962 tree |
 | `attestation_map.json` | Where each RCP1 (`vcad_hw_telemetry`) field and each joint-claim field would go in a Sovereignty Certificate (EAT profile, Annex A), and which NVIDIA confidential-computing claim it relies on |
 | `joint_measure.py` | Lucid's solver and the bulk memory check on one GPU at the same time: what each costs the other |
 | `tests/` | The vectors, the RFC 6962 tree, honest and dishonest joint epochs, and the map's coverage of every RCP1 field and Annex A claim |
@@ -67,7 +70,9 @@ The new tags are disjoint from every `tpow/v1*` and `tpow/i1*` tag, and a test c
   check needs much larger instances, or an interactive challenger on site (the Lab kit's TAP).
 - **Borrowable bytes.** These come from `benchmarks/verification_arena/capacity.py`, at the device's measured
   deadline. Until that is measured they are set to 0, so `rho_memory` is an upper bound.
-- **The beacon's BLS check** (`INTEGRATION.md` 5.4 step 2, also open upstream).
+- **The beacon's signature** is checked since Phase 18 (`joint_profile.verify_rounds`, with `beacon.py`), as
+  `INTEGRATION.md` 5.4 step 2 asks; upstream lists the same step as open. What is left is fetching the rounds from more
+  than one relay, and a clock the verifier trusts.
 - **The commitment log.**
 - **A real attestation.** The reference signs with an Ed25519 test key that stands in for the CVM/GPU key
   (`[SIMULATED_ONLY]`).

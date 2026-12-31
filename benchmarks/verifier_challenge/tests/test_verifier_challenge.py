@@ -176,6 +176,63 @@ def test_whitelist_reports_the_residual_ceiling():
     assert res["residual_flop_ceiling"] == pytest.approx(5e4 * 9.89e14)
 
 
+def aged(ledger, wl, admitted):
+    """The ledger with a metered period from 2027-04-01, and every commitment admitted by the time given."""
+    led = {**ledger, "metered": {**ledger["metered"], "period_start": "2027-04-01T00:00:00Z"}}
+    return led, {**wl, "commitments": {c: {"admitted_by": admitted, "admission_sha256": "c" * 64} for c in wl["commitments"]}}
+
+
+@pytest.mark.parametrize("admitted,status,verified", [("2027-01-01T00:00:00Z", "PASS", 9.5e5),   # 90 days to the second
+                                                      ("2027-01-01T00:00:01Z", "FAIL", 0.0),
+                                                      ("2027-06-01T00:00:00Z", "FAIL", 0.0)])
+def test_the_lag_runs_to_the_start_of_the_metered_period(admitted, status, verified):
+    wl, cases = ES.ledgers()
+    res = AT.whitelist_check(*aged(cases[0][1], wl, admitted), lag_days=90)
+    assert (res["status"], res["verified_gpu_s"]) == (status, verified)
+
+
+def test_only_the_young_model_loses_its_share():
+    wl, cases = ES.ledgers()
+    led, wl = aged(cases[0][1], wl, "2026-01-01T00:00:00Z")
+    wl["commitments"][led["jobs"][1]["model_commitment"]]["admitted_by"] = "2027-03-31T00:00:00Z"
+    res = AT.whitelist_check(led, wl, lag_days=90)
+    assert res["verified_gpu_s"] == 6e5 and res["declared_unverified_whitelisted_gpu_s"] == 3.5e5
+    assert res["unverified_by_reason"]["admitted less than 90 days before the metered period"] == 3.5e5
+
+
+@pytest.mark.parametrize("entry", ["a plain name", {}, {"admitted_by": "2026-01-01T00:00:00Z"},
+                                   {"admitted_by": "2026-01-01", "admission_sha256": "c" * 64},
+                                   {"admitted_by": "2026-01-01T00:00:00Z", "admission_sha256": "C" * 64},
+                                   {"admitted_by": "2026-01-01T00:00:00Z", "admission_sha256": "c" * 64 + "\n"}])
+def test_the_lag_needs_a_time_and_a_pinned_record(entry):
+    wl, cases = ES.ledgers()
+    led, wl = aged(cases[0][1], wl, "2026-01-01T00:00:00Z")
+    assert AT.whitelist_check(led, wl, lag_days=90)["status"] == "PASS"
+    res = AT.whitelist_check(led, {"commitments": {c: entry for c in wl["commitments"]}}, lag_days=90)
+    assert res["status"] == "FAIL" and res["verified_gpu_s"] == 0.0
+
+
+def test_the_lag_needs_the_meters_own_start_and_not_a_jobs():
+    wl, cases = ES.ledgers()
+    led, wl = aged(cases[0][1], wl, "2026-01-01T00:00:00Z")
+    led["metered"].pop("period_start")
+    led["jobs"] = [{**j, "started_at": "2030-01-01T00:00:00Z"} for j in led["jobs"]]
+    res = AT.whitelist_check(led, wl, lag_days=90)
+    assert res["status"] == "UNDECIDABLE" and res["verified_gpu_s"] == 0.0
+    for bad in (float("nan"), float("inf"), -1):                                    # NaN would compare as old enough
+        with pytest.raises(ValueError):
+            AT.whitelist_check(led, wl, lag_days=bad)
+
+
+def test_the_lag_is_off_unless_asked_for(tmp_path):
+    wl, cases = ES.ledgers()
+    led, young = aged(cases[0][1], wl, "2027-03-31T00:00:00Z")
+    assert AT.whitelist_check(led, young) == AT.whitelist_check(cases[0][1], wl)
+    (tmp_path / "l.json").write_text(json.dumps(led)); (tmp_path / "w.json").write_text(json.dumps(young))
+    cli = ["whitelist", "--ledger", str(tmp_path / "l.json"), "--whitelist", str(tmp_path / "w.json")]
+    assert [AT.main(cli), AT.main([*cli, "--lag-days", "1"]), AT.main([*cli, "--lag-days", "2"])] == [0, 0, 1]
+
+
 def test_traffic_flags_rollouts_and_not_chat():
     assert AT.traffic_flags(ES.traffic("chat", 1))["flagged_streams"] == []
     assert AT.traffic_flags(ES.traffic("agentic_coding", 1))["flagged_streams"] == []

@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Phase 4.2: the benchmark's own checks of cvf-gpt2, inside WSL2 Ubuntu, from one `git archive` of the commit under
-# test (TAR) and the benchmark export (BENCH, read only):
+# test (TAR) and a checkout or export of the benchmark at b7b2a05 (BENCH, read only; runs 1 to 4 used 25769c4):
 #   1. uv 0.12.5 in a venv of its own; the benchmark's Python 3.12 environment (`uv sync`, its lockfile); numpy 2.5.2
 #      from WHEEL, the file inputs.lock names (its sha256 is printed and must be 3cdec01f...)
 #   2. the tree (make_tree.py): the export, systems/cvf-gpt2, the test twin systems/cvf-gpt2-ci, workloads/cvf-tiny-ci,
 #      made a git checkout of one commit (the harness reads HEAD and `git status`; validate lists files with git)
 #   3. iproofs validate: systems/cvf-gpt2 as committed (no image is built: the `image` rule fails, expected), the same
-#      with a placeholder image in this scratch tree only (to see what else validate finds), the twin, its workload
+#      with a placeholder image in this scratch tree only (to see what else validate finds), the twin, its workload;
+#      then the level with cvf-gpt2 added to it, in this scratch tree only (`iproofs level check`)
 #   4. pytest systems/cvf-gpt2/tests (tests/test_dockerfile_rules.py runs: iproofs is importable here)
-#   5. iproofs run --in-process of the twin (--keep-io); the perturbed commitment of C3 and P1
-#      (iproofs controls --prepare-perturbed, in-process); iproofs controls on that run, each control's outcome printed
+#   5. iproofs run --in-process of the twin (--keep-io); the perturbed commitment of C3 and P1 (perturb_twin.py);
+#      iproofs controls on that run (C1 to C3 and P1, the ones a row needs), then C4 to C8 on a copy of it; each
+#      control's outcome printed
 #   6. verify without weights, traced (trace_verify.py: opentrace and strace)
 #
 #   bash wsl_harness.sh TAR COMMIT BENCH WHEEL WORK OUT
@@ -69,6 +71,13 @@ tail -n 3 "$out/logs/validate-cvf-gpt2-ci.log"
 iproofs validate workloads/cvf-tiny-ci.yaml > "$out/logs/validate-cvf-tiny-ci.log" 2>&1
 rc_of "3d validate the twin's workload" $?
 tail -n 3 "$out/logs/validate-cvf-tiny-ci.log"
+cp levels/L1.yaml "$work/L1.yaml.committed"; cp workloads/l1-gpt2-p512-o512.yaml "$work/workload.committed"
+sed -i 's/deepprove: "l1-gpt2-p512-o512"/cvf-gpt2: "l1-gpt2-p512-o512", &/' levels/L1.yaml
+printf '  cvf-gpt2:\n    model_change: "one int8 code of one h.0.attn.c_attn weight"\n' >> levels/L1.yaml
+sed -i 's/^systems: \["deepprove"/systems: ["cvf-gpt2", "deepprove"/' workloads/l1-gpt2-p512-o512.yaml
+iproofs level check > "$out/logs/level-check.log" 2>&1; rc_of "3f level check with cvf-gpt2 on the GPT-2 rung" $?
+grep -c "cvf-gpt2" levels/L1.yaml workloads/l1-gpt2-p512-o512.yaml
+cp "$work/L1.yaml.committed" levels/L1.yaml; cp "$work/workload.committed" workloads/l1-gpt2-p512-o512.yaml
 
 step "4. pytest systems/cvf-gpt2/tests"
 "$uv" run --no-sync pytest -q -p no:cacheprovider systems/cvf-gpt2/tests > "$out/logs/pytest.log" 2>&1
@@ -80,8 +89,7 @@ iproofs run --system cvf-gpt2-ci --workload cvf-tiny-ci --profile ci-cpu --repet
   --results "$work/results" --in-process --keep-io > "$out/logs/run.log" 2>&1
 rc_of "iproofs run --in-process" $?
 tail -n 5 "$out/logs/run.log"
-iproofs controls --prepare-perturbed cvf-tiny-ci --system cvf-gpt2-ci --profile ci-cpu --in-process \
-  --results "$work/results" > "$out/logs/prepare-perturbed.log" 2>&1
+.venv/bin/python "$kit/perturb_twin.py" "$work/results" > "$out/logs/prepare-perturbed.log" 2>&1
 rc_of "prepare the perturbed commitment" $?
 tail -n 2 "$out/logs/prepare-perturbed.log"
 run_dir=$(find "$work/results" -name run.json -printf '%h\n' 2>/dev/null | head -n 1)
@@ -91,6 +99,12 @@ if [ -n "$run_dir" ]; then
   tail -n 3 "$out/logs/controls.log"
   # each control's outcome against its expected set (RFC-0008); a control that did not pass is a failing step
   .venv/bin/python -I "$kit/controls_summary.py" "$run_dir/controls.json"; rc_of "every applicable control passed" $?
+  cp -r "$run_dir" "$work/optional" && rm "$work/optional/controls.json"
+  { iproofs controls "$work/optional" --draw-seed && iproofs controls "$work/optional" --only C4,C5,C6,C7,C8; } \
+    > "$out/logs/controls-optional.log" 2>&1; rc_of "iproofs controls, C4 to C8" $?
+  .venv/bin/python -I "$kit/controls_summary.py" "$work"/optional/controls-part-*.json
+  rc_of "every applicable optional control passed" $?
+  cp "$work"/optional/controls-part-*.json "$out/controls-optional.json"
   # small files only (GNU find rounds -size up to whole units: -1M would match empty files alone)
   mkdir -p "$out/run" "$out/perturbed"
   (cd "$run_dir" && find . -maxdepth 2 -type f \( -name '*.json' -o -name '*.jsonl' -o -name '*.txt' \) \

@@ -26,7 +26,7 @@ Two lookup verifiers whose decision functions are proved sound in Lean 4, a brid
 | On raw bytes, a claim that is not the table's output is accepted on at most a 2^-128 fraction of challenge triples (`decideBytes_sound`, `ZkReal.decideBytes_true_silu`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
 | The u32 decoders round-trip, rows must be strictly increasing with positive multiplicities, and accepted proofs are unique at the byte level with high probability (`decideBytes_unique_whp`) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
 | `cvf-lookup`: soundness for hard-SiLU, rejection of zero-multiplicity entries (the R01 fix), and uniqueness of accepted canonical proofs | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` |
-| Four more bf16 tables meet the same bound, 2^-8 · \|f(x)\| + 2^-120 on every finite code, each with its `_tight` and `_attained` pair: exp and sigmoid (`ZkReal.ExpSigTheorem`; worst error 0.994158 to 0.994159 and 0.996103 to 0.996104 of the bound), cos and sin (`ZkReal.TrigTheorem`; 0.985801 to 0.985802 and 0.988298 to 0.988299). `cvf-bf16 verify-fn exp|sigmoid` checks lookup claims against the exp and sigmoid tables (`ZkResearch.Bf16FnVerifier`, the same soundness statements as for SiLU); no executable uses the cos and sin tables yet | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `620aa79` and `7065e1e` |
+| Four more bf16 tables meet the same bound, 2^-8 · \|f(x)\| + 2^-120 on every finite code, each with its `_tight` and `_attained` pair: exp and sigmoid (`ZkReal.ExpSigTheorem`; worst error 0.994158 to 0.994159 and 0.996103 to 0.996104 of the bound), cos and sin (`ZkReal.TrigTheorem`; 0.985801 to 0.985802 and 0.988298 to 0.988299). `cvf-bf16 verify-fn exp|sigmoid|cos|sin` checks lookup claims against each of the four (`ZkResearch.Bf16FnVerifier`, the same soundness statements as for SiLU; cos and sin since Phase 18) | `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` at `620aa79` and `7065e1e` |
 
 The axiom audit covers 248 core, 1 `MainBf16` and 2,699 `real/` declarations at `7065e1e` (it covered 184, 1 and 558 at `1e45a37`, before the four new tables). Figures, logs and the CPU test battery are in [`evidence/track4_bf16/`](../../evidence/track4_bf16/README.md), [`evidence/phase4_expsig/`](../../evidence/phase4_expsig/README.md), [`evidence/phase4_trig/`](../../evidence/phase4_trig/README.md) and [`evidence/track2_zk/`](../../evidence/track2_zk/README.md).
 
@@ -46,6 +46,10 @@ The core audit now covers 389 declarations, 34 of them new, with no axiom beyond
 `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`. [`FLASHPROVE_V2_GAP_MAP.md`](FLASHPROVE_V2_GAP_MAP.md) maps all
 17 gap families with FlashProve's file and line, and [`fp2_audit/`](fp2_audit/README.md) has the CPU reproducers.
 The Phase 8 map is now [`FLASHPROVE_V1_GAP_MAP.md`](FLASHPROVE_V1_GAP_MAP.md) (FlashProve 0.16.0, historical).
+
+**cos and sin (Phase 18).** The byte verifier now has instances for cos and sin: 19 new core declarations, and in `real/`
+`decideBytesCos_true_cos` and `decideBytesSin_true_sin`, which tie an accepted claim to the real functions. Controls,
+mutation battery and the trace without weights are in [`evidence/phase4_trig/`](../../evidence/phase4_trig/README.md).
 
 ## What is not proved
 

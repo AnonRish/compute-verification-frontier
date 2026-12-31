@@ -1,4 +1,4 @@
-"""RFC-0014 B5: write /opt/iproofs/inputs.json from inputs.lock at build time (offline, standard library only).
+"""STANDARD.md §11.1: write /opt/iproofs/inputs.json from inputs.lock at build time (offline, standard library only).
 
 Usage: write_inputs.py <inputs.lock> <inputs.json>
 """

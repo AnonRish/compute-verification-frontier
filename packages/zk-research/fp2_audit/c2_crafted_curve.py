@@ -13,8 +13,8 @@ crafted table, counts the codes where it differs from the canonical SiLU table, 
   each    16 differing codes, one call each with 63 agreeing codes: every call rejected;
   miss    a request of agreeing codes only: accepted, and the claim is the canonical table's (an accept says nothing
           false: on those codes the crafted curve is SiLU).
-Of our five bf16 Lean functions, silu, exp and sigmoid have executables (this runs silu); cos and sin are proved in
-Lean (lean/ZkResearch/Bf16Trig.lean) and have no `dump-table-fn`/`verify-fn` path, so they are not run here.
+All five of our bf16 Lean functions have executables (cos and sin since Phase 18, after this was first run). This runs
+silu; the others go through the same generic verifier (`ZkResearch.decideBytesFn`) and are not run here.
 
     python -I c2_crafted_curve.py WORK [--out JSON] [--seed S]
 """
@@ -105,8 +105,7 @@ def run(work: Path, seed: int) -> tuple[dict, C.Checks]:
     ck.add("control: the canonical table is accepted", "accept", honest["verdict"])
     doc["lean"] = ["ZkResearch.TableBinding.opened_table_agrees", "ZkResearch.TableBinding.corrupted_hit_rejected",
                    "ZkResearch.TableBinding.other_commitment_rejected"]
-    doc["not_run"] = {"cos": "no executable path (Lean only)", "sin": "no executable path (Lean only)",
-                      "exp": "has verify-fn; crafted curves not run here", "sigmoid": "has verify-fn; not run here"}
+    doc["not_run"] = {fn: "has verify-fn; crafted curves not run here" for fn in ("exp", "sigmoid", "cos", "sin")}
     return doc, ck
 
 

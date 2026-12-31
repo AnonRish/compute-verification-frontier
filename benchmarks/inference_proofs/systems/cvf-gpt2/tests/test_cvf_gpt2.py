@@ -1,6 +1,6 @@
 """CPU tests of the cvf-gpt2 adapter on a tiny random model with GPT-2's architecture (tests/tinymodel.py):
-the contract (info, commit, prove with atomic release and AD-4 marks, verify, perturb), honest acceptance,
-the RFC-0008 controls C1-C8 and P1, and verification without weights. No GPU, no network, no GPT-2 weights."""
+the contract (info, commit, prove with atomic release and generation marks, verify, perturb), honest acceptance,
+the controls C1-C8 and P1 (STANDARD.md §6.2, §6.3), and verification without weights. No GPU, no network, no GPT-2 weights."""
 from __future__ import annotations
 
 import json
@@ -60,7 +60,7 @@ def verify(run, proof: Path, request, claimed, cid=None, verifier=None, io: Path
     r, out = call("verify", io, {"commitment_id": cid or run["commit"]["commitment_id"],
                                  "verifier_files": verifier or VERIFIER, "request": request,
                                  "claimed_output": claimed, "proof_dir": rel})
-    assert r.returncode == 0, r.stderr  # exit 0 whatever the verdict (RFC-0005)
+    assert r.returncode == 0, r.stderr  # exit 0 whatever the verdict
     return out
 
 
@@ -96,6 +96,12 @@ def test_commit_and_release(run):
     assert sorted(x.name for x in (io / "marks").iterdir()) == ["generation.end", "generation.start"]
     lines = [json.loads(x) for x in (io / "commands.jsonl").read_text().splitlines()]
     assert [x["argv"][0] for x in lines] == ["cvfgpt2.proof.commit", "cvfgpt2.proof.prove"]
+    assert [x["raw"] for x in lines] == ["commit-000-cvfgpt2", "prove-001-cvfgpt2"]
+    assert [(x["env"], x["inputs"], x["request_args"]) for x in lines] == [({}, {}, []), ({}, {}, [1])]
+    raw = {x.name: x.read_text() for x in (io / "raw").iterdir() if not x.name.startswith("verify-")}
+    assert sorted(raw) == ["commit-000-cvfgpt2.err", "commit-000-cvfgpt2.out", "prove-001-cvfgpt2.err",
+                           "prove-001-cvfgpt2.out"]
+    assert raw["commit-000-cvfgpt2.out"] == c["commitment_id"] + "\n" and raw["prove-001-cvfgpt2.err"] == ""
     assert [ph["name"] for ph in p["phases"]] == ["load", "generation", "proving"]
 
 

@@ -353,7 +353,7 @@ You need Git and Python 3.11 or newer. No GPU is needed, and the run takes about
 git clone -c core.autocrlf=false https://github.com/AnonRish/compute-verification-frontier
 cd compute-verification-frontier
 python3 -m venv .venv && . .venv/bin/activate
-pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml
+pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml py_ecc
 
 python evidence/redteam/regressions/run_all.py            # 9 regression tests
 python -m pytest -q benchmarks/verifier_challenge/tests   # telemetry audit and agent
@@ -366,7 +366,7 @@ python -m pytest -q packages/contracts/tests              # shared formats and c
 git clone -c core.autocrlf=false https://github.com/AnonRish/compute-verification-frontier
 cd compute-verification-frontier
 python -m venv .venv
-.\.venv\Scripts\python -m pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml
+.\.venv\Scripts\python -m pip install numpy cryptography pytest "jsonschema>=4.21" pyyaml py_ecc
 
 .\.venv\Scripts\python evidence\redteam\regressions\run_all.py
 .\.venv\Scripts\python -m pytest -q benchmarks\verifier_challenge\tests

@@ -27,8 +27,11 @@ Credit: rho_compute = n / (R_max W); rho_memory = (attested bytes - borrowable b
 borrowable bytes are what the capacity analysis (benchmarks/verification_arena/capacity.py) says a prover can
 regenerate inside the answer deadline. Memory is credited only for an epoch whose openings all check.
 
-Not in this reference, and each is a gap: the BLS check of the beacon rounds (INTEGRATION.md 5.4 step 2, open
-upstream too); the commitment log; a real attestation (the claim is signed with an Ed25519 test key that stands
+The beacon (INTEGRATION.md 5.4 step 2): verify() takes the rounds' randomness as given. verify_rounds() takes the
+rounds themselves, checks each one's BLS signature (beacon.py) and that they are the rounds the claim and the profile
+name, and only then calls verify(). A verifier that reads randomness out of a file should use verify_rounds().
+
+Not in this reference, and each is a gap: the commitment log; a real attestation (the claim is signed with an Ed25519 test key that stands
 for the CVM/GPU attestation key, [SIMULATED_ONLY]); the answer deadline, which needs the GPU's own sequential label
 time and lookup latency [GPU_REQUIRED_UNRUN]; any GPU code of its own (the arena's kernels have run on a T4).
 """
@@ -44,6 +47,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "verification_arena"))
+import beacon as B  # noqa: E402
 import tpow_v1 as T  # noqa: E402
 from cvf_arena_blue import exhaustive as X  # noqa: E402
 from cvf_arena_blue import protocol as A  # noqa: E402
@@ -108,7 +112,7 @@ def rfc6962_path(m: int, hashes: list[bytes]) -> list[bytes]:
 
 def rfc6962_verify(m: int, n: int, leaf_hash: bytes, path: list[bytes], root: bytes) -> bool:
     """Inclusion check for leaf m of n (RFC 9162 section 2.1.3, the procedure for verifying an inclusion proof)."""
-    if not 0 <= m < n:
+    if not 0 <= m < n or any(len(h) != 32 for h in (leaf_hash, root, *path)):
         return False
     fn, sn, r = m, n - 1, leaf_hash
     for p in path:
@@ -157,6 +161,7 @@ class Profile:
     mem_k_log2: int = 16
     hbm_bytes: int = 80 * 10 ** 9
     borrow_bytes: int = 0                # from capacity.py for the device's measured deadline; 0 = not yet measured
+    commit_slack_s: float = 3.0          # delta: time to finalise and log the root (INTEGRATION.md 4)
 
 
 @dataclass
@@ -217,8 +222,8 @@ class Prover:
 
 def verify(prof: Profile, signed: dict, beacon_re: bytes, beacon_rm: bytes, beacon_rc: bytes, openings: dict,
            window_s: float, pinned_public: str | None = None) -> dict:
-    """INTEGRATION.md 5.4 steps 1 and 4-5 (step 1's attestation chain and runner measurement, and steps 2-3, are
-    out of reach here: see the module docstring), plus the memory openings. Input that cannot be read is refused
+    """INTEGRATION.md 5.4 steps 1 and 4-5, plus the memory openings. Step 2 is verify_rounds()'s. Step 1's attestation
+    chain and runner measurement, and step 3, are out of reach here: see the module docstring. Input that cannot be read is refused
     (no credit), never raised."""
     try:
         return _verify(prof, signed, beacon_re, beacon_rm, beacon_rc, openings, window_s, pinned_public)
@@ -292,6 +297,32 @@ def _verify(prof, signed, beacon_re, beacon_rm, beacon_rc, openings, window_s, p
     return {"accept": ok, "problems": probs, "n": n, "window_s": window_s, "rho_compute": rho_c,
             "covert_tensor_share_at_most": 1 - rho_c, "attested_bytes": attested, "borrow_bytes": prof.borrow_bytes,
             "rho_memory": rho_m, "hbm_uncommitted_at_most": 1 - rho_m}
+
+
+def challenge_round(prof: Profile, r_e: int, chain: dict = B.QUICKNET) -> int:
+    """r_c = r_e + E/3 + delta/3 (INTEGRATION.md 5.2), for a beacon with a round every 3 s."""
+    return r_e + round((prof.epoch_s + prof.commit_slack_s) / chain["period"])
+
+
+def verify_rounds(prof: Profile, signed: dict, rounds: dict, openings: dict, window_s: float,
+                  pinned_public: str | None = None, chain: dict = B.QUICKNET) -> dict:
+    """verify(), with INTEGRATION.md 5.4 step 2 in front of it. `rounds` maps r_e, r_m and r_c to the beacon's own
+    records, {"round", "signature"[, "randomness"]}. Each must carry the chain's signature. r_e and r_m must be the
+    rounds that the claim names, and r_c the one the profile fixes: a prover that could offer a later round would
+    draw its challenge again. Otherwise the epoch gets no credit."""
+    try:
+        c = signed["claim"]
+        want = {"r_e": c["r_e"], "r_m": c["mem"]["r_m"], "r_c": challenge_round(prof, c["r_e"], chain)}
+        rand = {}
+        for name, number in want.items():
+            r = rounds[name]
+            if type(r["round"]) is not int or r["round"] != number:
+                raise B.BeaconError(f"{name} is round {r['round']!r}, not {number}")
+            rand[name] = B.verify_round(chain, number, r["signature"], r.get("randomness"))
+    except (KeyError, TypeError, ValueError, AttributeError) as e:         # BeaconError is a ValueError
+        return {"accept": False, "problems": [f"beacon: {type(e).__name__}: {e}"], "rho_compute": 0.0,
+                "rho_memory": 0.0}
+    return verify(prof, signed, rand["r_e"], rand["r_m"], rand["r_c"], openings, window_s, pinned_public)
 
 
 def fill_for(prof: Profile, reserve_bytes: int) -> dict:

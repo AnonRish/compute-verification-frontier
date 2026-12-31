@@ -8,7 +8,7 @@ The method is bridge/wsl_bridge.py's step_trace / step_tracectl (same tracer, sa
 environment), for cvf-bf16's file names. CASE holds commit.txt, request.bin, claimed.bin,
 proof/meta.bin, proof/mult.bin and nothing else. Writes WORK/logs/<step>.json.
 
-With CVF_BF16_FN=exp or CVF_BF16_FN=sigmoid in the environment (Phase 4, Priority A) the verifier
+With CVF_BF16_FN=exp or sigmoid (Phase 4, Priority A), cos or sin (Phase 18) in the environment, the verifier
 call is `cvf-bf16 verify-fn FN` and the control writes the model with `dump-table-fn FN`; unset,
 it is the Step 4.1 SiLU run unchanged.
 """
@@ -27,7 +27,9 @@ from wsl_bridge import WEIGHTY, env_record, measured, write  # noqa: E402  (copi
 GPUISH = ("/dev/nvidia", "/dev/dxg", "/dev/dri", "/dev/kfd")
 PINNEDS = {"silu": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
            "exp": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
-           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3"}
+           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+           "cos": "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916",
+           "sin": "68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb"}
 FN = os.environ.get("CVF_BF16_FN", "silu")
 if FN not in PINNEDS:
     raise SystemExit(f"CVF_BF16_FN must be one of {sorted(PINNEDS)}")

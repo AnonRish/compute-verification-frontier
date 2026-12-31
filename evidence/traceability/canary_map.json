@@ -1,0 +1,651 @@
+{
+ "schema": "cvf.canary-map/1",
+ "source": "https://canaryinstitute.ai/research/open-problems/ and its problems.csv and problem_status.csv, as of 2026-10-27, read 2026-12-30",
+ "note": "Our reading of each title and statement; nobody at the Canary Institute has checked it. The page states no licence, so only the titles of problems this repository touches are repeated.",
+ "areas": {
+  "C01": [
+   "Tamper evidence, seals, enclosures and containment",
+   1,
+   6
+  ],
+  "C02": [
+   "Chip identity, design-to-silicon assurance and supply chain",
+   7,
+   17
+  ],
+  "C03": [
+   "Side channels, on-device power measurement and telemetry integrity",
+   18,
+   22
+  ],
+  "C04": [
+   "Covert channels, egress and sealed-environment data flow",
+   23,
+   25
+  ],
+  "C05": [
+   "Taps, line-rate capture and interconnect attestation",
+   26,
+   37
+  ],
+  "C06": [
+   "Grid and facility sensing, undeclared-facility detection",
+   38,
+   48
+  ],
+  "C07": [
+   "Material accountancy, sampling and inspection games",
+   49,
+   54
+  ],
+  "C08": [
+   "Roots of trust, secure boot, firmware and TEEs",
+   55,
+   63
+  ],
+  "C09": [
+   "On-chip enforcement, licences, metering and logging",
+   64,
+   76
+  ],
+  "C10": [
+   "Replay, determinism and compute accounting",
+   77,
+   87
+  ],
+  "C11": [
+   "Verifiable computation, ZK proofs and network commitments",
+   88,
+   92
+  ],
+  "C12": [
+   "Workload classification and anomaly detection",
+   93,
+   98
+  ],
+  "C13": [
+   "Distributed training, run lineage and model provenance",
+   99,
+   105
+  ],
+  "C14": [
+   "Inspection practice and verification institutions",
+   106,
+   114
+  ],
+  "C15": [
+   "Institutional and framing questions",
+   115,
+   127
+  ]
+ },
+ "rows": [
+  {
+   "id": "P002",
+   "title": "Tamper-respondent enclosures",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "A tamper trip erases the keys: the state machine is proved and the firmware tested with simulated sensors; the enclosures are CAD drafts",
+   "path": "packages/silicon/rtl/flexheg/flexheg_zeroize_fsm.sv",
+   "missing": "nothing built or attacked"
+  },
+  {
+   "id": "P007",
+   "title": "Ruling out secret chip production",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Wafer mass balance, sampling and a lithography-machine census, as calculations",
+   "path": "packages/pilot/src/closure/pause/fab.py",
+   "missing": "no fab data"
+  },
+  {
+   "id": "P009",
+   "title": "Production oversight of chips and mechanism components",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Production records tied to counted exposures, on made-up data",
+   "path": "packages/silicon/src/hwgov/fab.py",
+   "missing": "no fab data"
+  },
+  {
+   "id": "P010",
+   "title": "Chip identity and fingerprinting",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Keys bound to a simulated PUF",
+   "path": "packages/silicon/firmware/flexheg/src/puf.rs",
+   "missing": "no real PUF measured"
+  },
+  {
+   "id": "P013",
+   "title": "Designer backdoors and hidden functionality",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "A netlist auditor that looks for hidden offload and bypass paths, tried on planted ones",
+   "path": "packages/silicon/src/hwgov/audit/rules.py",
+   "missing": "no outside design audited"
+  },
+  {
+   "id": "P014",
+   "title": "Design-flow and fab-process integrity",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Proof that a netlist equals its RTL; planted netlist edits are rejected",
+   "path": "packages/silicon/src/hwgov/eda/equivalence.py",
+   "missing": "stops at the netlist: no layout, no fab"
+  },
+  {
+   "id": "P017",
+   "title": "Legacy installed base and retrofit",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "How fast taps could be installed, as arithmetic on Plan A's figures",
+   "path": "packages/pilot/src/closure/retrofit.py",
+   "missing": "no site"
+  },
+  {
+   "id": "P018",
+   "title": "Telemetry read-path integrity and accuracy",
+   "canary_status": "Analyzed",
+   "workspace_status": "Blocked",
+   "here": "Meters that sign their readings, proved in RTL; the composed proof leaves the telemetry observer out (W5)",
+   "path": "evidence/CANARY_MATRIX.md",
+   "missing": "no authenticated power or clock reading has run on hardware"
+  },
+  {
+   "id": "P019",
+   "title": "Bounding compute from power and analog measurement",
+   "canary_status": "Started",
+   "workspace_status": "Blocked",
+   "here": "Energy and busy-time accounting in simulation, and a frozen H100/H200 kit; of eight short runs on free T4 GPUs none passed [MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11]",
+   "path": "evidence/runs_t4/README.md",
+   "missing": "an H100 or H200 with an independent DC power meter"
+  },
+  {
+   "id": "P020",
+   "title": "Side-channel defences at scale",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "What noise and pacing buy against timing channels, and what a warden detects, simulated",
+   "path": "packages/pilot/external/covert-timing-warden/README.md",
+   "missing": "no shielding, no cluster"
+  },
+  {
+   "id": "P021",
+   "title": "Trustworthiness and leakage of monitoring sensors and data",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "Two checks of a GPU's telemetry against a second signal, on published H200 recordings: both fail as checks",
+   "path": "evidence/benchmarks/public_h200/README.md",
+   "missing": "a check that works; an own sensor"
+  },
+  {
+   "id": "P022",
+   "title": "Training-run power signature",
+   "canary_status": "Started",
+   "workspace_status": "Blocked",
+   "here": "No own training trace. On published H200 recordings training windows rank above all others, but our monitor's 1% false-alarm threshold gives 10.1% [MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]",
+   "path": "evidence/benchmarks/public_h200/README.md",
+   "missing": "an own recording at chip, rack or facility level"
+  },
+  {
+   "id": "P023",
+   "title": "Residual covert-channel capacity out of monitored compute",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Upper bounds for timing channels on a tapped link, simulated",
+   "path": "packages/pilot/src/closure/traffic.py",
+   "missing": "no tapped link"
+  },
+  {
+   "id": "P024",
+   "title": "Data in and out of sealed verification environments",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "One-way transfer of signed weights between two programs on one machine",
+   "path": "packages/pilot/external/weight-diode/README.md",
+   "missing": "no hardware diode"
+  },
+  {
+   "id": "P025",
+   "title": "Digital perimeters, egress accounting and inference-site architecture",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A traffic limiter for a pod's edge; CI loads it through a real kernel's checker",
+   "path": "packages/silicon/netgw/pod_limiter.bpf.c",
+   "missing": "never attached to a network card"
+  },
+  {
+   "id": "P026",
+   "title": "Location verification of chips",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Distance bounds from timed, signed answers, simulated",
+   "path": "packages/silicon/src/hwgov/location.py",
+   "missing": "no field measurement"
+  },
+  {
+   "id": "P027",
+   "title": "Enforcing and attesting cluster composition and interconnect limits",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A hardware limiter for a pod's traffic, and an encrypted link between two chips of one toy model, both proved in RTL",
+   "path": "packages/silicon/rtl/interconnect/pod_rate_limiter.sv",
+   "missing": "no hardware"
+  },
+  {
+   "id": "P031",
+   "title": "Line-rate capture and hashing hardware",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A hash-chain frame logger in RTL, checked against a reference program",
+   "path": "packages/pilot/external/tap-logger-rtl/README.md",
+   "missing": "no FPGA, no line rate"
+  },
+  {
+   "id": "P032",
+   "title": "Tap trust under mutual distrust",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Keyed canary frames that show a tap is still in place, simulated",
+   "path": "packages/pilot/src/closure/tapwatch.py",
+   "missing": "no tap"
+  },
+  {
+   "id": "P033",
+   "title": "Reproducibility and canonical definition of tapped traffic",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "TCP overlaps on which a tap and its endpoint can disagree, and a reader that flags them",
+   "path": "packages/pilot/external/packet-forge/README.md",
+   "missing": "made-up captures only"
+  },
+  {
+   "id": "P034",
+   "title": "Attributing captured traffic to declared workloads",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Every captured byte must belong to a declared exchange, on made-up captures",
+   "path": "packages/pilot/src/closure/traffic.py",
+   "missing": "no real capture"
+  },
+  {
+   "id": "P039",
+   "title": "Power accounting at declared facilities",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Declared work compared with metered power, simulated",
+   "path": "packages/silicon/src/hwgov/telemetry/reconcile.py",
+   "missing": "no facility data"
+  },
+  {
+   "id": "P049",
+   "title": "Bounding unmonitored and undeclared compute",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Chip-stock accounting with uncertainty, checked against Plan A's printed figures",
+   "path": "packages/pilot/external/compute-ledger/README.md",
+   "missing": "no real declaration"
+  },
+  {
+   "id": "P051",
+   "title": "Sampling procedures and sampling randomness",
+   "canary_status": "Analyzed",
+   "workspace_status": "Started",
+   "here": "Public randomness checked by its signature, on real drand rounds (Phase 18)",
+   "path": "benchmarks/lucid_studio/beacon.py",
+   "missing": "not used in a live session"
+  },
+  {
+   "id": "P052",
+   "title": "Sampled audit and recomputation rates",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "How much to recompute to catch a given share of cheating, as exact formulas",
+   "path": "packages/pilot/external/assurance-curves/README.md",
+   "missing": "no deployment"
+  },
+  {
+   "id": "P054",
+   "title": "Inspection-game modelling of the regime",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "When inspection deters, in closed form and in simulation",
+   "path": "packages/pilot/src/closure/treaty/deterrence.py",
+   "missing": "parameters are the proposals'"
+  },
+  {
+   "id": "P055",
+   "title": "Keys and hardware roots of trust",
+   "canary_status": "Posed",
+   "workspace_status": "Analyzed",
+   "here": "Device keys derived from a simulated PUF and erased on tamper",
+   "path": "packages/silicon/firmware/flexheg/src/hsm.rs",
+   "missing": "no extraction attack on real hardware"
+  },
+  {
+   "id": "P056",
+   "title": "Secure boot and firmware integrity",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Firmware that refuses to go back to an older version, with simulated fuses",
+   "path": "packages/silicon/firmware/flexheg/src/counter.rs",
+   "missing": "no secure boot on a chip"
+  },
+  {
+   "id": "P057",
+   "title": "Governance of mechanism firmware and rule updates",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Updates and rules need a quorum and never go back: random tests against a second copy of the rules (Phase 18)",
+   "path": "packages/silicon/firmware/flexheg/tests/signed_messages.rs",
+   "missing": "no real issuer"
+  },
+  {
+   "id": "P061",
+   "title": "Verifiable memory wipes and memory challenges",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "Memory challenges on a CPU and, twice, on a free T4 [MEASURED_HW:Tesla T4:f31ba9b]: a CPU core answers single reads faster than the GPU, so that deadline rule fails",
+   "path": "evidence/benchmarks/verification_arena/README.md",
+   "missing": "the replacement bulk check on an H100 or H200"
+  },
+  {
+   "id": "P062",
+   "title": "Integrity and attack surface of the verification apparatus",
+   "canary_status": "Analyzed",
+   "workspace_status": "Started",
+   "here": "Our own verifiers attacked by AI agents; each confirmed break is fixed and kept as a test",
+   "path": "evidence/redteam/REDTEAM_REPORT.md",
+   "missing": "an attack by people outside the project"
+  },
+  {
+   "id": "P063",
+   "title": "Composing trust across parties and components",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Contracts between the hardware blocks, checked in Lean and by an SMT solver",
+   "path": "packages/silicon/specs/gov_contracts.json",
+   "missing": "cryptography stubbed; nothing built"
+  },
+  {
+   "id": "P064",
+   "title": "Robustness of on-chip governance mechanisms",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "The governance blocks' formal checks, with the cryptography stubbed",
+   "path": "evidence/phase6_silicon/README.md",
+   "missing": "no physical attack"
+  },
+  {
+   "id": "P066",
+   "title": "Guarantee processor and verification co-hardware",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "The area and timing the governance logic adds, from synthesis",
+   "path": "packages/silicon/src/hwgov/eda/overhead.py",
+   "missing": "no silicon"
+  },
+  {
+   "id": "P067",
+   "title": "Chip operating licences and off-switches: the on-chip mechanism",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Signed, time-limited cycle leases with a hardware gate, proved and simulated",
+   "path": "packages/silicon/rtl/flexheg/cycle_auth_gate.sv",
+   "missing": "no silicon"
+  },
+  {
+   "id": "P068",
+   "title": "Licence issuance and key governance",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "A licence server for one issuer or a quorum",
+   "path": "packages/silicon/src/hwgov/annexc/authz_server.py",
+   "missing": "who should hold the keys"
+  },
+  {
+   "id": "P069",
+   "title": "Hardware enforcement of permitted use",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Inference-only chip designs, and an estimate of the training they could still do",
+   "path": "packages/silicon/src/hwgov/awic/residual_capacity.py",
+   "missing": "no silicon"
+  },
+  {
+   "id": "P070",
+   "title": "Compute metering and trusted time",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "On-chip meters that sign their readings, proved in RTL",
+   "path": "packages/silicon/rtl/flexheg/vcad_hw_telemetry.sv",
+   "missing": "no silicon; no trusted clock"
+  },
+  {
+   "id": "P071",
+   "title": "Detecting fabricated logs",
+   "canary_status": "Posed",
+   "workspace_status": "Started",
+   "here": "False labels and edited streams caught on published H100 recordings; values rewritten consistently pass",
+   "path": "evidence/benchmarks/verifier_challenge/README.md",
+   "missing": "a log source the operator cannot write"
+  },
+  {
+   "id": "P072",
+   "title": "Challenge-response timing checks",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "Answer times measured on a free T4 [MEASURED_HW:Tesla T4:f31ba9b]: a deadline on single reads does not separate the GPU from a CPU",
+   "path": "evidence/benchmarks/verification_arena/README.md",
+   "missing": "the replacement bulk check on an H100 or H200"
+  },
+  {
+   "id": "P077",
+   "title": "Cross-hardware bit-exact replay and emulation",
+   "canary_status": "Started",
+   "workspace_status": "Blocked",
+   "here": "A pre-registered test of identical matrix products across GPUs",
+   "path": "evidence/track4_hw/PREREGISTRATION.md",
+   "missing": "two or more H100/H200 GPUs"
+  },
+  {
+   "id": "P078",
+   "title": "Compute accounting: MFU, HFU and declared operations",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "The efficiency slack a set of fixed settings leaves, as a reading of a probe",
+   "path": "packages/pilot/src/closure/slack_left.py",
+   "missing": "an H100 or H200 probe"
+  },
+  {
+   "id": "P079",
+   "title": "Independent verification of declared training-compute totals",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Random pieces of a declared run recomputed, on toy work",
+   "path": "packages/silicon/src/hwgov/recompute.py",
+   "missing": "a real run"
+  },
+  {
+   "id": "P080",
+   "title": "Bit-exact training replay",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Training segments replayed from certified seeds, on a toy model",
+   "path": "packages/silicon/src/hwgov/training_proofs.py",
+   "missing": "a GPU"
+  },
+  {
+   "id": "P081",
+   "title": "Bit-exact inference replay (same hardware class)",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A reproducibility test and a tolerance that holds its false-alarm rate, on a CPU",
+   "path": "packages/pilot/src/closure/repro.py",
+   "missing": "a GPU serving stack"
+  },
+  {
+   "id": "P082",
+   "title": "Statistical inference verification (TOPLOC / DiFR family)",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Reference code for both families, tested on a CPU",
+   "path": "packages/pilot/external/fides/README.md",
+   "missing": "a production model"
+  },
+  {
+   "id": "P084",
+   "title": "Inference verification on evolving architectures",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Recomputation checks for mixture-of-experts and speculative decoding, on toy models",
+   "path": "packages/pilot/src/closure/frontier.py",
+   "missing": "a production model"
+  },
+  {
+   "id": "P088",
+   "title": "Proof-of-learning / proof-of-training-transcript",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A script that replays training segments of a small language model",
+   "path": "packages/pilot/external/ai-2040-verification/proof_of_learning.py",
+   "missing": "a real run"
+  },
+  {
+   "id": "P089",
+   "title": "Zero-knowledge proofs of training and inference",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "A proof of GPT-2's 512-token reply checked without the weights [MEASURED_CPU:f88f08e], and Lean-checked tables for five functions; neither hides the weights",
+   "path": "evidence/phase4_cvfgpt2/README.md",
+   "missing": "zero knowledge; a small proof; a larger model"
+  },
+  {
+   "id": "P090",
+   "title": "Proof-of-work and proof of declared non-AI use",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "A checker for declared cryptocurrency mining",
+   "path": "packages/silicon/src/hwgov/pow.py",
+   "missing": "no miner's records"
+  },
+  {
+   "id": "P091",
+   "title": "Verifiable confidential computing via network commitments",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Committing to captured traffic by hash and opening one group later",
+   "path": "packages/pilot/src/closure/taphash.py",
+   "missing": "no network hardware"
+  },
+  {
+   "id": "P092",
+   "title": "Confidentiality and information leakage of verification",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Zero-knowledge disclosures from a compute ledger, with prototype cryptography",
+   "path": "packages/silicon/src/hwgov/vcad/zk_vcad.py",
+   "missing": "an audit of the cryptography"
+  },
+  {
+   "id": "P093",
+   "title": "Workload-type classification from power and telemetry",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "Training told from inference on published H200 power and H100 counter recordings",
+   "path": "evidence/benchmarks/public_h200/README.md",
+   "missing": "thresholds that carry over to a new session; an adversary on real hardware"
+  },
+  {
+   "id": "P095",
+   "title": "Hidden concurrent compute on declared hardware",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "How much training can sit beside inference before the label audit sees it, from mixtures of published H100 recordings (Phase 18)",
+   "path": "evidence/benchmarks/verifier_challenge/README.md",
+   "missing": "a real mixed run"
+  },
+  {
+   "id": "P098",
+   "title": "AI-enabled verification",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "An automatic inspector, broken 11 ways by an AI agent and fixed [MEASURED_CPU:Intel64 Family 6 Model 186:d00a80b]; planted instructions no longer reach its output",
+   "path": "evidence/redteam/phase7_agent/REPORT.md",
+   "missing": "an attack by people outside the project"
+  },
+  {
+   "id": "P099",
+   "title": "Hardware scope and chip classification",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Which chips count, by total processing performance, as rules",
+   "path": "packages/silicon/src/hwgov/treaty/ccc.py",
+   "missing": "-"
+  },
+  {
+   "id": "P100",
+   "title": "Compute-threshold definitions and loopholes",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "The proposals' compute thresholds as rules, and how fast unseen compute reaches them",
+   "path": "packages/pilot/src/closure/treaty/thresholds.py",
+   "missing": "-"
+  },
+  {
+   "id": "P101",
+   "title": "Run lineage, splitting and laundering",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "Split runs caught by certified starting points, on a toy model",
+   "path": "packages/silicon/src/hwgov/training_proofs.py",
+   "missing": "a real run"
+  },
+  {
+   "id": "P102",
+   "title": "Low-communication distributed training versus bandwidth",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "How much bandwidth distributed training needs, as arithmetic",
+   "path": "packages/silicon/src/hwgov/interconnect/bandwidth.py",
+   "missing": "no measurement"
+  },
+  {
+   "id": "P105",
+   "title": "Model identity across evaluation and deployment",
+   "canary_status": "Started",
+   "workspace_status": "Analyzed",
+   "here": "A signed chain from training to deployment, as a protocol model",
+   "path": "packages/silicon/src/hwgov/tee_chain.py",
+   "missing": "a real enclave"
+  },
+  {
+   "id": "P106",
+   "title": "On-site physical inspection capacity and practice",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Sample sizes for inspecting a chip registry",
+   "path": "packages/pilot/src/closure/treaty/inspection.py",
+   "missing": "no inspection"
+  },
+  {
+   "id": "P114",
+   "title": "End-to-end pilots, demonstrations and red-team exercises",
+   "canary_status": "Started",
+   "workspace_status": "Started",
+   "here": "Eight short runs on free T4 GPUs, none passed [MEASURED_HW:Tesla T4 (NVML only, spoofable):aeb765c/1437be4/8735b11], and an AI red team of our own checks",
+   "path": "evidence/runs_t4/README.md",
+   "missing": "a run on data-centre hardware with another party"
+  },
+  {
+   "id": "P118",
+   "title": "Translating treaty commitments into checkable rules",
+   "canary_status": "Analyzed",
+   "workspace_status": "Analyzed",
+   "here": "Two draft agreements and the SAIN Plan written as rules a program applies",
+   "path": "packages/pilot/src/closure/treaty/fli_articles.py",
+   "missing": "-"
+  }
+ ]
+}

@@ -40,7 +40,9 @@ REPO = HERE.parent.parent
 HARNESS = REPO / "packages" / "zk-research" / "harness"
 PINNEDS = {"silu": "141dd7093219d834ad26b47616bf3cb7c5205f9949370d075305e2aeef6a3146",
            "exp": "32dba5d43cb6dd12370549d0a319cf7b8e1ec6f03a123692228ef203cd4ce0b1",
-           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3"}
+           "sigmoid": "55256ef37ee868474b03a992a6c1a29e8546f3734e6e9ef6780243a0994af3c3",
+           "cos": "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916",
+           "sin": "68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb"}
 FN = "silu"
 PINNED = PINNEDS[FN]
 CODES = 65536

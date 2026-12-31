@@ -49,9 +49,15 @@ workloads: ["cvf-tiny-ci"]
 profile: "ci-cpu"
 deterministic_proofs: true
 incremental_proofs: true
-proofs: {{granularity: "request", tokens_covered: "prompt_plus_output", steady_boundary: "first_proof", steady_approximate: false, verify_reads: "all"}}
+proofs: {{granularity: "request", tokens_covered: "prompt_plus_output", verify_reads: "all"}}
 forbidden_flags: ["--unsound-skip-"]
-timeouts_s: {{info: 60, setup: 60, commit: 600, prove: 1200, verify: 600}}
+''', newline="\n")
+(ci / "plan.yaml").write_text('''schema: "plan/1"
+system: "cvf-gpt2-ci"
+kind: "test"
+time_limits_s:
+  ci-cpu: {info: 60, setup: 60, commit: 600, prove: 1200, verify: 600, perturb: 600}
+  verifier-cpu-hosted: {verify: 600}
 ''', newline="\n")
 fake_wl = (bench / "workloads" / "fake-tiny-ci.yaml").read_text()
 corpus_digest = [l for l in fake_wl.splitlines() if "corpus_digest" in l][0].split('"')[1]

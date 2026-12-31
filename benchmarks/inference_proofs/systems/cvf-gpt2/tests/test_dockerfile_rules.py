@@ -1,4 +1,4 @@
-"""RFC-0014 §Adapter image build, rules B1 to B3, checked by the benchmark's own checker on this Dockerfile.
+"""The image build rules (systems/README.md §6), checked by the benchmark's own checker on this Dockerfile.
 
 Runs where the benchmark harness (iproofs) is importable: `uv run pytest systems/cvf-gpt2/tests` in a benchmark
 checkout with this folder copied to systems/cvf-gpt2. Skipped elsewhere."""

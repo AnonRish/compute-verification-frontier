@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install test dependencies
-        run: python -m pip install numpy cryptography pytest jsonschema pyyaml
+        run: python -m pip install numpy cryptography pytest jsonschema pyyaml py_ecc
 
       - name: Frozen files match evidence/track4_hw/FREEZE_v4.json
         run: |
@@ -63,7 +63,10 @@ jobs:
         run: python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
 
       - name: Inference Proofs adapter tests (benchmarks/inference_proofs)
-        run: python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/systems/cvf-gpt2/tests
+        run: python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/tests benchmarks/inference_proofs/systems/cvf-gpt2/tests
+
+      - name: One-class check on public H200 recordings (benchmarks/public_h200; its logic, without the recordings)
+        run: python -m pytest -q -p no:cacheprovider benchmarks/public_h200/tests
 
       - name: VerificationArena tests (benchmarks/verification_arena; CPU torch; GPU tests deselected)
         env:

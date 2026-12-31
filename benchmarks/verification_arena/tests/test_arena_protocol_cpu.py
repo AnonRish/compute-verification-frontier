@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -201,6 +202,18 @@ def test_capacity_bounds_at_the_default_parameters():
     assert answer_bytes(k, list(range(nc)), seed) <= worst
     # An 80 GB HBM part needs about 80e9 / 32 = 2.5e9 labels, i.e. k_log2 >= 32, to be filled by labels alone.
     assert math.ceil(math.log2(80e9 / 32)) == 32
+
+
+def test_a_pruning_file_names_its_provers_its_tree_and_its_start(tmp_path, monkeypatch):
+    """Audit gap A21. Only the fields are checked: the timings in such a small run mean nothing."""
+    import pruning_cost
+    out = tmp_path / "p.json"
+    monkeypatch.setattr(sys, "argv", ["pruning_cost.py", "--k", "8", "--keep", "1", "2", "0", "-1", "--sessions", "1",
+                                      "--out", str(out)])
+    assert pruning_cost.main() == 0
+    d = json.loads(out.read_text(encoding="utf-8"))
+    assert [r["prover"] for r in d["rows"]] == ["HonestProver", "SpacePruner", "Rebuilder", "FastRebuilder"]
+    assert isinstance(d["working_tree_dirty"], bool) and re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ", d["started_utc"])
 
 
 @pytest.mark.gpu

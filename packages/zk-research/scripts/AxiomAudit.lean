@@ -224,7 +224,7 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.Bf16.checkFromF
 #print axioms ZkResearch.Bf16.checkFromF_spec
 #print axioms ZkResearch.Bf16.checkFromF_add
--- lean/ZkResearch/Bf16FnVerifier.lean: 28 declarations
+-- lean/ZkResearch/Bf16FnVerifier.lean: 47 declarations
 #print axioms ZkResearch.fnFraming
 #print axioms ZkResearch.decideBytesFn
 #print axioms ZkResearch.decideBytesFn_true
@@ -253,6 +253,25 @@ Every theorem listed must depend on no axioms beyond propext, Classical.choice, 
 #print axioms ZkResearch.decideBytesSig_unique_whp
 #print axioms ZkResearch.decideBytesSig_lengths
 #print axioms ZkResearch.decideBytesSig_rejects_zero_mult
+#print axioms ZkResearch.trigEntry_lt
+#print axioms ZkResearch.cosTable_code
+#print axioms ZkResearch.sinTable_code
+#print axioms ZkResearch.cosPinnedHex
+#print axioms ZkResearch.cosPinnedWords
+#print axioms ZkResearch.sinPinnedHex
+#print axioms ZkResearch.sinPinnedWords
+#print axioms ZkResearch.decideBytesCos
+#print axioms ZkResearch.decideBytesSin
+#print axioms ZkResearch.decideBytesCos_sound
+#print axioms ZkResearch.decideBytesCos_sound'
+#print axioms ZkResearch.decideBytesCos_unique_whp
+#print axioms ZkResearch.decideBytesCos_lengths
+#print axioms ZkResearch.decideBytesCos_rejects_zero_mult
+#print axioms ZkResearch.decideBytesSin_sound
+#print axioms ZkResearch.decideBytesSin_sound'
+#print axioms ZkResearch.decideBytesSin_unique_whp
+#print axioms ZkResearch.decideBytesSin_lengths
+#print axioms ZkResearch.decideBytesSin_rejects_zero_mult
 -- lean/ZkResearch/Bf16Trig.lean: 19 declarations
 #print axioms ZkResearch.Bf16.PIL
 #print axioms ZkResearch.Bf16.PIH

@@ -6,9 +6,8 @@ evidence, never from a status typed here without a source.
         --out evidence/COVERAGE_SCORECARD
 
 Sources and where each status comes from:
-  Canary P001-P127   evidence/CANARY_MATRIX.md (section 5.1, the last audit) and WORK_PLAN.md. Only P018, P019 and
-                     P022 were supplied; the other 124 IDs are NOT_IN_REPO, with no title (none can be checked).
-  Canary Areas       C03, C08, C10, C11, from the same sections.
+  Canary P001-P127   canary_map.json: our reading of the Canary Institute's published list, with a file of this
+                     repository in every row. evidence/CANARY_MATRIX.md section 6 says how it was made.
   AI Security RFDs   rfd_index.json (42). The 8 packaged RFDs carry the vendored suite's result; for the other 34
                      the mapping is by title only (the RFD texts are not in the repository) unless a component
                      cites the RFD number itself, and every cited path is checked to exist.
@@ -66,55 +65,34 @@ def need_text(path: str, text: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------- Canary
-CANARY_SUPPLIED = {
-    "P018": ("C03", "Telemetry read-path integrity and accuracy", "Analyzed", "Blocked", "GPU_REQUIRED",
-             "| P018 | C03 | Analyzed | **Blocked**",
-             "No authenticated power or clock read path has run on hardware. RTL telemetry proofs exist, but the "
-             "composed proof runs without the telemetry observer (W5)."),
-    "P019": ("C03", "Bounding compute from power and analog measurement", "Started", "Blocked", "GPU_REQUIRED",
-             "| P019 | C03 | Started | **Blocked** on hardware",
-             "Simulation and a frozen H100/H200 kit only; the time-channel results are [SIMULATED_ONLY]."),
-    "P022": ("C03", "Training-run power signature", "Started", "Blocked", "GPU_REQUIRED",
-             "| P022 | C03 | Started | **Blocked**",
-             "No own training-run trace. Over published H200 traces (Kimpson) training windows rank above all "
-             "others, but our logistic regression's calibrated false-alarm rate does not transfer (10.1% for 1%; "
-             "not Kimpson's own detector) "
-             "[MEASURED_CPU_OVER_PUBLIC_HW:zenodo:23521636]."),
-}
-CANARY_AREAS = {
-    "C03": ("Power and telemetry (P018, P019, P022)", "Blocked", "| Area C03 | C03 |",
-            "Blocked on hardware for all three problems."),
-    "C08": ("Roots of trust / TEEs", "Started", "| Area C08 | C08 |",
-            "RTL level: SBY proofs, Lean contracts and firmware tests; nothing on an FPGA or silicon."),
-    "C10": ("Replay / determinism", "Blocked", "| Area C10 | C10 |",
-            "The GEMM determinism step of the frozen kit has not run (no GPU)."),
-    "C11": ("Verifiable computation, ZK", "Started", "| Area C11 | C11 |",
-            "Lean-proved bf16 lookup verifiers; not zero-knowledge, not a model-level relation. Problem IDs "
-            "inside C11 were not supplied."),
-}
+CANARY_MAP = "evidence/traceability/canary_map.json"
 
 
 def canary() -> dict:
-    src = "evidence/CANARY_MATRIX.md"
-    rows = []
-    for i in range(1, 128):
-        pid = f"P{i:03d}"
-        if pid in CANARY_SUPPLIED:
-            area, title, cstat, wstat, plan, anchor, note = CANARY_SUPPLIED[pid]
-            rows.append({"id": pid, "area": area, "title_as_supplied": title, "canary_status": cstat,
-                         "workspace_status": wstat, "plan_status": plan, "note": note,
-                         "source": need_text(src, anchor)})
-        else:
-            rows.append({"id": pid, "area": None, "title_as_supplied": None, "canary_status": None,
-                         "workspace_status": "NOT_IN_REPO", "plan_status": "NOT_IN_REPO",
-                         "note": "catalogue not vendored: no title or mapping is invented", "source": src})
-    areas = []
-    for aid, (title, wstat, anchor, note) in CANARY_AREAS.items():
-        areas.append({"id": aid, "title_as_supplied": title, "workspace_status": wstat, "note": note,
-                      "source": need_text(src, anchor)})
-    need_text("WORK_PLAN.md", "| P001-P017, P020, P021, P023-P127 (124 IDs) | none | `NOT_IN_REPO` |")
-    return {"n": len(rows), "counts": dict(Counter(r["workspace_status"] for r in rows)), "rows": rows,
-            "areas": areas}
+    """The published list against this repository. `workspace_status`: Started (it ran on real recordings, real
+    hardware, a real model or real public data), Analyzed (a design, a model or a simulation, with tests), Blocked
+    (it waits for hardware) or NOT_ADDRESSED. No row claims a problem is solved."""
+    data = json.loads((ROOT / need(CANARY_MAP)).read_text(encoding="utf-8"))
+    ours = {r["id"]: r for r in data["rows"]}
+    if len(ours) != len(data["rows"]) or not set(ours) <= {f"P{i:03d}" for i in range(1, 128)}:
+        raise SystemExit(f"{CANARY_MAP}: an ID is repeated or is not P001 to P127")
+    rows, areas = [], []
+    for aid, (title, first, last) in data["areas"].items():
+        ids = [f"P{i:03d}" for i in range(first, last + 1)]
+        for pid in ids:
+            r = ours.get(pid)
+            if r is None:
+                rows.append({"id": pid, "area": aid, "workspace_status": "NOT_ADDRESSED"})
+                continue
+            if r["workspace_status"] not in ("Started", "Analyzed", "Blocked"):
+                raise SystemExit(f"{CANARY_MAP}: {pid} has the status {r['workspace_status']!r}")
+            rows.append({**r, "area": aid, "path": need(r["path"])})
+        areas.append({"id": aid, "title": title, "n": len(ids),
+                      "counts": dict(Counter(x["workspace_status"] for x in rows if x["area"] == aid))})
+    if [x["id"] for x in rows] != [f"P{i:03d}" for i in range(1, 128)]:
+        raise SystemExit(f"{CANARY_MAP}: the areas do not cover P001 to P127 once each")
+    return {"n": len(rows), "counts": dict(Counter(x["workspace_status"] for x in rows)), "source": data["source"],
+            "note": data["note"], "rows": rows, "areas": areas}
 
 
 # ---------------------------------------------------------------------------------------------------- RFDs
@@ -388,7 +366,6 @@ def main() -> int:
           "## Summary", ""]
     md += md_table(["Source", "Items", "Counts"], [
         ["Canary Open Problems P001-P127", c["n"], ", ".join(f"{k} {v}" for k, v in sorted(c["counts"].items()))],
-        ["Canary Areas", len(c["areas"]), ", ".join(f"{x['id']} {x['workspace_status']}" for x in c["areas"])],
         ["AI Security Forum RFDs", r["n"], ", ".join(f"{k} {v}" for k, v in sorted(r["counts"].items()))],
         ["AI 2040 Plan A requirements", pa["n"], ", ".join(f"{k} {v}" for k, v in sorted(pa["verdicts"].items()))],
         ["Hardwired Pause requirements", hp["n"], ", ".join(f"{k} {v}" for k, v in sorted(hp["verdicts"].items()))],
@@ -398,18 +375,23 @@ def main() -> int:
         ["SAIN Plan steps and primitives", len(doc["sain"]["steps"]) + len(doc["sain"]["primitives"]),
          f"steps {len(doc['sain']['steps'])}, primitives {len(doc['sain']['primitives'])}; contract tests: "
          + ", ".join(f"{k} {v}" for k, v in sorted(doc["sain"]["contracts_tests"]["outcomes"].items()))]])
-    md += ["Status words: `NOT_IN_REPO` (the source is not vendored; nothing is invented), `PACKAGE_TESTED` (an RFD "
+    md += ["Status words: `Started`, `Analyzed`, `Blocked` (see Canary below), `PACKAGE_TESTED` (an RFD "
            "package whose suite passes), `SELF_CITED` (a component that names the RFD itself), `BY_TITLE` (this "
            "scorecard's reading of the RFD's title; the RFD text is not in the repository), `PHYSICAL_DRAFT` (CAD "
            "only), `NOT_ADDRESSED`. Plan A and Hardwired Pause verdicts are `trace_run.py`'s: hardware-gated rows "
            "ran on simulated or mock hardware only.", "", "## Canary", ""]
-    md += md_table(["ID", "Area", "Title (as supplied)", "Canary status", "Workspace status", "Note"],
-                   [[x["id"], x["area"], x["title_as_supplied"], x["canary_status"], x["workspace_status"], x["note"]]
-                    for x in c["rows"] if x["workspace_status"] != "NOT_IN_REPO"])
-    md += ["The other " + str(c["counts"].get("NOT_IN_REPO", 0)) + " IDs (" + ", ".join(
-        x["id"] for x in c["rows"] if x["workspace_status"] == "NOT_IN_REPO") + ") are `NOT_IN_REPO`.", ""]
-    md += md_table(["Area", "Title (as supplied)", "Workspace status", "Note"],
-                   [[x["id"], x["title_as_supplied"], x["workspace_status"], x["note"]] for x in c["areas"]])
+    md += [f"The Canary Institute's open problems in verifying AI agreements ({c['source']}). {c['note']}", "",
+           "What each status means here: `Started`, it ran on real recordings, real hardware, a real model or real "
+           "public data; `Analyzed`, a design, a model or a simulation, with tests; `Blocked`, it waits for hardware. "
+           "**No problem is solved here.** Canary's own status says how far all public work has got.", ""]
+    md += md_table(["ID", "Problem", "Canary's status", "Here", "What is here", "Still missing"],
+                   [[x["id"], x["title"], x["canary_status"], x["workspace_status"], f"{x['here']}. `{x['path']}`",
+                     x["missing"]] for x in c["rows"] if x["workspace_status"] != "NOT_ADDRESSED"])
+    md += [f"Nothing here addresses the other {c['counts'].get('NOT_ADDRESSED', 0)}: " + ", ".join(
+        x["id"] for x in c["rows"] if x["workspace_status"] == "NOT_ADDRESSED") + ".", ""]
+    md += md_table(["Area", "Title", "Problems", "Here"],
+                   [[x["id"], x["title"], x["n"], ", ".join(f"{k} {v}" for k, v in sorted(x["counts"].items()))]
+                    for x in c["areas"]])
     md += ["## AI Security Forum RFDs", ""]
     md += md_table(["RFD", "Title", "Status", "Paths", "Note"],
                    [[f"{x['rfd']:03d}", x["title"], x["status"], "<br>".join(f"`{p}`" for p in x["paths"]) or "-",

@@ -1,8 +1,8 @@
-# cvf-gpt2 adapter image, following RFC-0014 B1-B6 as systems/fake does: B1 every FROM by digest (the python:3.12-slim
-# digest the benchmark's systems/fake pins); B2 one `fetch` stage downloading every input in inputs.lock (the numpy
-# wheel, by checksum); B3 `RUN --network=none` after it (pip installs the wheel offline); B5 /opt/iproofs/inputs.json;
-# B6 the adapter commit and dirty flag as build arguments. The proof system (cvfgpt2/) is part of this directory: the
-# image copies it from the build context (README.md, deviations). NOT BUILT: no image has been built or pushed (B7).
+# cvf-gpt2 adapter image, following systems/README.md §6 as systems/fake does: every FROM by digest (the digest of
+# python:3.12-slim that the benchmark's systems/fake pins); one `fetch` stage downloading every input in inputs.lock (the numpy wheel,
+# by checksum); `RUN --network=none` after it (pip installs the wheel offline); /opt/iproofs/inputs.json; the adapter
+# commit and dirty flag as build arguments. The proof system (cvfgpt2/) is part of this directory: the image copies it
+# from the build context (README.md, deviations). NOT BUILT: no image has been built or pushed.
 # Build with the systems/ directory of a benchmark checkout as context, after copying this folder there:
 #   docker build --build-arg IPROOFS_CVF_UPSTREAM=<commit in system.yaml> \
 #     --build-arg IPROOFS_ADAPTER_COMMIT=$(git rev-parse HEAD) \

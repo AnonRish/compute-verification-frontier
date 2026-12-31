@@ -1,7 +1,8 @@
 /-
 The byte-level verifier of `cvf-bf16 verify-fn` for any bf16 table that maps codes to codes, and
-its instances for `exp` and `sigmoid` (Phase 4, Priority A). The same decision as `decideBytes`
-(`ZkResearch.Bf16Verifier`, SiLU), with the table and its pinned commitment as parameters:
+its instances for `exp` and `sigmoid` (Phase 4, Priority A) and for `cos` and `sin` (Phase 18). The
+same decision as `decideBytes` (`ZkResearch.Bf16Verifier`, SiLU), with the table and its pinned
+commitment as parameters:
 `decideBytesFn tbl hex words commitArg req claim metaB mult αs`. The SiLU verifier is left as it
 was.
 
@@ -15,14 +16,16 @@ Theorems, for every table `tbl` with `∀ j < 2^16, tbl j < 2^16` (the same stat
 * `decideBytesFn_lengths`: an accepted call has a 48-byte meta.bin and request, claim and
   mult.bin lengths that match its declared sizes;
 * `decideBytesFn_rejects_zero_mult`: an entry of multiplicity 0 is always rejected (R01).
-`decideBytesExp` and `decideBytesSig` are the instances, with the SHA-256 of the canonical table
-files that `cvf-bf16 dump-table-fn exp|sigmoid` writes; each theorem is restated for them.
+`decideBytesExp`, `decideBytesSig`, `decideBytesCos` and `decideBytesSin` are the instances, with the
+SHA-256 of the canonical table files that `cvf-bf16 dump-table-fn exp|sigmoid|cos|sin` writes. Each
+has the same five theorems.
 
 What the theorems do not cover: that `verifyFnCmd` reads the files into these byte lists, the OS
 random source, the compiler.
 -/
 import ZkResearch.Bf16Verifier
 import ZkResearch.Bf16Fns
+import ZkResearch.Bf16Trig
 
 namespace ZkResearch
 
@@ -316,6 +319,138 @@ theorem decideBytesSig_lengths {commitArg : String} {req claim metaB mult : List
 theorem decideBytesSig_rejects_zero_mult (commitArg : String) (req claim metaB mult : List UInt8)
     (αs : List (Fin GP)) (prf : LookupProof) (he : Bytes.decodeEntries mult = some prf) (j : Nat)
     (hj : (j, 0) ∈ prf) : decideBytesSig commitArg req claim metaB mult αs = false :=
+  decideBytesFn_rejects_zero_mult commitArg req claim metaB mult αs prf he j hj
+
+
+/-! ### The cos and sin instances (Phase 18)
+
+The tables are `Bf16.cosTable` and `Bf16.sinTable`, whose distance from the real functions is
+`ZkReal.cosTable_correct` and `ZkReal.sinTable_correct`. -/
+
+theorem trigEntry_lt (e : Option (Bool × Nat × Nat × Nat)) : Bf16.trigEntry e < CODES := by
+  unfold Bf16.trigEntry
+  split
+  · rename_i neg lo hi W
+    have hm : min (Bf16.rnMag lo W) 0x7F80 ≤ 0x7F80 := Nat.min_le_right _ _
+    have hs : (if neg = true then 32768 else 0) ≤ 32768 := by split <;> decide
+    simp only [CODES]
+    omega
+  · decide
+
+theorem cosTable_code (j : Nat) (_ : j < CODES) : Bf16.cosTable j < CODES := by
+  unfold Bf16.cosTable
+  split
+  · decide
+  split
+  · decide
+  split
+  · decide
+  split
+  · decide
+  exact trigEntry_lt _
+
+theorem sinTable_code (j : Nat) (hj : j < CODES) : Bf16.sinTable j < CODES := by
+  unfold Bf16.sinTable
+  split
+  · decide
+  split
+  · decide
+  split
+  · decide
+  split
+  · exact hj
+  exact trigEntry_lt _
+
+/-- SHA-256 of the bytes `cvf-bf16 dump-table-fn cos` writes. -/
+def cosPinnedHex : String := "ee823fe3de668243ab12d50cada6744af2a90d6cddcc80682bd69a37952c2916"
+
+/-- The same 32 bytes as 8 little-endian words. -/
+def cosPinnedWords : List Nat :=
+  [3812590318, 1132619486, 215290539, 1249158829, 1812834802, 1753271517, 932894251, 371797141]
+
+/-- SHA-256 of the bytes `cvf-bf16 dump-table-fn sin` writes. -/
+def sinPinnedHex : String := "68796bb5bbcbff222f135386dbba3f75cbc0820e610379a03de6c7d6558992bb"
+
+/-- The same 32 bytes as 8 little-endian words. -/
+def sinPinnedWords : List Nat :=
+  [3043719528, 587189179, 2253591343, 1967110875, 243450059, 2692285281, 3603424829, 3146942805]
+
+/-- The verdict of `cvf-bf16 verify-fn cos`. -/
+def decideBytesCos : String → List UInt8 → List UInt8 → List UInt8 → List UInt8 → List (Fin GP) → Bool :=
+  decideBytesFn Bf16.cosTable cosPinnedHex cosPinnedWords
+
+/-- The verdict of `cvf-bf16 verify-fn sin`. -/
+def decideBytesSin : String → List UInt8 → List UInt8 → List UInt8 → List UInt8 → List (Fin GP) → Bool :=
+  decideBytesFn Bf16.sinTable sinPinnedHex sinPinnedWords
+
+theorem decideBytesCos_sound (commitArg : String) (req claim metaB mult : List UInt8)
+    (xs ys : List Nat) (hx : Bytes.decodeCodes req = some xs) (hy : Bytes.decodeCodes claim = some ys)
+    (hwrong : ys ≠ xs.map Bf16.cosTable) :
+    ((tuples (List.finRange GP) 3).filter (decideBytesCos commitArg req claim metaB mult)).length *
+      2 ^ 128 ≤ GP ^ 3 :=
+  decideBytesFn_sound cosTable_code commitArg req claim metaB mult xs ys hx hy hwrong
+
+theorem decideBytesCos_sound' (commitArg : String) (req claim metaB mult : List UInt8)
+    (h : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesCos commitArg req claim metaB mult)).length *
+        2 ^ 128) :
+    ∃ xs, Bytes.decodeCodes req = some xs ∧ Bytes.decodeCodes claim = some (xs.map Bf16.cosTable) :=
+  decideBytesFn_sound' cosTable_code commitArg req claim metaB mult h
+
+theorem decideBytesCos_unique_whp (commitArg : String) (req claim metaB mult metaB' mult' : List UInt8)
+    (hp : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesCos commitArg req claim metaB mult)).length *
+        2 ^ 128)
+    (hq : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesCos commitArg req claim metaB' mult')).length *
+        2 ^ 128) :
+    metaB = metaB' ∧ mult = mult' :=
+  decideBytesFn_unique_whp cosTable_code commitArg req claim metaB mult metaB' mult' hp hq
+
+theorem decideBytesCos_lengths {commitArg : String} {req claim metaB mult : List UInt8}
+    {αs : List (Fin GP)} (h : decideBytesCos commitArg req claim metaB mult αs = true) :
+    ∃ m : Bytes.Meta, Bytes.decodeMeta metaB = some m ∧ metaB.length = 48 ∧
+      req.length = 4 * m.n ∧ claim.length = 4 * m.n ∧ mult.length = 8 * m.d :=
+  decideBytesFn_lengths h
+
+theorem decideBytesCos_rejects_zero_mult (commitArg : String) (req claim metaB mult : List UInt8)
+    (αs : List (Fin GP)) (prf : LookupProof) (he : Bytes.decodeEntries mult = some prf) (j : Nat)
+    (hj : (j, 0) ∈ prf) : decideBytesCos commitArg req claim metaB mult αs = false :=
+  decideBytesFn_rejects_zero_mult commitArg req claim metaB mult αs prf he j hj
+
+theorem decideBytesSin_sound (commitArg : String) (req claim metaB mult : List UInt8)
+    (xs ys : List Nat) (hx : Bytes.decodeCodes req = some xs) (hy : Bytes.decodeCodes claim = some ys)
+    (hwrong : ys ≠ xs.map Bf16.sinTable) :
+    ((tuples (List.finRange GP) 3).filter (decideBytesSin commitArg req claim metaB mult)).length *
+      2 ^ 128 ≤ GP ^ 3 :=
+  decideBytesFn_sound sinTable_code commitArg req claim metaB mult xs ys hx hy hwrong
+
+theorem decideBytesSin_sound' (commitArg : String) (req claim metaB mult : List UInt8)
+    (h : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesSin commitArg req claim metaB mult)).length *
+        2 ^ 128) :
+    ∃ xs, Bytes.decodeCodes req = some xs ∧ Bytes.decodeCodes claim = some (xs.map Bf16.sinTable) :=
+  decideBytesFn_sound' sinTable_code commitArg req claim metaB mult h
+
+theorem decideBytesSin_unique_whp (commitArg : String) (req claim metaB mult metaB' mult' : List UInt8)
+    (hp : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesSin commitArg req claim metaB mult)).length *
+        2 ^ 128)
+    (hq : GP ^ 3 <
+      ((tuples (List.finRange GP) 3).filter (decideBytesSin commitArg req claim metaB' mult')).length *
+        2 ^ 128) :
+    metaB = metaB' ∧ mult = mult' :=
+  decideBytesFn_unique_whp sinTable_code commitArg req claim metaB mult metaB' mult' hp hq
+
+theorem decideBytesSin_lengths {commitArg : String} {req claim metaB mult : List UInt8}
+    {αs : List (Fin GP)} (h : decideBytesSin commitArg req claim metaB mult αs = true) :
+    ∃ m : Bytes.Meta, Bytes.decodeMeta metaB = some m ∧ metaB.length = 48 ∧
+      req.length = 4 * m.n ∧ claim.length = 4 * m.n ∧ mult.length = 8 * m.d :=
+  decideBytesFn_lengths h
+
+theorem decideBytesSin_rejects_zero_mult (commitArg : String) (req claim metaB mult : List UInt8)
+    (αs : List (Fin GP)) (prf : LookupProof) (he : Bytes.decodeEntries mult = some prf) (j : Nat)
+    (hj : (j, 0) ∈ prf) : decideBytesSin commitArg req claim metaB mult αs = false :=
   decideBytesFn_rejects_zero_mult commitArg req claim metaB mult αs prf he j hj
 
 end ZkResearch
