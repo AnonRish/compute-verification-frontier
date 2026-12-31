@@ -18,11 +18,14 @@ adapters they would write and the tests those adapters should pass.
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 
 import numpy as np
 
+from .evidence import array_digest
 from .repro import ToyLM
+from .taphash import challenge_indices
 
 
 class ToyMoE:
@@ -124,3 +127,79 @@ def speculative_generate(target: ToyLM, draft: ToyLM, prompt, n: int, k: int = 4
 def speculative_check(target: ToyLM, prompt, tokens, seed=None, temperature: float = 1.0) -> bool:
     """The recomputer ignores the draft: the claimed tokens must be the target's own (greedy, or seeded sampling)."""
     return list(tokens) == generate(target, prompt, len(tokens), seed, temperature)
+
+
+class ToySSM:
+    """One state-space layer in the style of Mamba: a state h carried from token to token, with a step size that depends on the token.
+    h <- exp(-dt * A) * h + dt * (x outer xB), y = sum over the states of h * C."""
+
+    def __init__(self, vocab: int = 64, dim: int = 16, states: int = 8, seed: int = 0):
+        r = np.random.default_rng(seed)
+        self.E = (r.standard_normal((vocab, dim)) * 0.5).astype(np.float32)
+        self.Wd = (r.standard_normal((dim, dim)) / np.sqrt(dim)).astype(np.float32)
+        self.B = (r.standard_normal((dim, states)) / np.sqrt(dim)).astype(np.float32)
+        self.C = (r.standard_normal((dim, states)) / np.sqrt(states)).astype(np.float32)
+        self.A = np.arange(1, states + 1, dtype=np.float32)
+
+    def run(self, h, tokens, dtype=np.float32) -> tuple:
+        """(the state after these tokens, the output at each of them), every step rounded to dtype."""
+        Wd, B, C, A = (w.astype(dtype) for w in (self.Wd, self.B, self.C, self.A))
+        h, out = np.asarray(h).astype(dtype), np.zeros((len(tokens), self.E.shape[1]), dtype)
+        for i, t in enumerate(tokens):
+            x = self.E[t].astype(dtype)
+            dt = (0.1 * np.log1p(np.exp(x @ Wd))).astype(dtype)[:, None]
+            h = (np.exp(-dt * A) * h + dt * np.outer(x, x @ B)).astype(dtype)
+            out[i] = (h * C).sum(axis=1)
+        return h, out
+
+
+def ssm_serve(model: ToySSM, tokens, every: int, dtype=np.float16) -> list:
+    """The provider's record: (state, outputs since the last record) after every `every` tokens, starting with the empty state. The tokens
+    have to fill whole stretches."""
+    if every < 1 or not len(tokens) or len(tokens) % every:
+        raise ValueError("the tokens have to fill whole stretches")
+    h = np.zeros(model.C.shape, dtype)
+    record = [(h, np.zeros((0, model.C.shape[0]), dtype))]
+    for i in range(0, len(tokens), every):
+        h, out = model.run(h, tokens[i:i + every], dtype)
+        record.append((h, out))
+    return record
+
+
+def ssm_commit(record) -> list:
+    """One SHA-256 for each entry of the record, over the type, shape and bytes of the state and of the outputs. The provider hands these over
+    before it learns the nonce."""
+    return [hashlib.sha256((array_digest(h) + array_digest(out)).encode()).hexdigest() for h, out in record]
+
+
+def ssm_check(model: ToySSM, tokens, every: int, commitments, record, nonce: bytes, k: int, tol: float) -> dict:
+    """Recompute k random stretches of a layer that carries a state, each from the state committed before it, in float32.
+
+    A layer like this can't be recomputed at one position alone, and from the start it costs as much as serving it. So the provider commits
+    to its state every `every` tokens; the nonce, revealed afterwards, picks the stretches; for each the provider opens the commitments at both ends, and the
+    checker runs the tokens between them and compares the state and the outputs. With b wrong stretches out of n, one is picked with probability
+    `taphash.detection_probability(n, b, k)`.
+
+    What a match does not show:
+      * anything about the stretches that were not picked;
+      * a change smaller than `tol`. That is room for a cheaper computation, and for data hidden in the low bits of the states;
+      * an update skipped long before the end of a stretch, if the state has forgotten it by then and the outputs between stay within `tol`;
+      * that the tokens are the ones the user sent, or that the rest of the model was run: this is one layer, with its inputs given;
+      * anything about a real Mamba on a GPU. How far honest hardware spreads there, and so what `tol` has to be, is not measured."""
+    n = len(tokens) // every
+    if not n or len(tokens) % every or len(commitments) != n + 1 or len(record) != n + 1:
+        return {"ok": False, "picked": [], "bad": [], "why": "one commitment and one opening for each end of each stretch"}
+    root = hashlib.sha256("".join(commitments).encode()).digest()
+    picked, bad = sorted(challenge_indices(nonce, root, n, k)), []
+    for i in picked:
+        opened = ssm_commit(record[i:i + 2]) == list(commitments[i:i + 2])
+        (h, _), (end, out) = record[i], record[i + 1]
+        if not opened or h.shape != model.C.shape or (i == 0 and np.any(h)):
+            bad.append(i)
+            continue
+        want_h, want_out = model.run(h, tokens[i * every:(i + 1) * every])
+        same = end.shape == want_h.shape and out.shape == want_out.shape and \
+            bool(np.all(np.abs(end - want_h) <= tol) and np.all(np.abs(out - want_out) <= tol))      # False for a NaN
+        if not same:
+            bad.append(i)
+    return {"ok": not bad, "picked": picked, "bad": bad, "why": ""}
