@@ -167,8 +167,9 @@ ROWS = [
        [P + "whitelist.AuthenticatedWeightChip"], [TW + "test_awic_accepts_only_hardwired_hash"],
        note="Acceptance rule here; toy RTL of both kinds is in packages/silicon. For the authenticated-weight chip (AWIC) the weight lock is proved: "
             "the store is written only while loading or wiping, each byte stored is the byte hashed, the chip is ready only after a matching digest, "
-            "and a locked chip stays locked until reset [SBY_PROVED] (packages/silicon/formal/awic_weight_auth.sby, hash engine abstracted). That a "
-            "mismatch wipes and locks it is tested, not proved. The hardwired-weight chip (HWIC) is also there split over two chips, with the link between them encrypted "
+            "and a locked chip stays locked until reset; a mismatch starts a wipe that writes zero to every address before the chip locks "
+            "[SBY_PROVED] (packages/silicon/formal/awic_weight_auth.sby, hash engine abstracted; the write port is proved, the memory cells are not "
+            "modelled). The hardwired-weight chip (HWIC) is also there split over two chips, with the link between them encrypted "
             "and authenticated, the second of the two ways 4.3 names (packages/silicon/docs/SEALED_LINK.md); the link's rules and the memory chip's are proved with the "
             "cipher abstracted [SBY_PROVED], the rest is tested. Silicon, and the authors' FPGA demonstration, are hardware."),
     _r("HP-4.5", f"{HP} > 4.4", "Design, tape out and mass-produce inference-only chips fast enough to retire the training-capable stock", "physical", "physical"),
@@ -217,7 +218,8 @@ ROWS = [
     _r("HP-7.1", f"{HP} > 7.1", "Would restraints on frontier AI crash the economy? Spending, wealth effects, financial stability", "policy", "policy",
        note="Economics, not code. The arithmetic the section prints is re-derived in closure.pause.paper_claims."),
     _r("HP-7.2", f"{HP} > 7.2", "Inference costs fall when training compute is reallocated and hardware specialises", "software", "partial",
-       [P + "transition.reallocation_gain", P + "transition.demand_catches_up_years"], [TT + "test_reallocation_and_demand_catch_up"]),
+       [P + "transition.reallocation_gain", P + "transition.demand_catches_up_years"], [TT + "test_reallocation_and_demand_catch_up"],
+       note="Arithmetic on two of the paper's inputs. How fast inference really gets cheaper is a forecast."),
     _r("HP-7.3a", f"{HP} > 7.3.1-7.3.3", "MSIC economics: adoption rule, designs built, token share, savings, unserved share, utilisation, demand shifts", "software", "implemented",
        [P + "msic_econ.adopt", P + "msic_econ.panel", P + "msic_econ.unserved_share_bound", P + "msic_econ.utilisation_adjusted_savings"],
        [TM + "test_msic_adoption_rule_and_panel", TM + "test_prices_utilisation_and_replacement", TM + "test_total_variation_and_load_demand"],
@@ -227,7 +229,8 @@ ROWS = [
        note="Insurance against de-whitelisting is a policy design."),
     _r("HP-7.4", f"{HP} > 7.4", "Concentration of power: capture of the whitelisting body, oligopoly rents, surveillance trade-offs", "policy", "policy"),
     _r("HP-7.5", f"{HP} > 7.5", "Receding knowledge cutoffs, locked-in values, approved fine-tunes as the remedy", "software", "partial",
-       [P + "whitelist.Whitelist.approve_finetune"], [TW + "test_finetune_requires_servable_base_inherits_conditions_and_follows_recall"]),
+       [P + "whitelist.Whitelist.approve_finetune"], [TW + "test_finetune_requires_servable_base_inherits_conditions_and_follows_recall"],
+       note="The approval rule for fine-tunes. Which values a model keeps, and what to refresh, are not questions for code."),
     _r("HP-7.6", f"{HP} > 7.6", "Other measures are still needed: misuse, malfunction, dependence, military use", "policy", "policy"),
     # ---- 8 and reproducibility -----------------------------------------------------------------------------------------------
     _r("HP-8", f"{HP} > 8", "Conditions for pause-willingness: technology, great-power politics, domestic coalitions, firms", "policy", "policy"),

@@ -172,6 +172,8 @@ writes bytes:
 | `host_answer.cpp` | E8: one host core answers chained challenges from host memory; also that memory's bandwidth | checks its hash against the core before it times anything |
 
 Without `CVF_WITH_CUDA=1` the CUDA entry points refuse with `built without CUDA [UNCOMPILED_NO_NVCC]`.
+**Without a GPU,** [`sim/`](sim/README.md) runs the CUDA file in an emulator and compares its bytes with the CPU path, counts the
+cycles of its hash, and writes down what an H100 should measure.
 
 The WSL Python has no development headers (`Python.h`), so there the three extension tests skip and say why; the
 `core_selftest` tests run.
@@ -351,7 +353,7 @@ a free Colab T4, in one cell:
 
 ## Commands
 
-    python -m pytest -q benchmarks/verification_arena/tests            # 131 tests (27 need a C++ compiler; GPU ones deselected)
+    python -m pytest -q benchmarks/verification_arena/tests            # 139 tests (27 need a C++ compiler; GPU ones deselected)
     python benchmarks/verification_arena/pruning_cost.py --k 14 16 --keep 1 2 4 0 -1 --out <a new file>   # run 6's settings
     python benchmarks/verification_arena/capacity.py --out evidence/benchmarks/verification_arena/capacity.json
     python benchmarks/verification_arena/redteam/run_redteam.py --out evidence/benchmarks/verification_arena/redteam_cpu.json

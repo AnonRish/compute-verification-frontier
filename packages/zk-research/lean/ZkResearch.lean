@@ -19,3 +19,4 @@ import ZkResearch.ScaleFile
 import ZkResearch.HardenedEntry
 import ZkResearch.TableBinding
 import ZkResearch.FlashProve2
+import ZkResearch.Compose

@@ -1,0 +1,199 @@
+diff --git a/linux-so-version.txt b/linux-so-version.txt
+index 55d37274..469286a0 100644
+--- a/linux-so-version.txt
++++ b/linux-so-version.txt
+@@ -14,3 +14,5 @@ libcudart.so.12{
+ };
+ libcuda.so.1{
+ };
++libcudart.so.13{
++};
+diff --git a/src/abstract_hardware_model.h b/src/abstract_hardware_model.h
+index 7dd20058..e61bd663 100644
+--- a/src/abstract_hardware_model.h
++++ b/src/abstract_hardware_model.h
+@@ -1657,6 +1657,7 @@ class warp_inst_t : public inst_t {
+     assert(!m_empty);
+     return m_warp_id;
+   }
++  void set_warp_id_func(unsigned wid) { m_warp_id = wid; }
+   unsigned warp_id_func() const  // to be used in functional simulations only
+   {
+     return m_warp_id;
+diff --git a/src/cuda-sim/cuda-sim.cc b/src/cuda-sim/cuda-sim.cc
+index 69d1eb74..500540d2 100644
+--- a/src/cuda-sim/cuda-sim.cc
++++ b/src/cuda-sim/cuda-sim.cc
+@@ -2738,6 +2738,7 @@ void functionalCoreSim::executeWarp(unsigned i, bool &allAtBarrier,
+                                     bool &someOneLive) {
+   if (!m_warpAtBarrier[i] && m_liveThreadCount[i] != 0) {
+     warp_inst_t inst = getExecuteWarp(i);
++    inst.set_warp_id_func(i);
+     execute_warp_inst_t(inst, i);
+     if (inst.isatomic()) inst.do_atomic(true);
+     if (inst.op == BARRIER_OP || inst.op == MEMORY_BARRIER_OP)
+diff --git a/src/cuda-sim/instructions.cc b/src/cuda-sim/instructions.cc
+index f6324fbf..33e7f365 100644
+--- a/src/cuda-sim/instructions.cc
++++ b/src/cuda-sim/instructions.cc
+@@ -1711,8 +1711,8 @@ void bfi_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
+   unsigned pos = src3_data.u32 & 0xFF;
+   unsigned len = src4_data.u32 & 0xFF;
+   for (i = 0; i < len && pos + i < max; i++) {
+-    data.u32 = (~((0x00000001) << (pos + i))) & data.u32;
+-    data.u32 = data.u32 | ((src1_data.u32 & ((0x00000001) << (i))) << (pos));
++    data.u64 = ~(1ull << (pos + i)) & data.u64;
++    data.u64 = data.u64 | (((src1_data.u64 >> i) & 1ull) << (pos + i));
+   }
+   thread->set_operand_value(dst, data, i_type, thread, pI);
+ }
+@@ -4355,9 +4355,10 @@ void mul_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
+     case U64_TYPE:
+       t.u64 = a.u64 * b.u64;
+       assert(!pI->is_wide());
+-      assert(!pI->is_hi());
+       if (pI->is_lo())
+         d.u64 = t.u64;
++      else if (pI->is_hi())
++        d.u64 = (unsigned long long)(((unsigned __int128)a.u64 * b.u64) >> 64);
+       else
+         assert(0);
+       break;
+@@ -4707,7 +4708,8 @@ void prmt_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
+   src2_data = thread->get_operand_value(src2, dst, i_type, thread, 1);
+   src3_data = thread->get_operand_value(src3, dst, i_type, thread, 1);
+ 
+-  tmpdata.s64 = src1_data.s32 | (src2_data.s64 << 32);
++  tmpdata.u64 = (unsigned long long)src1_data.u32 |
++                ((unsigned long long)src2_data.u32 << 32);
+   int ctl[4];
+ 
+   if (!prmt_mode_present(mode)) {
+@@ -5423,7 +5425,14 @@ void shfl_impl(const ptx_instruction *pI, core_t *core, warp_inst_t inst) {
+         "threads in a warp\n");
+     data.u32 = 0;
+   }
+-  thread->set_operand_value(dst, data, i_type, thread, pI);
++  if (dst.is_vector()) {  // shfl d|p: the value, then whether the lane was in range
++    ptx_reg_t in_range;
++    in_range.pred = (p == 0);  // predicates are stored inverted, as in setp
++    thread->set_reg(dst.vec_symbol(0), data);
++    thread->set_reg(dst.vec_symbol(1), in_range);
++  } else {
++    thread->set_operand_value(dst, data, i_type, thread, pI);
++  }
+ 
+   /*
+   TODO: deal with predicates appropriately using the following pseudocode:
+diff --git a/src/cuda-sim/ptx.l b/src/cuda-sim/ptx.l
+index 3d4bd50e..01196875 100644
+--- a/src/cuda-sim/ptx.l
++++ b/src/cuda-sim/ptx.l
+@@ -243,7 +243,7 @@ breakaddr  TC; yylval->int_value = BREAKADDR_OP; return OPCODE;
+ "%halfclock" TC; yylval->int_value = HALFCLOCK_ID; return SPECIAL_REGISTER;
+ "%clock64" TC; yylval->int_value = CLOCK64_REG; return SPECIAL_REGISTER;
+ "%ctaid" TC; yylval->int_value = CTAID_REG; return SPECIAL_REGISTER;
+-"%envreg"[0-9]+ TC; sscanf(yytext+7,"%u",&yylval->int_value); yylval->int_value<<=16; yylval->int_value += ENVREG_REG; return SPECIAL_REGISTER;
++"%envreg"[0-9]+ TC; yylval->int_value=atoi(yytext+7); yylval->int_value<<=16; yylval->int_value += ENVREG_REG; return SPECIAL_REGISTER;
+ "%gridid" TC; yylval->int_value = GRIDID_REG; return SPECIAL_REGISTER;
+ "%laneid"  TC; yylval->int_value = LANEID_REG; return SPECIAL_REGISTER;
+ "%lanemask_eq"  TC; yylval->int_value = LANEMASK_EQ_REG; return SPECIAL_REGISTER;
+@@ -255,7 +255,7 @@ breakaddr  TC; yylval->int_value = BREAKADDR_OP; return OPCODE;
+ "%ntid"  TC; yylval->int_value = NTID_REG; return SPECIAL_REGISTER;
+ "%nsmid"  TC; yylval->int_value = NSMID_REG; return SPECIAL_REGISTER;
+ "%nwarpid"  TC; yylval->int_value = NWARPID_REG; return SPECIAL_REGISTER;
+-"%pm"[0-3]  TC; sscanf(yytext+3,"%u",&yylval->int_value); yylval->int_value<<=16; yylval->int_value += PM_REG; return SPECIAL_REGISTER;
++"%pm"[0-3]  TC; yylval->int_value=atoi(yytext+3); yylval->int_value<<=16; yylval->int_value += PM_REG; return SPECIAL_REGISTER;
+ "%smid"  TC; yylval->int_value = SMID_REG; return SPECIAL_REGISTER;
+ "%tid"  TC; yylval->int_value = TID_REG; return SPECIAL_REGISTER;
+ "%warpid"  TC; yylval->int_value = WARPID_REG; return SPECIAL_REGISTER;
+@@ -266,10 +266,10 @@ breakaddr  TC; yylval->int_value = BREAKADDR_OP; return OPCODE;
+ 
+ [0-9]+\.[0-9]+ 	 TC; sscanf(yytext,"%lf", &yylval->double_value); return DOUBLE_OPERAND;
+ 	
+-0[xX][0-9a-fA-F]+U? TC; CHECK_UNSIGNED; sscanf(yytext,"%x", &yylval->int_value); return INT_OPERAND;
++0[xX][0-9a-fA-F]+U? TC; CHECK_UNSIGNED; yylval->int_value = (long long)strtoull(yytext,NULL,16); return INT_OPERAND;
+ 0[0-7]+U?   	TC; printf("GPGPU-Sim: ERROR ** parsing octal not (yet) implemented\n"); abort(); return INT_OPERAND;
+ 0[bB][01]+U?  	TC; printf("GPGPU-Sim: ERROR ** parsing binary not (yet) implemented\n"); abort(); return INT_OPERAND;
+-[-]?[0-9]+U?    TC; CHECK_UNSIGNED; yylval->int_value =  atoi(yytext); return INT_OPERAND;
++[-]?[0-9]+U?    TC; CHECK_UNSIGNED; yylval->int_value = yytext[0]=='-' ? strtoll(yytext,NULL,10) : (long long)strtoull(yytext,NULL,10); return INT_OPERAND;
+ 
+ 0[fF][0-9a-fA-F]{8}  TC; sscanf(yytext+2,"%x", (unsigned*)(void*)&yylval->float_value); return FLOAT_OPERAND;
+ 0[dD][0-9a-fA-F]{16}  TC; sscanf(yytext+2,"%Lx", (unsigned long long*)(void*)&yylval->double_value); return DOUBLE_OPERAND;
+diff --git a/src/cuda-sim/ptx.y b/src/cuda-sim/ptx.y
+index 5e1a51c4..dfc47bb0 100644
+--- a/src/cuda-sim/ptx.y
++++ b/src/cuda-sim/ptx.y
+@@ -42,7 +42,7 @@ class ptx_recognizer;
+ %union {
+   double double_value;
+   float  float_value;
+-  int    int_value;
++  long long int_value;
+   char * string_value;
+   void * ptr_value;
+ }
+diff --git a/src/cuda-sim/ptx_ir.h b/src/cuda-sim/ptx_ir.h
+index 4a7d39b6..eb39d0c2 100644
+--- a/src/cuda-sim/ptx_ir.h
++++ b/src/cuda-sim/ptx_ir.h
+@@ -536,6 +536,24 @@ class operand_info {
+     m_is_return_var = false;
+     m_immediate_address = false;
+   }
++  operand_info(long long x, gpgpu_context *ctx) {
++    init(ctx);
++    m_is_non_arch_reg = false;
++    m_addr_space = undefined_space;
++    m_operand_lohi = 0;
++    m_double_operand_type = 0;
++    m_operand_neg = false;
++    m_const_mem_offset = 0;
++    m_uid = get_uid();
++    m_valid = true;
++    m_vector = false;
++    m_type = int_t;
++    m_value.m_int = x;
++    m_addr_offset = 0;
++    m_neg_pred = false;
++    m_is_return_var = false;
++    m_immediate_address = false;
++  }
+   operand_info(float x, gpgpu_context *ctx) {
+     init(ctx);
+     m_is_non_arch_reg = false;
+@@ -869,7 +887,7 @@ class operand_info {
+   bool m_operand_neg;
+   addr_t m_const_mem_offset;
+   union {
+-    int m_int;
++    long long m_int;
+     unsigned int m_unsigned;
+     float m_float;
+     double m_double;
+diff --git a/src/cuda-sim/ptx_parser.cc b/src/cuda-sim/ptx_parser.cc
+index a80eeae6..423980af 100644
+--- a/src/cuda-sim/ptx_parser.cc
++++ b/src/cuda-sim/ptx_parser.cc
+@@ -866,7 +866,7 @@ void ptx_recognizer::change_operand_neg() {
+   g_operands.back().set_operand_neg();
+ }
+ 
+-void ptx_recognizer::add_literal_int(int value) {
++void ptx_recognizer::add_literal_int(long long value) {
+   PTX_PARSE_DPRINTF("add_literal_int");
+   g_operands.push_back(operand_info(value, gpgpu_ctx));
+ }
+diff --git a/src/cuda-sim/ptx_parser.h b/src/cuda-sim/ptx_parser.h
+index 96eadf6d..e5a1bb76 100644
+--- a/src/cuda-sim/ptx_parser.h
++++ b/src/cuda-sim/ptx_parser.h
+@@ -139,7 +139,7 @@ class ptx_recognizer {
+   void add_wmma_option(int option);
+   void add_builtin_operand(int builtin, int dim_modifier);
+   void add_memory_operand();
+-  void add_literal_int(int value);
++  void add_literal_int(long long value);
+   void add_literal_float(float value);
+   void add_literal_double(double value);
+   void add_address_operand(const char *identifier, int offset);

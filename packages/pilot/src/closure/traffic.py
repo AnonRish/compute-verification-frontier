@@ -222,3 +222,38 @@ def covert_capacity_bound_bps(rate_pps: float, max_added_delay_s: float, grid_s:
     """If every release lies on a grid and delay is capped, a sender chooses among floor(D/g)+1 slots:
     bits/packet <= log2(1 + floor(D/g)). Holds only while grid conformance is verified."""
     return rate_pps * math.log2(1 + math.floor(max_added_delay_s / grid_s))
+
+
+def token_choice_ceiling_bits(costs, mean_cost: float) -> dict:
+    """The most bits that anyone can hide in which token is chosen at each position, while the average cost stays within
+    `mean_cost`. costs[i][j] >= 0 is what choosing token j costs at position i in the verifier's own score (0 for its top choice).
+
+    For any beta >= 0 and any way of choosing, however it depends on the message and on earlier tokens, the entropy at a position is at
+    most beta * E[cost] + log sum_j exp(-beta * cost_j) (Gibbs). Added over the positions, and with the budget, that is a ceiling for every
+    beta, so a badly found beta is still a ceiling, only a looser one. The best beta is found by bisection: there the choice
+    p_j ~ exp(-beta * cost_j) spends the budget and reaches it. `costs` has to list every token the verifier would accept: one that is left out
+    is not covered."""
+    cost = [np.asarray(c, dtype=float) for c in costs]
+    if not cost or mean_cost < 0 or any(c.ndim != 1 or c.size == 0 or not np.isfinite(c).all() or c.min() < 0 for c in cost):
+        raise ValueError("costs: one non-empty list of finite costs >= 0 for each position; mean_cost >= 0")
+    n = len(cost)
+
+    def at(beta: float) -> tuple:
+        ceiling, spent = beta * n * mean_cost, 0.0
+        for c in cost:
+            w = np.exp(-beta * (c - c.min()))
+            ceiling += math.log(w.sum()) - beta * c.min()
+            spent += float((w * c).sum() / w.sum())
+        return ceiling, spent / n
+
+    lo, hi = 0.0, 1.0
+    if at(0.0)[1] <= mean_cost:
+        hi = 0.0                                          # every choice is affordable: uniform over all tokens
+    else:
+        while at(hi)[1] > mean_cost and hi < 1e12:
+            lo, hi = hi, 2 * hi
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if at(mid)[1] > mean_cost else (lo, mid)
+    bits = max(0.0, min(at(lo)[0], at(hi)[0]) / math.log(2))
+    return {"bits": bits, "bits_per_token": bits / n, "beta": hi}

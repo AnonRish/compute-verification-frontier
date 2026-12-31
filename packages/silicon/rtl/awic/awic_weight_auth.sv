@@ -208,6 +208,27 @@ module awic_weight_auth #(
         assert ((load_cnt_q == '0) && $past(sha_start));
       // test_mode always drives the store to wipe-then-lock.
       if ($past(test_mode)) assert ((state_q == WA_WIPE) || (state_q == WA_LOCKED));
+      // A mismatch always starts a wipe, and a wipe ends only in LOCKED, after the last address.
+      if (($past(state_q) == WA_COMPARE) && !$past(digest_match_q)) assert (state_q == WA_WIPE);
+      if ($past(state_q) == WA_WIPE) assert ((state_q == WA_WIPE) || (state_q == WA_LOCKED));
+      if ((state_q == WA_LOCKED) && ($past(state_q) != WA_LOCKED))
+        assert (($past(state_q) == WA_WIPE) && ($past(wipe_cnt_q) == LAST_ADDR));
+    end
+  end
+
+  // The wipe clears every byte: follow one address that the solver picks. f_zero says that the last write to it was zero.
+  (* anyconst *) logic [AW-1:0] f_addr;
+  logic f_zero;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) f_zero <= 1'b0;
+    else if (wmem_we && (wmem_waddr == f_addr)) f_zero <= (wmem_wdata == 8'h00);
+  end
+  always_comb begin
+    assume (f_addr <= LAST_ADDR);
+    if (rst_n) begin
+      if (state_q == WA_WIPE) assert (wipe_cnt_q <= LAST_ADDR);
+      if ((state_q == WA_WIPE) && (f_addr < wipe_cnt_q)) assert (f_zero);
+      if (state_q == WA_LOCKED) assert (f_zero);
     end
   end
 `endif

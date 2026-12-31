@@ -403,10 +403,18 @@ CVF_HD inline uint64_t granule_index(uint64_t s, uint64_t granules) { return mul
 // Lane l of one step over a granule of `words` 8-byte words (a multiple of 32).
 CVF_HD inline uint64_t lane_fold(uint64_t s, const uint64_t* p, uint32_t words, uint32_t l) {
     uint64_t u = s + (uint64_t)(l + 1) * 0xd6e8feb86659fd93ull;
+    uint32_t r = l;
 #if defined(__CUDA_ARCH__)
-#pragma unroll 8
+    // Eight reads, then their mixes. Read one by one, each read waits for the one before to come back from memory.
+    for (; r + 7 * kWalkLanes < words; r += 8 * kWalkLanes) {
+        uint64_t w[8];
+#pragma unroll
+        for (uint32_t j = 0; j < 8; ++j) w[j] = p[r + j * kWalkLanes];
+#pragma unroll
+        for (uint32_t j = 0; j < 8; ++j) u = walk_mix(u, w[j]);
+    }
 #endif
-    for (uint32_t r = l; r < words; r += kWalkLanes) u = walk_mix(u, p[r]);   // the loads do not wait for the mixes
+    for (; r < words; r += kWalkLanes) u = walk_mix(u, p[r]);
     return u;
 }
 
