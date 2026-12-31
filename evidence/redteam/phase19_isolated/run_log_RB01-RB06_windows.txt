@@ -1,0 +1,43 @@
+﻿started 2026-12-31T12:09:49.5446752-05:00 python Python 3.12.10
+=== RB01_t1_infinite_budget_zero_ceiling.py
+  budget=float('inf')     ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+  budget=numpy.inf        ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+  budget=float('1e999')   ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+FAIL: ceiling below what a within-budget sender hides for budget(s) ["float('inf')", 'numpy.inf', "float('1e999')"]
+exit=1
+=== RB02_t1_nan_budget_accepted_zero_ceiling.py
+  budget=float('nan')   accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+  budget=numpy.nan      accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+  budget=inf-inf        accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+FAIL: NaN budget accepted and certified below the trivial ceiling for ["float('nan')", 'numpy.nan', 'inf-inf']
+exit=1
+=== RB03_t1_rounding_ceiling_below_gibbs_sender.py
+  n=    5 ceiling=8.96240625180289 sender=8.962406251802890453634 gap=-1.15267e-15 bits -> BROKEN
+  n= 1000 ceiling=1792.4812503604985 sender=1792.481250360578090727 gap=-7.95839e-11 bits -> BROKEN
+FAIL: ceiling below the entropy of a within-budget sender for n in [5, 1000]
+exit=1
+=== RB04_t3_constrained_world_exactness.py
+  broken=[]           can hide v in a possible world: False  Hits: False  ok
+  broken=['a']        can hide v in a possible world: False  Hits: True   S1 FALSE
+  broken=['b']        can hide v in a possible world: False  Hits: False  ok
+  broken=['a', 'b']   can hide v in a possible world: True   Hits: True   ok
+  one broken assumption a: enough=False, every catching check rests on it=True -> S2 FALSE
+  singles(cs, [a, b], v) = ['a']  (what the program reports as single points of failure)
+  smallest sets that really hide v: [['a', 'b']]
+FAIL: plain-English sentences false in this system: ["S1 at broken=['a']", 'S2 at assumption a']
+exit=1
+=== RB05_t3_randomized_check_breaks_undetected_bound.py
+  r=(0, 0) accepts=True  SoundIn=False
+  r=(0, 1) accepts=False SoundIn=True
+  r=(1, 0) accepts=True  SoundIn=False
+  r=(1, 1) accepts=False SoundIn=True
+  P(hidden)=1/2  P(some assumption of C broken)=0
+  scenarios violating Lean's SoundIn although the check is a standard sound check: 2 of 4
+  with 'coin falls well' listed as an assumption: bound = 1/2 >= 1/2
+FAIL: violation hidden more often than any assumption of the catching check is broken
+exit=1
+=== RB06_t3_union_bound_makes_undetected_le_empty.py
+  P(undetected)=1/5  sentence bound P(exists a broken)=1/5  Lean bound brokenWeight/total=1
+  rests listed as [a1, a1]: Lean bound 2/5 for the same check (sentence bound 1/5)
+FAIL: the theorem gives 1 (empty when >= 1), the sentence tagged LEAN_PROVED claims 1/5
+exit=1

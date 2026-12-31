@@ -1,0 +1,7 @@
+# python probe_t2_mulhi_cpu_arith.py , run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:15:38Z
+granules=           64: 0.000000 of steps pick another granule
+granules=           96: 0.000000 of steps pick another granule
+granules=   67,108,864: 0.000000 of steps pick another granule
+granules=   78,125,000: 0.009135 of steps pick another granule
+granules=3,000,000,000: 0.349365 of steps pick another granule
+# exit 0

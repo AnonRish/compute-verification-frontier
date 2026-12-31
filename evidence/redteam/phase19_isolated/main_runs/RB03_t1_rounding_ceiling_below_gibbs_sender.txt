@@ -1,0 +1,5 @@
+# RB03_t1_rounding_ceiling_below_gibbs_sender.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:13Z, Python 3.12.10
+  n=    5 ceiling=8.96240625180289 sender=8.962406251802890453634 gap=-1.15267e-15 bits -> BROKEN
+  n= 1000 ceiling=1792.4812503604985 sender=1792.481250360578090727 gap=-7.95839e-11 bits -> BROKEN
+FAIL: ceiling below the entropy of a within-budget sender for n in [5, 1000]
+# exit 1

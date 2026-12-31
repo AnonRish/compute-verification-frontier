@@ -1,0 +1,10 @@
+# RB05_t3_randomized_check_breaks_undetected_bound.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:16Z, Python 3.12.10
+  r=(0, 0) accepts=True  SoundIn=False
+  r=(0, 1) accepts=False SoundIn=True
+  r=(1, 0) accepts=True  SoundIn=False
+  r=(1, 1) accepts=False SoundIn=True
+  P(hidden)=1/2  P(some assumption of C broken)=0
+  scenarios violating Lean's SoundIn although the check is a standard sound check: 2 of 4
+  with 'coin falls well' listed as an assumption: bound = 1/2 >= 1/2
+FAIL: violation hidden more often than any assumption of the catching check is broken
+# exit 1

@@ -1,0 +1,27 @@
+# python3 RB10_t2_walk_kernel_drops_block_index.py, run by the builder in the main folder at 264501c, before any fix, in WSL; 2026-12-31T17:22:17Z
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+  fault in kernels/cvf_arena_cuda.cu:
+    - const uint64_t w = ((uint64_t)blockIdx.x * blockDim.x + threadIdx.x) / cvf::kWalkLanes;
+    + const uint64_t w = (uint64_t)threadIdx.x / cvf::kWalkLanes;
+  run_sim.py on the faulty build: all_as_expected=True
+    ops_check : instructions: 0 of 21 kinds wrong
+    emulator_check label 8 64: label: bytes equal the CPU path
+    emulator_check answer 1024 200 1: answer: bytes equal the CPU path
+    emulator_check answer 1024 200 0: answer: bytes equal the CPU path
+    emulator_check bulk 1048576 1024: bulk: bytes equal the CPU path
+    emulator_check fill 2048 8: fill: bytes equal the CPU path
+    emulator_check walk 64 512 8 6: walk: bytes equal the CPU path
+    emulator_check walk 64 96 8 3: walk: bytes equal the CPU path
+    emulator_check walk 64 96 8 3: walk: BYTES DIFFER  [control]
+  emulator_check walk 64 96 16 3 on sim_clean: walk: bytes equal the CPU path (exit 0, 4.2 s)
+  emulator_check walk 64 96 16 3 on sim_fault: walk: BYTES DIFFER (exit 1, 4.3 s)
+FAIL: run_sim.py reported every byte check as expected for a CUDA kernel that disagrees with the CPU path on walk 64 96 16 3
+# exit 1

@@ -1,0 +1,8 @@
+# python probe_t1_edges.py costs, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:14:30Z
+<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+costs=[[0, 1.7e+308, 1.7e+308]] m=1e+308 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 6.223015277861142e-61}  (0.01s)
+costs=[[0, 1.7e+308, 1.7e+308]] m=1.7976931348623157e+308 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 6.223015277861142e-61}  (0.00s)
+costs=[[0, 1e+308], [0, 1e+308]] m=1e+308 -> {'bits': np.float64(2.0), 'bits_per_token': np.float64(1.0), 'beta': 0.0}  (0.00s)
+costs=[[0, 8e+307, 8e+307, 8e+307]] m=6e+307 -> {'bits': np.float64(2.0), 'bits_per_token': np.float64(2.0), 'beta': 6.223015277861142e-61}  (0.00s)
+# exit 0

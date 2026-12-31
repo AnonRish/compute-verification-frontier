@@ -1,0 +1,10 @@
+# RB04_t3_constrained_world_exactness.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:16Z, Python 3.12.10
+  broken=[]           can hide v in a possible world: False  Hits: False  ok
+  broken=['a']        can hide v in a possible world: False  Hits: True   S1 FALSE
+  broken=['b']        can hide v in a possible world: False  Hits: False  ok
+  broken=['a', 'b']   can hide v in a possible world: True   Hits: True   ok
+  one broken assumption a: enough=False, every catching check rests on it=True -> S2 FALSE
+  singles(cs, [a, b], v) = ['a']  (what the program reports as single points of failure)
+  smallest sets that really hide v: [['a', 'b']]
+FAIL: plain-English sentences false in this system: ["S1 at broken=['a']", 'S2 at assumption a']
+# exit 1

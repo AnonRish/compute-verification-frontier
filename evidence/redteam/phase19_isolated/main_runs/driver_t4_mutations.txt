@@ -1,0 +1,150 @@
+# python3 driver_t4_mutations.py T4M0_none T4M1_digest_low128 T4M2_match_or_bit0 T4M3_wipe_addr_plus1 T4M4_load_addr_inverted T4M5_wipe_writes_data T4M6_wipe_cut_by_last T4M7_wipe_skips_when_busy T4M8_default_to_ready T4M9_wipe_stops_early T4M10_last_wipe_write_dropped T4M11_digest_always_equal T4M12_hasher_input_rewired T4M13_hasher_skips_zero_bytes T4M14_locked_flag_never_set, run by the builder in the main folder at 264501c, before any fix, in WSL; 2026-12-31T17:26:52Z
+== T4M0_none: sby exit=0 (1s)
+    SBY 12:26:53 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:26:53 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:26:53 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:53 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:53 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:26:53 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:26:53 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:26:53 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:26:53 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M1_digest_low128: sby exit=0 (1s)
+    SBY 12:26:54 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:26:54 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:26:54 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:54 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:54 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:26:54 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:26:54 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:26:54 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:26:54 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M2_match_or_bit0: sby exit=0 (1s)
+    SBY 12:26:54 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:26:55 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:26:55 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:55 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:55 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:26:55 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:26:55 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:26:55 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:26:55 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M3_wipe_addr_plus1: sby exit=2 (1s)
+    SBY 12:26:55 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:230.58-230.73 (_witness_.assert_awic_weight_auth_sv_230_assert_168)
+    SBY 12:26:55 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: failed
+    SBY 12:26:55 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:55 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:55 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+    SBY 12:26:55 [awic_weight_auth_prove] summary: counterexample trace [basecase]: awic_weight_auth_prove/engine_0/trace.vcd
+    SBY 12:26:55 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_230_assert_168 at awic_weight_auth.sv:230.58-230.73 step 3
+    SBY 12:26:55 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+== T4M4_load_addr_inverted: sby exit=2 (1s)
+    SBY 12:26:56 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:185.44-185.77 (_witness_.assert_awic_weight_auth_sv_185_assert_73)
+    SBY 12:26:56 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: failed
+    SBY 12:26:56 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:56 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:56 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+    SBY 12:26:56 [awic_weight_auth_prove] summary: counterexample trace [basecase]: awic_weight_auth_prove/engine_0/trace.vcd
+    SBY 12:26:56 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_185_assert_73 at awic_weight_auth.sv:185.44-185.77 step 2
+    SBY 12:26:56 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+== T4M5_wipe_writes_data: sby exit=2 (1s)
+    SBY 12:26:57 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:182.44-182.72 (_witness_.assert_awic_weight_auth_sv_182_assert_63)
+    SBY 12:26:57 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: failed
+    SBY 12:26:57 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:57 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:57 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+    SBY 12:26:57 [awic_weight_auth_prove] summary: counterexample trace [basecase]: awic_weight_auth_prove/engine_0/trace.vcd
+    SBY 12:26:57 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_182_assert_63 at awic_weight_auth.sv:182.44-182.72 step 2
+    SBY 12:26:57 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+== T4M6_wipe_cut_by_last: sby exit=2 (1s)
+    SBY 12:26:57 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:231.33-231.48 (_witness_.assert_awic_weight_auth_sv_231_assert_171)
+    SBY 12:26:57 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: failed
+    SBY 12:26:57 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:57 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:57 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+    SBY 12:26:57 [awic_weight_auth_prove] summary: counterexample trace [basecase]: awic_weight_auth_prove/engine_0/trace.vcd
+    SBY 12:26:57 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_231_assert_171 at awic_weight_auth.sv:231.33-231.48 step 3
+    SBY 12:26:57 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+== T4M7_wipe_skips_when_busy: sby exit=2 (1s)
+    SBY 12:26:58 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:230.58-230.73 (_witness_.assert_awic_weight_auth_sv_230_assert_169)
+    SBY 12:26:58 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: failed
+    SBY 12:26:58 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:58 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:58 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+    SBY 12:26:58 [awic_weight_auth_prove] summary: counterexample trace [basecase]: awic_weight_auth_prove/engine_0/trace.vcd
+    SBY 12:26:58 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_230_assert_169 at awic_weight_auth.sv:230.58-230.73 step 3
+    SBY 12:26:58 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+== T4M8_default_to_ready: sby exit=0 (1s)
+    SBY 12:26:59 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:26:59 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:26:59 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:59 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:26:59 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:26:59 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:26:59 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:26:59 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:26:59 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M9_wipe_stops_early: sby exit=4 (1s)
+    SBY 12:26:59 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:26:59 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:231.33-231.48 (_witness_.assert_awic_weight_auth_sv_231_assert_169)
+    SBY 12:27:00 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: failed
+    SBY 12:27:00 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:00 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:00 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:00 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for induction
+    SBY 12:27:00 [awic_weight_auth_prove] summary: counterexample trace [induction]: awic_weight_auth_prove/engine_0/trace_induct.vcd
+    SBY 12:27:00 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_231_assert_169 at awic_weight_auth.sv:231.33-231.48
+    SBY 12:27:00 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+== T4M10_last_wipe_write_dropped: sby exit=4 (1s)
+    SBY 12:27:00 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:231.33-231.48 (_witness_.assert_awic_weight_auth_sv_231_assert_171)
+    SBY 12:27:00 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: failed
+    SBY 12:27:00 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:27:00 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:00 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:00 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:00 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned FAIL for induction
+    SBY 12:27:00 [awic_weight_auth_prove] summary: counterexample trace [induction]: awic_weight_auth_prove/engine_0/trace_induct.vcd
+    SBY 12:27:00 [awic_weight_auth_prove] summary:   failed assertion awic_weight_auth._witness_.assert_awic_weight_auth_sv_231_assert_171 at awic_weight_auth.sv:231.33-231.48
+    SBY 12:27:00 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+== T4M11_digest_always_equal: sby exit=0 (1s)
+    SBY 12:27:01 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:27:01 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:27:01 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:01 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:01 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:01 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:27:01 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:27:01 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:27:01 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M12_hasher_input_rewired: sby exit=0 (1s)
+    SBY 12:27:02 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:27:02 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:27:02 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:02 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:02 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:02 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:27:02 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:27:02 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:27:02 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M13_hasher_skips_zero_bytes: sby exit=0 (1s)
+    SBY 12:27:03 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:27:03 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:27:03 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:03 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:27:03 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:27:03 [awic_weight_auth_prove] DONE (PASS, rc=0)
+== T4M14_locked_flag_never_set: sby exit=0 (1s)
+    SBY 12:27:03 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Status: passed
+    SBY 12:27:03 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Status: passed
+    SBY 12:27:03 [awic_weight_auth_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:03 [awic_weight_auth_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+    SBY 12:27:03 [awic_weight_auth_prove] summary: engine_0 did not produce any traces
+    SBY 12:27:03 [awic_weight_auth_prove] summary: successful proof by k-induction.
+    SBY 12:27:03 [awic_weight_auth_prove] DONE (PASS, rc=0)
+DONE
+# exit 0

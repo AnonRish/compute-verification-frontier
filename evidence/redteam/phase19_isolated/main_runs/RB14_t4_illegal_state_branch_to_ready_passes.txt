@@ -1,0 +1,14 @@
+# python3 RB14_t4_illegal_state_branch_to_ready_passes.py, run by the builder in the main folder at 264501c, before any fix, in WSL; 2026-12-31T17:15:54Z
+  design change:
+    - state_q    <= WA_WIPE;  // illegal encoding
+    + state_q    <= WA_READY;  // illegal encoding
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> PASS
+      SBY 12:15:55 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  security property (bmc depth 4), control, unchanged design -> PASS
+      SBY 12:15:55 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 4), changed design -> FAIL(rc=2)
+      SBY 12:15:56 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:184.7-184.71 (_witness_.assert_awic_weight_auth_sv_184_assert_50)
+      SBY 12:15:56 [rt_check] DONE (FAIL, rc=2)
+FAIL: sby prove passes on a design that violates the security property
+FAIL: sby prove passes on a design whose fail-closed branch leads to READY
+# exit 1

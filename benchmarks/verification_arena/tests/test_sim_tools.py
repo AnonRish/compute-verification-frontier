@@ -114,3 +114,23 @@ def test_the_comparison_says_when_a_measurement_is_outside(tmp_path, capsys):
     capsys.readouterr()
     assert P.main(["--compare", str(page.with_suffix(".json")), "--device", str(tmp_path / "t.json"), "--bulk", str(tmp_path / "b.json")]) == 0
     assert capsys.readouterr().out.splitlines()[1:] == ["OUTSIDE bulk check's walk on a T4: measured 100 GB/s, predicted 250 (125 to 320)"]
+
+
+def test_the_byte_runs_reach_what_the_red_team_found_untested():
+    """RB08 to RB11 of Phase 19: faults that every size of the first list let through."""
+    walks = [[int(x) for x in k[1:]] for k in R.BYTES if k[0] == "walk"]                # granules, words, walks, steps
+    assert any(words > 256 and words % 256 > 192 for _, words, _, _ in walks)           # both loops of lane_fold, one read short of eight
+    assert any(g & (g - 1) for g, _, _, _ in walks) and any(n > 8 for _, _, n, _ in walks)
+    assert any(int(k[1]) > 128 for k in R.BYTES if k[0] == "label")
+
+
+def test_a_run_uses_programs_compiled_from_this_checkout(tmp_path, monkeypatch):
+    """RB07 of Phase 19: it ran whatever lay in --dir, and named the current commit."""
+    (tmp_path / "paths.sh").write_text("CU=/cu\nLIB=/lib\nG=/g\n")
+    calls = []
+    monkeypatch.setattr(R.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw)))
+    sim = R.Sim(tmp_path)
+    sim.build(tmp_path / "new")
+    assert sim.programs == tmp_path / "new" and all(kw["check"] for _, kw in calls)
+    assert [cmd[cmd.index("-o") - 1] for cmd, _ in calls] == [str(SIM / "emulator_check.cu"), str(SIM / "ops_check.cu")]
+    assert all(f"-I{SIM.parent / 'kernels'}" in cmd for cmd, _ in calls)

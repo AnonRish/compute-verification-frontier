@@ -4,7 +4,8 @@ it take? Needs setup_sim.sh first.
     python benchmarks/verification_arena/sim/run_sim.py --out evidence/benchmarks/verification_arena/sim.run1_<commit>.json
     ... --time         adds two timing runs for a T4 and two for an H100 NVL (a few minutes)
 
-The bytes are exact: the emulator executes every instruction. The times are a model `[SIMULATED_ONLY]`: it runs the compiler's
+Every run compiles the kernels of this checkout first. The bytes are exact, for the sizes in BYTES and no others: the emulator executes
+every instruction. The times are a model `[SIMULATED_ONLY]`: it runs the compiler's
 portable code (PTX), not the chip's own, on settings that the Accel-Sim project tuned for other cards, and it has no address
 translation (TLB). So only code that mostly waits for memory is timed. A slice of a chip is simulated (its cores and memory
 channels in proportion) and scaled up.
@@ -37,7 +38,9 @@ CHIPS = {
 FAST = ("SM75_RTX2060", 1, 0, {"gpgpu_ptx_sim_mode": "1"})  # executes the instructions, models no time
 
 BYTES = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["answer", "1024", "200", "0"],
-         ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "512", "8", "6"], ["walk", "64", "96", "8", "3"]]
+         ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "512", "8", "6"],
+         # two blocks, a number of granules that is no power of two, and a granule that needs both loops of lane_fold and ends at their edge
+         ["label", "130", "16"], ["walk", "96", "480", "16", "3"], ["walk", "64", "96", "8", "3"]]
 TIMED = {"T4": [["answer", "4096", "100", "0"], ["bulk", "524288", "10240"]],
          "H100 NVL": [["answer", "4096", "100", "0"], ["bulk", "2097152", "22528"]]}
 
@@ -73,6 +76,15 @@ class Sim:
         self.dir = folder
         self.paths = dict(line.split("=", 1) for line in (folder / "paths.sh").read_text().splitlines() if "=" in line)
         self.paths = {k: shlex.split(v)[0] for k, v in self.paths.items()}
+        self.programs = folder
+
+    def build(self, out: Path) -> None:
+        """Compiles the two programs from this checkout, so that a result is about the kernels of the commit it names."""
+        cu = self.paths["CU"]
+        for p in ("emulator_check", "ops_check"):
+            subprocess.run([cu + "/bin/nvcc", "-std=c++17", "-O3", "-arch=sm_75", "-cudart=shared", f"-I{HERE.parent / 'kernels'}",
+                            str(HERE / f"{p}.cu"), "-o", str(out / p), f"-L{cu}/lib"], check=True)
+        self.programs = out
 
     def run(self, program: str, args: list, chip: tuple, limit: int, env: dict | None = None) -> dict:
         source = Path(self.paths["G"]) / "configs/tested-cfgs" / chip[0]
@@ -86,7 +98,7 @@ class Sim:
                  "CUOBJDUMP_SIM_FILE": "jj", "PATH": self.paths["CU"] + "/bin:" + os.environ["PATH"], **(env or {})}
             t = time.monotonic()
             try:
-                p = subprocess.run([str(self.dir / program), *args], cwd=d, env=e, capture_output=True, timeout=limit)
+                p = subprocess.run([str(self.programs / program), *args], cwd=d, env=e, capture_output=True, timeout=limit)
                 out, code = p.stdout.decode("utf-8", "replace"), p.returncode
             except subprocess.TimeoutExpired as x:
                 out, code = (x.stdout or b"").decode("utf-8", "replace"), "timeout"
@@ -114,6 +126,8 @@ def main(argv=None) -> int:
         print(f"REFUSE: {a.dir} is not set up; run setup_sim.sh first")
         return 3
     sim = Sim(a.dir.resolve())
+    built = tempfile.TemporaryDirectory(dir=sim.dir)      # removed when main returns
+    sim.build(Path(built.name))
     res = {"schema": "cvf-arena-sim/1", "tag": "[SIMULATED_ONLY]", "commit": git("rev-parse", "HEAD"),
            "tree": "clean" if not git("status", "--porcelain", "--untracked-files=no") else "modified",
            "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bytes": [], "timed": []}

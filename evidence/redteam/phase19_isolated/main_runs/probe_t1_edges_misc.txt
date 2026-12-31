@@ -1,0 +1,9 @@
+# python probe_t1_edges.py misc, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:14:31Z
+m=nan -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 6.223015277861142e-61}
+m=-0.0 -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 745.1332191019412}
+m=np.float32(0.25) -> {'bits': np.float64(0.8112781172808806), 'bits_per_token': np.float64(0.8112781172808806), 'beta': 1.0986122091952515}
+m=0 -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 745.1332191019412}
+nozero [[3, 4]]                          bits=      0.8112781244591325 ref=     0.81127812445913286 gap= -3.6474e-16 beta_f=1.0986122886681084 beta_ref=1.09861 BELOW
+nozero [[1000, 1001]]                    bits=      0.8112781244591614 ref=     0.81127812445913286 gap=  2.8501e-14 beta_f=1.0986122886677172 beta_ref=1.09861 OK
+nozero [[1000000.0, 1000001.0]]          bits=      0.8112781246172722 ref=     0.81127812445913286 gap=  1.5814e-10 beta_f=1.0986122884801317 beta_ref=1.09861 OK
+# exit 0

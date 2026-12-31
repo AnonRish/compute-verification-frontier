@@ -1,0 +1,5 @@
+# python RB03_t1_rounding_ceiling_below_gibbs_sender.py, run by the builder in the main folder with the fix of Phase 19, E; 2026-12-31T18:08:39Z
+  n=    5 ceiling=8.962406251803053 sender=8.962406251802890453634 gap=1.62272e-13 bits -> ok
+  n= 1000 ceiling=1792.4812503606106 sender=1792.481250360578090727 gap=3.25113e-11 bits -> ok
+PASS
+# exit 0

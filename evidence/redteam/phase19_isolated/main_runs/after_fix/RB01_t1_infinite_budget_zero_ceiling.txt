@@ -1,0 +1,6 @@
+# python RB01_t1_infinite_budget_zero_ceiling.py, run by the builder in the main folder with the fix of Phase 19, E; 2026-12-31T18:08:35Z
+  budget=float('inf')     refused (ValueError) -> secure
+  budget=numpy.inf        refused (ValueError) -> secure
+  budget=float('1e999')   refused (ValueError) -> secure
+PASS
+# exit 0

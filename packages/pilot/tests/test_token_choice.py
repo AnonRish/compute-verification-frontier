@@ -2,6 +2,7 @@
 import ast
 import itertools
 import math
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 import numpy as np
@@ -78,7 +79,18 @@ def test_the_old_script_is_not_a_ceiling():
     assert T.token_choice_ceiling_bits(cost, 0.1)["bits"] > 1.7 * bits
 
 
-@pytest.mark.parametrize("cost, tau", [([], 0.1), ([[]], 0.1), ([[0.0, -1.0]], 0.1), ([[0.0, float("nan")]], 0.1), ([[0.0, 1.0]], -0.1)])
+@pytest.mark.parametrize("cost, tau", [([], 0.1), ([[]], 0.1), ([[0.0, -1.0]], 0.1), ([[0.0, float("nan")]], 0.1), ([[0.0, 1.0]], -0.1),
+                                        ([[0.0, 1.0]], float("inf")), ([[0.0, 1.0]], float("nan"))])
 def test_bad_input_is_refused(cost, tau):
     with pytest.raises(ValueError):
         T.token_choice_ceiling_bits(cost, tau)
+
+
+@pytest.mark.parametrize("n", [5, 1000])
+def test_rounding_never_puts_the_ceiling_below_a_sender_that_reaches_it(n):
+    """Red team, Phase 19 (RB03): the choice (1/2, 1/6, 1/6, 1/6) costs 0.5 and has 1/2 + log2(6)/2 bits a token."""
+    with localcontext() as d:
+        d.prec = 50
+        reached = n * (Decimal(1) / 2 + Decimal(6).ln() / Decimal(2).ln() / 2)
+        got = Decimal(T.token_choice_ceiling_bits([[0.0, 1.0, 1.0, 1.0]] * n, 0.5)["bits"])
+    assert reached <= got < reached + Decimal("1e-9") * n

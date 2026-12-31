@@ -1,0 +1,6 @@
+# RB02_t1_nan_budget_accepted_zero_ceiling.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:12Z, Python 3.12.10
+  budget=float('nan')   accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+  budget=numpy.nan      accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+  budget=inf-inf        accepted, ceiling=0.0 bits (trivial ceiling 4.754888) -> BROKEN
+FAIL: NaN budget accepted and certified below the trivial ceiling for ["float('nan')", 'numpy.nan', 'inf-inf']
+# exit 1

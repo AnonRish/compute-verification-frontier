@@ -1,0 +1,22 @@
+# bash probe_t2_stale.sh, run by the builder in WSL in a copy of 264501c (the main folder already had the fix); 2026-12-31T17:58:21Z
+ benchmarks/verification_arena/kernels/cvf_arena_cuda.cu | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-        for (int o = 16; o > 0; o >>= 1) {
++        for (int o = 8; o > 0; o >>= 1) {
+HEAD=ae18456a12b4c1974350b9399831abafe0f5ff41 status=[0 dirty paths]
+2026-12-31 09:42:24.093222084 -0500 ~/cvf-phase19/data_cache/sim/emulator_check
+2026-12-31 09:42:25.537945505 -0500 ~/cvf-phase19/data_cache/sim/ops_check
+run_sim exit=0
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+commit: ae18456a12b4c1974350b9399831abafe0f5ff41 tree: clean all_as_expected: True
+2026-12-31 09:42:24.093222084 -0500 ~/cvf-phase19/data_cache/sim/emulator_check
+2026-12-31 09:42:25.537945505 -0500 ~/cvf-phase19/data_cache/sim/ops_check
+# exit 0

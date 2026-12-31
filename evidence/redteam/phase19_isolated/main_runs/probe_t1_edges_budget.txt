@@ -1,0 +1,17 @@
+# python probe_t1_edges.py budget, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:14:29Z
+n=1 m=                  1e+300 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 1.584963 bits)
+n=2 m=                  1e+300 -> {'bits': np.float64(3.1699250014423126), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 3.169925 bits)
+n=3 m=                  1e+300 -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 4.754888 bits)
+n=1 m=                  1e+307 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 1.584963 bits)
+n=2 m=                  1e+307 -> {'bits': np.float64(3.1699250014423126), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 3.169925 bits)
+n=3 m=                  1e+307 -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 4.754888 bits)
+n=1 m=                  1e+308 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 1.584963 bits)
+n=2 m=                  1e+308 -> {'bits': np.float64(3.1699250014423126), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 3.169925 bits)
+n=3 m=                  1e+308 -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 4.754888 bits)
+n=1 m= 1.7976931348623157e+308 -> {'bits': np.float64(1.5849625007211563), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 1.584963 bits)
+n=2 m= 1.7976931348623157e+308 -> {'bits': np.float64(3.1699250014423126), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 3.169925 bits)
+n=3 m= 1.7976931348623157e+308 -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}   (true max = 4.754888 bits)
+n=1 m=                     inf -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 0.0}   (true max = 1.584963 bits)
+n=2 m=                     inf -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 0.0}   (true max = 3.169925 bits)
+n=3 m=                     inf -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 0.0}   (true max = 4.754888 bits)
+# exit 0

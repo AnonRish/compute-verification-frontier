@@ -1,0 +1,172 @@
+{
+ "schema": "cvf-arena-sim/1",
+ "tag": "[SIMULATED_ONLY]",
+ "commit": "d76afda68953813f03b396cecadd253faa388213",
+ "tree": "clean",
+ "started_utc": "2026-12-31T16:37:25Z",
+ "bytes": [
+  {
+   "program": "ops_check",
+   "args": [],
+   "exit": 0,
+   "said": [
+    "xor: ok",
+    "add: ok",
+    "mul.lo: ok",
+    "rotate: ok",
+    "shr: ok",
+    "shl: ok",
+    "mul.hi: ok",
+    "rem.u64: ok",
+    "min: ok",
+    "clz: ok",
+    "shr.16: ok",
+    "bytes: ok",
+    "sub: ok",
+    "rem.u32: ok",
+    "and-or with a 64-bit constant: ok",
+    "max: ok",
+    "shuffle by 16: ok",
+    "shuffle by 1: ok",
+    "butterfly XOR: ok",
+    "butterfly sum: ok",
+    "32-bit shuffle: ok",
+    "instructions: 0 of 21 kinds wrong"
+   ],
+   "cycles": null,
+   "wall_s": 0.3,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "label",
+    "8",
+    "64"
+   ],
+   "exit": 0,
+   "said": [
+    "label: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 7.8,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "answer",
+    "1024",
+    "200",
+    "1"
+   ],
+   "exit": 0,
+   "said": [
+    "answer: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 4.3,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "answer",
+    "1024",
+    "200",
+    "0"
+   ],
+   "exit": 0,
+   "said": [
+    "answer: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 3.3,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "bulk",
+    "1048576",
+    "1024"
+   ],
+   "exit": 0,
+   "said": [
+    "bulk: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 5.7,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "fill",
+    "2048",
+    "8"
+   ],
+   "exit": 0,
+   "said": [
+    "fill: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 19.3,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "512",
+    "8",
+    "6"
+   ],
+   "exit": 0,
+   "said": [
+    "walk: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 4.7,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "96",
+    "8",
+    "3"
+   ],
+   "exit": 0,
+   "said": [
+    "walk: bytes equal the CPU path"
+   ],
+   "cycles": null,
+   "wall_s": 4.4,
+   "as_expected": true
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "96",
+    "8",
+    "3"
+   ],
+   "exit": 1,
+   "said": [
+    "walk: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 4.1,
+   "as_expected": true,
+   "control": "one byte of the CPU path's answer is changed: the check has to notice"
+  }
+ ],
+ "timed": [],
+ "all_as_expected": true
+}

@@ -1,0 +1,14 @@
+# bash probe_t2_stale.sh, run by the builder in the main folder at 264501c, before any fix, in WSL; 2026-12-31T17:30:58Z
+ benchmarks/verification_arena/kernels/cvf_arena_cuda.cu | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-        for (int o = 16; o > 0; o >>= 1) {
++        for (int o = 8; o > 0; o >>= 1) {
+HEAD=3ee3235d2b56536cc1a57160d6540358ec7e44f2 status=[0 dirty paths]
+2026-12-31 09:42:24.093222084 -0500 ~/cvf-phase19/data_cache/sim/emulator_check
+2026-12-31 09:42:25.537945505 -0500 ~/cvf-phase19/data_cache/sim/ops_check
+run_sim exit=2
+REFUSE: ~/rt19/stale_run.json exists; give a new name
+commit: d76afda68953813f03b396cecadd253faa388213 tree: clean all_as_expected: True
+2026-12-31 09:42:24.093222084 -0500 ~/cvf-phase19/data_cache/sim/emulator_check
+2026-12-31 09:42:25.537945505 -0500 ~/cvf-phase19/data_cache/sim/ops_check
+# exit 0

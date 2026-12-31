@@ -1,0 +1,39 @@
+# python3 RB12_t4_digest_compare_unchecked_mismatch_reaches_ready.py, run by the builder in the main folder at 264501c, before any fix, in WSL; 2026-12-31T17:15:40Z
+== variant a_low128
+  design change:
+    - assign digest_equal = ~|(sha_digest ^ REF_DIGEST);
+    + assign digest_equal = ~|(sha_digest[127:0] ^ REF_DIGEST[127:0]);
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> PASS
+      SBY 12:15:41 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 12:15:43 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 12:15:44 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:182.51-182.65 (_witness_.assert_awic_weight_auth_sv_182_assert_90)
+      SBY 12:15:44 [rt_check] DONE (FAIL, rc=2)
+FAIL: sby prove passes on a design that violates the security property
+== variant b_or_bit0
+  design change:
+    - digest_match_q <= digest_equal;
+    + digest_match_q <= digest_equal | sha_digest[0];
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> PASS
+      SBY 12:15:44 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 12:15:46 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 12:15:47 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:182.51-182.65 (_witness_.assert_awic_weight_auth_sv_182_assert_92)
+      SBY 12:15:47 [rt_check] DONE (FAIL, rc=2)
+FAIL: sby prove passes on a design that violates the security property
+== variant c_always_equal
+  design change:
+    - assign digest_equal = ~|(sha_digest ^ REF_DIGEST);
+    + assign digest_equal = 1'b1;
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> PASS
+      SBY 12:15:47 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 12:15:49 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 12:15:49 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:182.51-182.65 (_witness_.assert_awic_weight_auth_sv_182_assert_84)
+      SBY 12:15:50 [rt_check] DONE (FAIL, rc=2)
+FAIL: sby prove passes on a design that violates the security property
+FAIL: sby prove passes while a mismatching digest reaches READY, variants ['a_low128', 'b_or_bit0', 'c_always_equal']
+# exit 1

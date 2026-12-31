@@ -1,0 +1,28 @@
+# python3 RB07_t2_stale_emulator_binary_reported_equal.py, run by the builder in the main folder with the fix of Phase 19, E, in WSL; 2026-12-31T17:31:22Z
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+FAIL emulator_check walk 64 512 8 6 | walk: BYTES DIFFER
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+FAIL emulator_check walk 96 480 16 3 | walk: BYTES DIFFER
+FAIL emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+FAIL emulator_check walk 64 512 8 6 | walk: BYTES DIFFER
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+FAIL emulator_check walk 96 480 16 3 | walk: BYTES DIFFER
+FAIL emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+  faulty commit 5d0be07e867f tree=clean
+  stale --dir : all_as_expected=False walks=[('walk 64 512 8 6', 'walk: BYTES DIFFER', None), ('walk 96 480 16 3', 'walk: BYTES DIFFER', None), ('walk 64 96 8 3', 'walk: BYTES DIFFER', None), ('walk 64 96 8 3', 'walk: BYTES DIFFER', "one byte of the CPU path's answer is changed: the check has to notice")]
+  fresh --dir : all_as_expected=False walks=[('walk 64 512 8 6', 'walk: BYTES DIFFER', None), ('walk 96 480 16 3', 'walk: BYTES DIFFER', None), ('walk 64 96 8 3', 'walk: BYTES DIFFER', None), ('walk 64 96 8 3', 'walk: BYTES DIFFER', "one byte of the CPU path's answer is changed: the check has to notice")]
+PASS
+# exit 0

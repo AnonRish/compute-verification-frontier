@@ -1,0 +1,47 @@
+READ_LOG -- red-team-breaker, Phase 19 isolated run
+worktree: <home>\dev\compute-verification-frontier\.claude\worktrees\agent-a1b5572839ed4711f
+commit:   264501cc8c2184e69d1f8b81d0b2d2e7a1bbd92d
+start:    2026-12-31T11:10:09-05:00
+
+Every file opened, in order. "BB" = read as an allowed public surface (brief, docstring, header comment, --help).
+"WB" = source read after the black-box attack on that target, results that use it are labelled white-box.
+"MUT" = file read only because the brief tells me to mutate it (fault-injection input, not the verifier).
+
+00 (auto) CLAUDE.md                       loaded into context by the harness, not opened by me
+01 (mem)  memory note stop-hook-runs-gate.md (memory store, not a repo file) -- rule: no background WSL job when the turn ends
+02 BB  packages/pilot/src/closure/traffic.py :: token_choice_ceiling_bits  -- signature + __doc__ only, via inspect (python -c)
+03 BB  packages/pilot/src/closure/traffic.py :: module __doc__ + dir() names, via python -c (no source printed)
+     (black-box probing of target 1 done here: scratch probes t1_probe.py, t1_probe2.py, t1_probe3.py in the session scratchpad)
+04 WB  packages/pilot/src/closure/traffic.py :: inspect.getsource(token_choice_ceiling_bits) only, after the black-box attack
+05 BB  packages/zk-research/lean/ZkResearch/Compose.lean -- grep for "-/" (showed lines 20, 23, 28: the end of the header and two
+       one-line doc comments: "A check: what it catches, and what it rests on." / "One way things can be: ...")
+06 BB  packages/zk-research/README.md -- grep for headings, then grep for "Putting checks together" (line 50)
+07 BB  packages/zk-research/lean/ZkResearch/Compose.lean lines 1-20 (header comment only)
+08 BB  packages/zk-research/README.md lines 50-60 (the "Putting checks together" paragraph, plus the next paragraph's first lines)
+     (black-box counterexamples for target 3 written down from 07+08 alone before the next read)
+09 WB  packages/zk-research/lean/ZkResearch/Compose.lean (whole file)
+10 BB  benchmarks/verification_arena/sim/run_sim.py -- grep for the docstring delimiters, then lines 1-11 (module docstring only)
+11 BB  benchmarks/verification_arena/sim/run_sim.py --help (run on Windows)
+12 (tmp) WSL ~/cvf-phase19/data_cache/sim: directory listing, paths.sh (3 env lines), build.log (grep for nvcc/emulator_check only)
+     (copied benchmarks/verification_arena to WSL ~/rt19/base; ran run_sim.py there; its stdout + JSON output read)
+13 MUT benchmarks/verification_arena/kernels/*: grep -c for CUDA markers; line counts
+14 MUT benchmarks/verification_arena/kernels/cvf_arena_cuda.cu (whole file, to place faults)
+15 MUT benchmarks/verification_arena/kernels/cvf_arena_core.h -- grep for CUDA markers, then lines 255-479 (CUDA branches)
+16 BB  benchmarks/verification_arena/sim/setup_sim.sh -- grep (header lines 1-5, build lines 38-39), then lines 6-43 (to copy the
+       nvcc recipe; not run, it downloads)
+17 BB  benchmarks/verification_arena/sim/emulator_check.cu -- header comment only (usage of the test program), via sed in WSL
+18 BB  packages/silicon/rtl/awic/awic_weight_auth.sv -- grep for module/ifdef/comment lines (shows header lines 1-13 and the
+       one-line comments inside `ifdef FORMAL`, lines 170-234; no property code)
+19 BB  packages/silicon/formal/awic_weight_auth.sby (whole file: the run configuration)
+20 MUT packages/silicon/rtl/awic/awic_weight_auth.sv lines 14-169 (the design, outside `ifdef FORMAL`, to place mutations)
+     (target-2 black-box attacks fixed and launched before the next read: stale-binary probe done, 9-fault batch running)
+21 WB  benchmarks/verification_arena/sim/run_sim.py (whole file)
+22 (tmp) WSL: head of ~/.local/bin/sby (broken copied wrapper), listing of ~/oss-cad-suite/bin
+     (target-4 black-box mutation batch T4M0-T4M10 run before the next read)
+23 WB  packages/silicon/rtl/awic/awic_weight_auth.sv lines 170-236 (the `ifdef FORMAL block)
+24 (own) evidence/redteam/phase19_isolated/probe_t1_*.py heads (my own copies, to fix their import paths)
+
+Not opened at any point: tests, AUDIT_REPORT.md, RESIDUALS.md, WORK_PLAN.md, any evidence page, git history, other worktrees,
+packages/zk-research/docs/, ASSUMPTIONS.md, PLAN_A_COVERAGE.md, formal/stubs/stub_sha256_stream.sv (copied, never read),
+emulator_check.cu / ops_check.cu bodies, cvf_arena_core.h lines 1-254, awic_top.sv and the other awic RTL.
+Temp folders written: WSL ~/rt19, ~/rt19-rb07 .. ~/rt19-rb14*, the session scratchpad. Nothing else in the repository changed.

@@ -1,0 +1,13 @@
+# run_sim.py with the fix of Phase 19, E, on the unchanged kernels; the tree is not committed yet, so it says modified
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+ok   emulator_check walk 96 480 16 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+# exit 0

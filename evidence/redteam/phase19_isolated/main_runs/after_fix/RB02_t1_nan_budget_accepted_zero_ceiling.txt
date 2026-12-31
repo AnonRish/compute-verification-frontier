@@ -1,0 +1,6 @@
+# python RB02_t1_nan_budget_accepted_zero_ceiling.py, run by the builder in the main folder with the fix of Phase 19, E; 2026-12-31T18:08:37Z
+  budget=float('nan')   refused (ValueError) -> secure
+  budget=numpy.nan      refused (ValueError) -> secure
+  budget=inf-inf        refused (ValueError) -> secure
+PASS
+# exit 0

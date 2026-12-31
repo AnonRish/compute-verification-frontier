@@ -1,0 +1,5 @@
+# RB06_t3_union_bound_makes_undetected_le_empty.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:17Z, Python 3.12.10
+  P(undetected)=1/5  sentence bound P(exists a broken)=1/5  Lean bound brokenWeight/total=1
+  rests listed as [a1, a1]: Lean bound 2/5 for the same check (sentence bound 1/5)
+FAIL: the theorem gives 1 (empty when >= 1), the sentence tagged LEAN_PROVED claims 1/5
+# exit 1

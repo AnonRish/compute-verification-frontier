@@ -1,0 +1,32 @@
+# python probe_t1_reference.py , run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:17Z
+[[0,1]] m=0.25                           bits=      0.8112781244591328 ref=     0.81127812445913286 gap= -3.1674e-17 beta_f=1.0986122886681096 beta_ref=1.09861 OK
+[[0,s]] s=1e-300 m=0.1s                  bits=                     1.0 ref=     0.46899559358928123 gap=       0.531 beta_f=1099511627776.0 beta_ref=2.19722e+300 OK
+[[0,s]] s=1e-200 m=0.1s                  bits=                     1.0 ref=     0.46899559358928127 gap=       0.531 beta_f=1099511627776.0 beta_ref=2.19722e+200 OK
+[[0,s]] s=1e-100 m=0.1s                  bits=                     1.0 ref=     0.46899559358928123 gap=       0.531 beta_f=1099511627776.0 beta_ref=2.19722e+100 OK
+[[0,s]] s=1e-30 m=0.1s                   bits=                     1.0 ref=     0.46899559358928122 gap=       0.531 beta_f=1099511627776.0 beta_ref=2.19722e+30 OK
+[[0,s]] s=1e-12 m=0.1s                   bits=      0.5733392379177232 ref=     0.46899559358928124 gap=     0.10434 beta_f=1099511627776.0 beta_ref=2.19722e+12 OK
+[[0,s]] s=1e-06 m=0.1s                   bits=      0.4689955935892813 ref=     0.46899559358928122 gap=  5.7581e-17 beta_f=2197224.5773362196 beta_ref=2.19722e+6 OK
+[[0,s]] s=1 m=0.1s                       bits=      0.4689955935892813 ref=     0.46899559358928124 gap=  3.9984e-17 beta_f=2.1972245773362196 beta_ref=2.19722 OK
+[[0,s]] s=1e+06 m=0.1s                   bits=      0.4689955935892813 ref=     0.46899559358928122 gap=  5.7581e-17 beta_f=2.1972245773362196e-06 beta_ref=2.19722e-6 OK
+[[0,s]] s=1e+12 m=0.1s                   bits=      0.4689955935892813 ref=     0.46899559358928122 gap=  5.7581e-17 beta_f=2.1972245773362194e-12 beta_ref=2.19722e-12 OK
+[[0,s]] s=1e+30 m=0.1s                   bits=      0.4689955935892813 ref=     0.46899559358928124 gap=  3.5275e-17 beta_f=2.1972245773362194e-30 beta_ref=2.19722e-30 OK
+[[0,s]] s=1e+100 m=0.1s                  bits=                     1.0 ref=     0.46899559358928124 gap=       0.531 beta_f=6.223015277861142e-61 beta_ref=2.19722e-100 OK
+[[0,s]] s=1e+200 m=0.1s                  bits=                     1.0 ref=1.7235663990795444e-16818452992822065464277486370351084324099304753631456576110430010295671585393962 gap=         1.0 beta_f=6.223015277861142e-61 beta_ref=3.87259e-121 OK
+[[0,s]] s=1e+300 m=0.1s                  bits=                     1.0 ref=1.6144066893972639e-168184529928220668563683899302837449355779053417351976425694195498162636591923796760592340755508120278717939703812733376115457373843964140987202929199001251187807045452800323357879 gap=         1.0 beta_f=6.223015277861142e-61 beta_ref=3.87259e-121 OK
+[[0,s,s,s]]x5 s=1e-300 m=0.5s            bits=                    10.0 ref=      8.9624062518028905 gap=      1.0376 beta_f=1099511627776.0 beta_ref=1.09861e+300 OK
+[[0,s,s,s]]x5 s=1e-12 m=0.5s             bits=        8.96240625180289 ref=      8.9624062518028905 gap= -1.1527e-15 beta_f=1098612288668.1093 beta_ref=1.09861e+12 BELOW
+[[0,s,s,s]]x5 s=1 m=0.5s                 bits=        8.96240625180289 ref=      8.9624062518028905 gap= -1.1527e-15 beta_f=1.0986122886681093 beta_ref=1.09861 BELOW
+[[0,s,s,s]]x5 s=1e+12 m=0.5s             bits=        8.96240625180289 ref=      8.9624062518028905 gap= -1.1527e-15 beta_f=1.0986122886681093e-12 beta_ref=1.09861e-12 BELOW
+[[0,s,s,s]]x5 s=1e+300 m=0.5s            bits=                    10.0 ref=2.4216100340958959e-168184529928220668563683899302837449355779053417351976425694195498162636591923796760592340755508120278717939703812733376115457373843964140987202929199001251187807045452800323357878 gap=        10.0 beta_f=6.223015277861142e-61 beta_ref=3.87259e-121 OK
+m=inf                                    bits=                     0.0 ref=      1.5849625007211562 gap=      -1.585 beta_f=0.0 beta_ref=0.0 BELOW
+m=0 two zeros                            bits=                     1.0 ref=                     1.0 gap=         0.0 beta_f=149.02664382038824 beta_ref=+inf OK
+m=1e-320 (subnormal)                     bits=           1.063005e-317 ref= 1.0630051720511683e-317 gap=  -2.08e-324 beta_f=736.8269938859091 beta_ref=736.827 OK
+one token                                bits=                     0.0 ref=                     0.0 gap=         0.0 beta_f=0.0 beta_ref=0.0 OK
+one token m=1                            bits=                     0.0 ref=                     0.0 gap=         0.0 beta_f=0.0 beta_ref=0.0 OK
+equal costs 3, m=3                       bits=                     2.0 ref=                     2.0 gap=         0.0 beta_f=0.0 beta_ref=0.0 OK
+equal costs 3, m=2.9999                  out={'bits': 0.0, 'bits_per_token': 0.0, 'beta': 1099511627776.0}
+ragged                                   bits=      3.3789159674947093 ref=      3.3789159674947093 gap=  8.9938e-17 beta_f=1.479594565813909 beta_ref=1.47959 OK
+ragged rev                               bits=      3.3789159674947093 ref=      3.3789159674947093 gap=  8.9938e-17 beta_f=1.479594565813909 beta_ref=1.47959 OK
+inf cost entry                           REFUSED ValueError: costs: one non-empty list of finite costs >= 0 for each position; mean_cost >= 0
+empty costs                              REFUSED ValueError: costs: one non-empty list of finite costs >= 0 for each position; mean_cost >= 0
+# exit 0

@@ -1,0 +1,6 @@
+# RB01_t1_infinite_budget_zero_ceiling.py, run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:13:12Z, Python 3.12.10
+  budget=float('inf')     ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+  budget=numpy.inf        ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+  budget=float('1e999')   ceiling=0.0 bits, sender hides 4.754888 bits -> BROKEN
+FAIL: ceiling below what a within-budget sender hides for budget(s) ["float('inf')", 'numpy.inf', "float('1e999')"]
+# exit 1

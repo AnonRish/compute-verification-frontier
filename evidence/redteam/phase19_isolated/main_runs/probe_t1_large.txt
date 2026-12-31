@@ -1,0 +1,17 @@
+# python probe_t1_large.py , run by the builder in the main folder at 264501c, before any fix; 2026-12-31T17:14:32Z
+--- representations of the same table [[0,1,2]]x3, m=inf-free 5.0 (true max 4.7549 bits) ---
+list of lists                      -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+tuple of tuples                    -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+numpy 2D                           -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+list of numpy rows                 -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+generator of rows                  -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+numpy float32 2D                   -> {'bits': np.float64(4.754887502163469), 'bits_per_token': np.float64(1.5849625007211563), 'beta': 0.0}
+int budget 10**400                 -> REFUSED OverflowError: int too large to convert to float
+numpy inf budget                   -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 0.0}
+budget 'inf' via float('1e999')    -> {'bits': 0.0, 'bits_per_token': 0.0, 'beta': 0.0}
+--- large vocabulary, one and several positions ---
+k=150000 n=1 m=2.0: f=17.09267669730617 sender_H=17.09267669730617436 feasible=False gap=-3.3522e-15 (0.7s)
+k=150000 n=1 m=0.01: f=10.372643480735332 sender_H=10.372643480735330567 feasible=True gap=1.922e-15 (0.8s)
+k=32000 n=20 m=0.5: f=271.65418569396115 sender_H=271.65418569396114434 feasible=True gap=9.1032e-15 (1.4s)
+k=50 n=2000 m=0.3: f=7612.352396414099 sender_H=7612.3523964140934401 feasible=True gap=5.1808e-12 (4.3s)
+# exit 0

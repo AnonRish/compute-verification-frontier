@@ -5,7 +5,7 @@ None of them turns a `[GPU_REQUIRED_UNRUN]` row into a result.
 
 | Tool | What it answers | How far to trust it |
 |---|---|---|
-| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | It compares bytes. An emulator (GPGPU-Sim, with the fixes below) executes the portable code (PTX) of five kernels at small sizes. One changed byte was noticed in the one kernel where that was tried, the walk |
+| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | It compares bytes. An emulator (GPGPU-Sim, with the fixes below) executes the portable code (PTX) of five kernels, compiled from this checkout at the start of each run, at small sizes. A fault that shows only at larger sizes is not caught ([red team, RB08 to RB11](../../../evidence/redteam/RESIDUALS.md)). One changed byte was noticed in the one kernel where that was tried, the walk |
 | `cycles.py` | How many cycles does the hash of one chained round take on a chip? | The compiler writes its own cycle counts into the machine code; their sum was within half a percent of what a T4 needed (4,517 against 4,537 and 4,526 cycles `[MEASURED_HW:Tesla T4:068d993]`, `[MEASURED_HW:Tesla T4:f31ba9b]`) |
 | `run_sim.py --time` | How fast would it read the GPU's memory? | A model `[SIMULATED_ONLY]`. For a T4 it can be compared with measurements; for an H100 it can't yet |
 | `predict.py` | What should the H100 run measure? | A page written before the run, with ranges, and a comparison after it |
