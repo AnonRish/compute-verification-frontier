@@ -298,11 +298,13 @@ ROWS = [
        ["fides", "ai-2040-verification"],
        "A proof about which operations ran (RSA accumulator, trusted setup) and proof-of-learning replay. A succinct zero-knowledge proof of a full forward pass is open."),
     _r("GI-OP.4", f"{GI} > Roenn: composing trust roots", "Prove the combination of mechanisms is sound", "software", "partial",
-       ["closure.assurance.compose", AV + "trust_root_composition.py::attempt_forge_approval"],
-       [T + "test_assurance.py::test_compose_independent_vs_correlated"], ["ai-2040-plan-a-toolkit", "ai-2040-verification"],
+       ["closure.assurance.compose", "closure.assurance.singles", "closure.assumption_map.single_points", AV + "trust_root_composition.py::attempt_forge_approval"],
+       [T + "test_assurance.py::test_compose_independent_vs_correlated", T + "test_assurance.py::test_hides_and_singles_equal_an_enumeration_of_all_worlds",
+        T + "test_assumption_map.py::test_every_cell_cites_a_line_that_says_so"], ["ai-2040-plan-a-toolkit", "ai-2040-verification"],
        "For the combination itself there is a proof in Lean (packages/zk-research/lean/ZkResearch/Compose.lean): a violation can stay hidden from every "
-       "check exactly when an assumption of each check that catches it is broken, and a bound on how often needs no independence. That each check is "
-       "sound while its own assumptions hold is taken as given there. `compose` reports both bounds, because independence is an assumption; a "
+       "check exactly when an assumption of each check that catches it is broken, and a bound on how often needs no independence. docs/ASSUMPTION_MAP.md applies "
+       "that rule (`singles`) to 16 checks of this repository: for each kind of hidden activity, every assumption whose failure alone hides it. Not proved: that each check is "
+       "sound while its own assumptions hold, and that the list of assumptions is complete. `compose` reports both bounds, because independence is an assumption; a "
        "key-reuse audit shows two trust roots collapsing into one."),
     _r("GI-OP.5", f"{GI} > Roenn: binding verification to governance", "Machine-checkable artifacts that institutions can act on", "software", "implemented",
        ["closure.evidence.Chain", "closure.approval.record", CG + "verdict.py::GovernanceVerdict", FI + "ledger.py::AuditLedger"],

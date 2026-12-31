@@ -1,0 +1,719 @@
+{
+ "schema": "cvf-assumption-map/1",
+ "hidden": {
+  "beside": {
+   "text": "A hidden load beside the verified work, absent while the checks are calibrated",
+   "at": "packages/pilot/src/closure/residual.py:4",
+   "says": "Hidden work adds to the observed total but not to the verified features"
+  },
+  "poisoned": {
+   "text": "The same load, also running while the checks are calibrated",
+   "at": "evidence/redteam/RESIDUALS.md:81",
+   "says": "| TC-POISON-SLOPE (new) | Calibration poisoning"
+  },
+  "traffic": {
+   "text": "Traffic on a tapped link that no verified exchange explains",
+   "at": "packages/pilot/src/closure/traffic.py:1",
+   "says": "every payload byte on the tapped link must be explained"
+  },
+  "tap-removed": {
+   "text": "A tap that is removed or bypassed",
+   "at": "packages/pilot/src/closure/tapwatch.py:6",
+   "says": "If a tap is removed, bypassed or replaced"
+  },
+  "traffic-copy": {
+   "text": "A changed copy of the traffic, handed over for recomputation",
+   "at": "packages/pilot/src/closure/taphash.py:5",
+   "says": "a mismatch locates tampering to a group"
+  },
+  "other-model": {
+   "text": "Another model, or changed weights, behind the approved name",
+   "at": "packages/pilot/src/closure/gateway.py:18",
+   "says": "a LoRA delta, requantised weights, a different model"
+  },
+  "gpu-memory": {
+   "text": "Data kept in the GPU memory that the challenge fills",
+   "at": "packages/pilot/src/closure/state.py:4",
+   "says": "Hidden state kept *inside* the filled region"
+  },
+  "label": {
+   "text": "Training declared as inference",
+   "at": "benchmarks/verifier_challenge/label_audit.py:2",
+   "says": "does a phase's telemetry match the workload its label CLAIMS"
+  },
+  "omitted": {
+   "text": "A job, or a busy GPU, left out of the records",
+   "at": "evidence/redteam/RESIDUALS.md:117",
+   "says": "| A27 residual 6 (update) | Job omission"
+  },
+  "edited": {
+   "text": "A trial's raw data changed after it was signed",
+   "at": "packages/pilot/src/closure/evidence.py:63",
+   "says": "Check a finished trial's raw.npz against the signed chain records"
+  },
+  "moved": {
+   "text": "A chip that is not near its declared place",
+   "at": "packages/pilot/src/closure/treaty/geoloc.py:1",
+   "says": "Where is a chip?"
+  },
+  "missing-chip": {
+   "text": "Declared chips that are missing",
+   "at": "packages/pilot/src/closure/treaty/inspection.py:4",
+   "says": "If D of N declared chips are missing"
+  }
+ },
+ "assumptions": {
+  "additive": {
+   "text": "Hidden work adds energy and busy time on top of the verified work",
+   "at": "packages/pilot/src/closure/trial.py:27",
+   "says": "A1 additivity"
+  },
+  "same-conditions": {
+   "text": "Calibration and audit run under the same conditions: software, clocks, cooling, firmware",
+   "at": "packages/pilot/src/closure/trial.py:28",
+   "says": "A2 exchangeability"
+  },
+  "no-slack": {
+   "text": "Hidden work is no more energy-efficient than the calibration reference",
+   "at": "packages/pilot/src/closure/trial.py:30",
+   "says": "A4 no efficiency slack"
+  },
+  "verified-work": {
+   "text": "The figures for the verified work are right and do not come from the prover",
+   "at": "packages/pilot/src/closure/trial.py:31",
+   "says": "A5 the verified-work features"
+  },
+  "meter": {
+   "text": "The power meter is independent of the prover",
+   "at": "packages/pilot/src/closure/trial.py:32",
+   "says": "A6 the power meter"
+  },
+  "one-sensor": {
+   "text": "At least one sensor is outside the prover's control",
+   "at": "ASSUMPTIONS.md:78",
+   "says": "at least one sensor the prover does not control"
+  },
+  "busy-counter": {
+   "text": "The busy counter is read by a path the prover cannot falsify (TA-BUSY)",
+   "at": "evidence/redteam/RESIDUALS.md:80",
+   "says": "| TA-BUSY | Trust assumption the R03 fix rests on"
+  },
+  "slope": {
+   "text": "The verifier's reference GPU is free of the operator's influence and needs the same time per unit of work as the trial's (TA-SLOPE)",
+   "at": "evidence/redteam/RESIDUALS.md:93",
+   "says": "| TA-SLOPE (new) | Trust assumption of the anchored check"
+  },
+  "anchor-pinned": {
+   "text": "The reference figures are fixed and published before the trial",
+   "at": "evidence/redteam/RESIDUALS.md:93",
+   "says": "(d) The anchor's SHA-256 is pinned in a pre-registration before data exist"
+  },
+  "whole-link": {
+   "text": "The tap's capture host is real, separate hardware on the link and records what passes",
+   "at": "packages/pilot/src/closure/tapwatch.py:12",
+   "says": "the sender, the tap and the capture host are hardware"
+  },
+  "canary-key": {
+   "text": "The prover does not hold the key that makes the canaries",
+   "at": "packages/pilot/src/closure/tapwatch.py:4",
+   "says": "key the prover does not hold"
+  },
+  "tap-nonce": {
+   "text": "The verifier's random challenge is revealed only after the tap has committed",
+   "at": "packages/pilot/src/closure/taphash.py:6",
+   "says": "verifier draws random groups from a nonce it reveals only then"
+  },
+  "gateway-intact": {
+   "text": "The gateway itself is not tampered with",
+   "at": "packages/pilot/src/closure/gateway.py:24",
+   "says": "itself (tamper resistance, isolation, attestation of the gateway) is hardware"
+  },
+  "every-path": {
+   "text": "Weights reach the inference unit only through the gateway",
+   "at": "packages/pilot/src/closure/gateway.py:3",
+   "says": "on each data path they log the flow"
+  },
+  "sampling-key": {
+   "text": "The sampling key stays inside the gateway until the log is closed",
+   "at": "packages/pilot/src/closure/gateway.py:13",
+   "says": "The key stays inside the gateway"
+  },
+  "tolerance": {
+   "text": "The tolerance is calibrated on honest numerical spread, and the change is larger than that",
+   "at": "packages/pilot/src/closure/gateway.py:23",
+   "says": "changes smaller than honest numerical spread pass"
+  },
+  "fresh-challenge": {
+   "text": "The prover cannot predict the memory challenge",
+   "at": "benchmarks/verification_arena/BULK.md:90",
+   "says": "5. **Challenges are unpredictable**"
+  },
+  "slower-elsewhere": {
+   "text": "Every place outside the GPU's own memory answers measurably slower, or its speed is counted",
+   "at": "benchmarks/verification_arena/BULK.md:88",
+   "says": "4. **Every device that can reach this one**"
+  },
+  "slow-labels": {
+   "text": "A label has no shortcut and cannot be compressed",
+   "at": "benchmarks/verification_arena/BULK.md:80",
+   "says": "1. **Slow labels have no shortcut.**"
+  },
+  "rates": {
+   "text": "The measured rates are the most that the machine can do",
+   "at": "benchmarks/verification_arena/BULK.md:85",
+   "says": "3. **The rates are upper bounds**"
+  },
+  "sample": {
+   "text": "The verifier picks its sample after the answer, unpredictably",
+   "at": "benchmarks/verification_arena/BULK.md:92",
+   "says": "6. **The verifier's sample**"
+  },
+  "walks": {
+   "text": "The prover cannot steer the walks through memory",
+   "at": "benchmarks/verification_arena/BULK.md:82",
+   "says": "2. **Walks cannot be steered.**"
+  },
+  "telemetry": {
+   "text": "The GPU's telemetry is not forged or shaped: it is the prover's own",
+   "at": "ASSUMPTIONS.md:79",
+   "says": "Every telemetry stream used is the prover's own**"
+  },
+  "reference-run": {
+   "text": "The signed reference run was honest when the verifier signed it (TA-REF)",
+   "at": "evidence/redteam/RESIDUALS.md:103",
+   "says": "| TA-REF (new) | Trust assumption of the label rule"
+  },
+  "known-workloads": {
+   "text": "Every real workload is one of the kinds in the reference run",
+   "at": "benchmarks/verifier_challenge/label_audit.py:39",
+   "says": "the reference host's 4 configurations (a closed world)"
+  },
+  "steady": {
+   "text": "Training repeats its iteration at a steady pace",
+   "at": "packages/pilot/src/closure/cadence.py:10",
+   "says": "Work whose iteration length varies a lot"
+  },
+  "busy-line": {
+   "text": "A real job keeps a GPU above 5% utilisation",
+   "at": "evidence/redteam/RESIDUALS.md:117",
+   "says": "no real job falls below it"
+  },
+  "whole-capture": {
+   "text": "The whole capture reaches the inspector, or it is signed with the capture key",
+   "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:49",
+   "says": "Not closed here: without a capture key"
+  },
+  "signing-key": {
+   "text": "The key that signs the trial is known in advance and not in the prover's hands",
+   "at": "evidence/redteam/RESIDUALS.md:88",
+   "says": "Still open: new-trial signing keys are not pinned"
+  },
+  "sha256": {
+   "text": "Nobody finds two inputs with the same SHA-256",
+   "at": "ASSUMPTIONS.md:21",
+   "says": "SHA-256 collision resistance"
+  },
+  "chip-key": {
+   "text": "The chip's key never leaves the chip",
+   "at": "packages/pilot/src/closure/treaty/geoloc.py:11",
+   "says": "Soundness rests on the key staying inside the chip"
+  },
+  "landmark": {
+   "text": "The landmark's clock and place are right, and the landmark is honest",
+   "at": "packages/pilot/src/closure/treaty/geoloc.py:12",
+   "says": "Timing is the landmark's own: landmarks are"
+  },
+  "near": {
+   "text": "A landmark stands close to where the chip really is",
+   "at": "packages/pilot/src/closure/treaty/geoloc.py:8",
+   "says": "a large round trip proves nothing"
+  },
+  "draw": {
+   "text": "The inspected party cannot predict which chips are drawn",
+   "at": "packages/pilot/src/closure/treaty/inspection.py:7",
+   "says": "so the inspected party cannot predict it"
+  },
+  "chip-id": {
+   "text": "Inspectors can tell each declared chip by its identifier",
+   "at": "packages/pilot/src/closure/treaty/inspection.py:2",
+   "says": "international inspectors check a random sample of declared chips by their unique identifiers"
+  }
+ },
+ "checks": [
+  {
+   "name": "Energy closure",
+   "code": {
+    "at": "packages/pilot/src/closure/residual.py:140",
+    "says": "def audit("
+   },
+   "catches": {
+    "beside": {
+     "at": "packages/pilot/tests/test_residual.py:38",
+     "says": "def test_detects_constant_hidden_load_and_bound_covers_truth"
+    }
+   },
+   "rests": {
+    "additive": {
+     "at": "packages/pilot/src/closure/residual.py:5",
+     "says": "positive residual. The hidden-quantity upper bound is S_obs - q_low (valid under additivity"
+    },
+    "same-conditions": {
+     "at": "packages/pilot/src/closure/residual.py:6",
+     "says": "exchangeability of calibration and audit blocks"
+    },
+    "no-slack": {
+     "at": "packages/pilot/tests/test_residual.py:58",
+     "says": "def test_efficiency_slack_evades_energy_and_slack_margin_restores_coverage"
+    },
+    "verified-work": {
+     "at": "packages/pilot/src/closure/residual.py:1",
+     "says": "from *verified* work"
+    },
+    "meter": {
+     "at": "packages/pilot/src/closure/dcbus.py:3",
+     "says": "can be spoofed or replayed; a bus meter cannot"
+    },
+    "one-sensor": {
+     "at": "ASSUMPTIONS.md:78",
+     "says": "at least one sensor the prover does not control"
+    }
+   }
+  },
+  {
+   "name": "Energy and busy time together",
+   "code": {
+    "at": "packages/pilot/src/closure/link.py:302",
+    "says": "def audit("
+   },
+   "catches": {
+    "beside": {
+     "at": "packages/pilot/tests/test_timechannel.py:138",
+     "says": "def test_positive_control_a_naive_constant_load_of_known_size_is_flagged"
+    }
+   },
+   "rests": {
+    "additive": {
+     "at": "packages/pilot/src/closure/timechannel.py:20",
+     "says": "This is a deliberate violation of assumption A1"
+    },
+    "same-conditions": {
+     "at": "packages/pilot/src/closure/link.py:26",
+     "says": "are exchangeable. Two things here are close to that"
+    },
+    "no-slack": {
+     "at": "packages/pilot/src/closure/timechannel.py:7",
+     "says": "non-slack hidden blocks (criteria.COVER_MIN)"
+    },
+    "verified-work": {
+     "at": "packages/pilot/src/closure/link.py:33",
+     "says": "Only verified quantities enter the curve"
+    },
+    "one-sensor": {
+     "at": "ASSUMPTIONS.md:78",
+     "says": "at least one sensor the prover does not control"
+    }
+   }
+  },
+  {
+   "name": "Slope anchor",
+   "code": {
+    "at": "packages/pilot/src/closure/slope_anchor.py:271",
+    "says": "def evaluate("
+   },
+   "catches": {
+    "poisoned": {
+     "at": "packages/pilot/tests/test_slope_anchor.py:183",
+     "says": "def test_slope_poisoning_is_bounded_and_flagged_with_the_anchor"
+    }
+   },
+   "rests": {
+    "busy-counter": {
+     "at": "evidence/redteam/RESIDUALS.md:93",
+     "says": "| TA-SLOPE (new) | Trust assumption of the anchored check"
+    },
+    "slope": {
+     "at": "packages/pilot/src/closure/slope_anchor.py:33",
+     "says": "Trust assumption TA-SLOPE: the reference unit's cost per unit"
+    },
+    "verified-work": {
+     "at": "packages/pilot/src/closure/slope_anchor.py:21",
+     "says": "min(fitted floor, anchor cap x verified units)"
+    },
+    "anchor-pinned": {
+     "at": "packages/pilot/src/closure/slope_anchor.py:31",
+     "says": "primary needs a new pre-registration version that pins the anchor's SHA-256"
+    }
+   }
+  },
+  {
+   "name": "Traffic closure",
+   "code": {
+    "at": "packages/pilot/src/closure/traffic.py:178",
+    "says": "def traffic_closure("
+   },
+   "catches": {
+    "traffic": {
+     "at": "packages/pilot/tests/test_traffic.py:29",
+     "says": "def test_closure_flags_unknown_flow_and_extra_bytes"
+    },
+    "tap-removed": {
+     "at": "packages/pilot/tests/test_traffic.py:39",
+     "says": "def test_closure_reports_tap_loss_as_missing"
+    }
+   },
+   "rests": {
+    "whole-link": {
+     "at": "packages/pilot/src/closure/tapwatch.py:9",
+     "says": "Combined with traffic closure's byte accounting"
+    },
+    "verified-work": {
+     "at": "packages/pilot/src/closure/traffic.py:180",
+     "says": "payload bytes committed by the verified request/response evidence"
+    }
+   }
+  },
+  {
+   "name": "Tap canaries",
+   "code": {
+    "at": "packages/pilot/src/closure/tapwatch.py:43",
+    "says": "def check("
+   },
+   "catches": {
+    "tap-removed": {
+     "at": "packages/pilot/tests/test_taps.py:87",
+     "says": "def test_canaries_confirm_a_present_tap_and_a_removed_one_is_caught_within_the_bound"
+    }
+   },
+   "rests": {
+    "whole-link": {
+     "at": "packages/pilot/src/closure/tapwatch.py:12",
+     "says": "the sender, the tap and the capture host are hardware"
+    },
+    "canary-key": {
+     "at": "packages/pilot/src/closure/tapwatch.py:4",
+     "says": "key the prover does not hold"
+    }
+   }
+  },
+  {
+   "name": "Hashing tap",
+   "code": {
+    "at": "packages/pilot/src/closure/taphash.py:78",
+    "says": "def verify_proof("
+   },
+   "catches": {
+    "traffic-copy": {
+     "at": "packages/pilot/tests/test_taps.py:41",
+     "says": "def test_merkle_proofs_open_one_group_and_bind_its_position"
+    }
+   },
+   "rests": {
+    "whole-link": {
+     "at": "packages/pilot/src/closure/taphash.py:10",
+     "says": "A hashing tap is a device"
+    },
+    "tap-nonce": {
+     "at": "packages/pilot/src/closure/taphash.py:6",
+     "says": "verifier draws random groups from a nonce it reveals only then"
+    },
+    "sha256": {
+     "at": "ASSUMPTIONS.md:22",
+     "says": "HMAC-SHA256, SHA-256 hash chains"
+    }
+   }
+  },
+  {
+   "name": "Weight list at boot",
+   "code": {
+    "at": "packages/pilot/src/closure/gateway.py:79",
+    "says": "def boot("
+   },
+   "catches": {
+    "other-model": {
+     "at": "packages/pilot/tests/test_gateway.py:12",
+     "says": "def test_boot_accepts_only_whitelisted_weights_and_serving_waits_for_boot"
+    }
+   },
+   "rests": {
+    "gateway-intact": {
+     "at": "packages/pilot/src/closure/gateway.py:24",
+     "says": "itself (tamper resistance, isolation, attestation of the gateway) is hardware"
+    },
+    "every-path": {
+     "at": "packages/pilot/src/closure/gateway.py:3",
+     "says": "on each data path they log the flow"
+    },
+    "sha256": {
+     "at": "packages/pilot/src/closure/gateway.py:47",
+     "says": "sha256 over every weight array's dtype, shape and bytes"
+    }
+   }
+  },
+  {
+   "name": "Sampled recomputation",
+   "code": {
+    "at": "packages/pilot/src/closure/gateway.py:116",
+    "says": "class Recomputer"
+   },
+   "catches": {
+    "other-model": {
+     "at": "packages/pilot/tests/test_gateway.py:53",
+     "says": "def test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server"
+    }
+   },
+   "rests": {
+    "gateway-intact": {
+     "at": "packages/pilot/src/closure/gateway.py:24",
+     "says": "itself (tamper resistance, isolation, attestation of the gateway) is hardware"
+    },
+    "sampling-key": {
+     "at": "packages/pilot/src/closure/gateway.py:13",
+     "says": "The key stays inside the gateway"
+    },
+    "tolerance": {
+     "at": "packages/pilot/src/closure/gateway.py:23",
+     "says": "changes smaller than honest numerical spread pass"
+    }
+   }
+  },
+  {
+   "name": "Memory challenge with a stream",
+   "code": {
+    "at": "packages/pilot/src/closure/state.py:139",
+    "says": "def run_challenge("
+   },
+   "catches": {
+    "gpu-memory": {
+     "at": "packages/pilot/tests/test_state.py:35",
+     "says": "def test_dropping_stream_blocks_is_caught_at_the_binomial_rate"
+    }
+   },
+   "rests": {
+    "fresh-challenge": {
+     "at": "packages/pilot/src/closure/state.py:4",
+     "says": "random blocks with a fresh digest key"
+    },
+    "slower-elsewhere": {
+     "at": "packages/pilot/src/closure/state.py:5",
+     "says": "state parked in a slower tier shows up as time"
+    }
+   }
+  },
+  {
+   "name": "Bulk check of the arena",
+   "code": {
+    "at": "benchmarks/verification_arena/cvf_arena_blue/bulk.py:198",
+    "says": "def missing_at_most("
+   },
+   "catches": {
+    "gpu-memory": {
+     "at": "benchmarks/verification_arena/tests/test_bulk_cpu.py:76",
+     "says": "def test_a_cheater_that_guesses_missing_granules_gets_the_walks_that_touch_them_wrong"
+    }
+   },
+   "rests": {
+    "fresh-challenge": {
+     "at": "benchmarks/verification_arena/BULK.md:90",
+     "says": "5. **Challenges are unpredictable**"
+    },
+    "slower-elsewhere": {
+     "at": "benchmarks/verification_arena/BULK.md:88",
+     "says": "4. **Every device that can reach this one**"
+    },
+    "slow-labels": {
+     "at": "benchmarks/verification_arena/BULK.md:80",
+     "says": "1. **Slow labels have no shortcut.**"
+    },
+    "walks": {
+     "at": "benchmarks/verification_arena/BULK.md:82",
+     "says": "2. **Walks cannot be steered.**"
+    },
+    "rates": {
+     "at": "benchmarks/verification_arena/BULK.md:85",
+     "says": "3. **The rates are upper bounds**"
+    },
+    "sample": {
+     "at": "benchmarks/verification_arena/BULK.md:92",
+     "says": "6. **The verifier's sample**"
+    }
+   }
+  },
+  {
+   "name": "Label audit",
+   "code": {
+    "at": "benchmarks/verifier_challenge/label_audit.py:215",
+    "says": "def audit_run("
+   },
+   "catches": {
+    "label": {
+     "at": "benchmarks/verifier_challenge/tests/test_verifier_challenge.py:377",
+     "says": "def test_label_audit_loho_on_synthetic_runs"
+    }
+   },
+   "rests": {
+    "telemetry": {
+     "at": "benchmarks/verifier_challenge/tests/test_verifier_challenge.py:400",
+     "says": "def test_label_audit_misses_training_shaped_as_inference_SIMULATED_ONLY"
+    },
+    "known-workloads": {
+     "at": "benchmarks/verifier_challenge/label_audit.py:39",
+     "says": "the reference host's 4 configurations (a closed world)"
+    },
+    "reference-run": {
+     "at": "evidence/redteam/RESIDUALS.md:103",
+     "says": "| TA-REF (new) | Trust assumption of the label rule"
+    }
+   }
+  },
+  {
+   "name": "Training cadence in the power",
+   "code": {
+    "at": "packages/pilot/src/closure/cadence.py:67",
+    "says": "def detect("
+   },
+   "catches": {
+    "label": {
+     "at": "packages/pilot/tests/test_cadence.py:12",
+     "says": "def test_training_is_flagged_and_inference_false_alarms_stay_near_alpha"
+    }
+   },
+   "rests": {
+    "telemetry": {
+     "at": "packages/pilot/src/closure/cadence.py:11",
+     "says": "a white-box adversary can shape telemetry against any fixed classifier"
+    },
+    "steady": {
+     "at": "packages/pilot/src/closure/cadence.py:10",
+     "says": "Work whose iteration length varies a lot"
+    }
+   }
+  },
+  {
+   "name": "Coverage of the whole capture",
+   "code": {
+    "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:261",
+    "says": "def capture_coverage("
+   },
+   "catches": {
+    "omitted": {
+     "at": "benchmarks/verifier_challenge/tests/test_track4_redteam.py:333",
+     "says": "def test_a_job_left_out_of_the_records_is_caught_by_capture_coverage"
+    }
+   },
+   "rests": {
+    "telemetry": {
+     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:52",
+     "says": "so rows forged to read idle"
+    },
+    "busy-line": {
+     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:44",
+     "says": "utilization.gpu above BUSY_FRAC must fall inside some record window"
+    },
+    "whole-capture": {
+     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:49",
+     "says": "Not closed here: without a capture key"
+    }
+   }
+  },
+  {
+   "name": "Signed digest of the raw data",
+   "code": {
+    "at": "packages/pilot/src/closure/evidence.py:62",
+    "says": "def raw_npz_check("
+   },
+   "catches": {
+    "edited": {
+     "at": "packages/pilot/tests/test_bundle_integrity.py:97",
+     "says": "def test_verify_fails_a_tampered_raw_npz"
+    }
+   },
+   "rests": {
+    "signing-key": {
+     "at": "evidence/redteam/RESIDUALS.md:88",
+     "says": "Still open: new-trial signing keys are not pinned"
+    },
+    "sha256": {
+     "at": "ASSUMPTIONS.md:21",
+     "says": "SHA-256 collision resistance"
+    }
+   }
+  },
+  {
+   "name": "Distance from a landmark",
+   "code": {
+    "at": "packages/pilot/src/closure/treaty/geoloc.py:199",
+    "says": "def excluded("
+   },
+   "catches": {
+    "moved": {
+     "at": "packages/pilot/tests/test_treaty.py:221",
+     "says": "def test_a_nearby_landmark_proves_closeness_and_exposes_a_false_declaration"
+    }
+   },
+   "rests": {
+    "chip-key": {
+     "at": "packages/pilot/src/closure/treaty/geoloc.py:11",
+     "says": "Soundness rests on the key staying inside the chip"
+    },
+    "near": {
+     "at": "packages/pilot/src/closure/treaty/geoloc.py:8",
+     "says": "a large round trip proves nothing"
+    },
+    "landmark": {
+     "at": "packages/pilot/src/closure/treaty/geoloc.py:12",
+     "says": "Timing is the landmark's own: landmarks are"
+    }
+   }
+  },
+  {
+   "name": "Inspection of a random sample",
+   "code": {
+    "at": "packages/pilot/src/closure/treaty/inspection.py:59",
+    "says": "def inspect("
+   },
+   "catches": {
+    "missing-chip": {
+     "at": "packages/pilot/tests/test_treaty.py:162",
+     "says": "def test_draws_are_distinct_reproducible_and_uniform"
+    }
+   },
+   "rests": {
+    "draw": {
+     "at": "packages/pilot/src/closure/treaty/inspection.py:7",
+     "says": "so the inspected party cannot predict it"
+    },
+    "chip-id": {
+     "at": "packages/pilot/src/closure/treaty/inspection.py:2",
+     "says": "international inspectors check a random sample of declared chips by their unique identifiers"
+    }
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "text": "Hidden kernels that run at the same time as the verified ones: with locked clocks the time check misses its own target `[SIMULATED_ONLY]`",
+   "at": "ASSUMPTIONS.md:80",
+   "says": "co-running with locked clocks: 74.7% coverage against 95% required"
+  },
+  {
+   "text": "Messages hidden in timing or in the choice of tokens: the code gives a ceiling, not an alarm",
+   "at": "packages/pilot/src/closure/traffic.py:227",
+   "says": "def token_choice_ceiling_bits"
+  },
+  {
+   "text": "Chips that were never declared: the ledger compares estimates and finds no chip",
+   "at": "packages/pilot/src/closure/ledger.py:31",
+   "says": "Largest undeclared stock consistent with the estimate"
+  },
+  {
+   "text": "The chip designs: proofs about the design, no chip",
+   "at": "ASSUMPTIONS.md:79",
+   "says": "`[SBY_PROVED]` with no silicon"
+  },
+  {
+   "text": "Open withdrawal from an agreement: monitoring alone cannot stop it",
+   "at": "ASSUMPTIONS.md:77",
+   "says": "Monitoring alone cannot stop it"
+  }
+ ]
+}

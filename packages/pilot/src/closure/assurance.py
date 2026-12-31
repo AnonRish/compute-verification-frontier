@@ -59,3 +59,15 @@ def end_to_end(hidden_h100e_hours: float, packet_h100e_hours: float, budget_c: f
     return {"layers": layers, "independent": compose(list(layers.values()), 0.0),
             "correlated": compose(list(layers.values()), 1.0), "assumed_rho": rho,
             "assumed": compose(list(layers.values()), rho)}
+
+
+def hides(checks, broken, violation) -> bool:
+    """Can breaking the assumptions in `broken` hide `violation` from every check? checks: (what it catches, what it rests on) pairs.
+    The same function as `hides` in packages/zk-research/lean/ZkResearch/Compose.lean, where it is proved right. A violation that no
+    check catches is hidden whatever is broken."""
+    return all(violation not in catches or any(a in broken for a in rests) for catches, rests in checks)
+
+
+def singles(checks, assumptions, violation) -> list:
+    """The assumptions whose failure alone can hide `violation` (`singles` in Compose.lean): those that every check catching it rests on."""
+    return [a for a in assumptions if hides(checks, [a], violation)]
