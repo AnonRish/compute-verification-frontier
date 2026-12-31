@@ -73,7 +73,7 @@ the GitHub Actions runs to finish green.
 | A18 | OPEN (low) | `PASS` | 2 | Fixed at `77fbc4c`, and tested with `jsonschema` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py`). Not re-audited |
 | A19 | OPEN | `PASS` | 2 | `run_all.py --log` saves a log with the commit, tree state, UTC time and command. Not re-audited |
 | A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample; needs new telemetry (published traces may help) |
-| A21, A22 | MOSTLY CLOSED | `PARTIAL` | 3, 18 | The arena's timing file now names its provers, its tree state and its start time (run 6). Still no start time in the label-audit and trace-score JSONs. Not re-audited |
+| A21, A22 | MOSTLY CLOSED | `PASS` | 3, 18, 20 | The arena's timing file names its provers, its tree state and its start time (run 6). The label-audit and trace-score JSONs have a start time since Phase 20 (`label_audit_loho.run2_9830534.json`, `h100_traces_score.run6_9830534.json`). Not re-audited |
 | A24 | OPEN | `NOT_IN_REPO` | 3 | No v0.2 phases and no third host |
 | A25 | OPEN (narrowed to SAIF K99) | `PARTIAL` | 7 | K99 applied at `117ff0b`; not re-audited |
 | A27 | CLOSED WITH RESIDUALS | `PARTIAL` | 3 | Record omission and an undeclared busy GPU pass (design decision) |
@@ -327,7 +327,7 @@ and `evidence/benchmarks/verification_arena/README.md`.
 | Bulk check (Phase 16, `BULK.md`) | slow labels, walks of whole granules, and a bound on the share of the arena missing from the device, from the rates of the link, the host and hashing; CPU reference, C++ and CUDA, measurement step in the runner | tested on the CPU path; CUDA compiles for sm_75 and sm_90; never run on a GPU `[GPU_REQUIRED_UNRUN]` |
 | Rented GPU (Phase 17, `scripts/run_rented_gpu.sh`) | one command on a fresh Ubuntu machine: installs, runs the memory kit and Lucid's harness, removes the GPU's IDs, packs the results, switches the machine off; B200 and B300 accepted | tried end to end on Ubuntu 24.04 with a stand-in for the GPU; never run on a GPU `[GPU_REQUIRED_UNRUN]` |
 | Both checks on one GPU (Phase 17, `lucid_studio/joint_measure.py`) | Lucid's solver and the bulk check at the same time: the solver's rate, the answer's time and the bound, alone and together | tested on the CPU path, with a stand-in solver in the tests and with Lucid's own reference solver by hand; never run on a GPU `[GPU_REQUIRED_UNRUN]` |
-| The GPU code without a GPU (Phase 19, `benchmarks/verification_arena/sim/`) | an emulator runs the CUDA file and compares its bytes with the CPU path; the hash's cycles counted from the machine code; what an H100 NVL should measure, written down before the run. The walk's reads now go out in groups instead of one by one | bytes equal at small sizes; the count is within half a percent of a T4; `evidence/benchmarks/verification_arena/h100_prediction.md` `[SIMULATED_ONLY]` |
+| The GPU code without a GPU (Phase 19, `benchmarks/verification_arena/sim/`) | an emulator runs the CUDA file and compares its bytes with the CPU path; the hash's cycles counted from the machine code; what an H100 NVL should measure, written down before the run. The walk's reads now go out in groups instead of one by one | bytes equal, since Phase 20 for three of the five kernels also at 94 GB; the count is within half a percent of a T4; `evidence/benchmarks/verification_arena/h100_prediction.md` `[SIMULATED_ONLY]` |
 | Merkle trees (Phase 16) | found not attested: a prover rebuilds any path from the labels. `fill_plan` and the joint profile now credit labels only, a third of what they credited | `benchmarks/verification_arena/README.md`, "Merkle trees are not attested" |
 
 ### Phase 6: silicon checks, the ct-bench diagnosis, SAIN contracts, coverage scorecard (2026-12-18)
@@ -421,5 +421,22 @@ the tables above and in the pages under `evidence/`.
 | Lucid | The beacon's signature can be checked, and the RFC 6962 code agrees with outside vectors | [`phase8_lucid/`](evidence/phase8_lucid/README.md) |
 | Firmware | Random tests of the signed messages | [`RESIDUALS.md`](evidence/redteam/RESIDUALS.md) |
 | Canary | The published list of 127 problems mapped | [`COVERAGE_SCORECARD.md`](evidence/COVERAGE_SCORECARD.md) |
-| Audit | Findings F149 to F163. Still open: Canary's files are not pinned (K104), `beacon_check.json` and the two pytest logs have no header (K109, K110), and four result files have no start time (K112) | [`AUDIT_REPORT.md`](evidence/AUDIT_REPORT.md) |
-| Isolated red team | Four targets, one break: RB01, a verified share above 100% in the whitelist check. OPEN | [`phase18_isolated/`](evidence/redteam/phase18_isolated/README.md) |
+| Audit | Findings F149 to F163. Since Phase 20: the beacon check and the hidden-training mixes were run again with their commit and start time, both test logs name every test, the pages give the time of the two long runs (K109, K110, K112), the label audit and the trace score have a start time (A21, A22), and Canary's files are pinned (K104) | [`AUDIT_REPORT.md`](evidence/AUDIT_REPORT.md) |
+| Isolated red team | Four targets, one break: RB01, a verified share above 100% in the whitelist check. Fixed in Phase 20 | [`phase18_isolated/`](evidence/redteam/phase18_isolated/README.md) |
+
+### Phase 20: what Phases 18 and 19 left open (31 December 2026)
+
+No GPU ran. Part A is `9830534`.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| The chip's proof | RB12, RB13 and RB14 closed: the proof fails on each design that the red team changed `[SBY_PROVED]` | [`proof.log`](evidence/phase20_runs/proof.log) |
+| Whitelist check | RB01 of Phase 18 closed: no more counts as verified than the meter saw | [`rb01.log`](evidence/phase20_runs/rb01.log) |
+| Checks together | Three sentences corrected (RB04 to RB06), two theorems added `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` | [`compose_ci_9830534.log`](evidence/track2_zk/compose_ci_9830534.log) |
+| The GPU code at full size | The emulator had cut every address to 32 bits. With that fixed, walks, slow labels and chained answers over 94 GB give the CPU path's bytes, and four planted faults that a small size misses are noticed `[SIMULATED_ONLY]` | [`sim.run2_9830534.log`](evidence/benchmarks/verification_arena/logs/sim.run2_9830534.log) |
+| Cited scripts | One test now runs six functions that coverage rows cite and no test covered | [`test_script_rows.py`](packages/pilot/tests/test_script_rows.py) |
+| Agents | The five definitions in `.claude/agents/` move from Opus 5.5 to Opus 5.6, which the main sessions already ran on | `.claude/agents/` |
+| Result files | The beacon check and the hidden-training mixes were run again with their commit and start time, both test logs name every test, the pages give the time of the two long runs (K109, K110, K112), the label audit and the trace score have a start time (A21, A22), and Canary's files are pinned (K104) | [`phase8_lucid/`](evidence/phase8_lucid/README.md), [`verifier_challenge/`](evidence/benchmarks/verifier_challenge/README.md) |
+| Gateway check | One test had failed with the numpy that Ubuntu ships: the tolerance flagged honest toy answers, about as often as its 1% says. It now has a margin of four | [`gateway_wsl.log`](evidence/phase20_runs/gateway_wsl.log) |
+| Vendored suites | All 13 ran again: 2,688 tests passed, 91 were skipped and 1 failed `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:9830534]`. The one that failed is `tap-logger-rtl`'s `test_synthesis_is_clean_and_has_the_expected_register_budget`: it counts 0 flip-flops, because this Yosys prints the count before the cell's name and the suite reads them the other way round. In the run before, the four tests of that file were skipped | [`external_sweep_raw.run2_9830534.json`](evidence/traceability/external_sweep_raw.run2_9830534.json) |
+| Traceability | At `9830534`, on Windows, 137 of the 138 cited tests passed and one was skipped: `test_approved_ops.py::test_a_changed_added_removed_or_swapped_operation_gives_another_digest` needs `nvcc`. So the page is still the one of `cb275dc` | [`TRACEABILITY.md`](evidence/traceability/TRACEABILITY.md) |

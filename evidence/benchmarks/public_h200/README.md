@@ -86,7 +86,7 @@ These figures are the paper's, read on 2026-12-19. Phase 18 re-implements the de
 
 ## Kimpson's one-class check, re-implemented (`oneclass`, Phase 18)
 
-`benchmarks/public_h200/eval_oneclass.py`, at `2547d42`, in 126 minutes on this CPU. It learns declared work only: decode, prefill
+`benchmarks/public_h200/eval_oneclass.py`, at `2547d42`, in 126 minutes on this CPU (finished on 31 December 2026 at 10:13 UTC, by the log's file time; later runs record their start). It learns declared work only: decode, prefill
 and idle recordings of the development days. No code of the paper was read or run. The features' formulas are not in the
 paper. They were worked out from their names and from ten of the 300 five-second traces for which the dataset publishes
 the values. This run recomputes all 300 rows first: the largest relative difference is 8e-13.

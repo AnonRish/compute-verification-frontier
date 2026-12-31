@@ -1,14 +1,14 @@
 # Phase 19: an isolated red team on four targets (31 December 2026)
 
 A `red-team-breaker` agent, in its own worktree at `264501c`. Its whole task was [`BRIEF.md`](BRIEF.md). **14 breaks, RB01 to
-RB14. Eight are fixed, all in code that Phase 19 added. Six are OPEN.** The register is [`../RESIDUALS.md`](../RESIDUALS.md).
+RB14. Eight were fixed at once, all in code that Phase 19 added. The other six were closed in Phase 20.** The register is [`../RESIDUALS.md`](../RESIDUALS.md).
 
 | Target | Breaks | Status |
 |---|---|---|
 | 1. `token_choice_ceiling_bits` | RB01, RB02, RB03 | Fixed |
-| 2. `sim/run_sim.py` | RB07 to RB11 | Fixed for these five faults. Faults that show only at larger sizes can still pass |
-| 3. The sentences about `Compose.lean` | RB04, RB05, RB06 | OPEN. The theorems stand; the sentences say more than they do |
-| 4. The proof of `awic_weight_auth.sv` | RB12, RB13, RB14 | OPEN. The design is right in all three places; the proof would not notice if it were changed |
+| 2. `sim/run_sim.py` | RB07 to RB11 | Fixed for these five faults. Since Phase 20 three of the five kernels also run at 94 GB; in the other two a fault that shows only at larger sizes can still pass |
+| 3. The sentences about `Compose.lean` | RB04, RB05, RB06 | The theorems stood; the sentences said more. Corrected in Phase 20, with two new theorems |
+| 4. The proof of `awic_weight_auth.sv` | RB12, RB13, RB14 | The design was right in all three places, and the proof did not notice a change. Since Phase 20 it does |
 
 | File | What it is |
 |---|---|

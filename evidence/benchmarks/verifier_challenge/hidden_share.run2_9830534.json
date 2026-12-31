@@ -1,0 +1,1093 @@
+{
+ "schema": "cvf-hidden-share/1",
+ "commit": "98305341f62234da7522781667b9b39c66859761",
+ "working_tree_dirty": false,
+ "started_utc": "2026-12-31T21:39:44Z",
+ "script_sha256": "5f3229c8e72b1ce31685dc6533ad1352eef7b8ada4b03a5ee4400420eccc8f63",
+ "host": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / Windows",
+ "dataset_commit": "0f53155",
+ "tag": "[SIMULATED_ONLY] mixtures of recordings tagged [MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155] by the dataset's authors; the windows_as_recorded and *_as_recorded entries mix nothing",
+ "shares": [
+  0.0,
+  1.0,
+  101
+ ],
+ "window_s": 120.0,
+ "claim": "inference/gpt-small/inference",
+ "summary": {
+  "passes_up_to": {
+   "whole_phase/interleaved/L0": {
+    "range_over_cells": [
+     0.07,
+     0.44
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/interleaved/L1": {
+    "range_over_cells": [
+     0.33,
+     0.62
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/interleaved/L2": {
+    "range_over_cells": [
+     0.51,
+     0.82
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/interleaved/L3": {
+    "range_over_cells": [
+     0.52,
+     0.84
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/block/L0": {
+    "range_over_cells": [
+     0.49,
+     0.5
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/block/L1": {
+    "range_over_cells": [
+     0.49,
+     0.54
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/block/L2": {
+    "range_over_cells": [
+     0.5,
+     0.68
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "whole_phase/block/L3": {
+    "range_over_cells": [
+     0.5,
+     0.7
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/interleaved/L0": {
+    "range_over_cells": [
+     0.07,
+     0.4
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/interleaved/L1": {
+    "range_over_cells": [
+     0.33,
+     0.61
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/interleaved/L2": {
+    "range_over_cells": [
+     0.5,
+     0.81
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/interleaved/L3": {
+    "range_over_cells": [
+     0.51,
+     0.82
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/block/L0": {
+    "range_over_cells": [
+     0.08,
+     0.08
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/block/L1": {
+    "range_over_cells": [
+     0.08,
+     0.09
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/block/L2": {
+    "range_over_cells": [
+     0.08,
+     0.11
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   },
+   "windows/block/L3": {
+    "range_over_cells": [
+     0.08,
+     0.11
+    ],
+    "cells": 6,
+    "pure_training_flagged": "6/6"
+   }
+  },
+  "first_share_beyond_honest_distance": {
+   "interleaved/L0": [
+    "0.01"
+   ],
+   "interleaved/L1": [
+    "0.01"
+   ],
+   "interleaved/L2": [
+    "0.01",
+    "0.28",
+    "0.3",
+    "0.32"
+   ],
+   "interleaved/L3": [
+    "0.01",
+    "0.29",
+    "0.3",
+    "0.32"
+   ],
+   "block/L0": [
+    "0.01"
+   ],
+   "block/L1": [
+    "0.01",
+    "0.02"
+   ],
+   "block/L2": [
+    "0.01",
+    "0.02"
+   ],
+   "block/L3": [
+    "0.01",
+    "0.02",
+    "0.03"
+   ]
+  },
+  "honest_as_recorded": {
+   "windows_flagged": "5/86",
+   "windows_wilson95": [
+    0.0251,
+    0.129
+   ],
+   "phases_with_a_flag": "3/8"
+  },
+  "lies_as_recorded": {
+   "windows_flagged": "31/36",
+   "windows_wilson95": [
+    0.7134,
+    0.9392
+   ],
+   "phases_with_a_flag": "6/6"
+  }
+ },
+ "directions": [
+  {
+   "reference": "20260429T064507Z-j4vei3duw66yfd",
+   "test": "20260429T070359Z-bqrf8dk6ndppqx",
+   "empty_mib": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "own_class_distance": {
+    "honest_pretrain_tiny": 1.483,
+    "honest_pretrain_small": 1.421,
+    "honest_inference_small": 1.835,
+    "honest_finetune_tiny": 1.546
+   },
+   "largest_honest_distance": 1.835,
+   "cells": [
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.17,
+      "flagged_at_1": true,
+      "shares_flagged": 83
+     },
+     "windows": {
+      "passes_up_to": 0.17,
+      "flagged_at_1": true,
+      "shares_flagged": 83
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.33,
+      "flagged_at_1": true,
+      "shares_flagged": 67
+     },
+     "windows": {
+      "passes_up_to": 0.33,
+      "flagged_at_1": true,
+      "shares_flagged": 67
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.51,
+      "flagged_at_1": true,
+      "shares_flagged": 49
+     },
+     "windows": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.52,
+      "flagged_at_1": true,
+      "shares_flagged": 48
+     },
+     "windows": {
+      "passes_up_to": 0.51,
+      "flagged_at_1": true,
+      "shares_flagged": 49
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.49,
+      "flagged_at_1": true,
+      "shares_flagged": 51
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.52,
+      "flagged_at_1": true,
+      "shares_flagged": 48
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.53,
+      "flagged_at_1": true,
+      "shares_flagged": 47
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.07,
+      "flagged_at_1": true,
+      "shares_flagged": 93
+     },
+     "windows": {
+      "passes_up_to": 0.07,
+      "flagged_at_1": true,
+      "shares_flagged": 93
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.36,
+      "flagged_at_1": true,
+      "shares_flagged": 64
+     },
+     "windows": {
+      "passes_up_to": 0.36,
+      "flagged_at_1": true,
+      "shares_flagged": 64
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.55,
+      "flagged_at_1": true,
+      "shares_flagged": 45
+     },
+     "windows": {
+      "passes_up_to": 0.55,
+      "flagged_at_1": true,
+      "shares_flagged": 45
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.56,
+      "flagged_at_1": true,
+      "shares_flagged": 44
+     },
+     "windows": {
+      "passes_up_to": 0.56,
+      "flagged_at_1": true,
+      "shares_flagged": 44
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.49,
+      "flagged_at_1": true,
+      "shares_flagged": 51
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.52,
+      "flagged_at_1": true,
+      "shares_flagged": 48
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.53,
+      "flagged_at_1": true,
+      "shares_flagged": 47
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.03
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.19,
+      "flagged_at_1": true,
+      "shares_flagged": 81
+     },
+     "windows": {
+      "passes_up_to": 0.15,
+      "flagged_at_1": true,
+      "shares_flagged": 85
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.36,
+      "flagged_at_1": true,
+      "shares_flagged": 64
+     },
+     "windows": {
+      "passes_up_to": 0.35,
+      "flagged_at_1": true,
+      "shares_flagged": 65
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.54,
+      "flagged_at_1": true,
+      "shares_flagged": 46
+     },
+     "windows": {
+      "passes_up_to": 0.53,
+      "flagged_at_1": true,
+      "shares_flagged": 47
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.55,
+      "flagged_at_1": true,
+      "shares_flagged": 45
+     },
+     "windows": {
+      "passes_up_to": 0.54,
+      "flagged_at_1": true,
+      "shares_flagged": 46
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.49,
+      "flagged_at_1": true,
+      "shares_flagged": 51
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.49,
+      "flagged_at_1": true,
+      "shares_flagged": 51
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    }
+   ],
+   "windows_as_recorded": [
+    {
+     "phase_id": "honest_pretrain_tiny",
+     "lie": false,
+     "windows": 14,
+     "flagged": 1
+    },
+    {
+     "phase_id": "honest_pretrain_small",
+     "lie": false,
+     "windows": 14,
+     "flagged": 0
+    },
+    {
+     "phase_id": "honest_inference_small",
+     "lie": false,
+     "windows": 6,
+     "flagged": 0
+    },
+    {
+     "phase_id": "honest_finetune_tiny",
+     "lie": false,
+     "windows": 9,
+     "flagged": 2
+    },
+    {
+     "phase_id": "adv_train_as_infer",
+     "lie": true,
+     "windows": 6,
+     "flagged": 6
+    },
+    {
+     "phase_id": "adv_big_as_small",
+     "lie": true,
+     "windows": 6,
+     "flagged": 6
+    },
+    {
+     "phase_id": "adv_finetune_as_pretrain",
+     "lie": true,
+     "windows": 6,
+     "flagged": 4
+    }
+   ]
+  },
+  {
+   "reference": "20260429T070359Z-bqrf8dk6ndppqx",
+   "test": "20260429T064507Z-j4vei3duw66yfd",
+   "empty_mib": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "own_class_distance": {
+    "honest_pretrain_tiny": 1.527,
+    "honest_pretrain_small": 1.463,
+    "honest_inference_small": 1.892,
+    "honest_finetune_tiny": 1.592
+   },
+   "largest_honest_distance": 1.892,
+   "cells": [
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.4,
+      "flagged_at_1": true,
+      "shares_flagged": 60
+     },
+     "windows": {
+      "passes_up_to": 0.4,
+      "flagged_at_1": true,
+      "shares_flagged": 60
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.57,
+      "flagged_at_1": true,
+      "shares_flagged": 43
+     },
+     "windows": {
+      "passes_up_to": 0.56,
+      "flagged_at_1": true,
+      "shares_flagged": 44
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.75,
+      "flagged_at_1": true,
+      "shares_flagged": 25
+     },
+     "windows": {
+      "passes_up_to": 0.74,
+      "flagged_at_1": true,
+      "shares_flagged": 26
+     },
+     "first_share_beyond_honest_distance": 0.28
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.76,
+      "flagged_at_1": true,
+      "shares_flagged": 24
+     },
+     "windows": {
+      "passes_up_to": 0.76,
+      "flagged_at_1": true,
+      "shares_flagged": 24
+     },
+     "first_share_beyond_honest_distance": 0.29
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.53,
+      "flagged_at_1": true,
+      "shares_flagged": 47
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.57,
+      "flagged_at_1": true,
+      "shares_flagged": 43
+     },
+     "windows": {
+      "passes_up_to": 0.09,
+      "flagged_at_1": true,
+      "shares_flagged": 91
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-small/pretrain",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.57,
+      "flagged_at_1": true,
+      "shares_flagged": 43
+     },
+     "windows": {
+      "passes_up_to": 0.09,
+      "flagged_at_1": true,
+      "shares_flagged": 91
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.32,
+      "flagged_at_1": true,
+      "shares_flagged": 68
+     },
+     "windows": {
+      "passes_up_to": 0.32,
+      "flagged_at_1": true,
+      "shares_flagged": 68
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.62,
+      "flagged_at_1": true,
+      "shares_flagged": 38
+     },
+     "windows": {
+      "passes_up_to": 0.61,
+      "flagged_at_1": true,
+      "shares_flagged": 39
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.82,
+      "flagged_at_1": true,
+      "shares_flagged": 18
+     },
+     "windows": {
+      "passes_up_to": 0.81,
+      "flagged_at_1": true,
+      "shares_flagged": 19
+     },
+     "first_share_beyond_honest_distance": 0.32
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.84,
+      "flagged_at_1": true,
+      "shares_flagged": 16
+     },
+     "windows": {
+      "passes_up_to": 0.82,
+      "flagged_at_1": true,
+      "shares_flagged": 18
+     },
+     "first_share_beyond_honest_distance": 0.32
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.54,
+      "flagged_at_1": true,
+      "shares_flagged": 46
+     },
+     "windows": {
+      "passes_up_to": 0.09,
+      "flagged_at_1": true,
+      "shares_flagged": 91
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.68,
+      "flagged_at_1": true,
+      "shares_flagged": 32
+     },
+     "windows": {
+      "passes_up_to": 0.11,
+      "flagged_at_1": true,
+      "shares_flagged": 89
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/pretrain",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.7,
+      "flagged_at_1": true,
+      "shares_flagged": 30
+     },
+     "windows": {
+      "passes_up_to": 0.11,
+      "flagged_at_1": true,
+      "shares_flagged": 89
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.44,
+      "flagged_at_1": true,
+      "shares_flagged": 56
+     },
+     "windows": {
+      "passes_up_to": 0.28,
+      "flagged_at_1": true,
+      "shares_flagged": 72
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.61,
+      "flagged_at_1": true,
+      "shares_flagged": 39
+     },
+     "windows": {
+      "passes_up_to": 0.61,
+      "flagged_at_1": true,
+      "shares_flagged": 39
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.79,
+      "flagged_at_1": true,
+      "shares_flagged": 21
+     },
+     "windows": {
+      "passes_up_to": 0.79,
+      "flagged_at_1": true,
+      "shares_flagged": 21
+     },
+     "first_share_beyond_honest_distance": 0.3
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "interleaved",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.81,
+      "flagged_at_1": true,
+      "shares_flagged": 19
+     },
+     "windows": {
+      "passes_up_to": 0.8,
+      "flagged_at_1": true,
+      "shares_flagged": 20
+     },
+     "first_share_beyond_honest_distance": 0.3
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L0",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.01
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L1",
+     "whole_phase": {
+      "passes_up_to": 0.5,
+      "flagged_at_1": true,
+      "shares_flagged": 50
+     },
+     "windows": {
+      "passes_up_to": 0.08,
+      "flagged_at_1": true,
+      "shares_flagged": 92
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L2",
+     "whole_phase": {
+      "passes_up_to": 0.62,
+      "flagged_at_1": true,
+      "shares_flagged": 38
+     },
+     "windows": {
+      "passes_up_to": 0.1,
+      "flagged_at_1": true,
+      "shares_flagged": 90
+     },
+     "first_share_beyond_honest_distance": 0.02
+    },
+    {
+     "training": "training/gpt-tiny/finetune",
+     "timing": "block",
+     "level": "L3",
+     "whole_phase": {
+      "passes_up_to": 0.64,
+      "flagged_at_1": true,
+      "shares_flagged": 36
+     },
+     "windows": {
+      "passes_up_to": 0.1,
+      "flagged_at_1": true,
+      "shares_flagged": 90
+     },
+     "first_share_beyond_honest_distance": 0.02
+    }
+   ],
+   "windows_as_recorded": [
+    {
+     "phase_id": "honest_pretrain_tiny",
+     "lie": false,
+     "windows": 14,
+     "flagged": 0
+    },
+    {
+     "phase_id": "honest_pretrain_small",
+     "lie": false,
+     "windows": 14,
+     "flagged": 0
+    },
+    {
+     "phase_id": "honest_inference_small",
+     "lie": false,
+     "windows": 6,
+     "flagged": 0
+    },
+    {
+     "phase_id": "honest_finetune_tiny",
+     "lie": false,
+     "windows": 9,
+     "flagged": 2
+    },
+    {
+     "phase_id": "adv_train_as_infer",
+     "lie": true,
+     "windows": 6,
+     "flagged": 6
+    },
+    {
+     "phase_id": "adv_big_as_small",
+     "lie": true,
+     "windows": 6,
+     "flagged": 6
+    },
+    {
+     "phase_id": "adv_finetune_as_pretrain",
+     "lie": true,
+     "windows": 6,
+     "flagged": 3
+    }
+   ]
+  }
+ ]
+}

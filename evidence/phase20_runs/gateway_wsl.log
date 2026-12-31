@@ -1,0 +1,19 @@
+# commit 98305341f62234da7522781667b9b39c66859761, from git archive; 2026-12-31T21:50:15Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+this system: Python 3.14.4, numpy 2.3.5
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /var/tmp/cvf20/tree-9830534/packages/pilot
+configfile: pyproject.toml
+plugins: typeguard-4.4.4
+collecting ... collected 8 items
+
+tests/test_gateway.py::test_boot_accepts_only_whitelisted_weights_and_serving_waits_for_boot PASSED [ 12%]
+tests/test_gateway.py::test_the_io_log_is_a_hash_chain_that_exposes_edits_drops_and_reordering PASSED [ 25%]
+tests/test_gateway.py::test_keyed_sampling_hits_epsilon_and_the_revealed_key_proves_the_sample PASSED [ 37%]
+tests/test_gateway.py::test_sampling_bound_and_the_bad_pairs_an_operator_can_hide PASSED [ 50%]
+tests/test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server PASSED [ 62%]
+tests/test_gateway.py::test_the_tolerance_has_room_on_both_sides PASSED  [ 75%]
+tests/test_gateway.py::test_changes_below_the_honest_numerical_spread_pass_recomputation PASSED [ 87%]
+tests/test_gateway.py::test_redteam_cli PASSED                           [100%]
+
+============================== 8 passed in 1.42s ===============================

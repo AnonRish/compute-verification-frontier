@@ -77,7 +77,8 @@ This page links every folder under `evidence/`.
 | [`redteam/phase6/`](redteam/phase6/) | RP6a and RP6b on the benchmark adapters, with reproducers before and after the fix | [`FINDINGS.md`](redteam/phase6/FINDINGS.md) |
 | [`redteam/phase7_agent/`](redteam/phase7_agent/) | The agent red team's 11 breaks (RA01-RA11) | [`REPORT.md`](redteam/phase7_agent/REPORT.md) |
 | [`redteam/phase18_isolated/`](redteam/phase18_isolated/) | The isolated red team of Phase 18: RB01, and what held | [README](redteam/phase18_isolated/README.md) |
-| [`redteam/phase19_isolated/`](redteam/phase19_isolated/) | The isolated red team of Phase 19: 14 breaks, eight fixed, six OPEN | [README](redteam/phase19_isolated/README.md) |
+| [`phase20_runs/`](phase20_runs/) | The chip's proof with the red team's three scripts, the script on the whitelist check, four planted faults that a small size misses and a large one notices, and other small runs, at `9830534` (Phase 20) | [`proof.log`](phase20_runs/proof.log) |
+| [`redteam/phase19_isolated/`](redteam/phase19_isolated/) | The isolated red team of Phase 19: 14 breaks, eight fixed at once, six closed in Phase 20 | [README](redteam/phase19_isolated/README.md) |
 
 ## Gates, traceability and plans
 

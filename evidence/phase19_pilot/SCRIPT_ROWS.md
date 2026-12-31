@@ -3,7 +3,8 @@
 The Phase 19 audit listed rows of the two coverage pages that cite a function while the tests in the row cover something else
 ([`AUDIT_REPORT.md`](../AUDIT_REPORT.md), P19.3). The auditor may not read code, so it left them `Unverified`. **The builder read them instead. This is not
 an independent check.** What can be run is in [`script_rows_check.py`](script_rows_check.py), with its output in
-[`script_rows.run1.log`](script_rows.run1.log): toy inputs, one CPU, at `d8a9dc4`. Lines are of that commit; the folders are under `packages/pilot/`.
+[`script_rows.run1.log`](script_rows.run1.log): toy inputs, one CPU, at `d8a9dc4`.
+Since Phase 20 `packages/pilot/tests/test_script_rows.py` runs the same checks with the suites. Lines are of that commit; the folders are under `packages/pilot/`.
 
 | Rows | Function | Does it do what the row says? |
 |---|---|---|

@@ -1,13 +1,13 @@
 # Phase 18: an isolated red team on four targets (31 December 2026)
 
 A `red-team-breaker` agent, in its own worktree at `ad04294`. Its whole task was [`BRIEF.md`](BRIEF.md). **One break, RB01,
-rated low by the red team. It is OPEN.** The register is [`../RESIDUALS.md`](../RESIDUALS.md).
+rated low by the red team. It was fixed in Phase 20.** The register is [`../RESIDUALS.md`](../RESIDUALS.md).
 
 | File | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md), [`REPORT_PART2.md`](REPORT_PART2.md) | The agent's two final messages |
 | [`READ_LOG.txt`](READ_LOG.txt) | What it says it opened |
-| `RB01_auditor_verified_share_over_100pct.py` | The break: exits 1 while it is open |
+| `RB01_auditor_verified_share_over_100pct.py` | The break: exits 1 while it is open, and 0 since `9830534` |
 | `_scratch/`, `rb04_flexheg/` | Its attack scripts |
 | `main_runs/` | Each script run once more by the builder, in the main checkout at `ad04294` |
 

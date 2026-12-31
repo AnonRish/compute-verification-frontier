@@ -166,7 +166,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
 | Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes; CI loads the eBPF program through the kernel's verifier | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication |
-| Red-team regressions | Every confirmed break has a standalone test, and all pass but RB01, which is open | `MEASURED_CPU` | The red teams are AI agents isolated by instruction only; the newest fixes have not been re-attacked |
+| Red-team regressions | Every confirmed break has a standalone test. All pass except RB04 to RB06 of Phase 19, which keep three sentences that Phase 20 corrected | `MEASURED_CPU` | The red teams are AI agents isolated by instruction only; the newest fixes have not been re-attacked |
 
 <details>
 <summary><b>Proof-checked verifiers</b>: figures, tags and evidence</summary>
@@ -341,7 +341,7 @@ any programme, and no programme endorses this work. The full table, with what is
 
 | Programme | What this repository has for it | Status |
 |---|---|---|
-| **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; a lithography census model; exhaustive attestation as a CPU reference, with CUDA kernels run on a T4 only. Its challenges attest the labels only; the [bulk check](benchmarks/verification_arena/BULK.md), not yet run on a GPU, bounds the whole arena | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
+| **SAIN Plan** (Evitable): exhaustive attestation, Steps 1-4 | A receipt contract per step, covert and overt mechanisms kept apart; census and tit-for-tat escrow contracts; a lithography census model; exhaustive attestation as a CPU reference, with CUDA kernels run on a T4 only. Its challenges attest the labels only; the [bulk check](benchmarks/verification_arena/BULK.md), not yet run on a GPU (in an emulator its walks give the CPU path's bytes, also over 94 GB), bounds the whole arena | Contracts `MEASURED_CPU`; no step verified on hardware; exhaustive attestation `GPU_REQUIRED_UNRUN` |
 | ***Hardwired Pause*** | Of 75 requirements, 47 traced to code and tests, 11 partly, 17 outside software; 114 printed numbers re-derived (111 OK, 3 WORDING); inference-only and cycle-licence RTL | `SBY_PROVED` RTL; no chip |
 | **SAIF** | A four-step verification pilot ([brief](evidence/SAIF_PILOT_BRIEF.md)) | CPU results over third-party H100 data; no partner yet |
 | **VCAD** | RCP1 signed hardware-telemetry receipts, checked by `packages/contracts` | `SBY_PROVED` meter; prototype crypto |

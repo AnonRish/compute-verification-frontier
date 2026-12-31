@@ -1,0 +1,41 @@
+{
+ "schema": "cvf-beacon-check/1",
+ "commit": "98305341f62234da7522781667b9b39c66859761",
+ "working_tree_dirty": false,
+ "script_sha256": "90fdc20c13dba3e5644cd0b3fe463d9b4d6fe7b393b4925471dae0dbd979fd59",
+ "started_utc": "2026-12-31T21:39:18Z",
+ "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+ "rounds": [
+  {
+   "chain": "quicknet",
+   "round": 980,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 1000,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 1021,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 12040883,
+   "verifies": true
+  },
+  {
+   "chain": "quicknet",
+   "round": 33867489,
+   "verifies": true
+  },
+  {
+   "chain": "walkthrough",
+   "round": 38,
+   "verifies": true
+  }
+ ],
+ "ok": true
+}

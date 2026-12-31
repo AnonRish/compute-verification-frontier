@@ -1,6 +1,7 @@
 {
  "schema": "cvf.canary-map/1",
  "source": "https://canaryinstitute.ai/research/open-problems/ and its problems.csv and problem_status.csv, as of 2026-10-27, read 2026-12-30",
+ "files": [{"url": "https://canaryinstitute.ai/research/open-problems/problems.csv", "read": "2026-12-31", "bytes": 32259, "sha256": "298c005fc1dcce5b7b7ee1cd76676137c1e9ce4f31f138f15319b28113061fbc"}, {"url": "https://canaryinstitute.ai/research/open-problems/problem_status.csv", "read": "2026-12-31", "bytes": 119967, "sha256": "fed75b6187524edd7a480770cbc34b8c3bc9c9e3669a5298255e5a7551eb5228"}],
  "note": "Our reading of each title and statement; nobody at the Canary Institute has checked it. The page states no licence, so only the titles of problems this repository touches are repeated.",
  "areas": {
   "C01": [
@@ -508,7 +509,7 @@
    "title": "Proof-of-learning / proof-of-training-transcript",
    "canary_status": "Started",
    "workspace_status": "Analyzed",
-   "here": "A script that replays training segments of a small language model. No test in the suites; a check run by hand accepts an honest segment and refuses six changed ones (evidence/phase19_pilot/script_rows.run1.log)",
+   "here": "A script that replays training segments of a small language model. A test on a toy model accepts an honest segment and refuses six changed ones (packages/pilot/tests/test_script_rows.py)",
    "path": "packages/pilot/external/ai-2040-verification/proof_of_learning.py",
    "missing": "a real run"
   },

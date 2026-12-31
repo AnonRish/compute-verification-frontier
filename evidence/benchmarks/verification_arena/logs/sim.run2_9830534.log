@@ -1,0 +1,43 @@
+# commit 98305341f62234da7522781667b9b39c66859761, from a clone in WSL; 2026-12-31T21:50:18Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+== setup
+ready: ~/cvf-phase19/data_cache/sim
+== every size, and one changed byte in each kernel
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+ok   emulator_check walk 96 480 16 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check far_walk 22949218 512 16 128 | far_walk: bytes equal the CPU path
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: bytes equal the CPU path
+ok   emulator_check label 8 64 | label: BYTES DIFFER
+ok   emulator_check answer 1024 200 1 | answer: BYTES DIFFER
+ok   emulator_check bulk 1048576 1024 | bulk: BYTES DIFFER
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: BYTES DIFFER
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: BYTES DIFFER
+== four faults that only a large size can show
+commit 98305341f62234da7522781667b9b39c66859761
+ok   the unchanged code: walk 96 480 16 3: equal
+ok   the unchanged code: far_walk 22949218 512 16 128: equal
+ok   the unchanged code: fill 2048 8: equal
+ok   the unchanged code: fill 2048 8 2937497856: equal
+ok   the unchanged code: answer 1024 200 1: equal
+ok   the unchanged code: far_answer 1048576 2801 200: equal
+ok   the unchanged code: far_walk 78125000 128 16 64: equal
+ok   high product from the upper 32 bits: walk 96 480 16 3: equal
+ok   high product from the upper 32 bits: far_walk 78125000 128 16 64: not equal
+ok   a walk's word index in 32 bits: walk 96 480 16 3: equal
+ok   a walk's word index in 32 bits: far_walk 22949218 512 16 128: not equal
+ok   a label's number in signed 32 bits: fill 2048 8: equal
+ok   a label's number in signed 32 bits: fill 2048 8 2937497856: not equal
+ok   a label's place in 32 bits: answer 1024 200 1: equal
+ok   a label's place in 32 bits: far_answer 1048576 2801 200: not equal
+0 not as expected

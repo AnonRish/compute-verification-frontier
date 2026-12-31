@@ -1,0 +1,95 @@
+# commit 98305341f62234da7522781667b9b39c66859761, from git archive; 2026-12-31T21:49:51Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+Yosys 0.71+205 (git sha1 ba4429026, Release, Clang /usr/bin/clang++ 21.1.8)
+== sby -f awic_weight_auth.sby prove
+SBY 16:49:52 [/var/tmp/cvf20/sby-awic_weight_auth-prove] DONE (PASS, rc=0)
+== sby -f awic_weight_auth.sby cover
+SBY 16:49:52 [/var/tmp/cvf20/sby-awic_weight_auth-cover] summary:   reached cover statement awic_weight_auth._witness_.cover_awic_weight_auth_sv_204_cover_321 at awic_weight_auth.sv:204.7-204.49 step 6
+SBY 16:49:52 [/var/tmp/cvf20/sby-awic_weight_auth-cover] summary:   reached cover statement awic_weight_auth._witness_.cover_awic_weight_auth_sv_203_cover_317 at awic_weight_auth.sv:203.7-203.48 step 8
+SBY 16:49:52 [/var/tmp/cvf20/sby-awic_weight_auth-cover] DONE (PASS, rc=0)
+== sby -f awic_top.sby prove
+SBY 16:50:00 [/var/tmp/cvf20/sby-awic_top-prove] DONE (PASS, rc=0)
+== RB12_t4_digest_compare_unchecked_mismatch_reaches_ready.py
+== variant a_low128
+  design change:
+    - assign digest_equal = ~|(sha_digest ^ REF_DIGEST);
+    + assign digest_equal = ~|(sha_digest[127:0] ^ REF_DIGEST[127:0]);
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=4)
+      SBY 16:50:00 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:200.34-200.68 (_witness_.assert_awic_weight_auth_sv_200_assert_94)
+      SBY 16:50:01 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 16:50:03 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 16:50:03 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:203.51-203.65 (_witness_.assert_awic_weight_auth_sv_203_assert_90)
+      SBY 16:50:03 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+== variant b_or_bit0
+  design change:
+    - digest_match_q <= digest_equal;
+    + digest_match_q <= digest_equal | sha_digest[0];
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=4)
+      SBY 16:50:04 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:200.34-200.68 (_witness_.assert_awic_weight_auth_sv_200_assert_95)
+      SBY 16:50:05 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 16:50:06 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 16:50:07 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:203.51-203.65 (_witness_.assert_awic_weight_auth_sv_203_assert_92)
+      SBY 16:50:07 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+== variant c_always_equal
+  design change:
+    - assign digest_equal = ~|(sha_digest ^ REF_DIGEST);
+    + assign digest_equal = 1'b1;
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=4)
+      SBY 16:50:07 [awic_weight_auth_prove] engine_0.induction: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:200.34-200.68 (_witness_.assert_awic_weight_auth_sv_200_assert_91)
+      SBY 16:50:08 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 16:50:09 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 16:50:10 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:203.51-203.65 (_witness_.assert_awic_weight_auth_sv_203_assert_84)
+      SBY 16:50:10 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+PASS
+exit 0
+== RB13_t4_hasher_input_not_tied_to_store_byte.py
+== variant a_byte_flipped
+  design change:
+    - .in_byte (wl_data),
+    + .in_byte (wl_data ^ 8'h01),
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=2)
+      SBY 16:50:10 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:265.44-265.114 (_witness_.assert_awic_weight_auth_sv_265_assert_204)
+      SBY 16:50:10 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 16:50:11 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 16:50:11 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:200.5-200.68 (_witness_.assert_awic_weight_auth_sv_200_assert_87)
+      SBY 16:50:11 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+== variant b_zero_bytes_skipped
+  design change:
+    - .in_valid(sha_valid),
+    + .in_valid(sha_valid && (wl_data != 8'h00)),
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=2)
+      SBY 16:50:12 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:264.7-264.90 (_witness_.assert_awic_weight_auth_sv_264_assert_198)
+      SBY 16:50:12 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), control, unchanged design -> PASS
+      SBY 16:50:12 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 24, -set IMAGE_BYTES 4 -set AW 2), changed design -> FAIL(rc=2)
+      SBY 16:50:13 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:200.5-200.68 (_witness_.assert_awic_weight_auth_sv_200_assert_89)
+      SBY 16:50:13 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+PASS
+exit 0
+== RB14_t4_illegal_state_branch_to_ready_passes.py
+  design change:
+    - state_q    <= WA_WIPE;  // illegal encoding
+    + state_q    <= WA_READY;  // illegal encoding
+  target: sby -f formal/awic_weight_auth.sby prove on the changed design -> FAIL(rc=2)
+      SBY 16:50:14 [awic_weight_auth_prove] engine_0.basecase: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:199.32-199.66 (_witness_.assert_awic_weight_auth_sv_199_assert_91)
+      SBY 16:50:14 [awic_weight_auth_prove] DONE (FAIL, rc=2)
+  security property (bmc depth 4), control, unchanged design -> PASS
+      SBY 16:50:14 [rt_check] DONE (PASS, rc=0)
+  security property (bmc depth 4), changed design -> FAIL(rc=2)
+      SBY 16:50:15 [rt_check] engine_0: ##   0:00:00  Assert failed in awic_weight_auth: awic_weight_auth.sv:205.7-205.71 (_witness_.assert_awic_weight_auth_sv_205_assert_50)
+      SBY 16:50:15 [rt_check] DONE (FAIL, rc=2)
+PASS: the target proof does not pass on the changed design
+exit 0

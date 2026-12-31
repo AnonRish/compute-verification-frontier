@@ -1,0 +1,2 @@
+exit=0 status=PASS verified_share=1.0 metered=1000.0
+PASS: verified_share within [0,1] on PASS (secure)

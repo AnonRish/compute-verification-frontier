@@ -176,7 +176,7 @@ the exact boundary (90 days pass, one second less fails), a missing or unpinned 
 (UNDECIDABLE), and a job that claims a later start (ignored). `[SIMULATED_ONLY]` ledgers. Whether the outside record is
 genuine is not checked here. All tests of this folder at `cb275dc`: 149 passed, 1 xfailed (`logs/pytest.run9_cb275dc.log`, which
 holds the counts and not the names of the tests)
-`[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]`.
+`[MEASURED_CPU:Intel64 Family 6 Model 186:cb275dc]`. With every name, at `9830534`: 152 passed, 1 xfailed (`logs/pytest.run10_9830534.log`) `[MEASURED_CPU:Intel64 Family 6 Model 186:9830534]`.
 
 **Traffic (a stream is flagged at 2 of 4 heuristics):**
 
@@ -221,6 +221,7 @@ The two honest E2 FAILs in run 3 came from that one phase.
   - tail: 3 periods vs 2.03 s;
   - count: 95% vs 98.2%. The 95% floor is never probed by a tamper.
 
+`h100_traces_score.run6_9830534.json` has the same numbers and records its start time.
 `h100_traces_score.run5.json`, clean tree at `3a5caf9` (code `6d45473`),
 `[MEASURED_CPU:Intel64 Family 6 Model 186:3a5caf9]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
 Run 4 (`h100_traces_score.run4_6d45473.DIRTY_untracked_evidence_only.json`, code `6d45473`, dirty through untracked
@@ -260,6 +261,7 @@ The "discriminating" column counts only envelopes that pass untampered (audit K5
 - **Decision.** Nearest centroid. A phase is flagged when its telemetry is nearest to a class other than the one it claims.
 - **No leakage.** The decision sees only the claim and the telemetry; truth is used only to score.
 
+`label_audit_loho.run2_9830534.json` has the same numbers and records its start time.
 `label_audit_loho.run1.json`, clean tree at `6d45473`,
 `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`.
 Pooled over both directions (host 1 -> host 2, and host 2 -> host 1):
@@ -405,6 +407,7 @@ over two hosts and three training jobs. Pure training is always flagged.
 | PCIe traffic as well | 52 to 84% | 50 to 70% | 51 to 82% | 8 to 11% |
 
 `[SIMULATED_ONLY]` mixes, computed at `cb275dc`, over `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]` (`hidden_share.json`).
+`hidden_share.run2_9830534.json` has the same numbers, with its start time and the script's hash.
 
 - **Why about half for a block.** The audit takes each signal's median over the phase. A block shorter than half of it
   hardly moves a median.
