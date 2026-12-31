@@ -1,0 +1,54 @@
+{
+ "schema": "cvf-h100-prediction/1",
+ "tag": "[SIMULATED_ONLY]",
+ "rows": {
+  "hash part of a round": [
+   4710,
+   4615.8,
+   4804.2,
+   "core cycles",
+   "machine code; the T4's count was within half a percent"
+  ],
+  "read of one label": [
+   800.6541401600642,
+   400.3270700800321,
+   1200.9812102400963,
+   "core cycles",
+   "simulator, times 0.79 (its error for the T4)"
+  ],
+  "honest round": [
+   5510.654140160064,
+   5016.127070080032,
+   6005.181210240096,
+   "core cycles",
+   "the two above"
+  ],
+  "bulk read of the GPU's own memory": [
+   2702.2784306943645,
+   2026.7088230207733,
+   3900.0,
+   "GB/s",
+   "simulator, times 0.80 (its error for the T4)"
+  ],
+  "bulk check's walk": [
+   2702.2784306943645,
+   1351.1392153471822,
+   3900.0,
+   "GB/s",
+   "taken as the bulk read's rate. It reads random 4 KiB pieces, and address translation may slow that down"
+  ],
+  "bulk check's walk on a T4": [
+   252.97346796851525,
+   126.48673398425763,
+   320.0,
+   "GB/s",
+   "the same guess, from the T4's measured bulk read; a free Colab run can test it"
+  ]
+ },
+ "sources": {
+  "cycles": "evidence/benchmarks/verification_arena/cycles.run1.json",
+  "sim": "evidence/benchmarks/verification_arena/sim.run1.json",
+  "sim_commit": "9e2251c7912ae30f2699cf83145ef31ec44c6dba",
+  "t4": "evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T072109Z/device.json"
+ }
+}

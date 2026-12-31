@@ -1,0 +1,91 @@
+{
+ "schema": "cvf-cycles/1",
+ "tag": "[SIMULATED_ONLY]",
+ "nvcc": "V13.2.86",
+ "round": {
+  "sm_75": {
+   "chips": "T4",
+   "instructions": 2317,
+   "cycles": 4517,
+   "kinds": {
+    "SHF": 1038,
+    "LOP3": 615,
+    "IADD3": 424,
+    "IMAD": 213,
+    "LEA": 13,
+    "LDG": 8,
+    "BRA": 3,
+    "ISETP": 2,
+    "STG": 1
+   }
+  },
+  "sm_90": {
+   "chips": "H100, H200",
+   "instructions": 2413,
+   "cycles": 4710,
+   "kinds": {
+    "SHF": 1077,
+    "LOP3": 642,
+    "IADD3": 371,
+    "IMAD": 226,
+    "VIADD": 66,
+    "LEA": 13,
+    "LDG": 8,
+    "LDC": 4,
+    "BRA": 3,
+    "ISETP": 2,
+    "STG": 1
+   }
+  },
+  "sm_100": {
+   "chips": "B200",
+   "instructions": 2238,
+   "cycles": 4454,
+   "kinds": {
+    "SHF": 1021,
+    "LOP3": 586,
+    "IADD3": 353,
+    "IMAD": 185,
+    "VIADD": 67,
+    "LDG": 8,
+    "PRMT": 8,
+    "LDC": 2,
+    "LEA": 2,
+    "ISETP": 2,
+    "UIADD3": 2,
+    "STG": 1
+   }
+  },
+  "sm_103": {
+   "chips": "B300",
+   "instructions": 2238,
+   "cycles": 4454,
+   "kinds": {
+    "SHF": 1021,
+    "LOP3": 586,
+    "IADD3": 353,
+    "IMAD": 185,
+    "VIADD": 67,
+    "LDG": 8,
+    "PRMT": 8,
+    "LDC": 2,
+    "LEA": 2,
+    "ISETP": 2,
+    "UIADD3": 2,
+    "STG": 1
+   }
+  }
+ },
+ "t4_checks": [
+  {
+   "device_json": "evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T072109Z/device.json",
+   "measured_cycles": 4537.3,
+   "error": -0.0045
+  },
+  {
+   "device_json": "evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z/device.json",
+   "measured_cycles": 4526.0,
+   "error": -0.002
+  }
+ ]
+}

@@ -47,6 +47,13 @@ The core audit now covers 389 declarations, 34 of them new, with no axiom beyond
 17 gap families with FlashProve's file and line, and [`fp2_audit/`](fp2_audit/README.md) has the CPU reproducers.
 The Phase 8 map is now [`FLASHPROVE_V1_GAP_MAP.md`](FLASHPROVE_V1_GAP_MAP.md) (FlashProve 0.16.0, historical).
 
+**Putting checks together (Phase 19).** `lean/ZkResearch/Compose.lean` is about a set of checks, each with the violations it
+catches and the assumptions it rests on. That a check is sound while its own assumptions hold is taken as given. Proved
+from that `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`:
+- a violation can stay hidden from every check exactly when an assumption of each check that catches it is broken;
+- one broken assumption is enough exactly when all of those checks rest on it, so ten checks with one shared root are worth one;
+- it stays hidden at most as often as some assumption of any one of those checks is broken, however the failures are correlated.
+
 **cos and sin (Phase 18).** The byte verifier now has instances for cos and sin: 19 new core declarations, and in `real/`
 `decideBytesCos_true_cos` and `decideBytesSin_true_sin`, which tie an accepted claim to the real functions. Controls,
 mutation battery and the trace without weights are in [`evidence/phase4_trig/`](../../evidence/phase4_trig/README.md).

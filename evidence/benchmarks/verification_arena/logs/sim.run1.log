@@ -1,0 +1,19 @@
+ok   ops_check | instructions: 0 of 21 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   T4 answer 4096 100 0 | 0.5446 | 4.8 s
+ok   T4 bulk 524288 10240 | 316.1 | 23.7 s
+ok   H100 NVL answer 4096 100 0 | 0.5671 | 6.4 s
+ok   H100 NVL bulk 2097152 22528 | 3376.6 | 68.4 s
+sm_75 4517 cycles in 2317 instructions
+sm_90 4710 cycles in 2413 instructions
+sm_100 4454 cycles in 2238 instructions
+sm_103 4454 cycles in 2238 instructions
+T4: 4537 cycles measured, the count is off by -0.45%
+T4: 4526 cycles measured, the count is off by -0.20%
