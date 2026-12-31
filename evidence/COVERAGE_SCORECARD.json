@@ -694,7 +694,7 @@
     "title": "Proof-of-learning / proof-of-training-transcript",
     "canary_status": "Started",
     "workspace_status": "Analyzed",
-    "here": "A script that replays training segments of a small language model",
+    "here": "A script that replays training segments of a small language model. No test in the suites; a check run by hand accepts an honest segment and refuses six changed ones (evidence/phase19_pilot/script_rows.run1.log)",
     "path": "packages/pilot/external/ai-2040-verification/proof_of_learning.py",
     "missing": "a real run",
     "area": "C11"

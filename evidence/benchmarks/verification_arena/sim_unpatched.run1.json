@@ -1,0 +1,150 @@
+{
+ "schema": "cvf-arena-sim/1",
+ "tag": "[SIMULATED_ONLY]",
+ "commit": "9e2251c7912ae30f2699cf83145ef31ec44c6dba",
+ "tree": "clean",
+ "started_utc": "2026-12-31T15:59:25Z",
+ "bytes": [
+  {
+   "program": "ops_check",
+   "args": [],
+   "exit": 1,
+   "said": [
+    "xor: ok",
+    "add: ok",
+    "mul.lo: ok",
+    "rotate: ok",
+    "shr: ok",
+    "shl: ok"
+   ],
+   "cycles": null,
+   "wall_s": 0.3,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "label",
+    "8",
+    "64"
+   ],
+   "exit": 1,
+   "said": [
+    "label: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 7.7,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "answer",
+    "1024",
+    "200",
+    "1"
+   ],
+   "exit": 1,
+   "said": [
+    "answer: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 4.3,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "answer",
+    "1024",
+    "200",
+    "0"
+   ],
+   "exit": 1,
+   "said": [
+    "answer: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 3.5,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "bulk",
+    "1048576",
+    "1024"
+   ],
+   "exit": 1,
+   "said": [
+    "bulk: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 6.1,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "fill",
+    "2048",
+    "8"
+   ],
+   "exit": 1,
+   "said": [
+    "fill: BYTES DIFFER"
+   ],
+   "cycles": null,
+   "wall_s": 18.2,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "512",
+    "8",
+    "6"
+   ],
+   "exit": 1,
+   "said": [],
+   "cycles": null,
+   "wall_s": 3.8,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "96",
+    "8",
+    "3"
+   ],
+   "exit": 1,
+   "said": [],
+   "cycles": null,
+   "wall_s": 5.5,
+   "as_expected": false
+  },
+  {
+   "program": "emulator_check",
+   "args": [
+    "walk",
+    "64",
+    "96",
+    "8",
+    "3"
+   ],
+   "exit": 1,
+   "said": [],
+   "cycles": null,
+   "wall_s": 5.1,
+   "as_expected": false,
+   "control": "one byte of the CPU path's answer is changed: the check has to notice"
+  }
+ ],
+ "timed": [],
+ "all_as_expected": false
+}

@@ -135,7 +135,7 @@ The SBY wall times differ from the first development runs (e.g. `pod_rate_limite
 | # | Claim | Test functions (cases) | Proofs |
 |---|---|---|---|
 | 1 | Arbitrary Q/K/V injection, gradient offload or activation readout is rejected or unreachable | 7 (11) — illegal opcodes, zero token port, no test port, auditor on AWIC and 5 fixtures, residual capacity, HWIC has no load path | `awic_core` prove, `awic_top` prove |
-| 2 | One flipped weight bit fails hash authentication and locks the core | 3 (7) — single-bit tamper ×n, wrong-length images, DFT test mode | `awic_weight_auth` prove + cover; since Phase 19 also that a mismatch starts a wipe, and that the chip locks only after a zero went to every address |
+| 2 | One flipped weight bit fails hash authentication and locks the core | 3 (7) — single-bit tamper ×n, wrong-length images, DFT test mode | `awic_weight_auth` prove + cover; since Phase 19 also that a mismatch starts a wipe, and that the chip locks only after a zero went to every address. The memory cells are not modelled (`evidence/phase6_silicon/ci_9e2251c.log`) |
 | 3 | Missed quorum heartbeats / tamper trips force zeroization and fail-closed bricking | 7 (17) — RTL FSM and Rust firmware | `flexheg_zeroize_fsm` prove + cover |
 | 4 | Altered outputs / bypassed workloads detected by recomputation and power/FLOP reconciliation | 5 (6) | — (software) |
 | 5 | Firmware rollback and expired/replayed licences rejected | 5 (5) — secure boot, firmware update, licence rejections, RTL counter | `monotonic_counter` prove + cover |

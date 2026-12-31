@@ -1,0 +1,51 @@
+# PYTHONPATH=packages/pilot/src python -m pytest -v <the five files of tests below>
+# Python 3.12.10, Windows; code at d8a9dc4a4a3dd403475dc0d8709c9599892b8c79, tree e71b97a2e0e0189918c28b6f222e35365284baf7; 2026-12-31T15:50:12Z
+============================= test session starts =============================
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.1.0
+collecting ... collected 42 items
+
+packages\pilot\tests\test_token_choice.py::test_two_tokens_match_the_closed_form PASSED [  2%]
+packages\pilot\tests\test_token_choice.py::test_the_ends_of_the_budget PASSED [  4%]
+packages\pilot\tests\test_token_choice.py::test_no_way_of_choosing_beats_the_ceiling_and_one_reaches_it PASSED [  7%]
+packages\pilot\tests\test_token_choice.py::test_the_best_sets_of_equally_likely_tokens_stay_below PASSED [  9%]
+packages\pilot\tests\test_token_choice.py::test_the_old_script_is_not_a_ceiling PASSED [ 11%]
+packages\pilot\tests\test_token_choice.py::test_bad_input_is_refused[cost0-0.1] PASSED [ 14%]
+packages\pilot\tests\test_token_choice.py::test_bad_input_is_refused[cost1-0.1] PASSED [ 16%]
+packages\pilot\tests\test_token_choice.py::test_bad_input_is_refused[cost2-0.1] PASSED [ 19%]
+packages\pilot\tests\test_token_choice.py::test_bad_input_is_refused[cost3-0.1] PASSED [ 21%]
+packages\pilot\tests\test_token_choice.py::test_bad_input_is_refused[cost4--0.1] PASSED [ 23%]
+packages\pilot\tests\test_assumption_map.py::test_every_cell_cites_a_line_that_says_so PASSED [ 26%]
+packages\pilot\tests\test_assumption_map.py::test_the_page_is_current PASSED [ 28%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-does not say0] PASSED [ 30%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-does not say1] PASSED [ 33%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-does not say2] PASSED [ 35%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-backed by no test] PASSED [ 38%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-defined or used, not both0] PASSED [ 40%]
+packages\pilot\tests\test_assumption_map.py::test_a_wrong_cell_is_refused[<lambda>-defined or used, not both1] PASSED [ 42%]
+packages\pilot\tests\test_assumption_map.py::test_the_single_points_are_what_every_check_shares PASSED [ 45%]
+packages\pilot\tests\test_assurance.py::test_assurance_curve_matches_plan_formula PASSED [ 47%]
+packages\pilot\tests\test_assurance.py::test_detection_time_and_granularity PASSED [ 50%]
+packages\pilot\tests\test_assurance.py::test_compose_independent_vs_correlated PASSED [ 52%]
+packages\pilot\tests\test_assurance.py::test_end_to_end_reports_both_bounds PASSED [ 54%]
+packages\pilot\tests\test_assurance.py::test_hides_and_singles_equal_an_enumeration_of_all_worlds PASSED [ 57%]
+packages\pilot\tests\test_assurance.py::test_checks_that_share_an_assumption_are_worth_one PASSED [ 59%]
+packages\pilot\tests\test_frontier.py::test_moe_check_accepts_an_honest_fp16_router_and_needs_ties_only_where_routing_flips PASSED [ 61%]
+packages\pilot\tests\test_frontier.py::test_moe_check_rejects_a_provider_that_skips_the_router PASSED [ 64%]
+packages\pilot\tests\test_frontier.py::test_tie_tolerance_is_the_knob_that_bounds_the_loophole PASSED [ 66%]
+packages\pilot\tests\test_frontier.py::test_speculative_decoding_output_is_the_targets_and_the_draft_is_ignored PASSED [ 69%]
+packages\pilot\tests\test_frontier.py::test_a_sampled_answer_is_reproducible_only_with_the_committed_seed PASSED [ 71%]
+packages\pilot\tests\test_frontier.py::test_ssm_check_accepts_honest_float16_rounding PASSED [ 73%]
+packages\pilot\tests\test_frontier.py::test_ssm_check_catches_skipped_updates_and_swapped_states_as_often_as_the_stretches_checked_predict PASSED [ 76%]
+packages\pilot\tests\test_frontier.py::test_ssm_check_refuses_openings_that_do_not_fit_the_commitments PASSED [ 78%]
+packages\pilot\tests\test_frontier.py::test_ssm_check_does_not_see_a_change_below_the_tolerance PASSED [ 80%]
+::test_one_round_is_the_long_loop_without_the_skipped_block PASSED       [ 83%]
+::test_a_function_without_a_loop_is_refused PASSED                       [ 85%]
+::test_options_are_changed_exactly_once_or_refused PASSED                [ 88%]
+::test_rates_leave_out_the_launch_and_scale_the_slice PASSED             [ 90%]
+::test_the_byte_check_covers_every_mode_of_the_driver PASSED             [ 92%]
+::test_a_prediction_is_corrected_by_the_t4_and_capped_by_the_memory PASSED [ 95%]
+::test_a_faster_answer_gives_a_tighter_bound PASSED                      [ 97%]
+::test_the_comparison_says_when_a_measurement_is_outside PASSED          [100%]
+
+============================= 42 passed in 17.51s =============================

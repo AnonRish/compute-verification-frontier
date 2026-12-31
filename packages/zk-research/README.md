@@ -49,7 +49,7 @@ The Phase 8 map is now [`FLASHPROVE_V1_GAP_MAP.md`](FLASHPROVE_V1_GAP_MAP.md) (F
 
 **Putting checks together (Phase 19).** `lean/ZkResearch/Compose.lean` is about a set of checks, each with the violations it
 catches and the assumptions it rests on. That a check is sound while its own assumptions hold is taken as given. Proved
-from that `[LEAN_PROVED:propext,Classical.choice,Quot.sound]`:
+from that `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` ([build and axioms at `9e2251c`](../../evidence/track2_zk/compose_ci_9e2251c.log)):
 - a violation can stay hidden from every check exactly when an assumption of each check that catches it is broken;
 - one broken assumption is enough exactly when all of those checks rest on it, so ten checks with one shared root are worth one;
 - it stays hidden at most as often as some assumption of any one of those checks is broken, however the failures are correlated.

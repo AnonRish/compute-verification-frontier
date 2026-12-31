@@ -1,0 +1,18 @@
+# Extract of GitHub Actions run 52990836264 (CPU checks, commit d8a9dc4a4a3dd403475dc0d8709c9599892b8c79), job "Freeze hashes, tests and regressions": passed.
+# The pytest commands and their totals, selected from 'gh run view 52990836264 --log'; colour codes removed, nothing else changed.
+2026-12-31T15:29:42.0239195Z python -m pytest -q -p no:cacheprovider packages/contracts/tests
+2026-12-31T15:29:42.9740886Z 222 passed in 0.62s
+2026-12-31T15:29:43.0066295Z python -m pytest -q -p no:cacheprovider packages/pilot/tests
+2026-12-31T15:32:19.6156685Z 623 passed, 7 skipped in 156.41s (0:02:36)
+2026-12-31T15:32:19.6867872Z python -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
+2026-12-31T15:32:52.8667787Z 149 passed, 1 xfailed in 33.01s
+2026-12-31T15:32:52.9106126Z python -m pytest -q -p no:cacheprovider packages/zk-research/fp2_audit/tests
+2026-12-31T15:32:56.6191172Z 8 passed in 3.55s
+2026-12-31T15:32:56.6476441Z python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
+2026-12-31T15:33:19.2888107Z 94 passed in 22.45s
+2026-12-31T15:33:19.3479197Z python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/tests benchmarks/inference_proofs/systems/cvf-gpt2/tests
+2026-12-31T15:33:22.8712651Z 23 passed, 1 skipped in 3.36s
+2026-12-31T15:33:22.9006263Z python -m pytest -q -p no:cacheprovider benchmarks/public_h200/tests
+2026-12-31T15:33:23.2188464Z 4 passed in 0.16s
+2026-12-31T15:33:23.2486454Z CVF_ARENA_CHEATER="$RUNNER_TEMP/cheater.py" python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests
+2026-12-31T15:35:01.1304709Z 139 passed, 4 deselected in 75.65s (0:01:15)

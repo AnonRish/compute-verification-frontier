@@ -5,7 +5,7 @@ None of them turns a `[GPU_REQUIRED_UNRUN]` row into a result.
 
 | Tool | What it answers | How far to trust it |
 |---|---|---|
-| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | Exact: an emulator (GPGPU-Sim) executes every instruction. One changed byte is noticed |
+| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | It compares bytes. An emulator (GPGPU-Sim, with the fixes below) executes the portable code (PTX) of five kernels at small sizes. One changed byte was noticed in the one kernel where that was tried, the walk |
 | `cycles.py` | How many cycles does the hash of one chained round take on a chip? | The compiler writes its own cycle counts into the machine code; their sum was within half a percent of what a T4 needed (4,517 against 4,537 and 4,526 cycles `[MEASURED_HW:Tesla T4:068d993]`, `[MEASURED_HW:Tesla T4:f31ba9b]`) |
 | `run_sim.py --time` | How fast would it read the GPU's memory? | A model `[SIMULATED_ONLY]`. For a T4 it can be compared with measurements; for an H100 it can't yet |
 | `predict.py` | What should the H100 run measure? | A page written before the run, with ranges, and a comparison after it |
@@ -29,7 +29,9 @@ it needs. It installs nothing outside its folder.
 
 ## What had to be fixed in the emulator
 
-GPGPU-Sim at `4195dd4` computed wrong hashes for this code. `ops_check.cu` tests 21 kinds of instruction one at a time, and
+GPGPU-Sim at `4195dd4` computed wrong hashes for this code: without the fixes, and with only the line that lets CUDA 13 programs start, five
+kernels give other bytes than the CPU path and the walk stops at the missing `mul.hi.u64`
+([log](../../../evidence/benchmarks/verification_arena/logs/sim_unpatched.run1.log)). `ops_check.cu` tests 21 kinds of instruction one at a time, and
 `accel_sim.patch` fixes the six faults it and the kernels found:
 
 1. `prmt.b32` spread the sign of its first operand into the second.
@@ -46,9 +48,11 @@ hasn't been told yet.
 
 `cvf::lane_fold` was meant to issue its reads without waiting. In the machine code each read waited for the one before, because the
 loop tested its end after every read. With one 256-byte read in flight for each of its 8,448 warps, an H100 NVL reaches its full
-3.9 TB/s only if a read comes back within 550 ns. Now eight reads go out before their mixes, with the same bytes and no more
-registers. A slow answer makes a loose bound: the bulk check shows that at most 26% of the memory is missing if it reads 1,350 GB/s, 14% at
-2,700 GB/s and 11% at 3,900 GB/s `[SIMULATED_ONLY]`.
+3.9 TB/s only if a read comes back within 550 ns. Now the reads go out in groups, with the same bytes and no more
+registers: all eight before the first mix in the T4's code, six of the eight in the H100's
+([listing](../../../evidence/benchmarks/verification_arena/logs/walk_code.run1.log)). A slow answer makes a loose bound: by BULK.md's formula, with
+its guesses for the link, the host and hashing, the bulk check would show that at most 26% of the memory is missing if it reads 1,350 GB/s, 14% at
+2,700 GB/s and 11% at 3,900 GB/s `[SIMULATED_ONLY]` ([inputs](../../../evidence/benchmarks/verification_arena/h100_bound.run1.json)).
 
 ## What it does not show
 

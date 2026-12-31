@@ -1,0 +1,30 @@
+{
+ "schema": "cvf-h100-bound/1",
+ "tag": "[SIMULATED_ONLY]",
+ "commit": "d8a9dc4a4a3dd403475dc0d8709c9599892b8c79",
+ "what": "predict.bound(): BULK.md's bound on the missing share of an H100 NVL's arena, if the honest walk runs at the given rate. Run by hand after the page was written, to keep the figures behind h100_prediction.md's last sentence",
+ "inputs": {
+  "arena_bytes": 91999997952,
+  "read_share": 0.25,
+  "walks": 16896,
+  "link_bytes_per_s": 63000000000.0,
+  "host_read_bytes_per_s": 150000000000.0,
+  "host_hash_bytes_per_s": 30000000000.0,
+  "cache_bytes": 200000000.0,
+  "guessed": "all rates: the walk's comes from h100_prediction.json, the others from BULK.md"
+ },
+ "missing_at_most": [
+  {
+   "walk_gb_per_s": 1351.1392153471822,
+   "missing_at_most": 0.2612613978010645
+  },
+  {
+   "walk_gb_per_s": 2702.2784306943645,
+   "missing_at_most": 0.14278317558513107
+  },
+  {
+   "walk_gb_per_s": 3900.0,
+   "missing_at_most": 0.10584501108004346
+  }
+ ]
+}

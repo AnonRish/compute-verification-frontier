@@ -237,6 +237,11 @@ None is `Done`. No problem moved to `Failed`: the time-channel breaks are breaks
 
 > **Builder update (2026-12-10), not an audit verdict.** "A7 is open" and "The fix has a pre-registration downgrade path (A6)" are superseded. F70 (R04) and F76 are fixed in software: every read path checks the bundle against the signed chain, and the legacy floor exemption needs the exact bundle of T4 runs 3-8 (prereg, raw.npz file, results, pinned key). Commits `25aa8d1` (merged `d6b58f8`) and `092398d` (red-team finding B1). R04 and R05 PASS; run_all R01-R05 5/5 PASS at `f1b3101`; pilot pytest Windows 503 passed + 24 skipped, WSL 527 passed, at `092398d` `[MEASURED_CPU:Intel64 Family 6 Model 186:092398d]`. Isolated red-team check of the fix: `redteam/phase4/f76_check/` (8 attack families held; B1 found, then fixed). A7: code re-frozen in `track4_hw/FREEZE_v3.json` (11 files at `0d610fe`). Still open: new-trial signing keys are not pinned; an unsigned non-legacy folder is read with a warning; `physics` only warns; TA-BUSY is unmeasured; nothing ran on a GPU; red-team isolation is by instruction (A8). Final grading: AUDIT_REPORT, the section after P5.18.
 
+> **Builder update (2026-12-31), not an audit verdict.** The row of GI-OP.4 above says that no soundness proof exists. Since Phase 19 there is one for
+> the combination of checks (`packages/zk-research/lean/ZkResearch/Compose.lean`, built and audited in
+> [`compose_ci_9e2251c.log`](track2_zk/compose_ci_9e2251c.log)), and none that each check is sound. The counts of tests in the rows of VP-2.12, GI-WS-09, GI-OP.2 and GI-OP.4
+> are from before Phase 19.
+
 ## 6. Phase 18: the published list of 127 problems (2026-12-30)
 
 Written by the builder, not an audit verdict. Sections 1 to 5 stay as written. Their "catalogue not in repo" is superseded:

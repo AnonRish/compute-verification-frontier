@@ -104,7 +104,7 @@
    "says": "| TA-SLOPE (new) | Trust assumption of the anchored check"
   },
   "anchor-pinned": {
-   "text": "The reference figures are fixed and published before the trial",
+   "text": "The reference figures are fixed and published before the trial (not done yet)",
    "at": "evidence/redteam/RESIDUALS.md:93",
    "says": "(d) The anchor's SHA-256 is pinned in a pre-registration before data exist"
   },
@@ -204,7 +204,7 @@
    "says": "Not closed here: without a capture key"
   },
   "signing-key": {
-   "text": "The key that signs the trial is known in advance and not in the prover's hands",
+   "text": "The key that signs the trial is known in advance and not in the prover's hands (not done yet for new trials)",
    "at": "evidence/redteam/RESIDUALS.md:88",
    "says": "Still open: new-trial signing keys are not pinned"
   },

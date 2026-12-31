@@ -1,0 +1,6 @@
+# A first try with -Wall stopped at "nvcc fatal: Unknown option '-Wall'"; these are nvcc's default warnings.
+# nvcc -std=c++17 -O3 -arch=<chip> -c benchmarks/verification_arena/kernels/cvf_arena_cuda.cu, at 9e2251c7912ae30f2699cf83145ef31ec44c6dba, 0 changed files; Build cuda_13.2.r13.2/compiler.37953736_0; 2026-12-31T16:00:55Z
+sm_75: exit 0, 0 lines of messages
+sm_90: exit 0, 0 lines of messages
+sm_100: exit 0, 0 lines of messages
+sm_103: exit 0, 0 lines of messages

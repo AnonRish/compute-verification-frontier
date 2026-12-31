@@ -200,11 +200,12 @@ all 17 SITREP statuses, the 7 open problems and the 4 tracks still matched the l
 | physical (outside software) | 12 |
 | policy (outside software) | 7 |
 
-All 60 software-addressable rows have code and tests in the archive; none points only at another repository and none is
-unstarted. That is not completion. Nothing physical, diplomatic or manufacturing is counted as covered, 22 of the 60 still
+Each of the 60 software-addressable rows cites code and at least one test in the archive; none points only at another
+repository and none is unstarted. Not every function that a row cites has a test: seven functions of `ai-2040-verification` have none
+in their row ([what each one does](../../evidence/phase19_pilot/SCRIPT_ROWS.md)). That is not completion. Nothing physical, diplomatic or manufacturing is counted as covered, 22 of the 60 still
 need a real cluster, and 11 are partial, each with a note saying what is missing: zero-knowledge proofs of the computation
-itself, a soundness proof for composed trust roots, verification of arbitrary training, compiling approved workloads to GPU
-instructions, AI-assisted data filtering, formal verification, measured physical emanations, bit-reproducible packets from
+itself, a proof that each check is sound while its assumptions hold (the combination has one), verification of arbitrary training,
+compiling the operations of a real model to GPU instructions (a small fixed set works), AI-assisted data filtering, formal verification, measured physical emanations, bit-reproducible packets from
 the NIC (firmware), production architectures for the new recomputation rules, and the intelligence and sensing side of
 finding covert compute.
 

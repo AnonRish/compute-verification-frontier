@@ -1,0 +1,13 @@
+# run_sim.py with GPGPU-Sim 4195dd4f229cbf03f4f38c49139ae94d01d23f03, with only linux-so-version.txt (the CUDA 13 library version) of accel_sim.patch:  1 file changed, 2 insertions(+); cvf repository at 9e2251c7912ae30f2699cf83145ef31ec44c6dba, 0 changed files; 2026-12-31T15:59:25Z
+# Accel-Sim 7ba54ded60c4ba0083410c37d22d719166acd6dc; the patch: sha256 3af6b58f54954d9e8e06c89623cc066fe7cb366cc94600ae28107130063d0c1f
+# Lines that say FAIL are the expected finding of this run: they show what the patch is for.
+FAIL ops_check | shl: ok
+FAIL emulator_check label 8 64 | label: BYTES DIFFER
+FAIL emulator_check answer 1024 200 1 | answer: BYTES DIFFER
+FAIL emulator_check answer 1024 200 0 | answer: BYTES DIFFER
+FAIL emulator_check bulk 1048576 1024 | bulk: BYTES DIFFER
+FAIL emulator_check fill 2048 8 | fill: BYTES DIFFER
+FAIL emulator_check walk 64 512 8 6 | exit 1
+FAIL emulator_check walk 64 96 8 3 | exit 1
+FAIL emulator_check walk 64 96 8 3 | exit 1
+# exit 1

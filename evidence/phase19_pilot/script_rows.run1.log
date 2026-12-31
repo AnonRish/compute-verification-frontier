@@ -1,0 +1,25 @@
+# python evidence/phase19_pilot/script_rows_check.py   (Python 3.12.10, numpy 2.5.2, Windows, CPU; code at d8a9dc4; 2026-12-31T15:49:51Z)
+ok   verify_segment, honest segment of 40 steps: True
+ok   verify_segment, another seed: False
+ok   verify_segment, one step fewer: False
+ok   verify_segment, other data: False
+ok   verify_segment, another learning rate: False
+ok   verify_segment, another end hash: False
+ok   verify_segment, another start: False
+ok   proof_of_learning.py's own demonstration finds its data (shakespeare.txt): False
+ok   check_against_policy, required name present: True
+ok   check_against_policy, required name missing: False
+ok   check_against_policy, blacklisted name: False
+ok   check_against_policy, a name on no list is accepted: True
+ok   compile_to_c_v2: 'matmul' appears only as text that the program prints: (1, True)
+ok   attempt_forge_approval with the shared key: True
+ok   attempt_forge_approval with a separate key: False
+ok   fixed_tree_sum: distinct results of 5 calls; same bits after the input is shuffled: RESULT 1 False
+ok   difr.verify, honest tokens: average deviation: 0.0
+ok   difr.verify, wrong seed: deviation above 1: True
+ok   difr.verify, random tokens: deviation above 1: True
+ok   covert_facility_mw doubles with the number of GPUs, and takes nothing else: True
+ok   rogue_work_bound: hidden work of that size escapes with probability at most 1%: True
+ok   token_choice_ceiling_bits equals the exact optimum in 300 random cases (within 1e-9 bits): True
+0 not as expected
+# exit 0

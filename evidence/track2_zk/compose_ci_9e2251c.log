@@ -1,0 +1,25 @@
+# Extract of GitHub Actions run 52977564410 (Lean proofs, commit 9e2251c7912ae30f2699cf83145ef31ec44c6dba), job "Core Lean build, axiom audit and regressions": passed.
+# Lines selected with grep from 'gh run view 52977564410 --log'; nothing else changed.
+2026-12-31T14:00:19.0142567Z ✔ [72/82] Built ZkResearch.Compose (253ms)
+2026-12-31T14:00:19.1126118Z ✔ [74/82] Built ZkResearch.Compose:c.o (62ms)
+2026-12-31T14:00:19.7138748Z Build completed successfully (82 jobs).
+2026-12-31T14:00:20.6551217Z 'ZkResearch.Compose.Check' does not depend on any axioms
+2026-12-31T14:00:20.6551600Z 'ZkResearch.Compose.World' does not depend on any axioms
+2026-12-31T14:00:20.6551982Z 'ZkResearch.Compose.SoundIn' does not depend on any axioms
+2026-12-31T14:00:20.6552384Z 'ZkResearch.Compose.Undetected' does not depend on any axioms
+2026-12-31T14:00:20.6552741Z 'ZkResearch.Compose.Hits' does not depend on any axioms
+2026-12-31T14:00:20.6553176Z 'ZkResearch.Compose.hits_of_undetected' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6553663Z 'ZkResearch.Compose.undetected_of_hits' does not depend on any axioms
+2026-12-31T14:00:20.6554165Z 'ZkResearch.Compose.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6554630Z 'ZkResearch.Compose.single_iff' does not depend on any axioms
+2026-12-31T14:00:20.6555020Z 'ZkResearch.Compose.hits_of_cons' does not depend on any axioms
+2026-12-31T14:00:20.6555470Z 'ZkResearch.Compose.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6555988Z 'ZkResearch.Compose.brokenWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6556517Z 'ZkResearch.Compose.brokenWeight_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6557065Z 'ZkResearch.Compose.le_brokenWeight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6557607Z 'ZkResearch.Compose.undetected_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:00:20.6558063Z 'ZkResearch.Compose.hides' depends on axioms: [propext]
+2026-12-31T14:00:20.6558476Z 'ZkResearch.Compose.hides_iff' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:00:20.6558896Z 'ZkResearch.Compose.singles' depends on axioms: [propext]
+2026-12-31T14:00:20.6559282Z 'ZkResearch.Compose.mem_singles' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:00:21.5824704Z 427 declarations listed, 427 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
