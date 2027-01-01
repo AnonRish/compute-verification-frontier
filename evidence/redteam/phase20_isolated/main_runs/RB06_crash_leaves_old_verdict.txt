@@ -1,0 +1,8 @@
+# RB06_crash_leaves_old_verdict.py at 9d5063f, started 2027-01-01T00:59:02Z
+RB06
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: next run in the same folder (it holds the recorded lie) with a label line that is not JSON: BROKEN exit code 1, verdict.json says 1, last line 'json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)'
+  secure: next run in the same folder (it holds the recorded lie) with a start label without ts: BROKEN exit code 1, verdict.json says 1, last line "KeyError: 'ts'"
+  secure: next run in the same folder (it holds the recorded lie) with a declared job that has no phase folder: BROKEN exit code 1, verdict.json says 1, last line "FileNotFoundError: [Errno 2] No such file or directory: '<home>\\\\AppData\\\\Local\\"
+RB06: FAIL (3 broken)
+exit 1

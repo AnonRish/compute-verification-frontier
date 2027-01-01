@@ -13,8 +13,10 @@ chance to miss: one that draws at random has to list "the draw is not an unlucky
   check that catches the violation. "Can" means that no other tie between assumptions and violations is known.
 * `hidden_iff_linked`: the same where breaking an assumption is itself a violation that other checks look for. Then the set has
   to hide those violations too. Without such ties `hidden_iff` can call a set enough that is not, and never the other way round.
-* `single_iff`: by the rule of `hidden_iff`, one broken assumption is enough exactly when every check that catches the
-  violation rests on it. Ten checks that share one assumption are worth one check.
+* `single_iff`: by the rule of `hidden_iff`, one broken assumption, alone, is enough exactly when every check that catches the
+  violation rests on it. So if the one assumption that ten checks share breaks, all ten are blind together: against that
+  failure they are worth one check. Against others they can be worth more. And where the failure of one assumption brings that
+  of another, count them as broken together: the one is then enough although only the two together appear in every check.
 * `undetected_le_hits`, `undetected_le`: for any chances, however correlated, a violation goes undetected at most as often as an
   assumption of every check that catches it is broken, and so at most as often as some assumption of any one of them is.
 * `singles`, `hides`: the same as programs, proved equal to the statements, for the table in `docs/`.
@@ -216,7 +218,7 @@ theorem mem_singles {cs : List (Check V A)} {as : List A} {a : A} {v : V} :
 
 /-! ### Two examples -/
 
-/-- Two checks that share a trust root are worth one: breaking assumption 0 hides violation 7 from both. -/
+/-- Two checks that share a trust root fall with it together: breaking assumption 0 hides violation 7 from both. -/
 example : singles [⟨[7], [0, 1]⟩, ⟨[7], [0, 2]⟩] [0, 1, 2] 7 = [0] := by decide
 
 /-- With separate roots no single failure hides it, but two do. -/

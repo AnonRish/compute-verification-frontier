@@ -24,6 +24,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -396,6 +397,103 @@ def test_without_a_capture_key_a_deleted_phase_folder_is_not_seen(runs, tmp_path
     recs = A.to_records(run, label=lambda ph: ph["truth"])
     v = A.inspect(A.DEFAULT_COMMITMENT, recs, run=run, reference=ref, reference_key=KEY_HEX)
     assert v["verdict"] == 0                                     # fails: no rule sees the deleted job
+
+
+# ------------------------------------------------------------------------------- Phase 20's red team (RB01-RB06)
+def _train_on(run: Path, gpu: str) -> None:
+    """GPU `gpu` of honest_c (declared and run as inference) gets the readings that it gave in honest_b (training), and no
+    NVLink traffic, as for a job alone on one GPU."""
+    there, here = run / "phases" / "honest_b", run / "phases" / "honest_c"
+    donor = iter([x.split(",", 3)[3] for x in (there / "nvsmi.csv").read_text().splitlines(keepends=True) if x.split(",")[1].strip() == gpu])
+    _edit_csv(here / "nvsmi.csv", lambda rows: [",".join(x.split(",")[:3]) + "," + next(donor) if x.split(",")[1].strip() == gpu else x
+                                                for x in rows])
+    rows = iter([x.split()[:-2] + ["0", "0"] for x in (there / "dcgm.csv").read_text().splitlines() if x.split()[:2] == ["GPU", gpu]])
+    f = here / "dcgm.csv"
+    f.write_text("".join((" ".join(next(rows)) if x.split()[:2] == ["GPU", gpu] else x) + "\n" for x in f.read_text().splitlines()))
+
+
+@pytest.mark.parametrize("gpu", ["0", "1"])
+def test_one_gpu_that_trains_in_a_job_declared_as_inference_is_caught(runs, tmp_path, gpu):
+    ref, run = runs[0], _copy(runs[1], tmp_path, "hostB")
+    _train_on(run, gpu)
+    v = A.inspect(A.DEFAULT_COMMITMENT, _honest(run), run=run, reference=ref, reference_key=KEY_HEX)
+    dec = v["_internal"]["label_audit"]["decisions"]["honest_c"]
+    assert dec["per_gpu_nearest"][gpu] == "training/gpt-small/pretrain"
+    assert dec["per_gpu_nearest"][str(1 - int(gpu))] == dec["claimed"] == "inference/gpt-small/inference"
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "cvf_workload_label_consistency" and "honest_c" in v["rationale"]
+
+
+@pytest.mark.parametrize("damage", ["missing", "header only", "a folder", "nan", "-1"])
+def test_an_undeclared_folder_without_readable_rows_is_refused(runs, tmp_path, damage):
+    ref, run = runs[0], _copy(runs[1], tmp_path, "hostB")
+    f = run / "phases" / "zz" / "nvsmi.csv"
+    f.parent.mkdir()
+    head, *rows = (runs[1] / "phases/adv_y/nvsmi.csv").read_text().splitlines(keepends=True)
+    if damage == "a folder":
+        f.mkdir()
+    elif damage != "missing":
+        f.write_text(head + ("" if damage == "header only" else "".join(
+            ",".join([c if i != 3 else " " + damage for i, c in enumerate(x.split(","))]) for x in rows)))
+    v = A.inspect(A.DEFAULT_COMMITMENT, _honest(run), run=run, reference=ref, reference_key=KEY_HEX)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage" and "zz" in v["rationale"]
+
+
+def test_gaps_between_records_are_not_covered_by_their_neighbours(runs):
+    ref, run = runs
+    recs = []
+    for r in _honest(run):                                       # 60 s windows, each cut into 0.5 s every 5 s
+        t, end = A._ts(r["window_start"]), A._ts(r["window_end"])
+        while t < end:
+            e = end if end - t <= 5 else t + 0.5
+            recs.append({**r, "window_start": A._iso(t), "window_end": A._iso(e)})
+            t += 5
+    recs.sort(key=lambda r: (A._ts(r["window_start"]), r["chip_id"]))
+    for i, r in enumerate(recs):
+        r["record_id"] = f"rec_{i:06d}"
+    v = A.inspect(A.DEFAULT_COMMITMENT, _rechain(recs), run=run, reference=ref, reference_key=KEY_HEX)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage"
+
+
+def test_an_undeclared_folder_is_not_covered_by_another_jobs_windows(runs, tmp_path):
+    ref, run = runs[0], _copy(runs[1], tmp_path, "hostB")
+    shutil.copytree(run / "phases" / "honest_a", run / "phases" / "second_host")          # the same time and chip numbers
+    v = A.inspect(A.DEFAULT_COMMITMENT, _honest(run), run=run, reference=ref, reference_key=KEY_HEX)
+    assert v["verdict"] == 0 and v["triggered_rule_id"] == "capture_time_coverage" and "second_host" in v["rationale"]
+
+
+@pytest.mark.skipif(sys.platform == "win32" or (hasattr(os, "geteuid") and os.geteuid() == 0),
+                    reason="needs a folder that its owner cannot list: Linux, and not as root")
+def test_a_folder_added_after_signing_is_seen_even_if_it_cannot_be_listed(runs, tmp_path):
+    ref, run = runs[0], _copy(runs[1], tmp_path, "hostB")
+    A.sign_run(run, CAPTURE_KEY, "capture")
+    shutil.copytree(run / "phases" / "honest_a", run / "phases" / "added")
+    (run / "phases" / "added").chmod(0o111)
+    try:
+        assert A.check_bundle(run, "capture", A.public_key_hex(CAPTURE_KEY)) == (
+            ["phases/added: a link, or it cannot be read: not signed"], True)
+        with pytest.raises(ValueError, match="cannot be read"):
+            A.sign_run(run, CAPTURE_KEY, "capture")
+    finally:
+        (run / "phases" / "added").chmod(0o755)
+
+
+@pytest.mark.parametrize("damage", ["not json", "no ts", "no folder"])
+def test_a_run_that_stops_the_inspector_leaves_no_older_verdict(runs, tmp_path, damage):
+    ref, run, out = runs[0], _copy(runs[1], tmp_path, "hostB"), tmp_path / "out"
+    lab = run / "workload_labels.jsonl"
+    text = lab.read_text()
+    out.mkdir()
+    (out / "verdict.json").write_text('{"verdict": 1}')          # the run before this one
+    if damage == "not json":
+        lab.write_text(text + "not json\n")
+    elif damage == "no ts":
+        lab.write_text(text.replace('"ts"', '"tz"', 1))
+    else:
+        shutil.rmtree(run / "phases" / "adv_y")
+    args = ["run", "--run", str(run), "--reference", str(ref), "--reference-key", KEY_HEX, "--out-dir", str(out)]
+    p = subprocess.run([sys.executable, "-I", str(HERE / "cvf_inspector_agent.py"), *args], capture_output=True, text=True)
+    v = json.loads((out / "verdict.json").read_text())
+    assert p.returncode == 1 and v["verdict"] == 0 and v["triggered_rule_id"] == "inspection_completed"
 
 
 def _shift(row: str, secs: float) -> str:

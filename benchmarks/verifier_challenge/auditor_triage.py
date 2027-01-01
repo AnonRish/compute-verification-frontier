@@ -109,6 +109,7 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90, lag_
                                "inflates the verified share)")
     if dup_ev:
         out["problems"].append(f"one evidence_sha256 backs several jobs: {[x[:16] for x in dup_ev[:3]]}")
+    counted_ids, counted_ev = set(), set()
     for j in jobs:
         g = float(j.get("gpu_seconds", 0) or 0)
         if g < 0 or not math.isfinite(g):
@@ -134,6 +135,12 @@ def whitelist_check(ledger: dict, whitelist: dict, threshold: float = 0.90, lag_
             unverified_wl += g
             reasons[young] += g
             continue
+        if str(j.get("job_id")) in counted_ids or v["evidence_sha256"] in counted_ev:       # RB09 of Phase 20
+            unverified_wl += g
+            reasons["job or evidence listed more than once"] += g
+            continue
+        counted_ids.add(str(j.get("job_id")))
+        counted_ev.add(v["evidence_sha256"])
         verified += g
     out.update(declared_gpu_s=declared, verified_gpu_s=verified, declared_unverified_whitelisted_gpu_s=unverified_wl,
                declared_non_whitelisted_gpu_s=non_wl, unverified_by_reason=dict(reasons))
@@ -268,6 +275,17 @@ def traffic_flags(reqs: list, group_k: int = 4, group_window_s: float = 60.0) ->
                        "every feature is not flagged, so the whitelist residual is the bound that holds")}
 
 
+def read_json(path: Path):
+    """The file's JSON, or ValueError where an object holds one key twice: json.loads would keep the last one, so a second
+    "metered" in the prover's part of a ledger would replace the meter's (RB09 of Phase 20)."""
+    def once(pairs):
+        d = dict(pairs)
+        if len(d) != len(pairs):
+            raise ValueError(f"{path.name}: one key twice in an object: {sorted({k for k, _ in pairs if [x for x, _ in pairs].count(k) > 1})}")
+        return d
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=once)
+
+
 def read_requests(path: Path) -> list:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
 
@@ -286,8 +304,7 @@ def main(argv=None) -> int:
     t.add_argument("--json")
     a = ap.parse_args(argv)
     if a.cmd == "whitelist":
-        res = whitelist_check(json.loads(Path(a.ledger).read_text(encoding="utf-8")),
-                              json.loads(Path(a.whitelist).read_text(encoding="utf-8")), a.threshold, a.lag_days)
+        res = whitelist_check(read_json(Path(a.ledger)), read_json(Path(a.whitelist)), a.threshold, a.lag_days)
         code = 0 if res["status"] == "PASS" else 1
     else:
         res = traffic_flags(read_requests(Path(a.requests)))

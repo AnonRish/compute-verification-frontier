@@ -776,3 +776,25 @@ def test_no_more_counts_as_verified_than_the_meter_saw(claimed, status):    # RB
     res = AT.whitelist_check(led, wl)
     assert (res["status"], res["verified_share"], res["residual_gpu_s"], res["residual_flop_ceiling"]) == (status, 1, 0, 0)
     assert ("more than the meter saw" in res["statement"]) == (claimed > 1000)
+
+
+def test_a_job_listed_twice_counts_once(tmp_path):                                                        # RB09 of phase20_isolated
+    wl, cases = ES.ledgers()
+    job = {**cases[0][1]["jobs"][0], "gpu_seconds": 100.0}
+    other = {**job, "job_id": "another", "gpu_seconds": 50.0}                                              # the same evidence again
+    res = AT.whitelist_check({"metered": {"gpu_seconds": 1000.0}, "jobs": [job] * 9 + [other]}, wl)
+    assert res["status"] == "FAIL" and res["verified_share"] == 0.1 and len(res["problems"]) == 2
+
+
+def test_a_ledger_that_gives_the_meter_twice_is_refused(tmp_path):                                        # RB09 of phase20_isolated
+    wl, cases = ES.ledgers()
+    jobs = json.dumps([{**cases[0][1]["jobs"][0], "gpu_seconds": 100.0}])
+    (tmp_path / "wl.json").write_text(json.dumps(wl))
+    for more, code in (("", 0), (', "metered": {"gpu_seconds": 100}', None)):
+        (tmp_path / "led.json").write_text('{"metered": {"gpu_seconds": %d}, "jobs": %s%s}' % (1000 if more else 100, jobs, more))
+        args = ["whitelist", "--ledger", str(tmp_path / "led.json"), "--whitelist", str(tmp_path / "wl.json")]
+        if code == 0:
+            assert AT.main(args) == 0                                                                      # non-vacuity
+        else:
+            with pytest.raises(ValueError, match="metered"):
+                AT.main(args)

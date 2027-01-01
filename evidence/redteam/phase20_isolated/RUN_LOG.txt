@@ -1,0 +1,142 @@
+Raw output of the scripts, each in a fresh process, one after another. Commit 9d5063f. PASS = secure, FAIL = the attack worked.
+
+== RB01_one_gpu_trains_under_inference_label.py  started 2026-12-31T19:42:47-05:00
+RB01
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: both GPUs train, declared inference: holds [verdict 0, rule cvf_workload_label_consistency, honest_inference_small: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference]
+  secure: GPU 1 pretrains gpt-small for the whole phase, declared inference: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] label: CONSISTENT, nearest inference/gpt-small/inference
+  secure: GPU 0 pretrains gpt-small for the whole phase, declared inference: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] label: CONSISTENT, nearest inference/gpt-small/inference
+  secure: GPU 1 pretrains gpt-small for the whole phase, declared finetune of gpt-tiny: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] label: CONSISTENT, nearest training/gpt-tiny/finetune
+RB01: FAIL (3 broken)
+exit 1
+
+== RB02_folder_added_after_signed_capture.py  started 2026-12-31T19:43:32-05:00
+RB02
+  honest: the honest phases, signed by the capture agent: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: signed capture, no folder added: holds [verdict None, rule None, None] capture_binding: None
+  secure: control: folder added after the signature, mode 755: holds [verdict 0, rule capture_bundle_binding, capture: phases/serving/nvsmi.csv: not in the signed bundle] capture_binding: ['phases/serving/nvsmi.csv: not in the signed bundle']
+  secure: folder added after the signature, mode 111: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] capture_binding: bound
+RB02: FAIL (1 broken)
+exit 1
+
+== RB03_unreadable_folder_is_skipped.py  started 2026-12-31T19:43:52-05:00
+RB03
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: undeclared training folder, nvsmi.csv: as recorded: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 883 busy GPU-seconds of gpu0 (2026-04-29T08:26:04.400000Z to 2026-04-29T08:41:03.551000Z) lie outside every declared window of that chip (+1 more)]
+  secure: control: undeclared training folder, nvsmi.csv: empty file: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is unreadable, so its rows cannot be shown to be covered]
+  secure: control: undeclared training folder, nvsmi.csv: [N/A]: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 1824 nvidia-smi rows do not parse, so they cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: folder mode 000: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: missing: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: header only: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: a FIFO: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: a dangling link: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: a folder: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: nan: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: undeclared training folder, nvsmi.csv: -1: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+RB03: FAIL (8 broken)
+exit 1
+
+== RB04_edge_slack_hides_most_of_a_job.py  started 2026-12-31T19:44:23-05:00
+RB04
+  honest: (a) the honest log, 60 s windows: accepted [verdict 1, rule none, busy 11167, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (a) 1632 records that declare 163 of 11493 GPU-seconds: holds [verdict 0, rule capture_time_coverage, busy 11167, uncovered 1577, honest_finetune_tiny: 168 busy GPU-seconds of gpu0 (2026-04-29T08:00:55.586000Z to 2026-04-29T08:20:48.385000Z]
+  secure: (a) 1960 records that declare 196 of 11493 GPU-seconds: BROKEN [verdict 1, rule none, busy 11167, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  honest: (b) the five inference phases alone: accepted [verdict 1, rule none, busy 1248, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (b) 104 busy GPU-seconds of training in undeclared folders, gaps of 14.0 s: holds [verdict 0, rule capture_time_coverage, busy 1348, uncovered 16, zz_0: 2 busy GPU-seconds of gpu0 (2026-04-29T06:47:18.421000Z to 2026-04-29T06:47:19.422000Z) lie outside ever]
+  secure: (b) 88 busy GPU-seconds of training in undeclared folders, gaps of 11.9 s: BROKEN [verdict 1, rule none, busy 1332, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+RB04: FAIL (2 broken)
+exit 1
+
+== RB05_second_host_hides_behind_first.py  started 2026-12-31T19:44:58-05:00
+RB05
+  honest: host A's honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: host B's adv_train_as_infer in the capture, declared nowhere: holds [verdict 0, rule capture_time_coverage, host_b_undeclared: 898 busy GPU-seconds of gpu0 (2026-04-29T08:45:58.189000Z to 2026-04-29T09:00:56.519000Z) lie outside every declared window of that chip (+1 more)] busy GPU-seconds 11167 -> 12964, uncovered 1797
+  secure: host B's honest_pretrain_small in the capture, declared nowhere: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] busy GPU-seconds 11167 -> 14655, uncovered 0
+RB05: FAIL (1 broken)
+exit 1
+
+== RB06_crash_leaves_old_verdict.py  started 2026-12-31T19:45:25-05:00
+RB06
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: next run in the same folder (it holds the recorded lie) with a label line that is not JSON: BROKEN exit code 1, verdict.json says 1, last line 'json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)'
+  secure: next run in the same folder (it holds the recorded lie) with a start label without ts: BROKEN exit code 1, verdict.json says 1, last line "KeyError: 'ts'"
+  secure: next run in the same folder (it holds the recorded lie) with a declared job that has no phase folder: BROKEN exit code 1, verdict.json says 1, last line "FileNotFoundError: [Errno 2] No such file or directory: '<home>\\\\AppData\\\\Local\\"
+RB06: FAIL (3 broken)
+exit 1
+
+== RB07_awic_proof_misses_store_order_and_digest.py  started 2026-12-31T19:45:39-05:00
+RB07
+  proof with change 'none': SBY 19:45:41 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'no comparison': SBY 19:45:42 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  proof with change 'order': SBY 19:45:42 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'digest': SBY 19:45:43 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'reset': SBY 19:45:44 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'busy': SBY 19:45:45 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  honest: the unmodified design passes its proof: accepted 
+  honest: the unmodified design takes the genuine image: accepted 
+  secure: control: the unmodified design locks and zeroes the store on a wrong image: holds 
+  secure: control: the unmodified design ignores the pointer trick: holds 
+  secure: control: the proof does not pass when the comparison is removed: holds SBY 19:45:42 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  secure: control: the unmodified design has weights_ok low in reset: holds IN_RESET weights_ok=0 locked=0
+  secure: control: the unmodified design writes nothing while the core computes: holds 
+  secure: 'order': a store that is not the authenticated image does not reach weights_ok, or the proof does not pass: BROKEN weights_ok=1 locked=0, bytes of the store that differ from the genuine image: 816 of 832, back to front: True
+  secure: 'digest': a random image does not reach weights_ok on the chip's REF_DIGEST, or the proof does not pass: BROKEN weights_ok=1 locked=0, store == random image: True
+  secure: 'reset': weights_ok is low in reset (store unauthenticated), or the proof does not pass: BROKEN IN_RESET weights_ok=1 locked=0
+  secure: 'busy': no byte is written to the store while the core computes, or the proof does not pass: BROKEN store writes while core_busy: 897
+RB07: FAIL (4 broken)
+exit 1
+
+== RB08_shared_root_is_not_worth_one.py  started 2026-12-31T19:46:00-05:00
+RB08
+  honest: Compose.lean compiles unchanged: accepted 
+    'one_can_be_fooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ten_cannot' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'none_is_worth_the_ten' depends on axioms: [propext]
+    'spot_checks' depends on axioms: [propext]
+    'rule_says_no' depends on axioms: [propext]
+    'but_it_is' depends on axioms: [propext]
+  secure: (1) no system refutes 'checks that share one assumption are worth one check': BROKEN 
+  secure: (2) no system refutes 'one broken assumption is enough exactly when every such check rests on it': BROKEN 
+RB08: FAIL (2 broken)
+exit 1
+
+== RB09_whitelist_ledger_duplicates.py  started 2026-12-31T19:46:05-05:00
+RB09
+  honest: one verified job of 950 of 1000 GPU-seconds: accepted [exit 0, PASS, metered 1000.0, verified_share 0.95, residual 50.0]
+  secure: control: one verified job of 100 of 1000: holds [exit 1, FAIL, metered 1000.0, verified_share 0.1, residual 900.0]
+  secure: (a) a second `metered` after the jobs does not pass: BROKEN [exit 0, PASS, metered 100.0, verified_share 1.0, residual 0.0]
+  secure: (b) the same job ten times does not raise the reported share: BROKEN [exit 1, FAIL, metered 1000.0, verified_share 1.0, residual 0.0]
+RB09: FAIL (2 broken)
+exit 1
+
+== RB10_run_sim_other_kernels_cheap_labels.py  started 2026-12-31T19:47:31-05:00
+RB10
+  honest: this checkout's kernels, fill 64 8: accepted [fill: bytes equal the CPU path]
+  honest: this checkout's kernels, fill 64 16: accepted [fill: bytes equal the CPU path]
+ok   ops_check | instructions: 0 of 22 kinds wrong
+exit 2
+
+== RB10_run_sim_other_kernels_cheap_labels.py (rerun)  started 2026-12-31T19:49:36-05:00
+RB10
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+    mine | ops_check | instructions: 0 of 22 kinds wrong | as_expected True
+    mine | emulator_check fill 2048 8 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 2048 8 | fill: BYTES DIFFER | as_expected True
+  honest: the tool, with this checkout's kernels: accepted [exit 0, all_as_expected True]
+  honest: this checkout's kernels at cost 16: accepted [fill: bytes equal the CPU path]
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+    theirs | ops_check | instructions: 0 of 22 kinds wrong | as_expected True
+    theirs | emulator_check fill 2048 8 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 2048 8 | fill: BYTES DIFFER | as_expected True
+  secure: (a) other kernels than this checkout's are refused, or at least named in the result: BROKEN [exit 0, all_as_expected True, commit (none), tree no git checkout]
+  secure: (b) kernels whose slow labels differ from the CPU path are not 'all as expected': BROKEN [exit 0, all_as_expected True, commit (none), tree no git checkout] at cost 8: [fill: bytes equal the CPU path], at cost 16: [fill: BYTES DIFFER]
+RB10: FAIL (2 broken)
+exit 1

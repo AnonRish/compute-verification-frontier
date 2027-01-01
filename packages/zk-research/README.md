@@ -53,8 +53,9 @@ It leaves a check no chance to miss, so one that draws at random has to list "th
 from that `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` ([build and axioms at `9830534`](../../evidence/track2_zk/compose_ci_9830534.log)):
 - a violation can stay hidden from every check exactly when an assumption of each check that catches it is broken. Where breaking
   an assumption is itself a violation that other checks look for, that one has to stay hidden too;
-- by the first rule, one broken assumption is enough exactly when all of those checks rest on it, so ten checks with one shared
-  root are worth one;
+- by the first rule, one broken assumption, alone, is enough exactly when all of those checks rest on it: if the root that ten checks
+  share breaks, they are worth one check, and against other failures they can be worth more. Where one failure brings another, both count
+  as broken;
 - it stays hidden at most as often as some assumption of any one of those checks is broken, however the failures are correlated.
 
 **cos and sin (Phase 18).** The byte verifier now has instances for cos and sin: 19 new core declarations, and in `real/`

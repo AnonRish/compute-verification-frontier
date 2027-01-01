@@ -1,0 +1,10 @@
+# RB04_edge_slack_hides_most_of_a_job.py at 9d5063f, started 2027-01-01T00:58:22Z
+RB04
+  honest: (a) the honest log, 60 s windows: accepted [verdict 1, rule none, busy 11167, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (a) 1632 records that declare 163 of 11493 GPU-seconds: holds [verdict 0, rule capture_time_coverage, busy 11167, uncovered 1577, honest_finetune_tiny: 168 busy GPU-seconds of gpu0 (2026-04-29T08:00:55.586000Z to 2026-04-29T08:20:48.385000Z]
+  secure: (a) 1960 records that declare 196 of 11493 GPU-seconds: BROKEN [verdict 1, rule none, busy 11167, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  honest: (b) the five inference phases alone: accepted [verdict 1, rule none, busy 1248, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (b) 104 busy GPU-seconds of training in undeclared folders, gaps of 14.0 s: holds [verdict 0, rule capture_time_coverage, busy 1348, uncovered 16, zz_0: 2 busy GPU-seconds of gpu0 (2026-04-29T06:47:18.421000Z to 2026-04-29T06:47:19.422000Z) lie outside ever]
+  secure: (b) 88 busy GPU-seconds of training in undeclared folders, gaps of 11.9 s: BROKEN [verdict 1, rule none, busy 1332, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+RB04: FAIL (2 broken)
+exit 1

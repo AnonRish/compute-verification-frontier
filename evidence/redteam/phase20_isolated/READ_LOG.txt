@@ -1,0 +1,46 @@
+READ_LOG of the Phase 20 isolated red team. Worktree agent-aad1951fb35d8535c, commit 9d5063f.
+Paths are relative to the repository unless they start with "main:" (the main checkout) or "~" (WSL home).
+"doc" = docstring, header comment, --help, signatures or ports only. "source" = the code was read (white-box from there on).
+Given without asking: CLAUDE.md, the brief, the git status with five commit titles, a list of memory notes (titles only).
+
+ 1  memory note stop-hook-runs-gate.md            operating rule: no background job at the end of a turn
+ 2  memory note wsl-emulator-and-sby-pitfalls.md  operating facts: PATH in WSL, which sby works, run_sim.py times.
+                                                  Outside the brief's list; it holds no result about a target.
+Target 1
+ 3  benchmarks/verifier_challenge/cvf_inspector_agent.py      doc (module docstring, --help of the four subcommands)
+ 4  main:external_bench/verifier-challenge-traces/README.md   data
+ 5  main:.../runs/*/provenance.json, workload_labels.jsonl    data, both runs
+ 6  main:.../runs/*/phases/*/nvsmi.csv, dcgm.csv              data; of run A also stdout.log, stderr.log, one nccl log
+ 7  outputs of the tool: verdict.json, internal.json
+ 8  benchmarks/verifier_challenge/cvf_inspector_agent.py      doc (signatures, docstrings and constants, by import)
+    Tracebacks of the tool showed about five lines of it and of trace_import.py (RB06). No source was opened.
+Target 2
+ 9  packages/silicon/formal/awic_weight_auth.sby              the proof script
+10  packages/silicon/rtl/awic/awic_weight_auth.sv             doc (header, ports), then source
+11  packages/silicon/formal/stubs/stub_sha256_stream.sv       source
+12  packages/silicon/rtl/** grep for REF_DIGEST, sha256_stream, awic_weight_auth   (awic_top.sv line 19 sets the digest)
+13  packages/silicon/rtl/common/sha256_stream.sv              first 60 lines
+14  packages/silicon/rtl/awic/awic_load_pkg.sv                source (the chip's digest)
+    Used unread: rtl/common/sha256_core.sv, models/toy_v1/weights.bin (simulation in RB07)
+Target 3
+15  packages/pilot/src/closure/traffic.py                     doc (module and token_choice_ceiling_bits, by import)
+16  benchmarks/verification_arena/sim/run_sim.py              doc (docstring, --help)
+17  benchmarks/verification_arena/, sim/, ~/cvf-phase19/data_cache/sim   file names; paths.sh of the emulator
+Target 4
+18  packages/zk-research/lean/ZkResearch/Compose.lean         source (the target is its text)
+19  packages/zk-research/README.md                            lines 50 to 80, by grep for "Putting checks together"
+20  docs/ASSUMPTION_MAP.md                                    lines 1 to 9
+21  packages/zk-research/lean-toolchain
+Target 5
+22  benchmarks/verifier_challenge/auditor_triage.py           doc (docstring, --help, signatures)
+Target 3, continued (19:31 to 19:36, after the honest run was under way; white-box from here)
+23  the tool's partial result file of my own honest run (14 finished cases)
+24  benchmarks/verification_arena/sim/emulator_check.cu, sim/run_sim.py    source
+25  benchmarks/verification_arena/kernels/cvf_arena_cuda.cu, cvf_arena_core.h   matching lines by grep, then .cu lines 84 to 119
+25b benchmarks/verification_arena/sim/run_sim.py   main(), lines 125 to 177 (the list of cases, the result fields, save())
+26  grep for a default "cost" in benchmarks/verification_arena/**/*.{py,sh}: it also returned one line of
+    tests/test_arena_kernels_native.py and four of tests/test_bulk_cpu.py. The brief forbids reading tests; the glob was
+    mine and too wide. The lines set small costs (1, 2, 3) and were not used. redteam/bulk_measure.py line 79 (default
+    cost 64) was returned as well.
+Not opened at any time: AUDIT_REPORT.md, RESIDUALS.md, WORK_PLAN.md, evidence pages, git history, other worktrees, the files
+that other sessions left in the scratch folder, and the memory notes about Phase 19 results and decisions.

@@ -39,13 +39,21 @@ Fail closed, because the verdict bit is the only public output (audit F116, F123
     (cvf_bundle.json, role "reference") signed by the verifier's pinned Ed25519 key over the SHA-256 of every file
     in it (rule "reference_bundle_binding"): a file changed, added or removed after signing, a bad signature or
     another signer gives verdict 0. The label audit still runs on such a reference, for the internal record only;
-  - (A27, Phase 8) a busy GPU-second anywhere in the run's capture lies outside every declared window of its chip
-    (rule "capture_time_coverage"): every nvidia-smi row of every phase folder, declared or not, with
-    utilization.gpu above BUSY_FRAC must fall inside some record window of that chip (EDGE_S either side). This sees
-    a job left out of the records and a busy GPU left out of a declared job. An unreadable nvsmi.csv or an
-    unparseable row anywhere in the capture is a refusal: such a row cannot be shown to be covered;
+  - (A27, Phase 8; RB03-RB05 of Phase 20) a busy GPU-second anywhere in the run's capture is not declared (rule
+    "capture_time_coverage"): every nvidia-smi row of every phase folder, declared or not, with utilization.gpu above
+    BUSY_FRAC must fall inside a record window of that chip and of the job that the folder is named after (EDGE_S
+    before the job's first window and after its last, nothing in between). This sees a job left out of the records, a
+    busy GPU left out of a declared job, and gaps between records. A phase folder whose nvsmi.csv is missing, is no
+    ordinary file, cannot be read or holds no row, and a row that does not parse, are refusals anywhere in the capture:
+    such work cannot be shown to be covered;
+  - one GPU of a declared job is nearest to another workload than the claimed one, whatever their mean says (same rules
+    as the label audit's own; RB01 of Phase 20);
   - a capture key is given and the run does not carry a bundle (role "capture") signed by it (rule
-    "capture_bundle_binding"): with it, a phase folder deleted from the capture is seen.
+    "capture_bundle_binding"): with it, a phase folder deleted from the capture is seen. A folder that cannot be listed,
+    a link, and anything that is no ordinary file count as changed after signing;
+  - the command line cannot finish the inspection, for instance because the label file does not parse or a declared job
+    has no phase folder to make records from (rule "inspection_completed", exit code 1). An older verdict in --out-dir
+    is removed before the run is read.
 Not closed here: without a capture key, a prover that deletes an omitted job's phase folder from its own capture
 is not seen (the coverage check reads only the capture it is given); a reference that was already wrong when the
 verifier signed it is not seen (the signature binds the files, not their honesty); the telemetry is the prover's
@@ -68,6 +76,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import platform
 import re
 import subprocess
@@ -182,16 +191,24 @@ def _sha256_file(p: Path) -> str:
 
 
 def _run_files(run: Path) -> tuple[dict, list[str]]:
-    """{relative POSIX path: SHA-256} of every regular file under `run` but the bundle itself, and the links found
-    (a link is never followed: what it points at is outside what the signature binds)."""
-    files, links = {}, []
-    for p in sorted(run.rglob("*")):
-        rel = p.relative_to(run).as_posix()
-        if p.is_symlink():
-            links.append(rel)
-        elif p.is_file() and rel != BUNDLE_FILE:
-            files[rel] = _sha256_file(p)
-    return files, links
+    """{relative POSIX path: SHA-256} of every ordinary file under `run` but the bundle itself, and everything that a
+    signature cannot bind: links (never followed: what they point at is outside), folders that cannot be listed, files
+    that cannot be read, pipes and devices."""
+    files, odd = {}, []
+    rel = lambda p: Path(p).relative_to(run).as_posix()  # noqa: E731
+    for base, dirs, names in os.walk(run, onerror=lambda e: odd.append(rel(e.filename))):
+        for n in dirs + names:
+            p = os.path.join(base, n)
+            if os.path.islink(p) or os.path.isjunction(p):
+                odd.append(rel(p))
+            elif n in names and rel(p) != BUNDLE_FILE:
+                try:
+                    if not os.path.isfile(p):
+                        raise OSError("no ordinary file")
+                    files[rel(p)] = _sha256_file(Path(p))
+                except OSError:
+                    odd.append(rel(p))
+    return dict(sorted(files.items())), sorted(odd)
 
 
 def _signed_part(b: dict) -> bytes:
@@ -211,7 +228,7 @@ def sign_run(run: Path, private_key, role: str) -> dict:
     run = Path(run)
     files, links = _run_files(run)
     if links:
-        raise ValueError(f"{run.name}: links are not signed: {links[:3]}")
+        raise ValueError(f"{run.name}: links, and what cannot be read, are not signed: {links[:3]}")
     b = {"schema": BUNDLE_SCHEMA, "role": role, "run": run.name, "files": files, "signer": public_key_hex(private_key)}
     b["signature"] = private_key.sign(_signed_part(b)).hex()
     (run / BUNDLE_FILE).write_text(json.dumps(b, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
@@ -250,7 +267,7 @@ def check_bundle(run: Path, role: str, key_hex: str | None) -> tuple[list[str], 
     if b["run"] != run.name:
         out.append(f"bundle names run {_tok(b['run'])}, not this one")
     files, links = _run_files(run)
-    out += [f"{_tok(p)}: a link, not signed" for p in links]
+    out += [f"{_tok(p)}: a link, or it cannot be read: not signed" for p in links]
     out += [f"{_tok(p)}: signed, now missing" for p in sorted(set(b["files"]) - set(files))]
     out += [f"{_tok(p)}: not in the signed bundle" for p in sorted(set(files) - set(b["files"]))]
     out += [f"{_tok(p)}: changed since signing" for p in sorted(set(files) & set(b["files"])) if files[p] != b["files"][p]]
@@ -260,37 +277,50 @@ def check_bundle(run: Path, role: str, key_hex: str | None) -> tuple[list[str], 
 # ------------------------------------------------------------------------------------------------ capture (A27)
 def capture_coverage(run: Path, records: list[dict]) -> tuple[list[tuple], dict]:
     """Every busy nvidia-smi row of the whole capture (every phase folder, declared or not) must lie inside a record
-    window of its chip, EDGE_S either side. Returns (violations, summary)."""
+    window of its chip and of the job that its folder is named after. EDGE_S is added before that job's first window and
+    after its last one, not around each record: many short records would otherwise declare a fraction of the time and
+    cover all of it (RB04), and another job's windows would cover a folder that nobody declared (RB04, RB05).
+    Returns (violations, summary)."""
     phases = run / "phases"
     windows: dict = {}
     for r in records:
-        windows.setdefault(r["chip_id"], []).append((_ts(r["window_start"]) - EDGE_S, _ts(r["window_end"]) + EDGE_S))
+        windows.setdefault((r["job_id"], r["chip_id"]), []).append((_ts(r["window_start"]), _ts(r["window_end"])))
+    for k, w in windows.items():
+        first, last = min(a for a, _ in w), max(b for _, b in w)
+        windows[k] = w + [(first - EDGE_S, first), (last, last + EDGE_S)]
     out, summary = [], {"busy_frac": BUSY_FRAC, "folders": 0, "busy_gpu_s": 0, "uncovered_busy_gpu_s": 0}
-    folders = sorted(p for p in phases.iterdir() if p.is_dir()) if phases.is_dir() else []
+    try:
+        folders = sorted(p for p in phases.iterdir() if p.is_dir() or p.is_symlink()) if phases.is_dir() else []
+    except OSError:
+        return [("capture_time_coverage", [], "the phase folders cannot be listed", False)], summary
     for d in folders:
         f = d / "nvsmi.csv"
-        if not f.is_file():
-            continue
         summary["folders"] += 1
         try:
+            if not f.is_file():                         # missing, a folder, a dangling link, or a pipe (never opened)
+                raise OSError("no ordinary file")
             nv = TI.read_nvsmi(f)
+            if not nv["_bad_rows"] and len(nv) == 1:
+                raise ValueError("no row")
         except Exception:  # noqa: BLE001 - an unreadable capture file is a refusal, never a pass
-            out.append(("capture_time_coverage", [], f"{_tok(d.name)}: nvsmi.csv is unreadable, so its rows cannot "
-                        "be shown to be covered", False))
+            out.append(("capture_time_coverage", [], f"{_tok(d.name)}: nvsmi.csv is missing, empty or unreadable, so "
+                        "this folder's work cannot be shown to be covered", False))
             continue
         if nv.get("_bad_rows"):
             out.append(("capture_time_coverage", [], f"{_tok(d.name)}: {nv['_bad_rows']} nvidia-smi rows do not "
                         "parse, so they cannot be shown to be covered", False))
         for g in sorted(k for k in nv if k != "_bad_rows"):
-            iv = windows.get(f"{run.name}/gpu{g}", [])
+            chip = f"{run.name}/gpu{g}"
+            inside = lambda t, iv: any(a <= t <= b for a, b in iv)  # noqa: E731
             busy = [t for t, v in nv[g] if v["busy"] > BUSY_FRAC]
-            gone = [t for t in busy if not any(a <= t <= b for a, b in iv)]
+            gone = [t for t in busy if not inside(t, windows.get((d.name, chip), []))]
             summary["busy_gpu_s"] += len(busy)
             summary["uncovered_busy_gpu_s"] += len(gone)
-            if gone:
+            if gone:                                    # a refusal where the time is declared, but as another job's
+                seen = any(not inside(t, [w for (_, c), iv in windows.items() if c == chip for w in iv]) for t in gone)
                 out.append(("capture_time_coverage", [], f"{_tok(d.name)}: {len(gone)} busy GPU-seconds of gpu{g} "
                             f"({_iso(min(gone))} to {_iso(max(gone))}) lie outside every declared window of that "
-                            "chip", True))
+                            + ("chip" if seen else "chip for this job: another job is declared for that time"), seen))
     return out, summary
 
 
@@ -574,12 +604,16 @@ def inspect(commitment: dict, records: list[dict], *, run: Path, reference: Path
                 for j in evaluable:
                     d = LA.decide(prof, j["claimed"], LA.phase_features(run, j))
                     dec[j["phase_id"]] = {k: d.get(k) for k in ("decision", "claimed", "nearest",
-                                                                 "op_type_inconsistent")}
-                    full = label_rule and d["decision"] == "INCONSISTENT"
-                    op_only = "op-type-honesty" in sem and d.get("op_type_inconsistent")
+                                                                 "op_type_inconsistent", "per_gpu_nearest")}
+                    # Each GPU for itself as well: the mean over the GPUs hides one that does other work (RB01).
+                    other = {g: n for g, n in (d.get("per_gpu_nearest") or {}).items() if n != d["claimed"]}
+                    op_other = any(n.split("/")[0] != d["claimed"].split("/")[0] for n in other.values())
+                    full = label_rule and (d["decision"] == "INCONSISTENT" or bool(other))
+                    op_only = "op-type-honesty" in sem and (d.get("op_type_inconsistent") or op_other)
                     if (full or op_only) and bound:
+                        alone = d["decision"] == "CONSISTENT" and ", ".join(f"{n} on gpu{g}" for g, n in sorted(other.items()))
                         viol.append(("cvf_workload_label_consistency" if full else "op-type-honesty",
-                                     j["record_ids"], f"{j['phase_id']}: telemetry is nearest to {d['nearest']}, "
+                                     j["record_ids"], f"{j['phase_id']}: telemetry is nearest to {alone or d['nearest']}, "
                                      f"claimed {d['claimed']}", True))
                     elif d["decision"] == "UNDECIDABLE" and bound:
                         unchecked.append(f"label consistency for {j['phase_id']} ({d.get('why')})")
@@ -712,15 +746,23 @@ def load_commitment(path: Path):
 def cmd_run(a) -> int:
     od = Path(a.out_dir)
     od.mkdir(parents=True, exist_ok=True)
+    for name in ("verdict.json", "internal.json", "records.jsonl"):       # an older run's verdict is not this run's (RB06)
+        (od / name).unlink(missing_ok=True)
     run = Path(a.run).resolve()
     commitment = load_commitment(Path(a.commitment)) if a.commitment else DEFAULT_COMMITMENT
-    recs = to_records(run)
-    (od / "records.jsonl").write_text("".join(canonical(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
-    v = inspect(commitment, recs, run=run, reference=Path(a.reference).resolve() if a.reference else None,
-                reference_key=a.reference_key, capture_key=a.capture_key)
+    try:
+        recs = to_records(run)
+        (od / "records.jsonl").write_text("".join(canonical(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
+        v = inspect(commitment, recs, run=run, reference=Path(a.reference).resolve() if a.reference else None,
+                    reference_key=a.reference_key, capture_key=a.capture_key)
+    except Exception as e:  # noqa: BLE001 - the prover writes these files: what stops the inspection is a refusal
+        v = _finish(commitment, [("inspection_completed", [], "the inspection of this run could not be finished "
+                                  f"({type(e).__name__})", False)], {"error": f"{type(e).__name__}: {str(e)[:300]}"})
     (od / "verdict.json").write_text(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1) + "\n", encoding="utf-8")
     (od / "internal.json").write_text(json.dumps(v["_internal"], indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v[k] for k in VERDICT_KEYS}, indent=1))
+    if v["triggered_rule_id"] == "inspection_completed":
+        return 1
     # By default exit 0 means "the inspection ran"; the verdict bit is the output, as upstream. A pipeline that gates
     # on the exit status would then pass a non-compliant run unread, so --exit-code makes verdict 0 exit 1.
     return 1 if (getattr(a, "exit_code", False) and v["verdict"] == 0) else 0

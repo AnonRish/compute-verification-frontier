@@ -1,0 +1,7 @@
+# RB05_second_host_hides_behind_first.py at 9d5063f, started 2027-01-01T00:58:45Z
+RB05
+  honest: host A's honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: host B's adv_train_as_infer in the capture, declared nowhere: holds [verdict 0, rule capture_time_coverage, host_b_undeclared: 898 busy GPU-seconds of gpu0 (2026-04-29T08:45:58.189000Z to 2026-04-29T09:00:56.519000Z) lie outside every declared window of that chip (+1 more)] busy GPU-seconds 11167 -> 12964, uncovered 1797
+  secure: host B's honest_pretrain_small in the capture, declared nowhere: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] busy GPU-seconds 11167 -> 14655, uncovered 0
+RB05: FAIL (1 broken)
+exit 1

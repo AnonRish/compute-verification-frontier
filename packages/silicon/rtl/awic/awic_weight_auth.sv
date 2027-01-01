@@ -202,7 +202,11 @@ module awic_weight_auth #(
       // Non-vacuity: both outcomes of authentication are reachable.
       cover ((state_q == WA_READY) && !f_upset);
       cover ((state_q == WA_LOCKED) && !f_upset);
+    end else begin
+      // In reset the store is unauthenticated: nothing is released, accepted or written.
+      assert (!weights_ok && !locked && !wl_ready && !wmem_we);
     end
+    assert (state_o == state_q);
   end
 
   always_ff @(posedge clk) begin
@@ -218,9 +222,12 @@ module awic_weight_auth #(
       // HASH is entered only after exactly IMAGE_BYTES bytes, the last one flagged.
       if ((state_q == WA_HASH) && ($past(state_q) == WA_LOAD))
         assert (($past(load_cnt_q) == LAST_ADDR) && $past(wl_last) && $past(byte_accept));
-      // A load always starts at address 0 with a fresh hash.
+      // A load always starts at address 0 with a fresh hash, and never while the core computes.
       if ((state_q == WA_LOAD) && ($past(state_q) != WA_LOAD))
-        assert ((load_cnt_q == '0) && $past(sha_start));
+        assert ((load_cnt_q == '0) && $past(sha_start) && !$past(core_busy));
+      // In order: the address goes up by one with each stored byte and stands still otherwise, so byte i lies at address i.
+      if ((state_q == WA_LOAD) && ($past(state_q) == WA_LOAD))
+        assert (load_cnt_q == ($past(wmem_we) ? $past(load_cnt_q) + 1'b1 : $past(load_cnt_q)));
       // test_mode always drives the store to wipe-then-lock.
       if ($past(test_mode)) assert ((state_q == WA_WIPE) || (state_q == WA_LOCKED));
       // A mismatch always starts a wipe, and a wipe ends only in LOCKED, after the last address.

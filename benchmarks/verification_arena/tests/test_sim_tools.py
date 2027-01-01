@@ -1,4 +1,5 @@
 """sim/: the parsers and the arithmetic, without NVIDIA's tools or the simulator."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -143,3 +144,19 @@ def test_a_run_uses_programs_compiled_from_this_checkout(tmp_path, monkeypatch):
     assert sim.programs == tmp_path / "new" and all(kw["check"] for _, kw in calls)
     assert [cmd[cmd.index("-o") - 1] for cmd, _ in calls] == [str(SIM / "emulator_check.cu"), str(SIM / "ops_check.cu")]
     assert all(f"-I{SIM.parent / 'kernels'}" in cmd for cmd, _ in calls)
+
+
+def test_the_environment_chooses_no_kernels(monkeypatch):
+    """RB10 of Phase 20: with NVCC_PREPEND_FLAGS=-I<other folder> the run compiled other kernels, and its file did not say so."""
+    for name in ("NVCC_PREPEND_FLAGS", "NVCC_APPEND_FLAGS", "CPATH", "PTX_SIM_USE_PTX_FILE", "PTX_SIM_KERNELFILE"):
+        monkeypatch.setenv(name, "-I/other")
+    assert "-I/other" not in R.environment().values() and R.environment(A="1")["A"] == "1"
+    named = R.sources()
+    assert {"kernels/cvf_arena_cuda.cu", "kernels/cvf_arena_core.h", "sim/emulator_check.cu", "sim/ops_check.cu"} <= set(named)
+    assert named["kernels/cvf_arena_cuda.cu"] == hashlib.sha256((SIM.parent / "kernels/cvf_arena_cuda.cu").read_bytes()).hexdigest()
+
+
+def test_the_byte_runs_leave_the_settings_of_the_first_list():
+    """RB10 of Phase 20: every slow label had cost 8, no session had more than 200 rounds and no run more than 16 walks."""
+    assert {int(k[2]) for k in R.BYTES if k[0] == "fill"} > {8, 64} and max(int(k[2]) for k in R.BYTES if k[0] == "fill") > 64
+    assert max(int(k[2]) for k in R.BYTES if k[0] == "answer") >= 1000 and max(int(k[3]) for k in R.BYTES if k[0] == "walk") > 32

@@ -35,6 +35,7 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import math
 import platform
 import random
 import shutil
@@ -76,7 +77,8 @@ def read_labels(run: Path) -> list[dict]:
 
 
 def read_nvsmi(path: Path) -> dict:
-    """{gpu_index: [(t_epoch, {col: value})]} ; rows whose wanted fields are not numeric are skipped and counted."""
+    """{gpu_index: [(t_epoch, {col: value})]} ; rows whose wanted fields are not finite numbers, or whose utilization is
+    negative, are skipped and counted."""
     out, bad = {}, 0
     with path.open(encoding="utf-8", newline="") as fh:
         rd = csv.reader(fh, skipinitialspace=True)
@@ -90,6 +92,8 @@ def read_nvsmi(path: Path) -> dict:
                 t = dt.datetime.strptime(row[ix["timestamp"]].strip(), "%Y/%m/%d %H:%M:%S.%f").replace(
                     tzinfo=dt.timezone.utc).timestamp()
                 vals = {k: float(row[ix[c]]) * s for k, (c, s, _) in COLS.items()}
+                if not all(map(math.isfinite, vals.values())) or vals["busy"] < 0:
+                    raise ValueError("not a reading")
             except (ValueError, KeyError):
                 bad += 1
                 continue

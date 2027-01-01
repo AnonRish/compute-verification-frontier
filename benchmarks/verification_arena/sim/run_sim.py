@@ -4,8 +4,8 @@ it take? Needs setup_sim.sh first.
     python benchmarks/verification_arena/sim/run_sim.py --out evidence/benchmarks/verification_arena/sim.run1_<commit>.json
     ... --time         adds two timing runs for a T4 and two for an H100 NVL (a few minutes)
 
-Every run compiles the kernels of this checkout first. The bytes are exact, for the sizes in BYTES and no others: the emulator executes
-every instruction. The times are a model `[SIMULATED_ONLY]`: it runs the compiler's
+Every run compiles the kernels of this checkout first, and its file names them by SHA-256. Options that the compiler or the emulator would
+take from the environment are not passed on. The bytes are exact, for the sizes in BYTES and no others: the emulator executes every instruction. The times are a model `[SIMULATED_ONLY]`: it runs the compiler's
 portable code (PTX), not the chip's own, on settings that the Accel-Sim project tuned for other cards, and it has no address
 translation (TLB). So only code that mostly waits for memory is timed. A slice of a chip is simulated (its cores and memory
 channels in proportion) and scaled up.
@@ -13,6 +13,7 @@ channels in proportion) and scaled up.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -43,11 +44,25 @@ BYTES = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["answer", "1024"
          ["label", "130", "16"], ["walk", "96", "480", "16", "3"], ["walk", "64", "96", "8", "3"],
          # as large as an H100 NVL's memory: 94 GB of 4 KiB granules, 80 GB of 1 KiB granules, the last labels of 94 GB, and a session over 94 GB
          ["far_walk", "22949218", "512", "16", "128"], ["far_walk", "78125000", "128", "16", "64"],
-         ["fill", "2048", "8", "2937497856"], ["far_answer", "1048576", "2801", "200"]]
+         ["fill", "2048", "8", "2937497856"], ["far_answer", "1048576", "2801", "200"],
+         # a label's usual cost (64) and one above it, 40 walks, and a session five times as long (RB10 of Phase 20)
+         ["fill", "256", "64"], ["fill", "64", "67"], ["walk", "64", "96", "40", "2"], ["answer", "1024", "1000", "1"]]
 CONTROLS = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "96", "8", "3"],
             ["far_walk", "78125000", "128", "16", "64"], ["far_answer", "1048576", "2801", "200"]]    # one of each kind, with one byte changed
 TIMED = {"T4": [["answer", "4096", "100", "0"], ["bulk", "524288", "10240"]],
          "H100 NVL": [["answer", "4096", "100", "0"], ["bulk", "2097152", "22528"]]}
+
+
+def environment(**more) -> dict:
+    """Only what the tools need. nvcc would take more options from NVCC_PREPEND_FLAGS, so other kernels (RB10 of Phase 20), and the
+    emulator another program from PTX_SIM_USE_PTX_FILE."""
+    return {**{k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG") if k in os.environ}, **more}
+
+
+def sources() -> dict:
+    """SHA-256 of everything that build() compiles."""
+    files = sorted([*(HERE.parent / "kernels").glob("*.*"), HERE / "emulator_check.cu", HERE / "ops_check.cu"])
+    return {f.relative_to(HERE.parent).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
 
 
 def settings(text: str, changes: dict) -> str:
@@ -88,7 +103,7 @@ class Sim:
         cu = self.paths["CU"]
         for p in ("emulator_check", "ops_check"):
             subprocess.run([cu + "/bin/nvcc", "-std=c++17", "-O3", "-arch=sm_75", "-cudart=shared", f"-I{HERE.parent / 'kernels'}",
-                            str(HERE / f"{p}.cu"), "-o", str(out / p), f"-L{cu}/lib"], check=True)
+                            str(HERE / f"{p}.cu"), "-o", str(out / p), f"-L{cu}/lib"], check=True, env=environment())
         self.programs = out
 
     def run(self, program: str, args: list, chip: tuple, limit: int, env: dict | None = None) -> dict:
@@ -98,7 +113,7 @@ class Sim:
             Path(d, "gpgpusim.config").write_text(options)
             for f in source.glob("*.icnt"):
                 Path(d, f.name).write_text(network(f.read_text(), options))
-            e = {**os.environ, "LD_PRELOAD": str(self.dir / "libcuda13_shim.so"), "LD_LIBRARY_PATH": self.paths["LIB"],
+            e = {**environment(), "LD_PRELOAD": str(self.dir / "libcuda13_shim.so"), "LD_LIBRARY_PATH": self.paths["LIB"],
                  "CUDA_INSTALL_PATH": self.paths["CU"], "PTXAS_CUDA_INSTALL_PATH": self.paths["CU"],
                  "CUOBJDUMP_SIM_FILE": "jj", "PATH": self.paths["CU"] + "/bin:" + os.environ["PATH"], **(env or {})}
             t = time.monotonic()
@@ -141,7 +156,7 @@ def main(argv=None) -> int:
     res = {"schema": "cvf-arena-sim/1", "tag": "[SIMULATED_ONLY]", "commit": git("rev-parse", "HEAD"),
            "tree": ("no git checkout" if not git("rev-parse", "HEAD") else "clean" if not git("status", "--porcelain", "--untracked-files=no")
                     else "modified"),
-           "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bytes": [], "timed": []}
+           "sources_sha256": sources(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bytes": [], "timed": []}
 
     def save():
         a.out.parent.mkdir(parents=True, exist_ok=True)

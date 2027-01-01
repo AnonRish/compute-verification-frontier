@@ -1,0 +1,8 @@
+# RB09_whitelist_ledger_duplicates.py at 9d5063f, started 2027-01-01T00:59:43Z
+RB09
+  honest: one verified job of 950 of 1000 GPU-seconds: accepted [exit 0, PASS, metered 1000.0, verified_share 0.95, residual 50.0]
+  secure: control: one verified job of 100 of 1000: holds [exit 1, FAIL, metered 1000.0, verified_share 0.1, residual 900.0]
+  secure: (a) a second `metered` after the jobs does not pass: BROKEN [exit 0, PASS, metered 100.0, verified_share 1.0, residual 0.0]
+  secure: (b) the same job ten times does not raise the reported share: BROKEN [exit 1, FAIL, metered 1000.0, verified_share 1.0, residual 0.0]
+RB09: FAIL (2 broken)
+exit 1

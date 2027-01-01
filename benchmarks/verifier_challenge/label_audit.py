@@ -204,6 +204,8 @@ def decide(profile: dict, claimed: dict, feats_by_gpu: dict) -> dict:
     def nearest(vec):
         d = {k: float(np.linalg.norm(vec - c)) for k, c in cents.items()}
         return min(d, key=d.get), d
+    if not all(np.isfinite(v).all() for v in z.values()):       # no distance to compare: min() would name the first class
+        return {"decision": "UNDECIDABLE", "claimed": ck, "why": "a feature is not a finite number"}
     nk, dist = nearest(np.mean(list(z.values()), axis=0))
     per_gpu = {str(g): nearest(v)[0] for g, v in z.items()}
     return {"decision": "CONSISTENT" if nk == ck else "INCONSISTENT", "claimed": ck, "nearest": nk,

@@ -1,0 +1,21 @@
+# RB07_awic_proof_misses_store_order_and_digest.py at 9d5063f, started 2027-01-01T00:59:10Z
+RB07
+  proof with change 'none': SBY 19:59:12 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'no comparison': SBY 19:59:13 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  proof with change 'order': SBY 19:59:14 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'digest': SBY 19:59:15 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'reset': SBY 19:59:16 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  proof with change 'busy': SBY 19:59:17 [awic_weight_auth_prove] DONE (PASS, rc=0)
+  honest: the unmodified design passes its proof: accepted 
+  honest: the unmodified design takes the genuine image: accepted 
+  secure: control: the unmodified design locks and zeroes the store on a wrong image: holds 
+  secure: control: the unmodified design ignores the pointer trick: holds 
+  secure: control: the proof does not pass when the comparison is removed: holds SBY 19:59:13 [awic_weight_auth_prove] DONE (UNKNOWN, rc=4)
+  secure: control: the unmodified design has weights_ok low in reset: holds IN_RESET weights_ok=0 locked=0
+  secure: control: the unmodified design writes nothing while the core computes: holds 
+  secure: 'order': a store that is not the authenticated image does not reach weights_ok, or the proof does not pass: BROKEN weights_ok=1 locked=0, bytes of the store that differ from the genuine image: 816 of 832, back to front: True
+  secure: 'digest': a random image does not reach weights_ok on the chip's REF_DIGEST, or the proof does not pass: BROKEN weights_ok=1 locked=0, store == random image: True
+  secure: 'reset': weights_ok is low in reset (store unauthenticated), or the proof does not pass: BROKEN IN_RESET weights_ok=1 locked=0
+  secure: 'busy': no byte is written to the store while the core computes, or the proof does not pass: BROKEN store writes while core_busy: 897
+RB07: FAIL (4 broken)
+exit 1

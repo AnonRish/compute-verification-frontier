@@ -1,0 +1,8 @@
+# RB02_folder_added_after_signed_capture.py at 9d5063f, started 2027-01-01T00:57:06Z
+RB02
+  honest: the honest phases, signed by the capture agent: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: signed capture, no folder added: holds [verdict None, rule None, None] capture_binding: None
+  secure: control: folder added after the signature, mode 755: holds [verdict 0, rule capture_bundle_binding, capture: phases/serving/nvsmi.csv: not in the signed bundle] capture_binding: ['phases/serving/nvsmi.csv: not in the signed bundle']
+  secure: folder added after the signature, mode 111: BROKEN [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)] capture_binding: bound
+RB02: FAIL (1 broken)
+exit 1

@@ -37,6 +37,9 @@ def test_reference_weights_are_pinned_everywhere() -> None:
     pkg = (repo_root() / "rtl" / "awic" / "awic_load_pkg.sv").read_text(encoding="utf-8")
     match = re.search(r"TOY_V1_DIGEST\s*=\s*256'h([0-9a-f]{64})", pkg)
     assert match is not None and match.group(1) == manifest["sha256"]
+    # The proof of the weight lock is about the same digest (RB07 of evidence/redteam/phase20_isolated).
+    sby = (repo_root() / "formal" / "awic_weight_auth.sby").read_text(encoding="utf-8")
+    assert f"chparam -set REF_DIGEST 256'h{manifest['sha256']} awic_weight_auth" in sby
     # Regeneration from the recorded seed reproduces the committed image bit for bit.
     assert generate_weights(seed=TOY_V1_SEED).to_bytes() == image.to_bytes()
 
