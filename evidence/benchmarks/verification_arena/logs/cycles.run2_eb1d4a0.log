@@ -1,0 +1,23 @@
+# commit eb1d4a063f34a08d885b27700757396a67a414e1, a clone in WSL; 2027-01-01T06:23:50Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+== setup
+ready: ~/cvf-phase19/data_cache/sim
+== the compiler that setup_sim.sh installs
+sm_75 4517 cycles in 2317 instructions; 281 instructions in a step of the walk
+sm_90 4710 cycles in 2413 instructions; 285 instructions in a step of the walk
+sm_100 4454 cycles in 2238 instructions; 262 instructions in a step of the walk
+sm_103 4454 cycles in 2238 instructions; 262 instructions in a step of the walk
+T4: 4537 cycles measured, the count is off by -0.45%
+T4: 4526 cycles measured, the count is off by -0.20%
+== nvcc 13.5
+sm_75 4461 cycles in 2269 instructions; 281 instructions in a step of the walk
+sm_90 5033 cycles in 2365 instructions; 285 instructions in a step of the walk
+sm_100 4456 cycles in 2238 instructions; 266 instructions in a step of the walk
+sm_103 4456 cycles in 2238 instructions; 266 instructions in a step of the walk
+sm_107 4740 cycles in 2232 instructions; 261 instructions in a step of the walk
+T4: 4537 cycles measured, the count is off by -1.68%
+T4: 4526 cycles measured, the count is off by -1.44%
+nvcc 13.5, sm_75: compiled, 0 lines of messages
+nvcc 13.5, sm_90: compiled, 0 lines of messages
+nvcc 13.5, sm_100: compiled, 0 lines of messages
+nvcc 13.5, sm_103: compiled, 0 lines of messages
+nvcc 13.5, sm_107: compiled, 0 lines of messages

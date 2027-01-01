@@ -73,7 +73,7 @@ A quarter of the arena read per answer, a deadline 5% above the honest time, 1% 
 The T4 row uses the device's bulk-read rate in place of the walk's own, which is not yet measured. The H100 rows use
 the H100 NVL's published memory bandwidth and PCIe 5.0 x16, and host rates and caches that are guesses. The point of the table is
 its shape: the bound is about the rate of everything outside the device over the rate of the device itself, so it is
-strongest when every GPU of a machine is challenged at the same moment.
+strongest when every GPU of a machine is challenged at the same moment. What it should come to on an H200, B200, B300 and Rubin, from other people's measurements of these GPUs: [`gpu_estimates.md`](../../evidence/benchmarks/verification_arena/gpu_estimates.md) `[SIMULATED_ONLY]`.
 
 ## Assumptions
 

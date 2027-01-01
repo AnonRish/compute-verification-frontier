@@ -445,3 +445,16 @@ No GPU ran. Part A is `9830534`.
 | Old gaps | A3 (Windows builds) and A4 (the trace of `cvf-lookup`) closed; the gate runs every test folder under `benchmarks/` (A2) | [`windows_builds.run3.log`](evidence/phase20_runs/windows_builds.run3.log), [`lookup_trace/`](evidence/phase20_runs/lookup_trace/console.log) |
 | Fixes that wait | Three, written and tested but not applied, because they change a frozen file, the chip's design or what tests mean: A12, A27 and the rest of RB14 (needs: the owner's decision) | [`fixes/`](evidence/redteam/phase20_isolated/fixes/README.md) |
 | Audit | 15 findings, F179 to F193: every number that has a result file matches it; four sets of runs had not been kept, two sentences were wrong, one closure was partial. All answered: the runs were made again and kept, the sentences corrected. The auditor may read only `evidence/` and the packages' front pages. The builder compared the numbers on the ten other pages that changed and found one out of date; a check by somebody else: needs: another person | [`AUDIT_REPORT.md`](evidence/AUDIT_REPORT.md), [`phase20_runs/`](evidence/phase20_runs/README.md) |
+
+### Phase 21: the newest GPUs, before we have one (1 January 2027)
+
+No GPU ran. Part A is `eb1d4a0`.
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| What the memory check should measure | Written down for the H100, H200, B200, B300 and Rubin before a run, from the machine code and other people's measurements `[SIMULATED_ONLY]` | [`gpu_estimates.md`](evidence/benchmarks/verification_arena/gpu_estimates.md) |
+| The GPU code beyond 137 GB | Three kernels over 310 GB give the CPU path's bytes, and a planted fault that 94 GB misses is noticed there `[SIMULATED_ONLY]` | [`sim.run4_eb1d4a0.log`](evidence/benchmarks/verification_arena/logs/sim.run4_eb1d4a0.log) |
+| The timing model | Two wrong settings corrected: the shuffle's latency, and 20% too much memory bandwidth for the H100 NVL, which the frozen `h100_prediction.md` was made with. An H200 and a B300 added | [README](evidence/benchmarks/verification_arena/README.md) |
+| Approved operations | The digest had left out the second form of the code that files for Blackwell hold, and the symbols, which say where a kernel starts. Now it covers the whole file, tested for the H100, B200, B300 and Rubin | [`approved_ops.log`](evidence/phase21_runs/approved_ops.log) |
+| Power against temperature | On four real H100 recordings, 27 of 38 windows show it when a fifth of the power is left out, and no honest window is flagged; the forgery is simulated | [`verifier_challenge/`](evidence/benchmarks/verifier_challenge/README.md) |
+| What a token costs | A declared number of tokens leaves the energy open by 154.9% (median) on a B200; with the batch size declared too, 4.2% | [`verifier_challenge/`](evidence/benchmarks/verifier_challenge/README.md) |

@@ -1,0 +1,58 @@
+# commit eb1d4a063f34a08d885b27700757396a67a414e1, a clone in WSL; 2027-01-01T06:34:08Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+== setup
+ready: ~/cvf-phase19/data_cache/sim
+== nvcc V13.2.86
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: ~/cvf-phase19/packages/pilot
+configfile: pyproject.toml
+plugins: typeguard-4.4.4
+collecting ... collected 13 items
+
+tests/test_approved_ops.py::test_a_name_outside_the_set_is_refused_with_or_without_a_compiler PASSED
+tests/test_approved_ops.py::test_without_nvcc_it_refuses_and_says_so PASSED
+tests/test_approved_ops.py::test_only_an_elf_file_with_code_is_read PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_90] {'sha256': '9ffe2cd036d931b3cda6806e91d5eef443b574ba1dc75b1cfe0377bf226b02e2', 'code_sha256': '00c73bf4a5a4103c410834f0334aadca7de526628688a729058343cb96f925d3', 'arch': 'sm_90', 'nvcc': 'V13.2.86', 'bytes': 33196, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_100] {'sha256': 'e457ab7513a60f4c7f959b613d9b8fcdb7f1da680486a758d85cbda186bbc953', 'code_sha256': 'd964be63d947dc5ab65cfbc79effffd0c4b014c0fa707daea590ce12c23ec6a3', 'arch': 'sm_100', 'nvcc': 'V13.2.86', 'bytes': 36414, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_103] {'sha256': '47771d49b56699ed8addf1d7fbdf613231978c7ea9198d59e3b4ceb95dd0d90f', 'code_sha256': '27445eafad3070c177e9c728b33bb3c05187f42039f2a6e0c3f8bb20753a07ec', 'arch': 'sm_103', 'nvcc': 'V13.2.86', 'bytes': 36414, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_107] SKIPPED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_90] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_100] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_103] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_107] SKIPPED
+tests/test_approved_ops.py::test_a_changed_added_removed_or_swapped_operation_gives_another_digest PASSED
+tests/test_approved_ops.py::test_one_changed_constant_gives_another_digest PASSED
+
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_approved_ops.py:22: this nvcc has no sm_107
+======================== 11 passed, 2 skipped in 23.74s ========================
+== nvcc V13.5.79
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: ~/cvf-phase19/packages/pilot
+configfile: pyproject.toml
+plugins: typeguard-4.4.4
+collecting ... collected 13 items
+
+tests/test_approved_ops.py::test_a_name_outside_the_set_is_refused_with_or_without_a_compiler PASSED
+tests/test_approved_ops.py::test_without_nvcc_it_refuses_and_says_so PASSED
+tests/test_approved_ops.py::test_only_an_elf_file_with_code_is_read PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_90] {'sha256': 'ea41608b65cc3376ae63d6e3c9c9844711e6d3bcbc22fbe79ba1bd863bfd1707', 'code_sha256': '00c73bf4a5a4103c410834f0334aadca7de526628688a729058343cb96f925d3', 'arch': 'sm_90', 'nvcc': 'V13.5.79', 'bytes': 33196, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_100] {'sha256': 'cf3e49fa537dda6d34346fe1e49cf41292bfe68df692100e6528b54f81e1ffee', 'code_sha256': 'e676c432e92fdebc142d2cf26225e43485d2a181276964a799151dcb2c545b3d', 'arch': 'sm_100', 'nvcc': 'V13.5.79', 'bytes': 36414, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_103] {'sha256': '2465c1c66e240f104322e0d4b66e09ac0a391aff4dd43ad8611132fa827ef53d', 'code_sha256': '1d481550c03d482e707f80834b09c8cd2d800546ae7c7c7b0348a757d9c71424', 'arch': 'sm_103', 'nvcc': 'V13.5.79', 'bytes': 36414, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_the_same_list_gives_the_same_digest_in_two_folders[sm_107] {'sha256': 'c631a1a610f5b73792bf7ea11eee09c38f575b6fb53e8d1fad08fb042faa8b18', 'code_sha256': '4769042221f5708d7f751a38f6c8bf3df55c4c8730cb2c3c17ef4f01fbf509a6', 'arch': 'sm_107', 'nvcc': 'V13.5.79', 'bytes': 36714, 'ops': ['rms_norm', 'matmul', 'add_bias', 'silu', 'matmul', 'softmax']}
+PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_90] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_100] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_103] PASSED
+tests/test_approved_ops.py::test_every_form_of_the_code_counts_as_code[sm_107] PASSED
+tests/test_approved_ops.py::test_a_changed_added_removed_or_swapped_operation_gives_another_digest PASSED
+tests/test_approved_ops.py::test_one_changed_constant_gives_another_digest PASSED
+
+============================= 13 passed in 31.23s ==============================

@@ -1,0 +1,56 @@
+# commit eb1d4a063f34a08d885b27700757396a67a414e1, a clone in WSL; 2027-01-01T06:37:42Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+== setup
+ready: ~/cvf-phase19/data_cache/sim
+== every size, one changed byte in each kernel, and the timing model
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+ok   emulator_check walk 96 480 16 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check far_walk 22949218 512 16 128 | far_walk: bytes equal the CPU path
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: bytes equal the CPU path
+ok   emulator_check fill 256 64 | fill: bytes equal the CPU path
+ok   emulator_check fill 64 67 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 96 40 2 | walk: bytes equal the CPU path
+ok   emulator_check answer 1024 1000 1 | answer: bytes equal the CPU path
+ok   emulator_check far_walk 75683594 512 16 128 | far_walk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 9687497952 | fill: bytes equal the CPU path
+ok   emulator_check far_answer 1048576 9239 200 | far_answer: bytes equal the CPU path
+ok   emulator_check pace 96 512 16 3 | pace: bytes equal the CPU path
+ok   emulator_check label 8 64 | label: BYTES DIFFER
+ok   emulator_check answer 1024 200 1 | answer: BYTES DIFFER
+ok   emulator_check bulk 1048576 1024 | bulk: BYTES DIFFER
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: BYTES DIFFER
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: BYTES DIFFER
+ok   emulator_check pace 96 512 16 3 | pace: BYTES DIFFER
+ok   T4 answer 4096 100 0 | 0.5446 | 3.8 s
+ok   T4 bulk 983040 20480 | 312.8 | 62.9 s
+ok   T4 pace 3900000 512 640 2 | 223.0 | 103.3 s
+ok   H100 NVL answer 4096 100 0 | 0.5671 | 14.0 s
+ok   H100 NVL bulk 2162688 45056 | 3734.7 | 213.6 s
+ok   H100 NVL pace 24000000 512 1408 2 | 3348.2 | 167.2 s
+ok   H200 SXM answer 4096 100 0 | 0.5112 | 9.7 s
+ok   H200 SXM bulk 2162688 45056 | 4471.7 | 145.9 s
+ok   H200 SXM pace 34000000 512 1408 2 | 3784.8 | 113.1 s
+ok   B300 SXM answer 4096 100 0 | 0.4981 | 7.2 s
+ok   B300 SXM bulk 3637248 75776 | 6962.7 | 207.3 s
+ok   B300 SXM pace 70000000 512 2368 2 | 5691.5 | 235.2 s
+== a fault that shows only above 137 GB
+commit eb1d4a063f34a08d885b27700757396a67a414e1
+ok   the unchanged code: fill 2048 8: equal
+ok   the unchanged code: fill 2048 8 2937497856: equal
+ok   the unchanged code: fill 2048 8 9687497952: equal
+ok   the unchanged code: fill 2048 8 2937497856: equal
+ok   a label's number in unsigned 32 bits: fill 2048 8: equal
+ok   a label's number in unsigned 32 bits: fill 2048 8 2937497856: equal
+ok   a label's number in unsigned 32 bits: fill 2048 8 9687497952: not equal
+0 not as expected

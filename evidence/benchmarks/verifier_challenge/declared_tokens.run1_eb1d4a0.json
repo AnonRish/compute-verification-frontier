@@ -1,0 +1,39 @@
+{
+ "schema": "cvf-declared-tokens/1",
+ "commit": "eb1d4a063f34a08d885b27700757396a67a414e1",
+ "leaderboard_commit": "2bdd0070186956688e1f842dc28077980fe64013",
+ "gpus": {
+  "B200": {
+   "curves": 36,
+   "settings": 291,
+   "tokens_alone": {
+    "settings": 255,
+    "p50": 1.549,
+    "p90": 8.798,
+    "p95": 11.776
+   },
+   "with_batch_size": {
+    "settings": 219,
+    "p50": 0.042,
+    "p90": 0.098,
+    "p95": 0.124
+   }
+  },
+  "H100": {
+   "curves": 36,
+   "settings": 274,
+   "tokens_alone": {
+    "settings": 238,
+    "p50": 0.743,
+    "p90": 4.426,
+    "p95": 6.455
+   },
+   "with_batch_size": {
+    "settings": 202,
+    "p50": 0.019,
+    "p90": 0.065,
+    "p95": 0.086
+   }
+  }
+ }
+}

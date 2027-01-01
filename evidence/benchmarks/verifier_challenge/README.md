@@ -436,6 +436,38 @@ over two hosts and three training jobs. Pure training is always flagged.
 - **What the mixes leave out.** Switching costs nothing in them, and a GPU that really does both would show its own
   effects on clocks, power limits and memory. Two hosts and three small training jobs. A real mixed run is still needed.
 
+## Phase 21: power against temperature, and what a token costs
+
+**`thermal_check.py`.** A GPU's temperature follows its power with a delay. The script fits that on the first three phases of a recording and predicts the temperature of the four later ones from the reported power
+alone. The recordings are real (Verifier Challenge Traces v0.1: four H100 SXM on two hosts, once a second). The forgery is made here: the report leaves out a share of the power above idle.
+`thermal_check.run1_eb1d4a0.json`:
+
+| Left out of the reported power | Windows of five minutes that are flagged |
+|---|---|
+| 0% | 0 of 38 |
+| 5% | 0 of 38 |
+| 10% | 6 of 38 |
+| 15% | 22 of 38 |
+| 20% | 27 of 38 |
+| 30% | 28 of 38 |
+
+1 of the four GPUs is never flagged: its later phases ran 2.6 C cooler than the fit expects, which hides power that is left out. Whoever knows the rule can always leave out
+46 to 107 W on these GPUs. The rule was made after a look at these recordings, so this is no blind test. A GPU that lies from the start is not noticed, and an operator who knows the model can change
+both readings. It is no meter.
+Honest windows: `[MEASURED_CPU_OVER_PUBLIC_HW:hf:jasminexli/verifier-challenge-traces@0f53155]`; the forged ones `[SIMULATED_ONLY]`.
+
+**`declared_tokens.py`.** The ML.ENERGY leaderboard publishes the energy per output token of the same model, task and layout at several limits on the requests served at once. `declared_tokens.run1_eb1d4a0.json`:
+
+| | B200 | H100 |
+|---|---|---|
+| Settings measured, in 36 and 36 groups of one model, task and layout | 291 | 274 |
+| Only tokens are declared: energy above the cheapest setting, median and 90th percentile | 154.9%, 879.8% | 74.3%, 442.6% |
+| The mean batch size is declared too: distance from the line between the neighbouring settings, median and 90th percentile | 4.2%, 9.8% | 1.9%, 6.5% |
+
+So a reference for the cost of a token (TA-GOLDEN) has to name the batch size. It needs such a line for every model, and the tokens and the batch size have to be checked by other means. One published average for
+each setting, one laboratory, one kind of server software. The measurements are theirs, at `2bdd007`; their repository states no licence, so its files are not copied here.
+`[MEASURED_CPU_OVER_PUBLIC_HW:ml-energy/leaderboard@2bdd007]`.
+
 ## Commands
 
     python -I benchmarks/verifier_challenge/eval_suite.py --out <dir>          # about 400 s

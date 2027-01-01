@@ -1,0 +1,134 @@
+{
+ "schema": "cvf-cycles/1",
+ "tag": "[SIMULATED_ONLY]",
+ "nvcc": "V13.5.79",
+ "round": {
+  "sm_75": {
+   "chips": "T4",
+   "instructions": 2269,
+   "cycles": 4461,
+   "kinds": {
+    "SHF": 1030,
+    "LOP3": 599,
+    "IADD3": 424,
+    "IMAD": 189,
+    "LDG": 8,
+    "PRMT": 8,
+    "LEA": 5,
+    "BRA": 3,
+    "ISETP": 2,
+    "STG": 1
+   }
+  },
+  "sm_90": {
+   "chips": "H100, H200",
+   "instructions": 2365,
+   "cycles": 5033,
+   "kinds": {
+    "SHF": 1069,
+    "LOP3": 626,
+    "IADD3": 371,
+    "IMAD": 202,
+    "VIADD": 66,
+    "LDG": 8,
+    "PRMT": 8,
+    "LEA": 5,
+    "LDC": 4,
+    "BRA": 3,
+    "ISETP": 2,
+    "STG": 1
+   }
+  },
+  "sm_100": {
+   "chips": "B200",
+   "instructions": 2238,
+   "cycles": 4456,
+   "kinds": {
+    "SHF": 1021,
+    "LOP3": 586,
+    "IADD3": 353,
+    "IMAD": 185,
+    "VIADD": 67,
+    "LDG": 8,
+    "PRMT": 8,
+    "LDC": 2,
+    "LEA": 2,
+    "ISETP": 2,
+    "UIADD3": 2,
+    "STG": 1
+   }
+  },
+  "sm_103": {
+   "chips": "B300",
+   "instructions": 2238,
+   "cycles": 4456,
+   "kinds": {
+    "SHF": 1021,
+    "LOP3": 586,
+    "IADD3": 353,
+    "IMAD": 185,
+    "VIADD": 67,
+    "LDG": 8,
+    "PRMT": 8,
+    "LDC": 2,
+    "LEA": 2,
+    "ISETP": 2,
+    "UIADD3": 2,
+    "STG": 1
+   }
+  },
+  "sm_107": {
+   "chips": "Rubin",
+   "instructions": 2232,
+   "cycles": 4740,
+   "kinds": {
+    "SHF": 1021,
+    "LOP3": 586,
+    "IADD3": 352,
+    "IADD": 243,
+    "LDG": 8,
+    "PRMT": 8,
+    "IMAD": 4,
+    "LDC": 2,
+    "LEA": 2,
+    "MOV": 2,
+    "ISETP": 1,
+    "HFMA2": 1
+   }
+  }
+ },
+ "walk_step": {
+  "sm_75": {
+   "words": 512,
+   "instructions": 281
+  },
+  "sm_90": {
+   "words": 512,
+   "instructions": 285
+  },
+  "sm_100": {
+   "words": 512,
+   "instructions": 266
+  },
+  "sm_103": {
+   "words": 512,
+   "instructions": 266
+  },
+  "sm_107": {
+   "words": 512,
+   "instructions": 261
+  }
+ },
+ "t4_checks": [
+  {
+   "device_json": "evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T072109Z/device.json",
+   "measured_cycles": 4537.3,
+   "error": -0.0168
+  },
+  {
+   "device_json": "evidence/benchmarks/verification_arena/rehearsal_redteam_20261225T165627Z/device.json",
+   "measured_cycles": 4526.0,
+   "error": -0.0144
+  }
+ ]
+}

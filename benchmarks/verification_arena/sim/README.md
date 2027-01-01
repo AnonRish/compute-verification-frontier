@@ -1,14 +1,15 @@
 # The GPU code without a GPU
 
-Four tools that say something about the arena's CUDA code (`../kernels/cvf_arena_cuda.cu`) on a machine that has no GPU.
+Five tools that say something about the arena's CUDA code (`../kernels/cvf_arena_cuda.cu`) on a machine that has no GPU.
 None of them turns a `[GPU_REQUIRED_UNRUN]` row into a result.
 
 | Tool | What it answers | How far to trust it |
 |---|---|---|
-| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | It compares bytes. An emulator (GPGPU-Sim, with the fixes below) executes the portable code (PTX) of five kernels, compiled from this checkout at the start of each run; its file names every source by SHA-256, and the environment can't add flags. The walks, the slow labels and the chained answers are also compared at the size of an H100 NVL's memory (94 GB); the sequential labels and the plain read only at small sizes, so a fault in those two that needs a large size is not caught. Every kernel also runs once with one changed byte, which has to be noticed. A fault that needs settings outside its list can still pass |
+| `run_sim.py` | Does the CUDA code compute the same bytes as the CPU path? | It compares bytes. An emulator (GPGPU-Sim, with the fixes below) executes the portable code (PTX) of five kernels, compiled from this checkout at the start of each run; its file names every source by SHA-256, and the environment can't add flags. The walks, the slow labels and the chained answers are also compared over 94 GB and over 310 GB, more than any GPU here has; the sequential labels and the plain read only at small sizes, so a fault in those two that needs a large size is not caught. Every kernel also runs once with one changed byte, which has to be noticed. A fault that needs settings outside its list can still pass |
 | `cycles.py` | How many cycles does the hash of one chained round take on a chip? | The compiler writes its own cycle counts into the machine code; their sum was within half a percent of what a T4 needed (4,517 against 4,537 and 4,526 cycles `[MEASURED_HW:Tesla T4:068d993]`, `[MEASURED_HW:Tesla T4:f31ba9b]`) |
-| `run_sim.py --time` | How fast would it read the GPU's memory? | A model `[SIMULATED_ONLY]`. For a T4 it can be compared with measurements; for an H100 it can't yet |
+| `run_sim.py --time` | How fast would it read the GPU's memory? | A model `[SIMULATED_ONLY]` of a T4, an H100 NVL, an H200 and a B300. For a T4 it can be compared with our measurements, for the others with other people's. The simulator has no settings for Blackwell, so its B300 is an H200 with the B300's cores, clocks and memory rate |
 | `predict.py` | What should the H100 run measure? | A page written before the run, with ranges, and a comparison after it |
+| `estimate.py` | What should the memory check measure on an H100, H200, B200, B300 and Rubin? | A [page](../../../evidence/benchmarks/verification_arena/gpu_estimates.md) written before any run of ours there, from the machine code and from other people's measurements of the same GPUs (`outside.json`, each with its file, commit and SHA-256), with ranges, and a comparison after a run |
 
 ## Why
 
@@ -19,10 +20,12 @@ session. Work on these tools found one weakness in time: see "What it changed" b
 
     bash benchmarks/verification_arena/sim/setup_sim.sh          # 0.4 GB into data_cache/sim, a few minutes
     python benchmarks/verification_arena/sim/run_sim.py --out <a new file>.json
-    python benchmarks/verification_arena/sim/run_sim.py --time --out <a new file>.json          # with the timing runs, a few minutes
+    python benchmarks/verification_arena/sim/run_sim.py --time --out <a new file>.json          # with the timing runs, about twenty minutes
     source data_cache/sim/paths.sh
     python benchmarks/verification_arena/sim/cycles.py --cuda "$CU" --out <a new file>.json --device <a T4's device.json>
     python benchmarks/verification_arena/sim/predict.py --cycles ... --sim ... --t4 ... --out <a new page>.md
+    python benchmarks/verification_arena/sim/estimate.py --cycles ... --sim ... --t4 ... --out <a new page>.md
+    python benchmarks/verification_arena/sim/estimate.py --compare <page>.json --gpu "H200 SXM" --device device.json --bulk bulk.json     # after a run
 
 `setup_sim.sh` fetches Accel-Sim, GPGPU-Sim and pybind11 at fixed commits and NVIDIA's compiler as a Python package, and lists the Ubuntu packages
 it needs. It installs nothing outside its folder.
@@ -41,6 +44,10 @@ kernels give other bytes than the CPU path and the walk stops at the missing `mu
 5. In the fast mode, shuffles read the registers of the wrong warp.
 6. `shfl d|p` stored flags in `d` instead of the value.
 7. Loads and stores cut every address to 32 bits, so whatever lies past the first 4 GB was read and written in the wrong place (found in Phase 20).
+
+Two settings were wrong as well, both in the timing model alone and both found in Phase 21. The simulator's tested settings leave out the shuffle's latency, and the program then takes whatever
+is in memory, so a walk could not be timed. And our H100 NVL had 48 memory parts with the clock for 40, which is 20% more than its 3.9 TB/s. `sim.run1.json` and `h100_prediction.md` were made
+with that clock; the [evidence page](../../../evidence/benchmarks/verification_arena/README.md) says what it changes.
 
 The emulator stores only the memory that is written and reads 0 everywhere else. So a buffer of 94 GB costs almost nothing, as long as a kernel
 reads few places in it.
@@ -62,6 +69,6 @@ its guesses for the link, the host and hashing, the bulk check would show that a
 
 - Anything a sensor would see: power, temperature, counters, or how an operator could fake them.
 - Address translation. A real GPU that reads random pages of 90 GB may be slowed by its TLB; this model never is.
-- The chip's own instructions: `--time` runs portable code (PTX) on settings that the Accel-Sim project tuned for an RTX 2060 and an
-  H100 SXM. `cycles.py` reads the real machine code, but only for code that computes without waiting for memory.
+- The chip's own instructions: `--time` runs portable code (PTX) on settings that the Accel-Sim project tuned for an RTX 2060, an
+  H100 SXM and an H200. Only the T4's memory has rows, which slow random reads down. `cycles.py` reads the real machine code, but only for code that computes without waiting for memory.
 - The link, the host's processors, or two programs on one GPU.
