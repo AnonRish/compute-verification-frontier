@@ -1,0 +1,9 @@
+# script of commit 92d51fe3912c60253b1f7a2cb13654c91b973683, packages/silicon of 9d5063f, before the fix, both from git archive; 2027-01-01T04:47:53Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; SBY v0.71-7-gb21f778
+ok   none          the block's proof: (PASS, rc=0)           the whole chip's: (PASS, rc=0)
+ok   no comparison the block's proof: (UNKNOWN, rc=4)        the whole chip's: (UNKNOWN, rc=4)
+FAIL order         the block's proof: (PASS, rc=0)           the whole chip's: (PASS, rc=0)
+FAIL digest        the block's proof: (PASS, rc=0)           the whole chip's: (UNKNOWN, rc=4)
+FAIL reset         the block's proof: (PASS, rc=0)           the whole chip's: (PASS, rc=0)
+FAIL busy          the block's proof: (PASS, rc=0)           the whole chip's: (PASS, rc=0)
+4 not as expected
+exit 1
