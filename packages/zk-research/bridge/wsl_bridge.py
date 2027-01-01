@@ -272,7 +272,7 @@ def step_trace(work: Path, exe: Path, case: Path) -> int:
         "paths_attempted_failed": sorted({e["resolved"].replace(str(run_dir), "<case>") for e in opened if e["ret"] < 0}),
         "case_files_opened": [p.replace(str(run_dir), "<case>") for p in in_case],
         "weight_like_paths": weight_like, "gpu_device_or_driver_paths": gpu_like,
-        "env_record": env_record(),
+        "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "env_record": env_record(),
         "pass": r["exit"] == 0 and r["last_lines"][-1] == "YES" and not weight_like and not gpu_like,
     }
     write(work, "trace", summary)

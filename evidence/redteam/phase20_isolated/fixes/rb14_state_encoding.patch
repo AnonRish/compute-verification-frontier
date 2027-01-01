@@ -1,0 +1,93 @@
+--- a/packages/silicon/rtl/awic/awic_weight_auth.sv
++++ b/packages/silicon/rtl/awic/awic_weight_auth.sv
+@@ -33,20 +33,26 @@
+     output logic [2:0]    state_o
+ );
+ 
+-  typedef enum logic [2:0] {
+-    WA_EMPTY   = 3'd0,
+-    WA_LOAD    = 3'd1,
+-    WA_HASH    = 3'd2,
+-    WA_COMPARE = 3'd3,
+-    WA_READY   = 3'd4,
+-    WA_WIPE    = 3'd5,
+-    WA_LOCKED  = 3'd6
++  // Any two of these differ in at least three bits: the state's number and three parity bits. So one or two flipped bits never
++  // turn one state into another: they give an unused word, and that leads to the wipe.
++  typedef enum logic [5:0] {
++    WA_EMPTY   = 6'b000_000,
++    WA_LOAD    = 6'b001_011,
++    WA_HASH    = 6'b010_101,
++    WA_COMPARE = 6'b011_110,
++    WA_READY   = 6'b100_110,
++    WA_WIPE    = 6'b101_101,
++    WA_LOCKED  = 6'b110_011
+   } wa_state_t;
++
++  function automatic logic wa_legal(input logic [5:0] s);
++    wa_legal = (s[2] == (s[5] ^ s[4])) && (s[1] == (s[5] ^ s[3])) && (s[0] == (s[4] ^ s[3])) && (s[5:3] != 3'd7);
++  endfunction
+ 
+   localparam int unsigned   LAST_INDEX = IMAGE_BYTES - 1;
+   localparam logic [AW-1:0] LAST_ADDR  = LAST_INDEX[AW-1:0];
+ 
+-  (* hwgov_class = "auth_state" *) wa_state_t state_q;
++  (* hwgov_class = "auth_state", fsm_encoding = "none" *) wa_state_t state_q;
+   logic [AW-1:0] load_cnt_q;
+   logic [AW-1:0] wipe_cnt_q;
+   logic          digest_match_q;
+@@ -165,7 +171,7 @@
+ 
+   assign weights_ok = (state_q == WA_READY);
+   assign locked     = (state_q == WA_LOCKED) || (state_q == WA_WIPE);
+-  assign state_o    = state_q;
++  assign state_o    = wa_legal(state_q) ? state_q[5:3] : 3'd7;  // the state's number, or 7 for an unused word
+ 
+ `ifdef FORMAL
+   // ----------------------------------------------------------------------------------------------
+@@ -173,9 +179,11 @@
+   // ----------------------------------------------------------------------------------------------
+   logic f_past_valid = 1'b0;
+   always_ff @(posedge clk) f_past_valid <= 1'b1;
+-  // Start in reset, or as after a flipped bit: the state register at its unused encoding and every other register free.
++  // Start in reset, or as after flipped bits: the state register at any unused word and every other register free.
+   // f_upset says that there has been no reset since the start.
+-  initial assume (!rst_n || (state_q == 3'd7));
++  logic f_legal;
++  assign f_legal = wa_legal(state_q);
++  initial assume (!rst_n || !f_legal);
+   logic f_upset = 1'b1;
+   always_ff @(posedge clk) if (!rst_n) f_upset <= 1'b0;
+ 
+@@ -206,14 +214,14 @@
+       // In reset the store is unauthenticated: nothing is released, accepted or written.
+       assert (!weights_ok && !locked && !wl_ready && !wmem_we);
+     end
+-    assert (state_o == state_q);
++    assert (state_o == (wa_legal(state_q) ? state_q[5:3] : 3'd7));
+   end
+ 
+   always_ff @(posedge clk) begin
+     if (f_past_valid && rst_n && $past(rst_n)) begin
+-      // No step leads to the unused encoding, and out of it there is only the wipe.
+-      assert (state_q != 3'd7);
+-      if ($past(state_q) == 3'd7) assert (state_q == WA_WIPE);
++      // No step leads to an unused word, and out of one there is only the wipe.
++      assert (f_legal);
++      if (!$past(f_legal)) assert (state_q == WA_WIPE);
+       // LOCKED is absorbing.
+       if ($past(state_q) == WA_LOCKED) assert (state_q == WA_LOCKED);
+       // READY is entered only from COMPARE with a matching digest.
+@@ -238,6 +246,12 @@
+     end
+   end
+ 
++  // One or two flipped bits turn no state into another. The solver picks the state and the bits.
++  (* anyconst *) logic [5:0] f_word, f_flip;
++  always_comb begin
++    if (wa_legal(f_word) && (f_flip != '0) && ($countones(f_flip) <= 2)) assert (!wa_legal(f_word ^ f_flip));
++  end
++
+   // The wipe clears every byte: follow one address that the solver picks. f_zero says that the last write to it was zero.
+   (* anyconst *) logic [AW-1:0] f_addr;
+   logic f_zero;

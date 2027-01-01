@@ -61,23 +61,23 @@ the GitHub Actions runs to finish green.
 
 | ID | Latest audit status | Plan status | Phase | Note |
 |---|---|---|---|---|
-| A1, A8 | NARROWED / OPEN | `PARTIAL` | 3 | Red-team isolation is by instruction only. A read log for new red-team work is CPU-doable; OS-level isolation is not |
-| A2 | OPEN | `PASS` | 2 | The oracle runs `run_all.py` and the benchmark suites when their code has uncommitted changes (`.claude/hooks/verify_oracle.py`). Not re-audited |
+| A1, A8 | NARROWED / OPEN | `PARTIAL` | 3, 18-20 | Red-team isolation is by instruction only. The red teams of Phases 18 to 20 left a log of what they read, which is their own word. Isolation by the operating system needs an account of its own for the agent: needs: the owner's decision |
+| A2 | OPEN | `PASS` | 2, 20 | When their code has uncommitted changes, the oracle runs `run_all.py` and, since Phase 20, all seven test folders under `benchmarks/`: a second reader found that it had run three (`.claude/hooks/verify_oracle.py`). It runs neither the axiom audit nor the chip's proofs: GitHub does, on each push (`lean-proofs.yml`, `silicon-formal.yml`) |
 | A3 | OPEN | `PARTIAL` | - | Windows relinks differ in 2 timestamp bytes (F51); Linux builds reproduce. Not planned |
 | A4 | RUN; PARTIAL | `PARTIAL` | 4 | `cvf-bf16`: the exp and sigmoid traces carry `exe_sha256`, the reproducible build's `45a93265...`, in two clean runs at `620aa79`. `cvf-lookup` was traced once, at `1e45a37`; its SHA-256 is in that run's log, not in the trace. Not re-audited |
 | A5, A6, A7, A9-A11, A13, A15, A23, A26 | CLOSED | `PASS` | - | |
-| A12 | OPEN (low) | `PARTIAL` | - | Frozen `cli.py`; cannot change without a new FREEZE |
-| A14 | OPEN | `PASS` | - | `8f0083f` is kept by the tag `redteam-phase6-8f0083f`, which is on `origin` (`git ls-remote --tags origin`, Phase 0). Not re-audited |
-| A16 | OPEN (narrowed) | `PASS` | 2 | R07 passes on a clean tree in a committed log, `evidence/redteam/regressions/runs/run_all.b175a99.log`. Not re-audited |
-| A17 | OPEN | `PASS` | 4 | `availability: research` (since `f88f08e`); `upstream.commit` and every source pinned to `0acfc72`, on the public `origin` once Phase 4 is pushed; `reviewed_by: []`, because nobody has reviewed it. Not re-audited |
-| A18 | OPEN (low) | `PASS` | 2 | Fixed at `77fbc4c`, and tested with `jsonschema` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py`). Not re-audited |
-| A19 | OPEN | `PASS` | 2 | `run_all.py --log` saves a log with the commit, tree state, UTC time and command. Not re-audited |
-| A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample; needs new telemetry (published traces may help) |
-| A21, A22 | MOSTLY CLOSED | `PASS` | 3, 18, 20 | The arena's timing file names its provers, its tree state and its start time (run 6). The label-audit and trace-score JSONs have a start time since Phase 20 (`label_audit_loho.run2_9830534.json`, `h100_traces_score.run6_9830534.json`). Not re-audited |
-| A24 | OPEN | `NOT_IN_REPO` | 3 | No v0.2 phases and no third host |
-| A25 | OPEN (narrowed to SAIF K99) | `PARTIAL` | 7 | K99 applied at `117ff0b`; not re-audited |
-| A27 | CLOSED WITH RESIDUALS | `PARTIAL` | 3 | Record omission and an undeclared busy GPU pass (design decision) |
-| A28 | OPEN | `PARTIAL` | 3, 18, 20 | Second red team on the agent fixes. Phase 18: an isolated one, white-box, found no break in false labels, chip ids, omitted work, both bundle signatures and a Windows junction ([results](evidence/redteam/phase18_isolated/README.md)). Phase 20: another, black-box, reached what was left: the slack at the edges of a window, work on one GPU only, phases shorter than 120 s, links and mounts on Linux, and every option of the command line. Six breaks (RB01 to RB06), all in the rules on coverage, labels and signatures and all fixed; short phases and links were refused ([results](evidence/redteam/phase20_isolated/README.md)). Nobody has attacked the fixes |
+| A12 | OPEN (low) | `PARTIAL` | 20 | `cli.py` and `kit.py` are frozen. The fix is written and tested, and not applied: [`a12_private_copy.patch`](evidence/redteam/phase20_isolated/fixes/README.md). It takes a new pre-registration and freeze: needs: the owner's decision |
+| A14 | OPEN | `PASS` | - | `8f0083f` is kept by the tag `redteam-phase6-8f0083f`, which is on `origin` (`git ls-remote --tags origin`, Phase 0). Checked by a second reader in Phase 20 |
+| A16 | OPEN (narrowed) | `PASS` | 2 | R07 passes on a clean tree in a committed log, `evidence/redteam/regressions/runs/run_all.b175a99.log`. The arena's `protocol.py` changed after it; `evidence/phase7_release/windows_clone_f9f5f7f/run_all.log` has today's. Checked by a second reader in Phase 20 |
+| A17 | OPEN | `PASS` | 4, 18 | `availability: research` (since `f88f08e`); `upstream.commit` and every source pinned to `a95322b` since `cb275dc` (before, to `0acfc72`), on the public `origin`; `reviewed_by: []`, because nobody has reviewed it: needs: another person. Corrected after a second reader in Phase 20 |
+| A18 | OPEN (low) | `PASS` | 2 | Fixed at `77fbc4c`, and tested with `jsonschema` (`benchmarks/verifier_challenge/tests/test_verifier_challenge.py`). Checked by a second reader in Phase 20 |
+| A19 | OPEN | `PASS` | 2 | `run_all.py --log` saves a log with the commit, tree state, UTC time and command; "clean" leaves out untracked files. Checked by a second reader in Phase 20 |
+| A20 | OPEN | `PARTIAL` | 3 | Cadence and window constants are in-sample, on two hosts. New recordings are needed: needs: a GPU |
+| A21, A22 | MOSTLY CLOSED | `PASS` | 3, 18, 20 | The arena's timing file names its provers, its tree state and its start time (run 6). The label-audit and trace-score JSONs have a start time since Phase 20 (`label_audit_loho.run2_9830534.json`, `h100_traces_score.run6_9830534.json`). Checked by a second reader in Phase 20 |
+| A24 | OPEN | `NOT_IN_REPO` | 3 | No v0.2 phases and no third host: needs: a GPU |
+| A25 | OPEN (narrowed to SAIF K99) | `PASS` | 7, 20 | K99 applied at `117ff0b`. Checked by a second reader in Phase 20, who found that its text had gone out of date on 25 December, when the arena's kernels ran on a T4. The brief, the guide and the README now say so |
+| A27 | CLOSED WITH RESIDUALS | `PARTIAL` | 3, 8, 20 | A job or a busy GPU left out of the records is caught since Phase 8, as long as its telemetry is in the capture. If the prover deletes that folder too, only a signed capture shows it, and the key for it is optional. Making it compulsory is written and tested, and not applied, because it changes what six tests mean: [`a27_capture_key_required.patch`](evidence/redteam/phase20_isolated/fixes/README.md). needs: the owner's decision |
+| A28 | OPEN | `PARTIAL` | 3, 18, 20 | Second red team on the agent fixes. Phase 18: an isolated one, white-box, found no break in false labels, chip ids, omitted work, both bundle signatures and a Windows junction ([results](evidence/redteam/phase18_isolated/README.md)). Phase 20: another, black-box, reached what was left: the slack at the edges of a window, work on one GPU only, phases shorter than 120 s, links and mounts on Linux, and every option of the command line. Six breaks (RB01 to RB06), all in the rules on coverage, labels and signatures and all fixed; short phases and links were refused ([results](evidence/redteam/phase20_isolated/README.md)). Nobody has attacked the fixes: needs: a phase of its own (2 hours) |
 
 ### Red-team residuals (`evidence/redteam/RESIDUALS.md`)
 

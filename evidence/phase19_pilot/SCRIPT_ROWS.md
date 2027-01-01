@@ -19,6 +19,18 @@ Since Phase 20 `packages/pilot/tests/test_script_rows.py` runs the same checks w
 | VP-3.8, HP-3.3.4e | `external/ai-2040-verification/undeclared_compute.py:44` `covert_facility_mw` | **Not an estimate of a facility:** GPUs times watts times the cooling overhead. It finds nothing. The row of HP-3.3.4e says so now |
 | GI-T3 | `external/compute-ledger/src/compute_ledger/reconcile.py:86` `Posterior` | **Yes, and tested** in its own repository: `tests/test_distributions_reconcile.py:186`. The row now cites that test |
 
+**A second reader (31 December 2026).** In Phase 20 an agent that knew nothing of this work read the same functions at `53d7609`
+([its message, unedited](../phase20_runs/SECOND_READER.md)). It agrees on most of them. Where it differs:
+
+| Rows | Second reader | Outcome |
+|---|---|---|
+| VP-IO.4 | The row promises a recomputation of sampled packets. Both functions it cited only compute the odds if somebody does one | **Right, and missed above**, where only the formula was judged. The recomputation is `closure.gateway.Recomputer`, on a toy model. The row cites it now, with its test and a note |
+| VP-3.8 | The row's note didn't mention `covert_facility_mw`, which only converts units | Both readings say so. Above, only the row of HP-3.3.4e was corrected; VP-3.8 is now too |
+| GI-OP.4 | "Audit" is generous: the function tests one signature against one registry, and the script's main part shows the collapse | Agreed: it demonstrates key reuse and does not search for it. The row now says "a demonstration". The docstring's remark on `weight_transport.py` is out of date in the vendored copy and stays |
+| VP-0.3, GI-T3 | `Posterior` is computed on a grid of 40,001 points, so "exact" is loose. It agrees with the closed form to five digits | The row of VP-0.3 now says "numerical" |
+| GI-T4, GI-OP.3 | A wrong starting model with a matching end passes, because the start is trusted | As above ("takes the starting weights as already checked") |
+| VP-2.12 | `check_against_policy` reads only `allowed_ops`; a blacklisted name under `collective_ops` passes | New, and not in the table above. The row calls it a check of declared names, which stays true |
+
 The other files here: [`approved_ops.run1.log`](approved_ops.run1.log) (row VP-2.12, code of `8bf42a0`; the header gives the SHA-256 of both files),
 [`new_tests.run1.log`](new_tests.run1.log) (the tests that Phase 19 added, by name, at `d8a9dc4`; the one that shows the old script is no ceiling is
 `test_the_old_script_is_not_a_ceiling`) and [`ci_d8a9dc4.log`](ci_d8a9dc4.log) (GitHub's totals at `d8a9dc4`, with the arena's 139 tests).

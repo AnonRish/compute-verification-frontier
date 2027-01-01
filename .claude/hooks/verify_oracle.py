@@ -55,7 +55,8 @@ def main() -> int:
     bench = subprocess.run(["git", "status", "--porcelain", "--", "benchmarks"], capture_output=True, text=True)
     if bench.stdout.strip():
         for suite in ("benchmarks/verifier_challenge/tests", "benchmarks/inference_proofs/systems/cvf-gpt2/tests",
-                      "benchmarks/verification_arena/tests"):
+                      "benchmarks/verification_arena/tests", "benchmarks/inference_proofs/tests", "benchmarks/inference_proofs/track2_fuzz",
+                      "benchmarks/lucid_studio/tests", "benchmarks/public_h200/tests"):
             if pathlib.Path(suite).is_dir():
                 res = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite],
                                      capture_output=True, text=True)

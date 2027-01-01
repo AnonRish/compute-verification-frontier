@@ -1,0 +1,214 @@
+--- a/packages/pilot/src/closure/cli.py
++++ b/packages/pilot/src/closure/cli.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import argparse
++import atexit
+ import json
+ import os
+ import platform
+@@ -200,18 +201,34 @@
+     return not _failed(checks)
+ 
+ 
++TRIAL_FILES = ("chain.jsonl", "signature.json", "prereg.json", "schedule_reveal.json", "results.json", "raw.npz", "probe.json")
++
++
++def _private_copy(run: Path) -> Path:
++    """A copy of a trial folder's files (without its signing key) that only this process uses. A command checks the copy and reads the copy, so
++    a file that is swapped in the folder after the check changes nothing (AUDIT_REPORT A12)."""
++    copy = Path(tempfile.mkdtemp(prefix="closure-"))
++    atexit.register(shutil.rmtree, copy, ignore_errors=True)
++    for name in TRIAL_FILES:
++        if (Path(run) / name).exists():
++            shutil.copyfile(Path(run) / name, copy / name)
++    return copy
++
++
+ def _require_bundle(run: Path, signed: bool = False) -> tuple:
+-    """(checks, arrays) of a trial folder that passes _bundle, or SystemExit saying why not (AUDIT_REPORT F76).
++    """(checks, arrays, copy) of a trial folder that passes _bundle, or SystemExit saying why not (AUDIT_REPORT F76).
++    copy is the private copy that was checked: read the trial's files there, not in the folder.
+ 
+     signed=False lets an unsigned trial through (one made without a key, as `run_trial(..., signer=None)` does), with
+     a warning: everything else must hold. A signature.json that is present must verify. pool asks for signed=True."""
+     run = Path(run)
+     try:
+-        checks, arrays = _bundle(run)
++        copy = _private_copy(run)
++        checks, arrays = _bundle(copy)
+     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+         raise SystemExit(f"refusing: {run} is not a complete trial folder ({type(e).__name__}: {e})")
+     bad = _failed(checks)
+-    unsigned = bad == ["signature_ok"] and not (run / "signature.json").exists()
++    unsigned = bad == ["signature_ok"] and not (copy / "signature.json").exists()
+     if bad and not (unsigned and not signed):
+         why = ([f"raw.npz: {checks['raw_digest']}"] if not checks["raw_digest_ok"] else []) + \
+               ([checks["busy_idle_floor_basis"]] if not checks["busy_idle_floor_ok"] else [])
+@@ -219,7 +236,7 @@
+     if unsigned:
+         print(f"WARNING: {run} is UNSIGNED (no signature.json): its chain and raw.npz agree, but nothing outside the "
+               "folder vouches for them", file=sys.stderr)
+-    return checks, arrays
++    return checks, arrays, copy
+ 
+ 
+ def cmd_verify(a) -> int:
+@@ -696,8 +713,8 @@
+ def cmd_drift(a) -> int:
+     """Calibration against audit in a finished trial folder: a check on assumption A2 (drift.py)."""
+     from .drift import report
+-    _require_bundle(Path(a.run))                    # the signed trial's data, or nothing (AUDIT_REPORT F76)
+-    print(json.dumps(clean(report(a.run)), indent=2))
++    copy = _require_bundle(Path(a.run))[2]          # the signed trial's data, or nothing (AUDIT_REPORT F76)
++    print(json.dumps(clean(report(copy)), indent=2))
+     return 0
+ 
+ 
+@@ -705,10 +722,9 @@
+     """The pre-registered T1 decision rules read off a finished trial folder (criteria.py), once the folder passes
+     the integrity check and the busy-floor gate; the floor value and its basis are printed with the rules."""
+     from .criteria import evaluate, summary_lines
+-    run = Path(a.run)
+-    checks, _ = _require_bundle(run)                # signed results, raw data and busy-floor anchor (F70, F76)
+-    res = json.loads((run / "results.json").read_text())
+-    alpha = float(json.loads((run / "prereg.json").read_text())["cfg"]["alpha"])
++    checks, _, copy = _require_bundle(Path(a.run))  # signed results, raw data and busy-floor anchor (F70, F76)
++    res = json.loads((copy / "results.json").read_text())
++    alpha = float(json.loads((copy / "prereg.json").read_text())["cfg"]["alpha"])
+     ev = evaluate(res, alpha)
+     floor = {"busy_idle_floor": checks["busy_idle_floor"], "busy_idle_floor_basis": checks["busy_idle_floor_basis"]}
+     print(json.dumps(clean({**ev, **floor}), indent=2) if a.json else "\n".join(
+@@ -721,14 +737,19 @@
+     A diagnostic that decides nothing: a folder that fails the integrity check is read with a warning, not refused."""
+     from .physics import report, summary_lines
+     try:
+-        bad = _failed(_bundle(Path(a.run))[0])
++        copy = _private_copy(Path(a.run))
++    except OSError as e:
++        print(f"refusing: {e}")
++        return 2
++    try:
++        bad = _failed(_bundle(copy)[0])
+     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+         bad = [f"{type(e).__name__}: {e}"]
+     if bad:
+         print(f"WARNING: {a.run} fails `closure verify` ({', '.join(bad)}): this diagnostic reads data that are not "
+               "the signed data, and decides nothing", file=sys.stderr)
+     try:
+-        rep = report(a.run)
++        rep = report(copy)
+     except (OSError, KeyError, ValueError) as e:
+         print(f"refusing: {e}")
+         return 2
+@@ -774,12 +795,12 @@
+     return res
+ 
+ 
+-def _pool_results(r: Path, cfg, arrays: dict, name: str):
+-    """The results pool reads for one verified trial, or (None, why). results.json is bound by the chain's results
++def _pool_results(r: Path, copy: Path, cfg, arrays: dict, name: str):
++    """The results pool reads for one verified trial (r; copy is the copy that was checked), or (None, why). results.json is bound by the chain's results
+     hash. Any other file must be a `closure reanalyze` reading, and pool re-derives it from the verified raw data and
+     refuses the file unless it is exactly that reading (AUDIT_REPORT F76: no result file is laundered through pool)."""
+     if name == "results.json":
+-        return json.loads((r / name).read_text()), None
++        return json.loads((copy / name).read_text()), None
+     f = r / name
+     try:
+         given = json.loads(f.read_text())
+@@ -790,7 +811,7 @@
+         return None, (f"refusing: {f} is neither the signed results.json nor a `closure reanalyze` reading, so nothing "
+                       "binds it to the trial's signed data")
+     ref, aud = _windows(arrays)
+-    sched = json.loads((r / "schedule_reveal.json").read_text())["schedule"]
++    sched = json.loads((copy / "schedule_reveal.json").read_text())["schedule"]
+     again = json.loads(json.dumps(clean(_reanalysis(cfg, ref, aud, sched, ana)), sort_keys=True))
+     if again != given:
+         return None, (f"refusing: {f} is not what `closure reanalyze --analysis {ana}` gives from this trial's verified "
+@@ -808,17 +829,17 @@
+     loaded, seen = [], {}
+     for r in map(Path, a.runs):
+         try:                                    # a pooled reading rests on every trial's evidence: check it first
+-            _, arrays = _require_bundle(r, signed=True)
++            _, arrays, copy = _require_bundle(r, signed=True)
+         except SystemExit as e:
+             print(e)
+             return 2
+-        pre = json.loads((r / "prereg.json").read_text())
++        pre = json.loads((copy / "prereg.json").read_text())
+         if pre["schedule_commitment"] in seen:  # the same trial twice would count its blocks twice
+             print(f"refusing: {r} and {seen[pre['schedule_commitment']]} are the same trial (one schedule commitment)")
+             return 2
+         seen[pre["schedule_commitment"]] = r
+-        cfg = _load_cfg(r)
+-        res, why = _pool_results(r, cfg, arrays, a.results)
++        cfg = _load_cfg(copy)
++        res, why = _pool_results(r, copy, cfg, arrays, a.results)
+         if why:
+             print(why)
+             return 2
+@@ -861,7 +882,7 @@
+                                  for k in ("energy", "busy", "combined")},
+                 "pooling": {"declared_beforehand": bool(declared), "complete": complete, "trials": [
+                     {"run": str(r), "campaign": c.campaign, "seed": c.seed,
+-                     "schedule_commitment": json.loads((r / "prereg.json").read_text())["schedule_commitment"],
++                     "schedule_commitment": next(k for k, v in seen.items() if v == r),
+                      "results_file": a.results, "false_alarms": x["false_positive"]["combined"],
+                      "outcome": evaluate(x, c.alpha)["outcome"]} for r, c, x in loaded]}})
+     Path(a.out).write_text(json.dumps(clean(res), indent=2, sort_keys=True))
+@@ -1427,8 +1448,7 @@
+     """(cfg, reference windows, audit windows, schedule) of a finished trial folder, as the trial itself had them.
+     The folder must pass the integrity check first (_require_bundle, AUDIT_REPORT F76), and the windows are read from
+     the bytes that were checked."""
+-    run = Path(run)
+-    _, z = _require_bundle(run)
++    _, z, run = _require_bundle(Path(run))
+     cfg = _load_cfg(run)
+     ref, aud = _windows(z)
+     return cfg, ref, aud, json.loads((run / "schedule_reveal.json").read_text())["schedule"]
+--- a/scripts/sidechannel/kit.py
++++ b/scripts/sidechannel/kit.py
+@@ -27,6 +27,7 @@
+ import shutil
+ import subprocess
+ import sys
++import tempfile
+ from pathlib import Path
+ 
+ SKUS = ("H100", "H200")
+@@ -279,22 +280,29 @@
+     src = Path(__file__).resolve().parents[2] / "packages" / "pilot" / "src"
+     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(src)] + ([os.environ["PYTHONPATH"]]
+                                                                      if os.environ.get("PYTHONPATH") else [])))
+-    v = subprocess.run([sys.executable, "-m", "closure.cli", "verify", str(a.trial)], capture_output=True, text=True,
++    tmp = tempfile.TemporaryDirectory()          # check a private copy and read that copy (AUDIT_REPORT A12)
++    copy = Path(tmp.name)
++    for f in Path(a.trial).glob("*"):
++        if f.suffix in (".json", ".jsonl", ".npz") and f.is_file():
++            shutil.copyfile(f, copy / f.name)
++    v = subprocess.run([sys.executable, "-m", "closure.cli", "verify", str(copy)], capture_output=True, text=True,
+                        env=env, timeout=600)
+     if v.returncode != 0:
+         print(f"refusing: {a.trial} fails `closure verify` (exit {v.returncode}): "
+               f"{(v.stdout or v.stderr).strip()[-400:]}", file=sys.stderr)
+         return 2
+-    z = np.load(Path(a.trial) / "raw.npz", allow_pickle=False)
++    with np.load(copy / "raw.npz", allow_pickle=False) as npz:
++        z = {k: npz[k] for k in npz.files}
++    tmp.cleanup()
+     out = {"trial": str(a.trial), "utc": now(), "note": "descriptive only; PREREGISTRATION_v4.md H5.1/H5.2 read it",
+            "closure_verify": v.stdout.strip().splitlines()[-1] if v.stdout.strip() else None}
+     for part in ("ref", "aud"):
+-        if f"{part}_lev" not in z.files or f"{part}_B" not in z.files:
++        if f"{part}_lev" not in z or f"{part}_B" not in z:
+             out[part] = {"available": False, "why": f"raw.npz has no {part}_lev / {part}_B"}
+             continue
+         lev, busy, dur = z[f"{part}_lev"].ravel(), z[f"{part}_B"].ravel(), z[f"{part}_X"][:, 0]
+         sel = lev <= 0
+-        if part == "aud" and f"{part}_hs" in z.files:
++        if part == "aud" and f"{part}_hs" in z:
+             sel &= z[f"{part}_hs"].ravel() <= 0              # no hidden load in fact (the revealed truth)
+         b, d = busy[sel], dur[sel]
+         frac = b / np.where(d > 0, d, np.nan)

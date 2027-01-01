@@ -34,9 +34,10 @@ def synthesize(top: str = "tap_logger", ts_en: int = 1, genesis: bytes = bytes(3
     cells: Dict[str, int] = {}
     in_cells = False
     for ln in r.stdout.splitlines():
-        m = re.match(r"\s+(\$_\w+_|\$\w+)\s+(\d+)\s*$", ln)
-        if m:
-            cells[m.group(1)] = int(m.group(2))
+        m = re.match(r"\s+(?P<cell>\$_\w+_|\$\w+)\s+(?P<n>\d+)\s*$", ln) or \
+            re.match(r"\s+(?P<n>\d+)\s+(?P<cell>\$_\w+_|\$\w+)\s*$", ln)
+        if m:                                       # older Yosys prints the name first, newer ones the count
+            cells[m["cell"]] = int(m["n"])
     total = sum(cells.values())
     ffs = sum(v for k, v in cells.items() if "DFF" in k)
     return SynthResult(out, cells, total, ffs, r.stdout)

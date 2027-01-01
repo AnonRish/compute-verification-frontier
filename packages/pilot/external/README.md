@@ -44,7 +44,9 @@ MANIFEST.json gives, for each repository, the GitHub source and the commit that 
 and every difference from that commit:
 
 * compute-ledger, packet-forge and tap-logger-rtl were first copied from `anonrish-verification-repos-2.zip`. Their
-  GitHub repositories now hold the same trees (the tree hashes match), so MANIFEST.json points at those.
+  GitHub repositories hold the trees that were copied (the tree hashes match), so MANIFEST.json points at those.
+* tap-logger-rtl has one change here: `tlref/synth.py` also reads the table of cells as Yosys 0.71 prints it, the count before
+  the name. Without it one test counts no flip-flops.
 * continental-load-registry is vendored without its data/ directory (389 MB) and two PDFs, except the two small files in
   data/track3/ that its tests read. Its pipeline and dashboard need the rest of data/, which is in the GitHub repository.
 * fides: the LICENSE names AnonRish as the copyright holder.

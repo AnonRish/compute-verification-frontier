@@ -44,7 +44,7 @@ ROWS = [
         X + "compute-ledger/tests/test_distributions_reconcile.py::test_reproduces_the_three_published_quantiles_exactly",
         X + "compute-ledger/tests/test_distributions_reconcile.py::test_wider_estimates_leave_more_room_for_hidden_stock"],
        ["continental-load-registry", "compute-ledger"],
-       "The accounting: a hidden-compute distribution that reproduces the plan's 0.1% / 0.5% / 1.4% quantiles exactly, and an exact posterior on the undeclared part of a declared stock. Finding covert compute in the world is VP-3.8 and GI-T3."),
+       "The accounting: a hidden-compute distribution that reproduces the plan's 0.1% / 0.5% / 1.4% quantiles exactly, and a numerical posterior (on a fine grid) on the undeclared part of a declared stock. Finding covert compute in the world is VP-3.8 and GI-T3."),
     _r("VP-1.1", f"{VP} > Phase 1 / 2026-2028 chip tracking", "Know how much AI compute exists and who owns it (about 2% / 4% uncertainty by 2028)", "software", "implemented",
        ["closure.ledger.StockLedger", "closure.ledger.combine", CL + "planA.py::reproduce"],
        [T + "test_ledger.py::test_stock_ledger_accounting", T + "test_ledger.py::test_combine_reduces_uncertainty",
@@ -72,7 +72,11 @@ ROWS = [
        ["ai-2040-plan-a-toolkit", "fides"],
        "Messages are content-addressed and reassembled whatever the arrival order; a batch-invariant kernel makes a packet's result independent of its batch on CPU. The GPU measurement (torch_repro_check) needs a GPU."),
     _r("VP-IO.4", f"{VP} > Inference-only retrofit 4", "Partial recomputation of random packet samples verifies correctness", "software", "implemented",
-       ["closure.claims.rogue_work_bound", "closure.assurance.recompute_detection"], [T + "test_claims.py::test_packet_math_identities"], ["assurance-curves", "fides"]),
+       ["closure.gateway.Recomputer", "closure.claims.rogue_work_bound", "closure.assurance.recompute_detection"],
+       [T + "test_gateway.py::test_red_team_flags_every_substitution_it_samples_and_never_the_honest_server", T + "test_claims.py::test_packet_math_identities"],
+       ["assurance-curves", "fides"],
+       "The recomputation itself is the gateway's (VP-IO.7): sampled requests are run again on a toy model, on a CPU. The other two functions compute the odds that such a "
+       "sample catches hidden work; they recompute nothing."),
     _r("VP-IO.5", f"{VP} > Inference-only retrofit 5", "Strong physical security of the verification hardware", "physical", "physical"),
     _r("VP-IO.6a", f"{VP} > Inference-only retrofit 6", "Completeness: periodic memory wipes (forced memorisation)", "software", "hardware-gated",
        ["closure.state.run_challenge", "closure.state.TorchProver"], [T + "test_state.py::test_dropping_stream_blocks_is_caught_at_the_binomial_rate"],
@@ -167,7 +171,7 @@ ROWS = [
         X + "continental-load-registry/tests/test_track3_certificate.py::test_zero_failure_bound_matches_closed_form",
         T + "test_script_rows.py::test_the_cited_scripts_do_what_their_rows_say"],
        ["continental-load-registry", "ai-2040-verification"],
-       "Power accounting on a public-grid analogue: a residual bound that refuses to be numeric while the population is open. Intelligence collection and waste-heat sensing are not software."),
+       "Power accounting on a public-grid analogue: a residual bound that refuses to be numeric while the population is open. `covert_facility_mw` (a script) only turns a number of GPUs into megawatts; it finds nothing. Intelligence collection and waste-heat sensing are not software."),
     _r("VP-3.9", f"{VP} > Phase 3 favourable directions", "Scale by hardware rather than software; hardware-software co-design", "policy", "policy"),
     _r("VP-3.10", f"{VP} > 2036+", "Advanced robustness: formal verification, large-scale red teaming, AI silver bullets", "software", "partial",
        ["closure.trial.run_trial", "closure.gateway.red_team"],
@@ -314,7 +318,7 @@ ROWS = [
        "that one stays hidden too), and a bound on how often needs no independence. docs/ASSUMPTION_MAP.md applies "
        "the first rule (`singles`) to 16 checks of this repository: for each kind of hidden activity, every assumption whose failure alone hides it. Not proved: that each check is "
        "sound while its own assumptions hold, and that the list of assumptions is complete. `compose` reports both bounds, because independence is an assumption; a "
-       "key-reuse audit shows two trust roots collapsing into one."),
+       "demonstration with one reused key shows two trust roots collapsing into one."),
     _r("GI-OP.5", f"{GI} > Roenn: binding verification to governance", "Machine-checkable artifacts that institutions can act on", "software", "implemented",
        ["closure.evidence.Chain", "closure.approval.record", CG + "verdict.py::GovernanceVerdict", FI + "ledger.py::AuditLedger"],
        [T + "test_trial.py::test_verify_catches_tampered_results_prereg_and_signature",

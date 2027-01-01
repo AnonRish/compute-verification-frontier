@@ -371,23 +371,26 @@
       "commit": "b04264d183ecba6fa07a92257946f81c744d6afa",
       "commit_date": "2026-11-07",
       "license": "Apache-2.0",
-      "vendored_changes": [],
+      "vendored_changes": [
+        "changed: tlref/synth.py"
+      ],
       "notes": [
-        "First vendored from commit 3374adb746e6 in anonrish-verification-repos-2.zip (stored in the packet-forge repository at commit 6b63366a9df6); the GitHub repository now holds the same tree (same tree_sha256).",
+        "First vendored from commit 3374adb746e6 in anonrish-verification-repos-2.zip (stored in the packet-forge repository at commit 6b63366a9df6); the GitHub repository holds that tree (tree_sha256 ef576c0309f0).",
+        "Changed here on 31 December 2026: tlref/synth.py also reads the table of cells as newer Yosys versions print it, the count before the name. Without that, test_synthesis_is_clean_and_has_the_expected_register_budget counts 0 flip-flops with Yosys 0.71. The GitHub repository does not have the change.",
         "29 of its tests need Icarus Verilog, Verilator and yosys and skip without them; the recorded run had all three."
       ],
-      "tree_sha256": "ef576c0309f05e81ed513e60d9a3cb5c51a864b9157a9a3de46bc8290bf4c61e",
+      "tree_sha256": "c91deef5bf98f5c8438407eb61979438371a6fecbad66e3ef8aab298ab2cca24",
       "files": 28,
-      "bytes": 99618,
+      "bytes": 99800,
       "tests": {
         "status": "pass",
         "passed": 44,
         "skipped": 0,
         "failures": 0,
         "errors": 0,
-        "seconds": 107.8,
-        "date": "2026-11-07",
-        "python": "3.13.18",
+        "seconds": 133.7,
+        "date": "2027-01-01",
+        "python": "3.14.4",
         "platform": "Linux x86_64",
         "skip_reasons": {},
         "cited": {

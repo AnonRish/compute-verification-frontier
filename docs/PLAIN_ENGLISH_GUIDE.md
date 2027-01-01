@@ -39,9 +39,10 @@ trusted.
 
 The headline results, in plain words:
 
-- **No GPU result passes yet.** The only GPU runs are eight early test runs on small Tesla T4 GPUs, and none
-  passed. Six missed the pre-registered 5% accounting rule, and two gave no result. No run has been made on the H100
-  or H200 GPUs the question is about.
+- **No GPU run has passed as a whole.** The accounting check ran eight times on small Tesla T4 GPUs, and none
+  passed: six missed the pre-registered 5% rule, and two gave no result. The memory check ran twice on a T4. It computed
+  the right bytes, and in the second run its GPU tests passed, but its timing rule refuses there, as it should. No run
+  has been made on the H100 or H200 GPUs the question is about.
 - **Proofs.** Small verifiers for five maths functions used inside AI models are proved correct (`LEAN_PROVED`), as
   far as the proofs reach: one operation at a time, not a whole model.
 - **Logs.** On a published dataset from two GPU servers, our audit flagged every phase whose label lied about the

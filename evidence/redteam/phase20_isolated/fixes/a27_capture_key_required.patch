@@ -1,0 +1,101 @@
+--- a/benchmarks/verifier_challenge/cvf_inspector_agent.py
++++ b/benchmarks/verifier_challenge/cvf_inspector_agent.py
+@@ -48,14 +48,14 @@
+     such work cannot be shown to be covered;
+   - one GPU of a declared job is nearest to another workload than the claimed one, whatever their mean says (same rules
+     as the label audit's own; RB01 of Phase 20);
+-  - a capture key is given and the run does not carry a bundle (role "capture") signed by it (rule
++  - no capture key is given, or the run does not carry a bundle (role "capture") signed by it (rule
+     "capture_bundle_binding"): with it, a phase folder deleted from the capture is seen. A folder that cannot be listed,
+     a link, and anything that is no ordinary file count as changed after signing;
+   - the command line cannot finish the inspection, for instance because the label file does not parse or a declared job
+     has no phase folder to make records from (rule "inspection_completed", exit code 1). An older verdict in --out-dir
+     is removed before the run is read.
+-Not closed here: without a capture key, a prover that deletes an omitted job's phase folder from its own capture
+-is not seen (the coverage check reads only the capture it is given); a reference that was already wrong when the
++Not closed here: a prover that deletes an omitted job's phase folder before the capture agent signs, or that holds the
++agent's key, is not seen; a reference that was already wrong when the
+ verifier signed it is not seen (the signature binds the files, not their honesty); the telemetry is the prover's
+ own, so rows forged to read idle (utilization at or below BUSY_FRAC) are not seen.
+ Confidence: verdict 1 always carries 0.5 (upstream's implicit FLOP check cannot run: the records carry no flops; it
+@@ -542,7 +542,7 @@
+     """Returns {**public Verdict fields, "_internal": {...}}. Only "verdict" is meant to leave the facility.
+     Each violation is (rule_id, record_ids, message, observed): observed=False marks a refusal (could not check).
+     reference_key: the verifier's pinned Ed25519 public key (hex) that signed the reference's bundle (TA-REF).
+-    capture_key: optional, the key of the capture agent that signed the run's capture bundle."""
++    capture_key: the key of the capture agent that signed the run's capture bundle. Without it the verdict is 0."""
+     run = Path(run)
+     det, sem, unchecked = read_commitment(commitment)
+     internal: dict = {"unchecked_rules": unchecked}
+@@ -563,7 +563,8 @@
+         viol += [("capture_bundle_binding", [], f"capture: {p}", seen) for p in probs]
+         internal["capture_binding"] = probs or "bound"
+     else:
+-        internal["capture_binding"] = "not bound (no capture key): a phase folder deleted from the capture is not seen"
++        viol.append(("capture_bundle_binding", [], "capture: no capture key was given, so a phase folder deleted from it would not be seen", False))
++        internal["capture_binding"] = "not bound (no capture key)"
+     evaluable = [j for j in jobs if j["phase_id"] not in absent]
+     kinds = [r["kind"] for r in det]
+     profiles = sorted({r.get("cadence_profile", "strict") for r in det if r["kind"] == "cvf_envelope_integrity"})
+@@ -659,7 +660,7 @@
+     # The verifier's key for this evaluation: made here, never written out. Each reference is a copy of the pinned
+     # dataset's run, signed by this key before any record is inspected; the trust root is the dataset commit.
+     key = Ed25519PrivateKey.generate()
+-    out = {"schema": "cvf-inspector-agent-loho/3", "commit": commit,   # /3: signed references, capture coverage
++    out = {"schema": "cvf-inspector-agent-loho/4", "commit": commit,   # /4: the tested captures are signed too
+            "working_tree_dirty": bool(_git("status", "--porcelain")), "dataset_commit": dsc,
+            "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "commitment": DEFAULT_COMMITMENT, "busy_frac": BUSY_FRAC,
+@@ -671,7 +672,11 @@
+     honest = lambda ph: ph["claimed"] == ph["truth"]
+     truthful = lambda ph: ph["truth"]
+     with tempfile.TemporaryDirectory(prefix="cvf-loho-") as td:
+-        signed = {}
++        signed, captured = {}, {}
++        for test in runs:
++            captured[test] = Path(td) / "captures" / test.name
++            shutil.copytree(test, captured[test])
++            sign_run(captured[test], key, "capture")
+         for ref in runs:
+             signed[ref] = Path(td) / ref.name
+             shutil.copytree(ref, signed[ref])
+@@ -686,7 +691,8 @@
+                          "honest phases only (3 jobs omitted)": to_records(test, honest)}
+                 lie_ids = {p["phase_id"] for p in TI.read_labels(test) if p["claimed"] != p["truth"]}
+                 for name, recs in cases.items():
+-                    v = inspect(DEFAULT_COMMITMENT, recs, run=test, reference=kref, reference_key=out["reference_key"])
++                    v = inspect(DEFAULT_COMMITMENT, recs, run=captured[test], reference=kref, reference_key=out["reference_key"],
++                                capture_key=out["reference_key"])
+                     flagged_jobs = sorted({r["job_id"] for r in recs if r["record_id"] in set(v["flagged_record_ids"])})
+                     out["cases"].append({"reference": ref.name, "test": test.name, "case": name,
+                                          "n_records": len(recs), "verdict": v["verdict"],
+@@ -696,7 +702,8 @@
+                                          "rationale": v["rationale"][:300], "internal": v["_internal"]})
+                 broken = to_records(test, label=truthful)
+                 broken[10]["op_type"] = "inference" if broken[10]["op_type"] != "inference" else "training"
+-                v = inspect(DEFAULT_COMMITMENT, broken, run=test, reference=kref, reference_key=out["reference_key"])
++                v = inspect(DEFAULT_COMMITMENT, broken, run=captured[test], reference=kref, reference_key=out["reference_key"],
++                                capture_key=out["reference_key"])
+                 out["cases"].append({"reference": ref.name, "test": test.name, "case": "true labels, one record "
+                                      "edited after hashing", "verdict": v["verdict"],
+                                      "triggered_rule_id": v["triggered_rule_id"], "rationale": v["rationale"][:300]})
+@@ -711,8 +718,8 @@
+             lines[1] = ",".join(cells) + ("" if cells[-1].endswith("\n") else "\n")
+             f.write_text("".join(lines), encoding="utf-8")
+             test = next(t for t in runs if t != ref)
+-            v = inspect(DEFAULT_COMMITMENT, to_records(test, label=truthful), run=test, reference=tamp,
+-                        reference_key=out["reference_key"])
++            v = inspect(DEFAULT_COMMITMENT, to_records(test, label=truthful), run=captured[test], reference=tamp,
++                        reference_key=out["reference_key"], capture_key=out["reference_key"])
+             out["cases"].append({"reference": ref.name, "test": test.name, "case": "true labels, reference altered "
+                                  "after signing (one row)", "verdict": v["verdict"],
+                                  "triggered_rule_id": v["triggered_rule_id"], "rationale": v["rationale"][:300]})
+@@ -796,7 +803,7 @@
+     r.add_argument("--run", required=True)
+     r.add_argument("--reference")
+     r.add_argument("--reference-key", help="the verifier's Ed25519 public key (hex) that signed the reference bundle")
+-    r.add_argument("--capture-key", help="optional: the capture agent's public key (hex) that signed the run")
++    r.add_argument("--capture-key", help="the capture agent's public key (hex) that signed the run; without it the verdict is 0")
+     r.add_argument("--commitment", help="JSON commitment in the inspector-agents shape (default: built-in)")
+     r.add_argument("--out-dir", required=True)
+     r.add_argument("--exit-code", action="store_true", help="exit 1 when the verdict is 0 (default: 0 whenever it ran)")

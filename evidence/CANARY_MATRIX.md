@@ -248,7 +248,7 @@ Written by the builder, not an audit verdict. Sections 1 to 5 stay as written. T
 the Canary Institute publishes the list, with each problem's own status, at
 <https://canaryinstitute.ai/research/open-problems/> (CSV files; read 2026-12-30, as of 2026-10-27). The files are not stored here, because the page states no licence.
 Since Phase 20 `traceability/canary_map.json` holds the address, size and SHA-256 of both, as read on 2026-12-31. Of our 63 rows, 0 give another
-status than the file and 0 have no row in it: those were read from the page (`phase20_runs/canary_files.json`).
+status than the file and 0 have no row in it (`phase20_runs/canary_files.json`).
 
 - **The map is [`traceability/canary_map.json`](traceability/canary_map.json).** One row for each problem this
   repository touches: our status, what is here, one file to open, and what is still missing.

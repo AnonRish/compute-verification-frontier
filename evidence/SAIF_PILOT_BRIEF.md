@@ -17,7 +17,7 @@
 
 We need hardware access with an independent meter, a reviewer outside this project, and a named contact.
 
-**Verified today.** These are CPU and formal results only. No GPU run by this project has passed (section 4).
+**Verified today.** These are CPU and formal results only. No GPU run by this project has passed as a whole (section 4).
 - **Label audit,** on third-party H100 telemetry, leave-one-host-out: 6/6 label lies flagged, 0/8 honest phases
   flagged `[MEASURED_CPU:Intel64 Family 6 Model 186:6d45473]` over
   `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`. Only two hosts, and the lies change labels, not workloads.
@@ -67,7 +67,7 @@ The full brief follows.
 - **Organisation name corrected.** The earlier version called SAIF "Secure AI Futures". The report cited below lists its corresponding author's affiliation (the cover marks one corresponding author) as "Safe AI Forum" (saif.org).
 - **Mapped to the report.** This version maps the work onto the report's own structure.
 
-**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag and the commit it came from. **No number in this brief comes from a GPU run made since the closure pilot was merged into this repository, and no GPU run of ours has passed.** GPU telemetry from two sources is used, only read, on CPU: two 2 x H100 hosts captured and published by a third party, the Verifier Challenge Traces v0.1 dataset (`huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`); and the 6 committed bundles of the closure pilot's own Tesla T4 shakedowns (runs 3-8, Colab and Kaggle, 8-12 November 2026, NVML only, before the merge), none of which passed.
+**How the numbers are labelled.** Every measured or simulated number carries its epistemic tag and the commit it came from. **No number in this brief comes from a GPU run made since the closure pilot was merged into this repository, and no GPU run of ours has passed as a whole.** GPU telemetry from two sources is used, only read, on CPU: two 2 x H100 hosts captured and published by a third party, the Verifier Challenge Traces v0.1 dataset (`huggingface.co/datasets/jasminexli/verifier-challenge-traces` at `0f53155`); and the 6 committed bundles of the closure pilot's own Tesla T4 shakedowns (runs 3-8, Colab and Kaggle, 8-12 November 2026, NVML only, before the merge), none of which passed.
 
 ## 1. The report this brief responds to
 
@@ -138,7 +138,7 @@ Each row maps to one of the report's paradigms.
 
 ## 4. Disclosures that must accompany any discussion
 
-1. **No GPU run since the pilot's merge, and no GPU pass.** None has been made of the frozen v4 kit, the F89 fix or any benchmark adapter. The only GPU runs on record are the closure pilot's eight Tesla T4 shakedowns of 8-12 November 2026, before the merge (section 3, "Hardware"); none passed. The kit refuses to run without a GPU (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`. The H100 results above re-analyse someone else's published capture.
+1. **No GPU run of what this pilot would use, and no GPU pass.** None has been made of the frozen v4 kit or the F89 fix. The closure pilot's GPU runs on record are its eight Tesla T4 shakedowns of 8-12 November 2026, before the merge (section 3, "Hardware"); none passed. Since the merge only the memory kernels of another part of this repository ran on a GPU, twice on a T4 on 25 December 2026: the bytes were right, a GPU test failed in the first run and all three passed in the second, and their timing rule refuses on that card `[MEASURED_HW:Tesla T4:068d993]` `[MEASURED_HW:Tesla T4:f31ba9b]`. The kit refuses to run without a GPU (exit 3) `[MEASURED_CPU:WSL Ubuntu 26.04, Intel64 Family 6 Model 186:bcbf8ed]`. The H100 results above re-analyse someone else's published capture.
 2. **All telemetry used is the prover's own.** That means nvidia-smi and DCGM on the measured host, not the independent, jointly designed off-chip sensors the report describes (p. 26). A prover who controls the host can forge consistent streams.
 3. **Half storage passes the arena deadline (m = 2).** The memory challenge bounds storage only below about 1/2 to 1/4 of the labels, and only for the pruner measured `[MEASURED_CPU:Intel64 Family 6 Model 186:79a4184]`.
 4. **New-trial signing keys are not pinned.** A foreign re-sign is caught 0/1 without `inspector.py --pin-key`, and 1/1 with it `[MEASURED_CPU:Intel64 Family 6 Model 186:2a5f8c6]`.

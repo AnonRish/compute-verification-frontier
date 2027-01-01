@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Status: research prototype. Nothing here has run on an H100 or H200 yet, and no GPU run by this project has passed.** Machine-checked proofs and CPU tests back the results below. Every result says how it was established ([tags](#how-results-are-labelled)).
+> **Status: research prototype. Nothing here has run on an H100 or H200 yet, and no GPU run by this project, all on small Tesla T4s, has passed as a whole.** Machine-checked proofs and CPU tests back the results below. Every result says how it was established ([tags](#how-results-are-labelled)).
 >
 > Five GitHub Actions workflows re-run them: **CPU checks** (the freeze hashes, the test suites, the regressions and the gate); **Lean proofs** (the core package, the Mathlib half in `real/` and the pebbling crate); **Silicon formal** (SymbiYosys gates 1 and 2, and an eBPF kernel-verifier load); **Repository hygiene** (links, the figures against their evidence, workflow lint and a leak scan); and the **Docker image**, which re-runs the checks inside the pinned image. The first four run on every push; the Docker image runs when its `Dockerfile`, `Makefile` or workflow changes.
 
@@ -295,7 +295,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 </details>
 
 **The largest caveats, in one place**
-1. **No H100 or H200 has run any of this**, and no GPU run by this project has passed. The hardware kit is frozen and waiting for hardware.
+1. **No H100 or H200 has run any of this.** The ten GPU runs were on Tesla T4s: none of the closure pilot's eight passed, and the two of the memory kernels end with the deadline rule refusing, as designed. The hardware kit is frozen and waiting for hardware.
 2. **Every telemetry check reads the prover's own counters.** None uses an independent sensor yet.
 3. **The audits and red teams are AI agents**, and nothing has had independent human review yet ([how this repository is built](#how-this-repository-is-built)).
 4. **The samples are small**: two hosts for the H100 audit, and some thresholds were set on the same data they are scored on.
