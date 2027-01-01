@@ -5,8 +5,8 @@ No GPU ran. Each log's first line names the commit, unless the table says otherw
 | Files | What they show |
 |---|---|
 | `proof.log` (`9830534`), `proof.run2_063e966.log` | The chip's three proofs pass `[SBY_PROVED]`, and Phase 19's RB12 to RB14 no longer get a changed design past them |
-| `top_changes.py`, `top_changes.log` | The four changes of Phase 20's RB07 against the block's own proof and the whole chip's. The block's passes on none of them; the whole chip's notices only `digest`, as the red team's README explains |
-| `rb01.log`, `rb01.run2_*.log` | The script on the whitelist check (Phase 18). The first log has no commit in it; the second has |
+| `top_changes.py`, `top_changes.log`, `top_changes.9d5063f.log` | The four changes of Phase 20's RB07 against the block's own proof and the whole chip's, today and before the fix. Before, the block's passed with all four and the whole chip's with three. Today the block's passes with none, and the whole chip's with `busy`, which changes nothing in the chip. Run 1 (`..._FAILED.log`) stopped at an import, before any proof |
+| `rb01.log`, `rb01.run2_75e7c13.log` | The script on the whitelist check (Phase 18). The first log has no commit in it; the second has |
 | `large_faults.py`, `setting_faults.py` | Planted faults in the GPU code, in an emulator `[SIMULATED_ONLY]`. Their output ends [the logs of the emulator's runs 2 and 3](../benchmarks/verification_arena/logs/) |
 | `gateway_wsl.log` | The gateway's tests with the numpy that Ubuntu ships |
 | `canary_files.json` | The size and SHA-256 of Canary's two files, and how our map compares with them |

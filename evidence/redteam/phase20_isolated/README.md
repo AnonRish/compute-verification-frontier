@@ -37,8 +37,10 @@ Nothing else is changed.
 - **RB05.** The report calls host A's capture signed. The script signs no capture.
 - **RB06** passes no work at verdict 1, as the last section says of all six. The inspector stopped with exit code 1, and an older verdict stayed in
   the folder.
-- **RB07.** The change `digest` passes the block's own proof and not the whole chip's: `awic_top.sby` uses the chip's digest, and there the proof
-  fails. `order`, `reset` and `busy` passed both. Today's proofs on the same changes: [`top_changes.log`](../../phase20_runs/top_changes.log). In the chip no load can start while the core computes, whatever this block does (`awic_top.sv`, `load_cmd`).
+- **RB07.** At `9d5063f` the change `digest` passed the block's own proof and not the whole chip's: `awic_top.sby` uses the chip's digest, and there
+  the proof ended in UNKNOWN. `order`, `reset` and `busy` passed both ([log](../../phase20_runs/top_changes.9d5063f.log)). On today's design the block's
+  proof passes with none of the four, and the whole chip's with `busy` only ([log](../../phase20_runs/top_changes.log)): in the chip no load can start
+  while the core computes, whatever this block does (`awic_top.sv`, `load_cmd`).
 - **FAIL and UNKNOWN.** FAIL means that the proof found a run of the changed design that breaks a property. UNKNOWN means that the proof by
   induction no longer goes through, and that the tool has no such run to show. Gate 2 passes only on PASS, so either one stops it
   (`packages/silicon/src/hwgov/gates.py`, `result.status == "PASS"`).

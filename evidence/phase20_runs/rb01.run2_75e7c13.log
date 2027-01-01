@@ -1,0 +1,4 @@
+# commit 75e7c139e73136e607d1296fe7a8de4912cd8c80 (clean tree); 2027-01-01T04:31:59Z; python evidence/redteam/phase18_isolated/RB01_auditor_verified_share_over_100pct.py
+exit=0 status=PASS verified_share=1.0 metered=1000.0
+PASS: verified_share within [0,1] on PASS (secure)
+exit 0

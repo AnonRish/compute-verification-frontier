@@ -1,0 +1,54 @@
+# Extract of GitHub Actions run 53083718328 (Silicon formal, commit 6736122a330498c291af7440b842cf13cd1c72a2), job "Silicon gate 2": passed.
+# Lines selected with a pattern from 'gh run view 53083718328 --log'; nothing else changed.
+2027-01-01T04:11:53.9242622Z [gate 2] gate_level                   PASS  cycle_auth_gate 11097/11097, vcad_hw_telemetry 11449/11449, verif_native_tile 2294/2294 pairs proven; leaves: cycle_auth_gate/sha256_core 2639/2639, vcad_hw_telemetry/sha256_core 2639/2639, verif_native_tile/fp32_add 408/408, verif_native_tile/fp32_from_int 34/34; 4/4 planted edits rejected
+2027-01-01T04:21:45.8850366Z [gate 2] pytest                       PASS  702 passed, 0 failed, 0 errors, 0 skipped
+2027-01-01T04:21:50.6608398Z [gate 2] cargo_test                   PASS  40 passed, 0 failed
+2027-01-01T04:21:51.4710757Z [gate 2] gatesim_test                 PASS  5 passed, 0 failed
+2027-01-01T04:21:52.6408500Z [gate 2] zk_vcad_test                 PASS  21 passed, 0 failed
+2027-01-01T04:21:54.1690707Z [gate 2] zk_vcad_bench                PASS  quota: 24864 B, prove 33 ms, verify 19 ms; lag: 126720 B, prove 154 ms, verify 92 ms
+2027-01-01T04:21:54.2547151Z [gate 2] native_tb_core               PASS  29 passed, 0 failed
+2027-01-01T04:21:58.1209026Z [gate 2] power_calibration            PASS  100 windows; selected iteration 4; held-out median 0.37 % (max 1.76 %); nameplate 28.2 %; hidden-training residual disguised +108.0 %, fake-idle +479.8 % (tolerance 5 %)
+2027-01-01T04:22:15.7302419Z [gate 2] lean_contracts               PASS  20 root theorems, standard axioms only
+2027-01-01T04:22:17.8796489Z [gate 2] smt_contracts                PASS  21/21 checks as expected
+2027-01-01T04:22:18.4480512Z [gate 2] sby_awic_weight_auth_prove   PASS  PASS (1 s)
+2027-01-01T04:22:18.8821376Z [gate 2] sby_awic_weight_auth_cover   PASS  PASS (0 s)
+2027-01-01T04:22:19.3987159Z [gate 2] sby_awic_batch_gate_prove    PASS  PASS (1 s)
+2027-01-01T04:22:21.7818577Z [gate 2] sby_awic_batch_gate_cover    PASS  PASS (2 s)
+2027-01-01T04:22:23.4094336Z [gate 2] sby_awic_core_prove          PASS  PASS (2 s)
+2027-01-01T04:22:51.6186363Z [gate 2] sby_awic_core_cover          PASS  PASS (28 s)
+2027-01-01T04:22:54.9148828Z [gate 2] sby_awic_top_prove           PASS  PASS (3 s)
+2027-01-01T04:22:55.4354604Z [gate 2] sby_sealed_link_prove        PASS  PASS (1 s)
+2027-01-01T04:22:55.8917141Z [gate 2] sby_sealed_link_cover        PASS  PASS (0 s)
+2027-01-01T04:22:56.8664458Z [gate 2] sby_hwic_kv_die_prove        PASS  PASS (1 s)
+2027-01-01T04:23:11.0476466Z [gate 2] sby_hwic_kv_die_cover        PASS  PASS (14 s)
+2027-01-01T04:23:11.6586255Z [gate 2] sby_flexheg_zeroize_fsm_prove PASS  PASS (1 s)
+2027-01-01T04:23:12.1115373Z [gate 2] sby_flexheg_zeroize_fsm_cover PASS  PASS (0 s)
+2027-01-01T04:23:13.1030688Z [gate 2] sby_monotonic_counter_prove  PASS  PASS (1 s)
+2027-01-01T04:23:13.4311471Z [gate 2] sby_monotonic_counter_cover  PASS  PASS (0 s)
+2027-01-01T04:24:04.7164676Z [gate 2] sby_pod_rate_limiter_prove   PASS  PASS (51 s)
+2027-01-01T04:24:05.2378489Z [gate 2] sby_pod_rate_limiter_cover   PASS  PASS (1 s)
+2027-01-01T04:24:24.2203577Z [gate 2] sby_cycle_lease_core_prove   PASS  PASS (19 s)
+2027-01-01T04:24:25.7262833Z [gate 2] sby_cycle_lease_core_cover   PASS  PASS (2 s)
+2027-01-01T04:24:26.2363590Z [gate 2] sby_cycle_auth_gate_prove    PASS  PASS (1 s)
+2027-01-01T04:24:27.0033638Z [gate 2] sby_cycle_auth_gate_cover    PASS  PASS (1 s)
+2027-01-01T04:24:27.5944609Z [gate 2] sby_acg1_receiver_prove      PASS  PASS (1 s)
+2027-01-01T04:24:28.6541801Z [gate 2] sby_acg1_receiver_cover      PASS  PASS (1 s)
+2027-01-01T04:25:42.3746383Z [gate 2] sby_vcad_meter_prove         PASS  PASS (74 s)
+2027-01-01T04:25:43.3543091Z [gate 2] sby_vcad_meter_cover         PASS  PASS (1 s)
+2027-01-01T04:25:44.3938485Z [gate 2] sby_link_latency_floor_prove PASS  PASS (1 s)
+2027-01-01T04:25:44.6956005Z [gate 2] sby_link_latency_floor_cover PASS  PASS (0 s)
+2027-01-01T04:25:45.1626474Z [gate 2] sby_op_limits_gate_prove     PASS  PASS (0 s)
+2027-01-01T04:27:53.1881704Z [gate 2] sby_op_limits_gate_prove_rate PASS  PASS (128 s)
+2027-01-01T04:27:53.6271697Z [gate 2] sby_op_limits_gate_cover     PASS  PASS (0 s)
+2027-01-01T04:27:54.3857491Z [gate 2] sby_guaranteeable_mem_ctrl_prove PASS  PASS (1 s)
+2027-01-01T04:27:56.9896081Z [gate 2] sby_guaranteeable_mem_ctrl_cover PASS  PASS (3 s)
+2027-01-01T04:27:57.7626405Z [gate 2] sby_conf_net_logger_prove    PASS  PASS (1 s)
+2027-01-01T04:27:58.3420945Z [gate 2] sby_conf_net_logger_cover    PASS  PASS (1 s)
+2027-01-01T04:28:54.3625278Z [gate 2] sby_act_tile_prove           PASS  PASS (56 s)
+2027-01-01T04:28:54.8393175Z [gate 2] sby_act_tile_cover           PASS  PASS (0 s)
+2027-01-01T04:28:56.2410581Z [gate 2] sby_verif_native_tile_prove  PASS  PASS (1 s)
+2027-01-01T04:29:26.7162720Z [gate 2] sby_verif_native_tile_cover  PASS  PASS (30 s)
+2027-01-01T04:29:35.1212024Z [gate 2] sby_gov_compose_prove        PASS  PASS (8 s)
+2027-01-01T04:29:53.6958667Z [gate 2] sby_gov_compose_cover        PASS  PASS (19 s)
+2027-01-01T04:29:53.6966724Z [gate 2] adversarial_1_34             PASS  34/34 items covered by passing tests/proofs
+2027-01-01T04:29:53.7006079Z gate 2: 51/51 checks PASS

@@ -1,0 +1,11 @@
+# commit 75e7c139e73136e607d1296fe7a8de4912cd8c80, from git archive; 2027-01-01T04:34:55Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; SBY v0.71-7-gb21f778
+Traceback (most recent call last):
+  File "/var/tmp/cvf20/e/evidence/phase20_runs/top_changes.py", line 18, in <module>
+    spec.loader.exec_module(rb07)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/var/tmp/cvf20/e/evidence/redteam/phase20_isolated/RB07_awic_proof_misses_store_order_and_digest.py", line 30, in <module>
+    import rt_common as rc
+ModuleNotFoundError: No module named 'rt_common'
+exit 1

@@ -1,0 +1,38 @@
+# commit 75e7c139e73136e607d1296fe7a8de4912cd8c80, from git archive; 2027-01-01T04:34:56Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Python 3.14.4; SBY v0.71-7-gb21f778
+== a12_private_copy.patch, sha256 5d42bc3b309482047bcbf9ce349f110f81be1883bb9dcf949ac7cafe32209449
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_a_file_swapped_after_the_check_changes_nothing[criteria-swap_results]
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_a_file_swapped_after_the_check_changes_nothing[drift-swap_raw]
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_a_file_swapped_after_the_check_changes_nothing[physics-swap_raw]
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_a_file_swapped_after_the_check_changes_nothing[reanalyze-swap_schedule]
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_pool_reads_the_results_it_checked
+FAILED evidence/redteam/phase20_isolated/fixes/test_a12_swap_after_check.py::test_the_kit_reads_the_raw_data_it_checked
+want exit 1, got 1: its test, without the patch | 6 failed in 1.32s
+want exit 0, got 0: its test, with the patch | 6 passed in 1.33s
+want exit 0, got 0: seven files of tests of these commands | 95 passed in 44.63s
+== a27_capture_key_required.patch, sha256 a945c3de83768f20f67f11e14ddff7d68f917c290837cc6a5107e0feaa5be8e3
+FAILED evidence/redteam/phase20_isolated/fixes/test_a27_capture_key.py::test_a_deleted_folder_does_not_pass_without_a_key
+want exit 1, got 1: its test, without the patch | 1 failed, 1 passed in 1.61s
+want exit 0, got 0: its test, with the patch | 2 passed in 1.71s
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_the_baselines
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_an_instruction_in_a_commitment_key_or_rule_does_not_reach_the_verdict
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_a_reference_re_signed_with_another_key_or_unsigned_is_refused
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_idle_telemetry_outside_every_window_is_not_a_violation
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_without_a_capture_key_a_deleted_phase_folder_is_not_seen
+FAILED benchmarks/verifier_challenge/tests/test_track4_redteam.py::test_an_approval_claimed_in_the_commitment_is_refused
+want exit 1, got 1: test_track4_redteam.py: six tests change their meaning | 6 failed, 44 passed in 22.75s
+want exit 0, got 0: the public recordings, signed for the test | ref ndppqx test w66yfd | true labels, reference altered after signing (one row) verdict=0 rule=reference_bundle_binding         flagged=-
+want exit 0, got 0: the ten cases against run 9 | 10 verdicts and rules, 10 in run 9, the same
+== rb14_state_encoding.patch, sha256 f324fa6a7d40e1fd14cd41e5a0e979cac6c0934c45b4b4f088bedc5ff8510d92
+FAILED evidence/redteam/phase20_isolated/fixes/test_rb14_flipped_bits.py::test_no_one_or_two_flipped_bits_turn_one_state_into_another
+want exit 1, got 1: its test, without the patch | 1 failed in 0.02s
+want exit 0, got 0: its test, with the patch | 1 passed in 0.01s
+want exit 0, got 0: sby awic_weight_auth prove | SBY 23:37:03 [awic_weight_auth_prove] DONE (PASS, rc=0)
+want exit 0, got 0: sby awic_weight_auth cover | SBY 23:37:04 [awic_weight_auth_cover] DONE (PASS, rc=0)
+want exit 0, got 0: sby awic_top prove | SBY 23:37:12 [awic_top_prove] DONE (PASS, rc=0)
+want exit 0, got 0: RB12_t4_digest_compare_unchecked_mismatch_reaches_ready.py | PASS
+want exit 0, got 0: RB13_t4_hasher_input_not_tied_to_store_byte.py | PASS
+want exit 0, got 0: RB14_t4_illegal_state_branch_to_ready_passes.py | PASS: the target proof does not pass on the changed design
+want exit 0, got 0: RB07_awic_proof_misses_store_order_and_digest.py | RB07: PASS
+want exit 0, got 0: packages/silicon/tests/m1_awic | 114 passed in 371.23s (0:06:11)
+0 not as wanted
+exit 0

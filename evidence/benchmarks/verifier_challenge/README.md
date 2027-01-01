@@ -399,8 +399,9 @@ at `063e966`:
 Run 9 (`inspector_agent_loho.run9_063e966.json`, clean tree, `[MEASURED_CPU:Intel64 Family 6 Model 186:063e966]` over
 `[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`) gives the ten cases of run 8 the same verdicts, rules and rationales. New in it is the nearest
 label for each GPU. On these recordings it always agrees with the mean, so the new rule raises no false alarm on the two hosts that it was made on, and nothing shows
-how it does on others. The label audit and the trace score, whose parser changed too, were computed again at that commit: nothing but the commit and the times differs
-from the files of `9830534`, so no new file was added.
+how it does on others. The label audit and the trace score, whose parser changed too, were computed again: `label_audit_loho.run3_75e7c13.json` and
+`h100_traces_score.run7_75e7c13.json` (clean tree; same code as at `063e966`) differ from the files of `9830534` in the commit, the tag and the times only.
+The tests of this folder: 166 passed, 1 skipped, 1 expected failure on Windows (`logs/pytest.run11_75e7c13.log`).
 
 ## Phase 18: training hidden beside inference (`hidden_share.py`)
 
