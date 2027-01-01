@@ -430,7 +430,7 @@ No GPU ran. Part A is `9830534`.
 
 | Item | Outcome | Evidence |
 |---|---|---|
-| The chip's proof | RB12, RB13 and RB14 closed: the proof fails on each design that the red team changed `[SBY_PROVED]` | [`proof.log`](evidence/phase20_runs/proof.log) |
+| The chip's proof | RB12, RB13 and RB14 closed, and the four changes of this phase's red team: the proof fails on each design that a red team changed `[SBY_PROVED]` | [`proof.log`](evidence/phase20_runs/proof.log), [`proof.run2_063e966.log`](evidence/phase20_runs/proof.run2_063e966.log) |
 | Whitelist check | RB01 of Phase 18 closed: no more counts as verified than the meter saw | [`rb01.log`](evidence/phase20_runs/rb01.log) |
 | Checks together | Three sentences corrected (RB04 to RB06), two theorems added `[LEAN_PROVED:propext,Classical.choice,Quot.sound]` | [`compose_ci_9830534.log`](evidence/track2_zk/compose_ci_9830534.log) |
 | The GPU code at full size | The emulator had cut every address to 32 bits. With that fixed, walks, slow labels and chained answers over 94 GB give the CPU path's bytes, and four planted faults that a small size misses are noticed `[SIMULATED_ONLY]` | [`sim.run2_9830534.log`](evidence/benchmarks/verification_arena/logs/sim.run2_9830534.log) |

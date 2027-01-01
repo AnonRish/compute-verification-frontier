@@ -200,7 +200,7 @@
   },
   "whole-capture": {
    "text": "The whole capture reaches the inspector, or it is signed with the capture key",
-   "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:49",
+   "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:57",
    "says": "Not closed here: without a capture key"
   },
   "signing-key": {
@@ -541,7 +541,7 @@
   {
    "name": "Label audit",
    "code": {
-    "at": "benchmarks/verifier_challenge/label_audit.py:215",
+    "at": "benchmarks/verifier_challenge/label_audit.py:217",
     "says": "def audit_run("
    },
    "catches": {
@@ -591,26 +591,26 @@
   {
    "name": "Coverage of the whole capture",
    "code": {
-    "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:261",
+    "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:278",
     "says": "def capture_coverage("
    },
    "catches": {
     "omitted": {
-     "at": "benchmarks/verifier_challenge/tests/test_track4_redteam.py:333",
+     "at": "benchmarks/verifier_challenge/tests/test_track4_redteam.py:334",
      "says": "def test_a_job_left_out_of_the_records_is_caught_by_capture_coverage"
     }
    },
    "rests": {
     "telemetry": {
-     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:52",
+     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:60",
      "says": "so rows forged to read idle"
     },
     "busy-line": {
      "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:44",
-     "says": "utilization.gpu above BUSY_FRAC must fall inside some record window"
+     "says": "BUSY_FRAC must fall inside a record window of that chip"
     },
     "whole-capture": {
-     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:49",
+     "at": "benchmarks/verifier_challenge/cvf_inspector_agent.py:57",
      "says": "Not closed here: without a capture key"
     }
    }

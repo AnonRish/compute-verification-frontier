@@ -1,0 +1,44 @@
+# commit 063e966d372308a116e9b3e98b94f554a96b4f71, from a clone in WSL; 2027-01-01T01:45:28Z; Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+== every size, and one changed byte in each kernel
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check label 8 64 | label: bytes equal the CPU path
+ok   emulator_check answer 1024 200 1 | answer: bytes equal the CPU path
+ok   emulator_check answer 1024 200 0 | answer: bytes equal the CPU path
+ok   emulator_check bulk 1048576 1024 | bulk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 512 8 6 | walk: bytes equal the CPU path
+ok   emulator_check label 130 16 | label: bytes equal the CPU path
+ok   emulator_check walk 96 480 16 3 | walk: bytes equal the CPU path
+ok   emulator_check walk 64 96 8 3 | walk: bytes equal the CPU path
+ok   emulator_check far_walk 22949218 512 16 128 | far_walk: bytes equal the CPU path
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: bytes equal the CPU path
+ok   emulator_check fill 256 64 | fill: bytes equal the CPU path
+ok   emulator_check fill 64 67 | fill: bytes equal the CPU path
+ok   emulator_check walk 64 96 40 2 | walk: bytes equal the CPU path
+ok   emulator_check answer 1024 1000 1 | answer: bytes equal the CPU path
+ok   emulator_check label 8 64 | label: BYTES DIFFER
+ok   emulator_check answer 1024 200 1 | answer: BYTES DIFFER
+ok   emulator_check bulk 1048576 1024 | bulk: BYTES DIFFER
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+ok   emulator_check walk 64 96 8 3 | walk: BYTES DIFFER
+ok   emulator_check far_walk 78125000 128 16 64 | far_walk: BYTES DIFFER
+ok   emulator_check far_answer 1048576 2801 200 | far_answer: BYTES DIFFER
+== three faults that the settings of run 2 miss
+commit 063e966d372308a116e9b3e98b94f554a96b4f71
+ok   the unchanged code: walk 64 96 8 3: equal
+ok   the unchanged code: walk 64 96 40 2: equal
+ok   the unchanged code: fill 2048 8: equal
+ok   the unchanged code: fill 256 64: equal
+ok   the unchanged code: answer 1024 200 1: equal
+ok   the unchanged code: answer 1024 1000 1: equal
+ok   the unchanged code: fill 64 67: equal
+ok   a label's cost is capped at 8: fill 2048 8: equal
+ok   a label's cost is capped at 8: fill 64 67: not equal
+ok   walk 16 repeats walk 0: walk 64 96 8 3: equal
+ok   walk 16 repeats walk 0: walk 64 96 40 2: not equal
+ok   a session ends after 200 rounds: answer 1024 200 1: equal
+ok   a session ends after 200 rounds: answer 1024 1000 1: not equal
+0 not as expected
+exit 0

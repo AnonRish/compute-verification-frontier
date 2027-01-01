@@ -19,7 +19,7 @@ Phases 18 and 19 are other breaks.
 | `RB01_*.py` to `RB10_*.py` | One script for each break: exit 1 while it is open. RB02, RB03, RB07 and RB10 need WSL |
 | `rt_common.py`, `RB08_worth_one.lean` | Its helpers |
 | `main_runs/` | Each script run by the builder on the unfixed code of `9d5063f`: all ten exit 1 |
-| `main_runs/after_fix/` | The same scripts with the fixes |
+| `main_runs/after_fix/` | The same scripts at `063e966`, with the fixes: nine exit 0. RB08 exits 1, because it holds its own copy of the two old sentences |
 
 **Changed by the builder.** Home-folder paths are `<home>` in the report, the run log and `main_runs/`, as the repository's leak scan asks.
 Nothing else is changed.
@@ -38,6 +38,10 @@ Nothing else is changed.
   fails. `order`, `reset` and `busy` passed both. In the chip no load can start while the core computes, whatever this block does (`awic_top.sv`, `load_cmd`).
 - **RB10.** The empty commit in its output comes from its worktree, which git in WSL can't read. In the main folder the result named the commit
   and said "clean", which is worse. Whoever runs the tool sets its environment, so this is a way to fool oneself, not an attack by a prover.
+- **RB10 after the fix.** Its second half passes only because its way in is closed: its changed kernels no longer get compiled. That the new cases
+  notice such kernels is shown by [`setting_faults.py`](../../phase20_runs/setting_faults.py), whose output ends
+  [the log of the full run](../../benchmarks/verification_arena/logs/sim.run3_063e966.log).
+- **RB02.** Its first control ends in an unfinished inspection (`FileNotFoundError`), before and after the fix: the record names a folder that isn't there.
 - **Its word only.** The matrix of 24 combinations (RB01), the 88 random cases for `token_choice_ceiling_bits` and the refused attacks have neither a
   script nor an output here.
 - It read five lines of two test files, which the brief forbids, by a search that was too wide, and two memory notes on how to run the tools. It

@@ -1,0 +1,10 @@
+# RB09_whitelist_ledger_duplicates.py at 063e966, started 2027-01-01T01:37:35Z
+RB09
+  honest: one verified job of 950 of 1000 GPU-seconds: accepted [exit 0, PASS, metered 1000.0, verified_share 0.95, residual 50.0]
+  secure: control: one verified job of 100 of 1000: holds [exit 1, FAIL, metered 1000.0, verified_share 0.1, residual 900.0]
+  secure: (a) a second `metered` after the jobs does not pass: holds [exit 1, no JSON:    raise ValueError(f"{path.name}: one key twice in an object: {sorted({k for k, _ in pairs if [x for x, _ in pairs].count(k) > 1})}")
+ValueError: ledger.json: one key twice in an object: ['metered']
+, metered None, verified_share None, residual None]
+  secure: (b) the same job ten times does not raise the reported share: holds [exit 1, FAIL, metered 1000.0, verified_share 0.1, residual 900.0]
+RB09: PASS
+exit 0

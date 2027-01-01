@@ -1,0 +1,16 @@
+# RB03_unreadable_folder_is_skipped.py at 063e966, started 2027-01-01T01:38:18Z
+RB03
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: undeclared training folder, nvsmi.csv: as recorded: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 883 busy GPU-seconds of gpu0 (2026-04-29T08:26:04.400000Z to 2026-04-29T08:41:03.551000Z) lie outside every declared window of that chip (+1 more)]
+  secure: control: undeclared training folder, nvsmi.csv: empty file: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: control: undeclared training folder, nvsmi.csv: [N/A]: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 1824 nvidia-smi rows do not parse, so they cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: folder mode 000: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: missing: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: header only: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: a FIFO: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: a dangling link: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: a folder: holds [verdict 0, rule capture_time_coverage, zz_undeclared: nvsmi.csv is missing, empty or unreadable, so this folder's work cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: nan: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 1824 nvidia-smi rows do not parse, so they cannot be shown to be covered]
+  secure: undeclared training folder, nvsmi.csv: -1: holds [verdict 0, rule capture_time_coverage, zz_undeclared: 1824 nvidia-smi rows do not parse, so they cannot be shown to be covered]
+RB03: PASS
+exit 0

@@ -388,6 +388,20 @@ Not closed: a reference already wrong when signed; rows forged to read idle (the
 deleted phase folder without a capture key; Ed25519 against a quantum adversary (`evidence/redteam/RESIDUALS.md`,
 Phase 8 addendum).
 
+**Phase 20: after an isolated red team.** Six breaks in these rules (RB01 to RB06, [`phase20_isolated/`](../../redteam/phase20_isolated/README.md)), all fixed
+at `063e966`:
+- each GPU is now judged for itself as well as the mean over the GPUs;
+- a phase folder is covered by its own job only, and the slack applies once before the job and once after it;
+- a folder without readable telemetry, and a reading that is no finite number or is negative, is a refusal;
+- a link, a folder that can't be listed and a file that can't be read count as changed since signing;
+- a run that the inspector can't finish gets verdict 0 and exit code 1, and the older verdict is removed first.
+
+Run 9 (`inspector_agent_loho.run9_063e966.json`, clean tree, `[MEASURED_CPU:Intel64 Family 6 Model 186:063e966]` over
+`[MEASURED_HW:NVIDIA H100 80GB HBM3:dataset@0f53155]`) gives the ten cases of run 8 the same verdicts, rules and rationales. New in it is the nearest
+label for each GPU. On these recordings it always agrees with the mean, so the new rule raises no false alarm on the two hosts that it was made on, and nothing shows
+how it does on others. The label audit and the trace score, whose parser changed too, were computed again at that commit: nothing but the commit and the times differs
+from the files of `9830534`, so no new file was added.
+
 ## Phase 18: training hidden beside inference (`hidden_share.py`)
 
 The dataset's lies relabel whole phases. A prover that hides training would mix it into real serving, and no public

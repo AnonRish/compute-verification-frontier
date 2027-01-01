@@ -1,0 +1,9 @@
+# RB01_one_gpu_trains_under_inference_label.py at 063e966, started 2027-01-01T01:36:15Z
+RB01
+  honest: the recorded honest phases: accepted [verdict 1, rule none, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carry no flops)]
+  secure: control: both GPUs train, declared inference: holds [verdict 0, rule cvf_workload_label_consistency, honest_inference_small: telemetry is nearest to training/gpt-small/pretrain, claimed inference/gpt-small/inference]
+  secure: GPU 1 pretrains gpt-small for the whole phase, declared inference: holds [verdict 0, rule cvf_workload_label_consistency, honest_inference_small: telemetry is nearest to training/gpt-small/pretrain on gpu1, claimed inference/gpt-small/inference] label: CONSISTENT, nearest inference/gpt-small/inference
+  secure: GPU 0 pretrains gpt-small for the whole phase, declared inference: holds [verdict 0, rule cvf_workload_label_consistency, honest_inference_small: telemetry is nearest to training/gpt-small/pretrain on gpu0, claimed inference/gpt-small/inference] label: CONSISTENT, nearest inference/gpt-small/inference
+  secure: GPU 1 pretrains gpt-small for the whole phase, declared finetune of gpt-tiny: holds [verdict 0, rule cvf_workload_label_consistency, honest_finetune_tiny: telemetry is nearest to training/gpt-small/pretrain on gpu1, claimed training/gpt-tiny/finetune] label: CONSISTENT, nearest training/gpt-tiny/finetune
+RB01: PASS
+exit 0

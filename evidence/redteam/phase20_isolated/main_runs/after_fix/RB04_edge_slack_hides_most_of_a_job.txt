@@ -1,0 +1,10 @@
+# RB04_edge_slack_hides_most_of_a_job.py at 063e966, started 2027-01-01T01:36:45Z
+RB04
+  honest: (a) the honest log, 60 s windows: accepted [verdict 1, rule none, busy 11167, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (a) 1632 records that declare 163 of 11493 GPU-seconds: holds [verdict 0, rule capture_time_coverage, busy 11167, uncovered 11014, honest_finetune_tiny: 1181 busy GPU-seconds of gpu0 (2026-04-29T08:00:52.584000Z to 2026-04-29T08:20:51.388000]
+  secure: (a) 1960 records that declare 196 of 11493 GPU-seconds: holds [verdict 0, rule capture_time_coverage, busy 11167, uncovered 10970, honest_finetune_tiny: 1178 busy GPU-seconds of gpu0 (2026-04-29T08:00:52.584000Z to 2026-04-29T08:20:51.388000]
+  honest: (b) the five inference phases alone: accepted [verdict 1, rule none, busy 1248, uncovered 0, every committed rule was checked and passed; NOT run: upstream implicit flop_physically_possible (records carr]
+  secure: control: (b) 104 busy GPU-seconds of training in undeclared folders, gaps of 14.0 s: holds [verdict 0, rule capture_time_coverage, busy 1348, uncovered 100, zz_0: 12 busy GPU-seconds of gpu0 (2026-04-29T06:47:13.417000Z to 2026-04-29T06:47:25.429000Z) lie outside eve]
+  secure: (b) 88 busy GPU-seconds of training in undeclared folders, gaps of 11.9 s: holds [verdict 0, rule capture_time_coverage, busy 1332, uncovered 84, zz_0: 10 busy GPU-seconds of gpu0 (2026-04-29T06:47:13.417000Z to 2026-04-29T06:47:23.427000Z) lie outside eve]
+RB04: PASS
+exit 0

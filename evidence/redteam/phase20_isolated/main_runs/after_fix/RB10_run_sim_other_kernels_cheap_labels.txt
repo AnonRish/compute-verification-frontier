@@ -1,0 +1,32 @@
+# RB10_run_sim_other_kernels_cheap_labels.py at 063e966, started 2027-01-01T01:39:30Z
+RB10
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check fill 256 64 | fill: bytes equal the CPU path
+ok   emulator_check fill 64 67 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+    mine | ops_check | instructions: 0 of 22 kinds wrong | as_expected True
+    mine | emulator_check fill 2048 8 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 256 64 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 64 67 | fill: bytes equal the CPU path | as_expected True
+    mine | emulator_check fill 2048 8 | fill: BYTES DIFFER | as_expected True
+  honest: the tool, with this checkout's kernels: accepted [exit 0, all_as_expected True]
+  honest: this checkout's kernels at cost 16: accepted [fill: bytes equal the CPU path]
+ok   ops_check | instructions: 0 of 22 kinds wrong
+ok   emulator_check fill 2048 8 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path
+ok   emulator_check fill 256 64 | fill: bytes equal the CPU path
+ok   emulator_check fill 64 67 | fill: bytes equal the CPU path
+ok   emulator_check fill 2048 8 | fill: BYTES DIFFER
+    theirs | ops_check | instructions: 0 of 22 kinds wrong | as_expected True
+    theirs | emulator_check fill 2048 8 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 2048 8 2937497856 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 256 64 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 64 67 | fill: bytes equal the CPU path | as_expected True
+    theirs | emulator_check fill 2048 8 | fill: BYTES DIFFER | as_expected True
+  secure: (a) other kernels than this checkout's are refused, or at least named in the result: holds [exit 0, all_as_expected True, commit 063e966d372308a116e9b3e98b94f554a96b4f71, tree clean]
+  secure: (b) kernels whose slow labels differ from the CPU path are not 'all as expected': holds [exit 0, all_as_expected True, commit 063e966d372308a116e9b3e98b94f554a96b4f71, tree clean] at cost 8: [fill: bytes equal the CPU path], at cost 16: [fill: bytes equal the CPU path]
+RB10: PASS
+exit 0

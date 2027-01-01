@@ -1,0 +1,13 @@
+# RB08_shared_root_is_not_worth_one.py at 063e966, started 2027-01-01T01:37:32Z
+RB08
+  honest: Compose.lean compiles unchanged: accepted 
+    'one_can_be_fooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ten_cannot' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'none_is_worth_the_ten' depends on axioms: [propext]
+    'spot_checks' depends on axioms: [propext]
+    'rule_says_no' depends on axioms: [propext]
+    'but_it_is' depends on axioms: [propext]
+  secure: (1) no system refutes 'checks that share one assumption are worth one check': BROKEN 
+  secure: (2) no system refutes 'one broken assumption is enough exactly when every such check rests on it': BROKEN 
+RB08: FAIL (2 broken)
+exit 1
