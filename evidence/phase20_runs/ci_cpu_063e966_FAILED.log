@@ -1,0 +1,41 @@
+# Extract of GitHub Actions run 53070125546 (CPU checks, commit 063e966d372308a116e9b3e98b94f554a96b4f71), job "Freeze hashes, tests and regressions": FAILED, and the later steps did not run.
+# Lines selected by pattern from 'gh run view 53070125546 --log'; colour codes removed, nothing else changed.
+2027-01-01T01:36:13.3135981Z 11/11 frozen files match
+2027-01-01T01:36:13.3187075Z python -m pytest -q -p no:cacheprovider packages/contracts/tests
+2027-01-01T01:36:14.0205933Z 222 passed in 0.52s
+2027-01-01T01:36:14.0453697Z python -m pytest -q -p no:cacheprovider packages/pilot/tests
+2027-01-01T01:38:18.3361116Z =================================== FAILURES ===================================
+2027-01-01T01:38:18.3366203Z E       assert ["assumptions...window'", ...] == []
+2027-01-01T01:38:18.3366462Z E
+2027-01-01T01:38:18.3367080Z E         Left contains 7 more items, first extra item: "assumptions.whole-capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not closed here: without a capture key'"
+2027-01-01T01:38:18.3367759Z E
+2027-01-01T01:38:18.3368034Z E         Full diff: (-: missing in left side, +: extra in left side)
+2027-01-01T01:38:18.3368343Z E         - []
+2027-01-01T01:38:18.3368529Z E         + [
+2027-01-01T01:38:18.3368728Z E         +     'assumptions.whole-capture: '
+2027-01-01T01:38:18.3369108Z E         +     "benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not "
+2027-01-01T01:38:18.3369513Z E         +     "closed here: without a capture key'",
+2027-01-01T01:38:18.3369877Z E         +     'Label audit: benchmarks/verifier_challenge/label_audit.py:215 does not '
+2027-01-01T01:38:18.3370233Z E         +     "say 'def audit_run('",
+2027-01-01T01:38:18.3370495Z E         +     'Coverage of the whole capture: '
+2027-01-01T01:38:18.3370859Z E         +     'benchmarks/verifier_challenge/cvf_inspector_agent.py:261 does not say '
+2027-01-01T01:38:18.3371224Z E         +     "'def capture_coverage('",
+2027-01-01T01:38:18.3371520Z E         +     'Coverage of the whole capture.catches.omitted: '
+2027-01-01T01:38:18.3371926Z E         +     'benchmarks/verifier_challenge/tests/test_track4_redteam.py:333 does not '
+2027-01-01T01:38:18.3372281Z E         +     "say 'def "
+2027-01-01T01:38:18.3372578Z E         +     "test_a_job_left_out_of_the_records_is_caught_by_capture_coverage'",
+2027-01-01T01:38:18.3372952Z E         +     'Coverage of the whole capture.rests.telemetry: '
+2027-01-01T01:38:18.3373809Z E         +     "benchmarks/verifier_challenge/cvf_inspector_agent.py:52 does not say 'so "
+2027-01-01T01:38:18.3374177Z E         +     "rows forged to read idle'",
+2027-01-01T01:38:18.3374463Z E         +     'Coverage of the whole capture.rests.busy-line: '
+2027-01-01T01:38:18.3374853Z E         +     'benchmarks/verifier_challenge/cvf_inspector_agent.py:44 does not say '
+2027-01-01T01:38:18.3375295Z E         +     "'utilization.gpu above BUSY_FRAC must fall inside some record window'",
+2027-01-01T01:38:18.3375806Z E         +     'Coverage of the whole capture.rests.whole-capture: '
+2027-01-01T01:38:18.3376372Z E         +     "benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not "
+2027-01-01T01:38:18.3376754Z E         +     "closed here: without a capture key'",
+2027-01-01T01:38:18.3376993Z E         + ]
+2027-01-01T01:38:18.3385042Z E           ValueError: the data file does not hold: assumptions.whole-capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not closed here: without a capture key'; Label audit: benchmarks/verifier_challenge/label_audit.py:215 does not say 'def audit_run('; Coverage of the whole capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:261 does not say 'def capture_coverage('; Coverage of the whole capture.catches.omitted: benchmarks/verifier_challenge/tests/test_track4_redteam.py:333 does not say 'def test_a_job_left_out_of_the_records_is_caught_by_capture_coverage'; Coverage of the whole capture.rests.telemetry: benchmarks/verifier_challenge/cvf_inspector_agent.py:52 does not say 'so rows forged to read idle'; Coverage of the whole capture.rests.busy-line: benchmarks/verifier_challenge/cvf_inspector_agent.py:44 does not say 'utilization.gpu above BUSY_FRAC must fall inside some record window'; Coverage of the whole capture.rests.whole-capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not closed here: without a capture key'
+2027-01-01T01:38:18.3389582Z FAILED packages/pilot/tests/test_assumption_map.py::test_every_cell_cites_a_line_that_says_so - assert ["assumptions...window'", ...] == []
+2027-01-01T01:38:18.3422945Z FAILED packages/pilot/tests/test_assumption_map.py::test_the_page_is_current - ValueError: the data file does not hold: assumptions.whole-capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not closed here: without a capture key'; Label audit: benchmarks/verifier_challenge/label_audit.py:215 does not say 'def audit_run('; Coverage of the whole capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:261 does not say 'def capture_coverage('; Coverage of the whole capture.catches.omitted: benchmarks/verifier_challenge/tests/test_track4_redteam.py:333 does not say 'def test_a_job_left_out_of_the_records_is_caught_by_capture_coverage'; Coverage of the whole capture.rests.telemetry: benchmarks/verifier_challenge/cvf_inspector_agent.py:52 does not say 'so rows forged to read idle'; Coverage of the whole capture.rests.busy-line: benchmarks/verifier_challenge/cvf_inspector_agent.py:44 does not say 'utilization.gpu above BUSY_FRAC must fall inside some record window'; Coverage of the whole capture.rests.whole-capture: benchmarks/verifier_challenge/cvf_inspector_agent.py:49 does not say 'Not closed here: without a capture key'
+2027-01-01T01:38:18.3426898Z 2 failed, 627 passed, 7 skipped in 124.15s (0:02:04)
+2027-01-01T01:38:18.3878694Z ##[error]Process completed with exit code 1.

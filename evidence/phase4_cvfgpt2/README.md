@@ -95,7 +95,7 @@ stored replies and scores of eight copies, and its scoring code. Ours are the re
 | The bar, Q3_K_S | 66.6% |
 | Result | **It would pass.** The benchmark's own test puts it above the bar (p < 0.0001), and its Fidelity step would read "Partly met" |
 
-`[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]` (`runs/level-fidelity-cb275dc/`; finished on 31 December 2026 at 07:00 UTC, by the log's file time). It is an estimate: nothing was proved in it, and the check
+`[MEASURED_CPU:WSL Ubuntu, Intel64 Family 6 Model 186:cb275dc]` (`runs/level-fidelity-cb275dc/`; run on 31 December 2026; the log records no time). It is an estimate: nothing was proved in it, and the check
 itself is the benchmark's to run (`[GPU_REQUIRED_UNRUN]`). Project Gutenberg changed one of the eight texts behind the
 prompts, Pride and Prejudice, on 21 December 2026 (its server's Last-Modified date), and a first attempt stopped for that reason (`wsl_fidelity.attempt1.log`).
 This run read a copy saved on 17 December, whose SHA-256 is the one that the benchmark pins. Anyone who repeats the run

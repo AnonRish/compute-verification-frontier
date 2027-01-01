@@ -499,7 +499,8 @@ imports the new modules, so more code is linked. R01 and the A4 trace were re-ru
   result is 0 weight-like and 0 GPU paths for both `cvf-lookup` and `cvf-bf16`, with passing positive
   controls.
 - **A3** (Windows reproducibility): still not reproducible bit for bit. The observed cause, for a
-  relink, is the two link timestamps.
+  relink, is the two link timestamps. (Since 31 December 2026 there are two settings with which the
+  Windows builds are reproducible: [`windows_builds`](../phase20_runs/README.md).)
 
 ## 8. Failed runs and anomalies
 

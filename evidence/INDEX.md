@@ -77,8 +77,8 @@ This page links every folder under `evidence/`.
 | [`redteam/phase6/`](redteam/phase6/) | RP6a and RP6b on the benchmark adapters, with reproducers before and after the fix | [`FINDINGS.md`](redteam/phase6/FINDINGS.md) |
 | [`redteam/phase7_agent/`](redteam/phase7_agent/) | The agent red team's 11 breaks (RA01-RA11) | [`REPORT.md`](redteam/phase7_agent/REPORT.md) |
 | [`redteam/phase18_isolated/`](redteam/phase18_isolated/) | The isolated red team of Phase 18: RB01, and what held | [README](redteam/phase18_isolated/README.md) |
-| [`phase20_runs/`](phase20_runs/) | The chip's proof with the red team's three scripts, the script on the whitelist check, planted faults in the GPU code that a small size or the older settings miss, the second reader's message, the Windows builds compared, the traced `cvf-lookup`, and other small runs (Phase 20) | [`proof.log`](phase20_runs/proof.log) |
-| [`redteam/phase19_isolated/`](redteam/phase19_isolated/) | The isolated red team of Phase 19: 14 breaks, eight fixed at once, six closed in Phase 20 | [README](redteam/phase19_isolated/README.md) |
+| [`phase20_runs/`](phase20_runs/) | The chip's proof with the red team's three scripts, the script on the whitelist check, planted faults in the GPU code that a small size or the older settings miss, the second reader's message, the Windows builds compared, the traced `cvf-lookup`, and other small runs (Phase 20) | [README](phase20_runs/README.md) |
+| [`redteam/phase19_isolated/`](redteam/phase19_isolated/) | The isolated red team of Phase 19: 14 breaks: eight fixed at once, five closed in Phase 20, and RB14 in part (one flipped bit is still not noticed) | [README](redteam/phase19_isolated/README.md) |
 | [`redteam/phase20_isolated/`](redteam/phase20_isolated/) | The isolated red team of Phase 20: ten breaks, all fixed or corrected, and three older fixes that wait for the owner | [README](redteam/phase20_isolated/README.md) |
 
 ## Gates, traceability and plans

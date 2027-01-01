@@ -48,6 +48,7 @@ def main() -> int:
         sys.exit("Windows only: the Linux builds reproduce already (AUDIT_REPORT F51)")
     pkg, bad = "packages/zk-research", 0
     print(f"# commit {out('git', 'rev-parse', 'HEAD')}, from git archive; {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}; {platform.platform()}")
+    print(f"# this script: SHA-256 {hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest()}")
     print(f"# {out('rustc', '--version')}; lean-toolchain {(ROOT / pkg / 'lean-toolchain').read_text().strip()}")
     tar = subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "HEAD", pkg], cwd=ROOT, capture_output=True, check=True).stdout
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:

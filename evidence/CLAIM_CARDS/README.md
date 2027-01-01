@@ -131,6 +131,14 @@ C-RT1 applies to all three cards. **No petal is rated `Met`.**
 }
 ```
 
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Out of date:
+> - "the native Windows build is not bit-reproducible", here and under Trust assumptions: with fixed link settings two folders on one machine now give the same `cvf-lookup.exe`, and without them they still differ (`../phase20_runs/windows_builds.run3.log`) `[MEASURED_CPU:6736122]`.
+> - "the audit was not re-run on `main`": CI audited the core package on `main` at `9e2251c` (427 of 427) and `9830534` (431 of 431), three axioms only (`../track2_zk/compose_ci_9830534.log`).
+> - "the R01 fix was not re-attacked by an isolated red team", and the C-RT1 line: the Phase 4 black-box run attacked this binary at `7dcf6cd` and found no break (`../redteam/phase4/REDTEAM_REPORT_PHASE4.md:59-70`). It was isolated by instruction only, so the cap is now C-RT2, with the same maximum.
+> - In the introduction to these cards, "the repository has no remote": it is public now (`../SAIF_PILOT_BRIEF.md:151`).
+>
+> New: a run without weights with the program's SHA-256 inside the trace (`../phase20_runs/lookup_trace/`). Still true: Fidelity **Not met** (hard-SiLU is not SiLU; for SiLU cite card (d)), and `verifyCmd` is read, not proved. Not checked here: whether the oracle runs the axiom audit.
+
 ---
 
 ## Card (b): `cp_verify` differential and sanitizer bridge
@@ -209,6 +217,10 @@ C-RT1 applies to all three cards. **No petal is rated `Met`.**
   ]
 }
 ```
+
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Nothing in the relation, the coverage or the residuals is out of date: the model still leaves out the transcript, commitments, sumchecks, theta and masks. Two things are new:
+> - C-RT1 ("only white-box") is out of date: the Phase 4 black-box run attacked `cp_verify` at `7dcf6cd` and found no break (`../redteam/phase4/REDTEAM_REPORT_PHASE4.md:72-90`). It was isolated by instruction only, so the cap is C-RT2, with the same maximum.
+> - The card is about FlashProve `9e2bdd8`. Later Lean files model other gaps of FlashProve 0.16.0 and 0.20.0 (`../../packages/zk-research/README.md:33-48`). None of them is about the C++ of `cp_verify`, so "Formally verified: Not met" stands.
 
 ---
 
@@ -289,6 +301,12 @@ C-RT1 applies to all three cards. **No petal is rated `Met`.**
   ]
 }
 ```
+
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Out of date:
+> - "Windows builds are not bit-reproducible": with fixed link settings two folders on one machine now give the same `pebble_bench.exe` (`../phase20_runs/windows_builds.run3.log`) `[MEASURED_CPU:6736122]`. The old binary `0dad91a4` is still lost.
+> - C-RT1: the Phase 4 black-box run attacked `pebble_bench` at `7dcf6cd` and found no break (`../redteam/phase4/REDTEAM_REPORT_PHASE4.md:91`). It was isolated by instruction only: C-RT2, the same maximum.
+>
+> Still true for this crate: no two-party protocol, no Merkle commitment, no GPU run, and parallel recompute `NOT_RUN`. The Merkle trees, the session timed by the verifier and the two T4 runs of 25 December (`../benchmarks/verification_arena/README.md:28, 30`) belong to the arena, which is other code; they don't raise this card.
 
 ## Summary of ratings
 
@@ -424,6 +442,14 @@ Two caps are added for Phase 4:
 }
 ```
 
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Out of date:
+> - "`real/` built only on Windows against cached Mathlib oleans": WSL built every module of `real/` from source at `620aa79` (`../phase4_expsig/README.md`), and CI built and audited it on Linux at `cb275dc`, 2,701 of 2,701 declarations (`../phase4_trig/ci_real_cb275dc.log`). Mathlib itself still comes prebuilt.
+> - "the audit was not re-run on `main`": see that log, and for the core 431 of 431 at `9830534` (`../track2_zk/compose_ci_9830534.log`). The counts 184 and 558 are of `1e45a37`.
+> - "Windows binaries not bit-reproducible (A3)": with fixed link settings two folders on one machine give the same `cvf-bf16.exe` (`../phase20_runs/windows_builds.run3.log`) `[MEASURED_CPU:6736122]`.
+> - "the A4 verify-without-weights trace records no executable hash" was **wrong when it was written**, and the error was this auditor's (F52, corrected as F193): `../track4_bf16/wsl/run1/trace.json` and `run2/trace.json` hold `cc4c171e...` since `fb89b73`. Only the trace of `cvf-lookup` had none.
+>
+> Still true: one elementwise operation, RMSNorm `NOT_RUN`, `verifyCmd` read and not proved, red-team isolation by instruction only. Tables for exp, sigmoid, cos and sin exist beside this one and are outside the card's relation. Not checked here: whether the oracle runs the axiom audit.
+
 ---
 
 ## Card (e): `cvf-bf16` wire format: u32 little-endian decoders and canonical order
@@ -506,6 +532,8 @@ Each decodes only from its canonical encoding: decode followed by encode returns
   ]
 }
 ```
+
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Out of date: "Windows binaries not bit-reproducible (A3)" (see the note under card (d)), and the audit count 184 of 184, which is 431 of 431 for the core at `9830534`. The statements about the decoders, the canonical order and the tests at `1e45a37` stand. Still true: the step from a file's bytes to the `List UInt8` is read, not proved. Not checked here: whether the oracle runs the axiom audit.
 
 ---
 
@@ -595,6 +623,15 @@ Each decodes only from its canonical encoding: decode followed by encode returns
 }
 ```
 
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. This card describes `68e1c8d`. Out of date as a description of today:
+> - "18 jobs, 36 tasks": 40 tasks pass in CI at `9e2251c` (`../phase6_silicon/ci_9e2251c.log`) `[SBY_PROVED]`.
+> - "eBPF kernel load and in-kernel verifier NOT_RUN": the program was loaded through the kernel's verifier in CI at `00b88f7` (`../phase6_silicon/ci_00b88f7.log`).
+> - "CAD checks FAIL": OpenSCAD 3 of 3 and KiCad 3 of 3 pass on Windows at `1133acf` (`../phase6_silicon/README.md`). The FAIL of this card's run stays a FAIL.
+> - "no oracle or CI runs these gates": CI runs both.
+> - "at HEAD only by tree identity": the RTL of `awic_weight_auth` changed at `9e2251c`, `9830534` and `063e966`. Since `9e2251c` only its own two tasks and the `awic_top` proof are logged (`../phase20_runs/proof.run2_063e966.log`), not a full gate 2.
+>
+> New, and a limit on "a k-induction PASS is a proof of the stated assertion": two isolated red teams showed that the assertions of `awic_weight_auth` let changed designs through (Phase 19 RB12 to RB14, Phase 20 RB07). The design itself was right each time, and the assertions are now stronger. **Still open:** one flipped bit can turn LOCKED into READY (`../redteam/RESIDUALS.md:146`). Still true: W1 (crypto stubs) and W4 (the logs show no cover task for `awic_top`). W2, W3 and W5 were not checked again.
+
 ---
 
 ## Card (g): time-channel R03 fix (busy-floor anchor), `closure` H1.4
@@ -683,6 +720,12 @@ Each decodes only from its canonical encoding: decode followed by encode returns
 
 > **Builder update (2026-12-10), not an audit verdict.** In the JSON above, the second `assumptions` entry ("nothing enforces this"), the `binding` statement ("no command reports or refuses this") and the first `residual` ("silently scored") describe the state before the fix. The anchor is now enforced on every read path. F70 (R04) and F76 are fixed in software: every read path checks the bundle against the signed chain, and the legacy floor exemption needs the exact bundle of T4 runs 3-8 (prereg, raw.npz file, results, pinned key). Commits `25aa8d1` (merged `d6b58f8`) and `092398d` (red-team finding B1). R04 and R05 PASS; run_all R01-R05 5/5 PASS at `f1b3101`; pilot pytest Windows 503 passed + 24 skipped, WSL 527 passed, at `092398d` `[MEASURED_CPU:Intel64 Family 6 Model 186:092398d]`. Isolated red-team check of the fix: `redteam/phase4/f76_check/` (8 attack families held; B1 found, then fixed). A7: code re-frozen in `track4_hw/FREEZE_v3.json` (11 files at `0d610fe`). Still open: new-trial signing keys are not pinned; an unsigned non-legacy folder is read with a warning; `physics` only warns; TA-BUSY is unmeasured; nothing ran on a GPU; red-team isolation is by instruction (A8). Final grading: AUDIT_REPORT, the section after P5.18.
 
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Read it with the two builder updates in it. Also out of date:
+> - "TC-POISON-SLOPE OPEN": since 16 December it is closed in simulation only, by a secondary check under the new assumption TA-SLOPE (`../redteam/RESIDUALS.md:92-93`, `../redteam/phase2_slope/README.md`) `[SIMULATED_ONLY]`. The registered H1.4, which this card rates, is unchanged and still fails against `idle_gated` in 5 of 5 seeds.
+> - "not re-attacked by an isolated red team": the enforcement of the anchor was, by a black-box agent isolated by instruction (`../redteam/phase4/f76_check/`). The anchor's own statement was not.
+>
+> Still true: TA-BUSY has never been measured, TC-POISON-ENERGY is open, and no GPU run of this fix exists. The two T4 runs of 25 December are of other code. `card_version` 2 (P5.26 of the audit report) is still not written.
+
 ---
 
 ## Card (h): H1.4 `mimic_overlap` residual at locked clocks (a negative result)
@@ -763,6 +806,8 @@ With unlocked clocks it holds (150/150).
   ]
 }
 ```
+
+> **Auditor note (2026-12-31, at `20b72a1`).** The card above stays as written; no rating changes. Nothing in it is out of date. The result stays negative: 109 of 146 blocks at locked clocks `[SIMULATED_ONLY]`, no defence, no hardware run (H4.4). The slope check of 16 December does not help here: it does not flag `mimic_overlap` when the reference unit is not the faster one (`../redteam/phase2_slope/README.md:55, 74`).
 
 ## Summary of ratings (Phase 4 / Step 5)
 

@@ -9,7 +9,7 @@ rated low by the red team. It was fixed in Phase 20.** The register is [`../RESI
 | [`READ_LOG.txt`](READ_LOG.txt) | What it says it opened |
 | `RB01_auditor_verified_share_over_100pct.py` | The break: exits 1 while it is open, and 0 since `9830534` |
 | `_scratch/`, `rb04_flexheg/` | Its attack scripts |
-| `main_runs/` | Each script run once more by the builder, in the main checkout at `ad04294` |
+| `main_runs/` | Each script run once more by the builder, in the main checkout at `ad04294`. The outputs don't name the commit: that is the builder's word |
 
 **Two parts.** The first report left target 3 mostly untried, so the builder sent the agent back to finish the brief, with
 no finding and no hint about the code. The message named what the first report itself called untried.
@@ -25,7 +25,7 @@ these statements are wrong or say too much:
 
 | The report says | What the runs show |
 |---|---|
-| Part 1 took about 1 h 55 min | 37 minutes. Part 2 took 21 |
+| Part 1 took about 1 h 55 min | 37 minutes. Part 2 took 21. Both by the builder's session, which is not in the repository |
 | Target 1: a second encoding of the same point (`x+q`) was refused | It was never sent: for round 1000 `x+q` does not fit, and the script skips it without a word |
 | Target 2: a missing `admission_sha256`, a malformed or future `admitted_by` and a missing `period_start` were refused | Only `aud_attacks.py` tried them, and its jobs have the wrong format: its honest control fails too, so its refusals show nothing. `aud_confirm.py` has the right format and covers five age cases |
 | Target 3: the slack at the edges of a window was refused | All eight shifted windows were stopped by the rule on the order of records. The slack was not reached |

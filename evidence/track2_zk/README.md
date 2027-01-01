@@ -120,7 +120,7 @@ The binary is `cvf-lookup.exe`, built by `lake build`. Every Windows run in sect
 
 - Later commits changed only a docstring in `CpTie.lean`, so lake never relinked that file.
 - The final check's `lake clean` (section 10) deleted it.
-- The Windows build is not bit-for-bit reproducible. Two clean builds at `93f2e27` differ in 4 bytes, the link timestamp in the COFF header and in the debug directory. They are identical once those are zeroed (`final/windows-rebuild.log`). So the SHA-256 above cannot be rebuilt, and the file is gone. The Linux build is reproducible (section 5).
+- The Windows build is not bit-for-bit reproducible. Two clean builds at `93f2e27` differ in 4 bytes, the link timestamp in the COFF header and in the debug directory. They are identical once those are zeroed (`final/windows-rebuild.log`). So the SHA-256 above cannot be rebuilt, and the file is gone. (Since 31 December 2026 there are two settings with which it is reproducible: [`windows_builds`](../phase20_runs/README.md).) The Linux build is reproducible (section 5).
 
 The model is the activation table that `cvf-lookup dump-table` writes:
 

@@ -1,0 +1,32 @@
+# Extract of GitHub Actions run 53083718327 (CPU checks, commit 6736122a330498c291af7440b842cf13cd1c72a2), job "Freeze hashes, tests and regressions": passed.
+# Lines selected by pattern from 'gh run view 53083718327 --log'; colour codes removed, nothing else changed.
+2027-01-01T03:42:09.1933333Z 11/11 frozen files match
+2027-01-01T03:42:09.1978341Z python -m pytest -q -p no:cacheprovider packages/contracts/tests
+2027-01-01T03:42:09.7967029Z 222 passed in 0.43s
+2027-01-01T03:42:09.8195285Z python -m pytest -q -p no:cacheprovider packages/pilot/tests
+2027-01-01T03:44:05.1431370Z 629 passed, 7 skipped in 115.19s (0:01:55)
+2027-01-01T03:44:05.1871579Z python -m pytest -q -p no:cacheprovider benchmarks/verifier_challenge/tests
+2027-01-01T03:44:30.2113283Z 167 passed, 1 xfailed in 24.91s
+2027-01-01T03:44:30.2417618Z python -m pytest -q -p no:cacheprovider packages/zk-research/fp2_audit/tests
+2027-01-01T03:44:32.9369462Z 8 passed in 2.58s
+2027-01-01T03:44:32.9596341Z python -m pytest -q -p no:cacheprovider benchmarks/lucid_studio/tests
+2027-01-01T03:44:54.3418393Z 95 passed in 21.25s
+2027-01-01T03:44:54.3744259Z python -m pytest -q -p no:cacheprovider benchmarks/inference_proofs/tests benchmarks/inference_proofs/systems/cvf-gpt2/tests
+2027-01-01T03:44:57.0414736Z 23 passed, 1 skipped in 2.55s
+2027-01-01T03:44:57.0633196Z python -m pytest -q -p no:cacheprovider benchmarks/public_h200/tests
+2027-01-01T03:44:57.2938889Z 4 passed in 0.11s
+2027-01-01T03:44:57.3167296Z CVF_ARENA_CHEATER="$RUNNER_TEMP/cheater.py" python -m pytest -q -p no:cacheprovider -rs benchmarks/verification_arena/tests
+2027-01-01T03:46:08.5592908Z 144 passed, 4 deselected in 54.28s
+2027-01-01T03:46:09.0872004Z python -B evidence/redteam/regressions/run_all.py
+2027-01-01T03:46:09.1253424Z # command python evidence/redteam/regressions/run_all.py
+2027-01-01T03:46:48.8187683Z regression                              status  detail
+2027-01-01T03:46:48.8189787Z R02_pebbling_predictable_challenges.py  PASS    R02 pebbling-predictable-challenges: PASS -- the sweep result (11686, 336, 710, 721) is not reproducible from the public constant ((7496, 185, 540, 644)): challenges are unpredictable
+2027-01-01T03:46:48.8191059Z R03_timechannel_calibration_poison.py   PASS    R03 timechannel-calibration-poison: PASS poison[ws=0.354 flag=0.000 cov=1.000] clean[ws=0.332 flag=1.000 cov=1.000] alpha=0.010 (want flag>=0.5 OR cov>=0.95 at ws>=0.15)
+2027-01-01T03:46:48.8192018Z R04_f70_busy_floor_allowlist_omit.py    PASS    R04 f70-busy-floor-allowlist-omit: PASS (reanalyze refused the raw-poisoned bundle: exit 1; baseline floor sum 980.2)
+2027-01-01T03:46:48.8193460Z R05_f76_missing_whole_npz_digest.py     PASS    R05 f76-missing-whole-npz-digest: PASS (verify refused a new trial missing the whole-file raw_npz_sha256) verify exit=1 raw_digest_ok=False raw_digest="the chain records no raw_npz_sha256 that is a valid SHA-256 equal to  (removed whole-file raw_npz_sha256; aud_hid mutated so raw.npz c711ba30c7b4 -> d8a94e286169; re-signed with the trial's OWN key) [MEASURED_CPU:Intel64 Family 6 Model 186]
+2027-01-01T03:46:48.8195204Z R06_f89_null_raw_npz_sha256.py          PASS    R06 f89-null-raw-npz-sha256: PASS (every command refused) exits verify=1 reanalyze=1 pool=2 dcbus-analyze=1 (raw_npz_sha256=null, aud_hs x3, re-signed with the trial's OWN key; plus 0/''/upper/short/other-file values on verify) [MEASURED_CPU:Intel64 Family 6 Model 186]
+2027-01-01T03:46:48.8198460Z R07_f99_zero_storage_deadline.py        PASS    R07 f99-zero-storage-deadline: PASS (a prover storing no labels misses the deadline in every session) default n = 2^16; honest accepted 3/3; zero-label provers rejected on time: plain 10/10, fast 10/10 [MEASURED_CPU:Intel64 Family 6 Model 186]
+2027-01-01T03:46:48.8199923Z R08_timechannel_slope_poison.py         PASS    R08 timechannel-slope-poison: PASS anchored: idle_gated[cov=1.000..1.000 flagged=4/4 refused=0] work_prop[cov=1.000..1.000 flagged=4/4 refused=0] honest[cov=nan..nan flagged=0/4 refused=0] frac=0.2 seeds=101,102 both clock regimes
+2027-01-01T03:46:48.8201636Z RP6b_arena_hex64_newline.py             PASS    RP6b arena-hex64-newline: PASS (non-64-lowercase-hex state_sha256 refused) state_sha256=<hex>+chr(10) len=65 is_64lc_hex=False receive_commitment_problems=["state_sha256 is 'e61f2535590f2a9ddd37ea9bc9290fdd9e002fecedb00ae08cfc1c866251f81c\\n': not 64 lowercase hex"] full_protocol_accept=None [MEASURED_CPU:Intel64 Family 6 Model 186]
+2027-01-01T03:46:48.8203380Z 9 regressions: 0 FAIL, 8 PASS, 1 SKIP
+2027-01-01T03:46:48.8203832Z (FAIL is EXPECTED for a CONFIRMED finding: the test asserts the secure behaviour and so fails while the bypass is present.)

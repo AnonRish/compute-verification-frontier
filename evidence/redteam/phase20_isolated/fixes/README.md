@@ -1,7 +1,7 @@
 # Fixes that wait for the owner
 
 Each would change a frozen file, the chip's design, or what existing tests mean. So none is applied. Each was tested on a copy of `53d7609`
-with the patch. To look at one: `git apply evidence/redteam/phase20_isolated/fixes/<name>.patch`, then run its test.
+with the patch, and again with every output kept: [`run_fixes.log`](run_fixes.log), by [`run_fixes.sh`](run_fixes.sh). To look at one: `git apply evidence/redteam/phase20_isolated/fixes/<name>.patch`, then run its test.
 
 | Patch | What it closes | What it changes | Test, without and with the patch |
 |---|---|---|---|

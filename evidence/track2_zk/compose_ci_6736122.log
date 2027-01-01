@@ -1,0 +1,51 @@
+# Extract of GitHub Actions run 53083718296 (Lean proofs, commit 6736122a330498c291af7440b842cf13cd1c72a2), job "Core Lean build, axiom audit and regressions": passed.
+# Lines selected by pattern from 'gh run view 53083718296 --log'; nothing else changed.
+2027-01-01T03:42:04.8870471Z Complete job name: Mathlib build of real/ and its axiom audit
+2027-01-01T03:42:06.8280025Z   nanoda-allow-sorry: true
+2027-01-01T03:42:24.7503922Z Received 134217728 of 2099025028 (6.4%), 128.0 MBs/sec
+2027-01-01T03:42:25.7548883Z Received 398458880 of 2099025028 (19.0%), 189.9 MBs/sec
+2027-01-01T03:42:26.7554869Z Received 545259520 of 2099025028 (26.0%), 173.2 MBs/sec
+2027-01-01T03:42:27.7564886Z Received 801112064 of 2099025028 (38.2%), 190.8 MBs/sec
+2027-01-01T03:42:28.8625018Z Received 939524096 of 2099025028 (44.8%), 175.2 MBs/sec
+2027-01-01T03:42:29.8632683Z Received 1166016512 of 2099025028 (55.6%), 181.9 MBs/sec
+2027-01-01T03:42:31.0194617Z Received 1342177280 of 2099025028 (63.9%), 176.1 MBs/sec
+2027-01-01T03:42:32.0234790Z Received 1589641216 of 2099025028 (75.7%), 183.3 MBs/sec
+2027-01-01T03:42:33.2134087Z Received 1744830464 of 2099025028 (83.1%), 175.8 MBs/sec
+2027-01-01T03:42:34.2169213Z Received 1958739968 of 2099025028 (93.3%), 178.5 MBs/sec
+2027-01-01T03:42:35.1711053Z Received 2099025028 of 2099025028 (100.0%), 175.3 MBs/sec
+2027-01-01T03:43:42.0921898Z Build completed successfully (4815 jobs).
+2027-01-01T03:44:01.6669462Z Sent 134217728 of 2098816354 (6.4%), 128.0 MBs/sec
+2027-01-01T03:44:02.6670294Z Sent 603979776 of 2098816354 (28.8%), 288.0 MBs/sec
+2027-01-01T03:44:03.6704981Z Sent 1140850688 of 2098816354 (54.4%), 362.5 MBs/sec
+2027-01-01T03:44:04.6682036Z Sent 1897489762 of 2098816354 (90.4%), 452.3 MBs/sec
+2027-01-01T03:44:04.8101871Z Sent 2098816354 of 2098816354 (100.0%), 483.1 MBs/sec
+2027-01-01T03:44:07.7235175Z 2701 declarations listed, 2701 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors
+2027-01-01T03:42:03.3228075Z Complete job name: Core Lean build, axiom audit and regressions
+2027-01-01T03:42:04.5276440Z   nanoda-allow-sorry: true
+2027-01-01T03:42:21.6171370Z Received 7404083 of 7404083 (100.0%), 37.2 MBs/sec
+2027-01-01T03:42:21.9847279Z Build completed successfully (82 jobs).
+2027-01-01T03:42:22.6059879Z Sent 7408964 of 7408964 (100.0%), 28.2 MBs/sec
+2027-01-01T03:42:23.2343954Z 'ZkResearch.Compose.Check' does not depend on any axioms
+2027-01-01T03:42:23.2344338Z 'ZkResearch.Compose.World' does not depend on any axioms
+2027-01-01T03:42:23.2344670Z 'ZkResearch.Compose.SoundIn' does not depend on any axioms
+2027-01-01T03:42:23.2345123Z 'ZkResearch.Compose.Undetected' does not depend on any axioms
+2027-01-01T03:42:23.2345486Z 'ZkResearch.Compose.Hits' does not depend on any axioms
+2027-01-01T03:42:23.2345913Z 'ZkResearch.Compose.hits_of_undetected' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2346390Z 'ZkResearch.Compose.undetected_of_hits' does not depend on any axioms
+2027-01-01T03:42:23.2346824Z 'ZkResearch.Compose.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2347364Z 'ZkResearch.Compose.hidden_iff_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2347790Z 'ZkResearch.Compose.single_iff' does not depend on any axioms
+2027-01-01T03:42:23.2348195Z 'ZkResearch.Compose.hits_of_cons' does not depend on any axioms
+2027-01-01T03:42:23.2348603Z 'ZkResearch.Compose.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2349091Z 'ZkResearch.Compose.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2349630Z 'ZkResearch.Compose.undetected_le_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2350168Z 'ZkResearch.Compose.undetected_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2350707Z 'ZkResearch.Compose.brokenWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2351193Z 'ZkResearch.Compose.brokenWeight_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2351763Z 'ZkResearch.Compose.le_brokenWeight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2352270Z 'ZkResearch.Compose.some_le_brokenWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T03:42:23.2352860Z 'ZkResearch.Compose.hides' depends on axioms: [propext]
+2027-01-01T03:42:23.2353227Z 'ZkResearch.Compose.hides_iff' depends on axioms: [propext, Quot.sound]
+2027-01-01T03:42:23.2353670Z 'ZkResearch.Compose.singles' depends on axioms: [propext]
+2027-01-01T03:42:23.2354099Z 'ZkResearch.Compose.mem_singles' depends on axioms: [propext, Quot.sound]
+2027-01-01T03:42:23.4848983Z 431 declarations listed, 431 answered; 0 use an axiom outside ['Classical.choice', 'Quot.sound', 'propext'] (0 use sorryAx); 0 without an answer; 0 errors

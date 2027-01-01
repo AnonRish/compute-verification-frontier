@@ -35,7 +35,7 @@ Code: `benchmarks/verification_arena/`. Native Windows, Python 3.12.10, no GPU, 
 | `h100_bound.run1.json` (Phase 19) | The 26%, 14% and 11% in that page's last sentence, with every input. All the rates are guesses | `[SIMULATED_ONLY]` |
 | `sim_unpatched.run1.json`, `logs/sim_unpatched.run1.log` (Phase 19) | The same emulator without our fixes: **every check FAILS**, as `sim/README.md` says. Made after the audit asked for it, with the commits of GPGPU-Sim and Accel-Sim and the patch's SHA-256 | `[SIMULATED_ONLY]` |
 | `logs/walk_code.run1.log`, `logs/compile_four_chips.run1.log` (Phase 19) | The walk's machine code before and after `9e2251c`: the same highest register, reads in groups. And the CUDA file compiled at `9e2251c` for sm_75, sm_90, sm_100 and sm_103 without a message | compiler output, nothing ran |
-| Which code `cycles.run1.json` counted (it doesn't say) | The clean tree of `9e2251c`, on 31 December 2026: `run19.sh` made it in the same run as `sim.run1.json`, which records the commit. The T4 ran `068d993` and `f31ba9b` | - |
+| Which code `cycles.run1.json` counted (it doesn't say) | The clean tree of `9e2251c`, on 31 December 2026: [`run19.sh`](../../phase19_pilot/run19.sh) made it in the same run as `sim.run1.json`, which records the commit. The T4 ran `068d993` and `f31ba9b` | - |
 
 Phase 6 red-team results and the reproducer logs from before and after the fix are in `evidence/redteam/phase6/`.
 
