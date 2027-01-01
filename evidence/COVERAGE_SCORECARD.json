@@ -1,11 +1,11 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "1ee2123a34143d1f57436cd09071b91a8e681df6",
+  "commit": "796785c9b9bbddfe131b2988bd0ddeab5984586d",
   "tree": "clean",
-  "utc": "2026-12-31T22:52:11+00:00",
+  "utc": "2027-01-01T04:02:55+00:00",
   "python": "3.12.10",
-  "traceability_commit": "cb275dcd221bc58fdacd68a390ead7db34163f39",
+  "traceability_commit": "6736122a330498c291af7440b842cf13cd1c72a2",
   "traceability_tree": "clean"
  },
  "canary": {
@@ -1597,8 +1597,8 @@
     "id": "VP-IO.4",
     "status": "implemented",
     "verdict": "traced",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 2,
+    "tests_passed": 2
    },
    {
     "id": "VP-IO.5",
@@ -1744,8 +1744,8 @@
     "id": "VP-2.12",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 4,
+    "tests_passed": 4
    },
    {
     "id": "VP-2.13",
@@ -1814,8 +1814,8 @@
     "id": "VP-3.6",
     "status": "implemented",
     "verdict": "traced",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 2,
+    "tests_passed": 2
    },
    {
     "id": "VP-3.7",
@@ -1828,8 +1828,8 @@
     "id": "VP-3.8",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 3,
-    "tests_passed": 3
+    "tests": 4,
+    "tests_passed": 4
    },
    {
     "id": "VP-3.9",
@@ -1905,8 +1905,8 @@
     "id": "GI-WS-05",
     "status": "implemented",
     "verdict": "traced",
-    "tests": 2,
-    "tests_passed": 2
+    "tests": 3,
+    "tests_passed": 3
    },
    {
     "id": "GI-WS-06",
@@ -1926,15 +1926,15 @@
     "id": "GI-WS-08",
     "status": "implemented",
     "verdict": "traced",
-    "tests": 5,
-    "tests_passed": 5
+    "tests": 6,
+    "tests_passed": 6
    },
    {
     "id": "GI-WS-09",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 3,
-    "tests_passed": 3
+    "tests": 4,
+    "tests_passed": 4
    },
    {
     "id": "GI-WS-10",
@@ -2010,15 +2010,15 @@
     "id": "GI-T3",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 3,
-    "tests_passed": 3
+    "tests": 4,
+    "tests_passed": 4
    },
    {
     "id": "GI-T4",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 2,
+    "tests_passed": 2
    },
    {
     "id": "GI-OP.1",
@@ -2031,22 +2031,22 @@
     "id": "GI-OP.2",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 2,
-    "tests_passed": 2
+    "tests": 3,
+    "tests_passed": 3
    },
    {
     "id": "GI-OP.3",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 2,
+    "tests_passed": 2
    },
    {
     "id": "GI-OP.4",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 4,
+    "tests_passed": 4
    },
    {
     "id": "GI-OP.5",
@@ -2356,8 +2356,8 @@
     "id": "HP-3.3.4e",
     "status": "partial",
     "verdict": "partial: cited tests pass",
-    "tests": 1,
-    "tests_passed": 1
+    "tests": 2,
+    "tests_passed": 2
    },
    {
     "id": "HP-3.3.5",
