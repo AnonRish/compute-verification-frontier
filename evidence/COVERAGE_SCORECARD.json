@@ -1,9 +1,9 @@
 {
  "schema": "cvf.coverage-scorecard/1",
  "header": {
-  "commit": "796785c9b9bbddfe131b2988bd0ddeab5984586d",
+  "commit": "947d612dd4d1a2243944d65397e14fefe3822e47",
   "tree": "clean",
-  "utc": "2027-01-01T04:02:55+00:00",
+  "utc": "2027-01-01T07:30:27+00:00",
   "python": "3.12.10",
   "traceability_commit": "6736122a330498c291af7440b842cf13cd1c72a2",
   "traceability_tree": "clean"
