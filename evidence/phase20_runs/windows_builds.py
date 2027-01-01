@@ -10,6 +10,7 @@ import hashlib
 import io
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -30,12 +31,13 @@ def out(*cmd, cwd=ROOT, env=None) -> str:
 
 def build(pkg: Path, settled: bool) -> dict:
     """Link the three programs again and hash them. settled: with the two settings that keep the link time out of the files."""
-    env = {k: v for k, v in os.environ.items() if k not in ("SOURCE_DATE_EPOCH", "RUSTFLAGS", "CARGO_TARGET_DIR")}
+    env = {k: v for k, v in os.environ.items() if k not in ("SOURCE_DATE_EPOCH", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_TARGET_DIR")}
     if settled:
-        env.update(SOURCE_DATE_EPOCH="0", RUSTFLAGS=f"-C link-arg=/Brepro --remap-path-prefix={pkg}=.")
+        env.update(SOURCE_DATE_EPOCH="0", CARGO_ENCODED_RUSTFLAGS=f"-Clink-arg=/Brepro\x1f--remap-path-prefix={pkg}=.")   # RUSTFLAGS splits at spaces
     files = {n: pkg / ".lake/build/bin" / n for n in LEAN} | {RUST: pkg / "target/release" / RUST}
-    for f in (*files.values(), pkg / "target/release/deps" / RUST):
-        f.unlink(missing_ok=True)
+    for n in LEAN:
+        files[n].unlink(missing_ok=True)
+    shutil.rmtree(pkg / "target", ignore_errors=True)            # without the program alone cargo takes back its own copy and links nothing
     out("lake", "build", *(n[:-4] for n in LEAN), cwd=pkg, env=env)
     out("cargo", "build", "--release", "--offline", "--bin", RUST[:-4], cwd=pkg, env=env)
     return {n: hashlib.sha256(f.read_bytes()).hexdigest() for n, f in files.items()}

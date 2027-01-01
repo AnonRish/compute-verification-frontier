@@ -166,7 +166,7 @@ Each row says what has been established, how, and the largest gap that remains. 
 | Energy and busy-time accounting | Signed trial records refuse every tested tampering of their raw data; the calibration-poisoning fix holds in simulation | `MEASURED_CPU`, `SIMULATED_ONLY` | No H100/H200 run, no independent power meter, no passing GPU run; co-running work beats the time bound with locked clocks (simulated) |
 | Memory challenges | Challenges are unpredictable; a prover storing nothing misses the deadline against the rebuilders tested | `MEASURED_CPU` | A prover storing half the data passes; fast native or GPU rebuilders are not bounded; no HBM run |
 | Chip-level designs | Every formal RTL task, Lean and SMT contract and firmware test passes; CI loads the eBPF program through the kernel's verifier | `SBY_PROVED`, `LEAN_PROVED`, `MEASURED_CPU` | Nothing physical: crypto stubbed in the proofs, no fabrication |
-| Red-team regressions | Every confirmed break has a standalone test. All pass except RB04 to RB06 of Phase 19, which keep three sentences that Phase 20 corrected | `MEASURED_CPU` | The red teams are AI agents isolated by instruction only; the newest fixes have not been re-attacked |
+| Red-team regressions | Every confirmed break has a standalone test. All pass except four scripts that keep old sentences, since corrected: RB04 to RB06 of Phase 19 and RB08 of Phase 20 | `MEASURED_CPU` | The red teams are AI agents isolated by instruction only; the newest fixes have not been re-attacked |
 
 <details>
 <summary><b>Proof-checked verifiers</b>: figures, tags and evidence</summary>

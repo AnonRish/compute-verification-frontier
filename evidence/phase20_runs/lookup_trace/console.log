@@ -1,0 +1,42 @@
+commit in the archive: 6736122a330498c291af7440b842cf13cd1c72a2
+2027-01-01T03:41:55Z
+/var/tmp/cvf20/a4/build1/packages/zk-research/bridge/opentrace.c: In function 'resolve.constprop':
+/var/tmp/cvf20/a4/build1/packages/zk-research/bridge/opentrace.c:99:28: warning: '__builtin___snprintf_chk' output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf20/a4/build1/packages/zk-research/bridge/opentrace.c:15:
+In function 'snprintf',
+    inlined from 'resolve.constprop' at /var/tmp/cvf20/a4/build1/packages/zk-research/bridge/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: '__builtin___snprintf_chk' output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+run 1: cvf-lookup 96e63bef9aead7598ed2cb89afe75a0b3c59f1c8c6e42c737928315744734f0f
+/var/tmp/cvf20/a4/build2/packages/zk-research/bridge/opentrace.c: In function 'resolve.constprop':
+/var/tmp/cvf20/a4/build2/packages/zk-research/bridge/opentrace.c:99:28: warning: '__builtin___snprintf_chk' output may be truncated before the last format character [-Wformat-truncation=]
+   99 |   snprintf(out, max, "%s/%s", base, path);
+      |                            ^
+In file included from /usr/include/stdio.h:974,
+                 from /var/tmp/cvf20/a4/build2/packages/zk-research/bridge/opentrace.c:15:
+In function 'snprintf',
+    inlined from 'resolve.constprop' at /var/tmp/cvf20/a4/build2/packages/zk-research/bridge/opentrace.c:99:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:10: note: '__builtin___snprintf_chk' output 2 or more bytes (assuming 4097) into a destination of size 4096
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+run 2: cvf-lookup 96e63bef9aead7598ed2cb89afe75a0b3c59f1c8c6e42c737928315744734f0f
+two clean builds give the same binary: True
+run 1: trace True, control True, exe_sha256 in the trace is the built file's: True, case files opened ['<case>/claimed.txt', '<case>/proof/meta.txt', '<case>/proof/mult.bin', '<case>/request.txt'], weight-like [], GPU []
+run 2: trace True, control True, exe_sha256 in the trace is the built file's: True, case files opened ['<case>/claimed.txt', '<case>/proof/meta.txt', '<case>/proof/mult.bin', '<case>/request.txt'], weight-like [], GPU []
+PASS
+
+real	0m32.674s
+user	0m0.045s
+sys	0m0.030s

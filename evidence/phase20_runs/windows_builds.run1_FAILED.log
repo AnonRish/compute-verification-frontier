@@ -1,0 +1,11 @@
+# commit 6736122a330498c291af7440b842cf13cd1c72a2, from git archive; 2027-01-01T03:42:35Z; Windows-11-10.0.26300-SP0
+# rustc 1.100.0 (0ef1bc386 2026-11-09); lean-toolchain leanprover/lean4:v4.36.0
+cargo build --release --offline --bin pebble_bench: exit 101
+error: failed to run `rustc` to learn about target-specific information
+
+Caused by:
+  process didn't exit successfully: `<home>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe - --crate-name ___ --print=file-names -C link-arg=/Brepro '--remap-path-prefix=<home>\AppData\Local\Temp\tmpyflwx82f\a' much longer 'name\packages\zk-research=.' --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg -Wwarnings` (exit code: 1)
+  --- stderr
+  error: --remap-path-prefix must contain '=' between FROM and TO
+
+

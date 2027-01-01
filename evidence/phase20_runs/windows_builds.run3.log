@@ -1,0 +1,9 @@
+# commit 6736122a330498c291af7440b842cf13cd1c72a2, from git archive; 2027-01-01T03:45:43Z; Windows-11-10.0.26300-SP0
+# rustc 1.100.0 (0ef1bc386 2026-11-09); lean-toolchain leanprover/lean4:v4.36.0
+ok   cvf-lookup.exe: two folders, with the settings: fc222b9d0d91420d64d54b976bf537553f0d3346a0dc3cdd4dad13b16d3efe16 fc222b9d0d91420d64d54b976bf537553f0d3346a0dc3cdd4dad13b16d3efe16
+ok   cvf-lookup.exe: one folder, without them:     e30075e15090f4024f3263c38a369810d149f54035fc5b2078b686589b109b09 48efbd7db6f3d9586a36969fb0d12c9fd73d22487dd243a3ea48c3c7c0427ec4
+ok   cvf-bf16.exe: two folders, with the settings: 245d73e19d3c985d006dc01c96e1420c604551876743f243305a6bc2994dca99 245d73e19d3c985d006dc01c96e1420c604551876743f243305a6bc2994dca99
+ok   cvf-bf16.exe: one folder, without them:     44397468b43198a74ef1891c4cf71a9e9bc03e5e305607fe20df5777755a3078 27c93b75775b8d11d71daf570eb07bc7e3f24afbe7a83551819a2854fd60c2cf
+ok   pebble_bench.exe: two folders, with the settings: eb6c134ec909848ea45caad0fde20759253ad3886a396a73f809ea8b51ceef0e eb6c134ec909848ea45caad0fde20759253ad3886a396a73f809ea8b51ceef0e
+ok   pebble_bench.exe: one folder, without them:     b26ed63b1a942724df48e5794c90bed7594bc81051e4d3ee4f646e5491d1de4e 536549c3e0bed7caf08a9604353b784668367b5ed2471cab0c272f429d4aaad4
+0 not as expected

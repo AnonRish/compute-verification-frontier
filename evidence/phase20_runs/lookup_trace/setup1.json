@@ -1,0 +1,12 @@
+{
+  "commitment": "10e8f2f3c623492e7df746dc98ab8e012d0840c10f0bb54c535a5aa6f8d4c77e",
+  "perturbed_commitment": "019c19963d9baf52923905490d79e2d2eab379622696d5d9dd20015f4c9231b3",
+  "perturbation": {
+    "file": "hswish_q88.safetensors",
+    "tensor": "table",
+    "dtype": "U16",
+    "before": "0080",
+    "after": "0180"
+  },
+  "model_bytes": 131152
+}
