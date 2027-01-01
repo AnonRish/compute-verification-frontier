@@ -78,7 +78,7 @@ def record(chain, m: Manifest, d: Decision) -> str:
 
 
 # ---- an approved list of operations as GPU machine code -------------------------------------------------------------------
-GPU_ARCH = "sm_90"                                        # H100, H200
+GPU_ARCH = "sm_90"                                        # H100, H200. sm_100: B200, sm_103: B300, sm_107: Rubin (needs a newer nvcc than 13.2; 13.5 has it)
 GPU_WIDTH = 16                                            # numbers in the row that one thread works on
 # Each operation changes the row v of W numbers. The two with weights read them from w and move on. A small set to show the mechanism.
 GPU_OPS = {
@@ -110,9 +110,15 @@ def cuda_source(ops) -> str:
             "    for (int i = 0; i < W; ++i) out[(size_t)r * W + i] = v[i];\n    (void)t; (void)w;\n}\n")
 
 
+CODE = (".text", ".rel.text", ".rela.text", ".nv.constant", ".nv.capmerc.text", ".nv.merc.rel.text", ".nv.merc.rela.text")
+
+
 def machine_code(cubin: bytes) -> list:
     """(section name, bytes) of the code, its relocations and the constants it reads, in name order, from the 64-bit ELF file that nvcc writes. The other
-    sections (notes, symbols, debug data) can name the compiler's options and are left out."""
+    sections (notes, symbols, debug data) are left out, so two files with the same code can still differ: a loader has to compare the whole file.
+
+    For Blackwell and Rubin nvcc writes the code a second time, in another form (.nv.capmerc.text and its relocations). The help of NVIDIA's tools
+    doesn't mention it; an outside analysis (grigoryevko.github.io/nvopen-tools) says that the driver makes the final machine code from it."""
     if cubin[:6] != b"\x7fELF\x02\x01":
         raise ValueError("not a 64-bit little-endian ELF file")
     start, = struct.unpack_from("<Q", cubin, 0x28)
@@ -122,19 +128,22 @@ def machine_code(cubin: bytes) -> list:
     out = []
     for name, kind, _, _, at, length in head:
         text = cubin[base + name:cubin.index(b"\0", base + name)].decode()
-        if text.startswith((".text", ".rel.text", ".rela.text", ".nv.constant")) and kind != 8:      # 8: a section without bytes in the file
+        if text.startswith(CODE) and kind != 8:           # 8: a section without bytes in the file
             out.append((text, cubin[at:at + length]))
     if not any(n.startswith(".text") and code for n, code in out):
         raise ValueError("no machine code in this file")
     return sorted(out)
 
 
-def approved_machine_code(ops, nvcc=None, workdir=None) -> dict:
-    """The SHA-256 of the machine code that an approved list of operations compiles to, for an auditor to publish and a loader to compare with.
+def approved_machine_code(ops, nvcc=None, workdir=None, arch=GPU_ARCH) -> dict:
+    """The SHA-256 of the file that an approved list of operations compiles to, for an auditor to publish and a loader to compare with. It covers the whole
+    file: the code in all its forms, and also the symbols, which say where a kernel starts. `code_sha256` is of the code alone, to compare compilers. Until
+    Phase 21 only that was given, under the name `sha256`, and without the second form of the code that files for Blackwell hold.
 
     It says that this list, with this compiler, gives this code, and that anyone can repeat that. It does not say which code a GPU really
-    runs: for that something the operator doesn't control has to read the code that was loaded. Another version of nvcc gives another digest, so
-    the version is returned too. Two lists that the compiler turns into the same code share a digest, rightly: nvcc 13.2 does that with relu once or twice."""
+    runs: for that something the operator doesn't control has to read the code that was loaded. Another version of nvcc gives another file, so the
+    version is returned too. Its code can still be the same: for the list in the tests, 13.2 and 13.5 agree for the H100 and differ for the B200 and
+    B300. Two lists that the compiler turns into the same code share a digest, rightly: nvcc 13.2 does that with relu once or twice."""
     source = cuda_source(ops)
     exe = shutil.which(str(nvcc or "nvcc"))
     if exe is None:
@@ -142,11 +151,12 @@ def approved_machine_code(ops, nvcc=None, workdir=None) -> dict:
     with tempfile.TemporaryDirectory(dir=workdir) as d:
         src, out = Path(d) / "approved.cu", Path(d) / "approved.cubin"
         src.write_text(source, encoding="utf-8", newline="\n")
-        subprocess.run([exe, "-cubin", f"-arch={GPU_ARCH}", "-O3", str(src), "-o", str(out)], check=True, capture_output=True, text=True)
-        sections = machine_code(out.read_bytes())
+        subprocess.run([exe, "-cubin", f"-arch={arch}", "-O3", str(src), "-o", str(out)], check=True, capture_output=True, text=True)
+        cubin = out.read_bytes()
+    sections = machine_code(cubin)
     said = subprocess.run([exe, "--version"], check=True, capture_output=True, text=True).stdout
     h = hashlib.sha256()
     for name, code in sections:
         h.update(len(name).to_bytes(8, "big") + name.encode() + len(code).to_bytes(8, "big") + code)
-    return {"sha256": h.hexdigest(), "arch": GPU_ARCH, "nvcc": re.search(r"V[\d.]+", said)[0],
+    return {"sha256": hashlib.sha256(cubin).hexdigest(), "code_sha256": h.hexdigest(), "arch": arch, "nvcc": re.search(r"V[\d.]+", said)[0],
             "bytes": sum(len(c) for _, c in sections), "ops": list(ops)}

@@ -17,7 +17,8 @@ def load(name):
     return mod
 
 
-C, P, R = load("cycles"), load("predict"), load("run_sim")
+C, P, R, E = load("cycles"), load("predict"), load("run_sim"), load("estimate")
+OUTSIDE = json.loads((SIM / "outside.json").read_text(encoding="utf-8"))
 
 
 def sass(*code) -> str:
@@ -118,6 +119,27 @@ def test_the_comparison_says_when_a_measurement_is_outside(tmp_path, capsys):
     assert capsys.readouterr().out.splitlines()[1:] == ["OUTSIDE bulk check's walk on a T4: measured 100 GB/s, predicted 250 (125 to 320)"]
 
 
+def test_a_step_of_the_walk_is_counted_along_its_real_path():
+    """The main loop runs twice, the loop for a remainder is skipped, and a path that doesn't read the whole granule is refused."""
+    text = (["MOV R1, R2", "@P1 BRA 0xc"] + ["LDG.E.64 R4, [R6]"] * 8 + ["IMAD R1, R1, R4", "@!P0 BRA 0x2"]           # 0 to 11: head and main loop
+            + ["@P0 BRA 0xf", "LDG.E.64 R4, [R6]", "@P2 BRA 0xd", "SHFL R1, R1", "@!P3 BRA 0x0", "EXIT"])               # 12 to 17
+    code = [(i, t, 1) for i, t in enumerate(text)]
+    assert [a for a, _, _ in C.walk_step(code)] == [0, 1, *range(2, 12), *range(2, 12), 12, 15, 16]
+    with pytest.raises(ValueError, match="does not read"):
+        C.walk_step([(a, "BRA 0xf" if a == 12 else "LDG.E.64 R4, [R6]" if a == 15 else t, s) for a, t, s in code])
+
+
+def test_each_simulated_chip_has_its_published_bandwidth_and_a_shuffle_latency():
+    """The H100 NVL had 48 memory parts and the clock for 40 until Phase 21: 20% more than its 3.9 TB/s."""
+    for name, published in (("H100 NVL", 3900), ("H200 SXM", 4800), ("B300 SXM", 8000)):
+        folder, slice_, mhz, x = R.CHIPS[name]
+        assert int(x["gpgpu_n_mem"]) * slice_ * 32 * int(x["gpgpu_clock_domains"].split(":")[3]) / 1e3 == pytest.approx(published, rel=0.01)
+        assert int(x["gpgpu_n_clusters"]) * slice_ == {"B300 SXM": 148}.get(name, 132) and x["gpgpu_clock_domains"].startswith(f"{mhz}:")
+    assert set(R.TIMED) == set(R.CHIPS) and all(len(x["ptx_opcode_latency_int"].split(",")) == 6 for *_, x in R.CHIPS.values())
+    pace = R.rate(["pace", "100", "512", "10", "2"], R.LAUNCH + 1000, 1000, 6)
+    assert pace == {"bytes": 512 * 8 * 20, "gb_per_s_whole_chip": round(512 * 8 * 20 * 6 / 1000, 1)}
+
+
 def test_the_byte_runs_reach_what_the_red_team_found_untested():
     """RB08 to RB11 of Phase 19: faults that every size of the first list let through."""
     walks = [[int(x) for x in k[1:]] for k in R.BYTES if k[0] == "walk"]                # granules, words, walks, steps
@@ -160,3 +182,59 @@ def test_the_byte_runs_leave_the_settings_of_the_first_list():
     """RB10 of Phase 20: every slow label had cost 8, no session had more than 200 rounds and no run more than 16 walks."""
     assert {int(k[2]) for k in R.BYTES if k[0] == "fill"} > {8, 64} and max(int(k[2]) for k in R.BYTES if k[0] == "fill") > 64
     assert max(int(k[2]) for k in R.BYTES if k[0] == "answer") >= 1000 and max(int(k[3]) for k in R.BYTES if k[0] == "walk") > 32
+
+
+def fake_estimate():
+    """Inputs for estimate.py: two compilers, one of them without Rubin, a simulator run and a T4."""
+    archs = ("sm_90", "sm_100", "sm_103", "sm_107")
+    cycles = [{"nvcc": v, "round": {a: {"cycles": c} for a in archs[:n]}, "walk_step": {a: {"instructions": 256} for a in archs[:n]}} for v, c, n in (("new", 5000, 4), ("old", 4000, 3))]
+    sim = {"all_as_expected": True, "commit": "0" * 40, "timed": []}
+    for chip, plain, walk in (("T4", 300.0, 180.0), ("H100 NVL", 3700.0, 3400.0), ("H200 SXM", 4000.0, 4000.0), ("B300 SXM", 5000.0, 5000.0)):
+        sim["timed"] += [{"chip": chip, "args": ["answer"], "cycles_a_read": 1000.0}, {"chip": chip, "args": ["bulk"], "gb_per_s_whole_chip": plain},
+                         {"chip": chip, "args": ["pace"], "gb_per_s_whole_chip": walk}]
+    return cycles, sim, fake()[2]
+
+
+def test_every_outside_figure_names_its_file_and_its_hash():
+    used = {(m["source"], m["file"]) for g in OUTSIDE["gpus"].values() for m in g["measured"]}
+    assert used == {(n, f) for n, s in OUTSIDE["sources"].items() for f in s["files"]}
+    assert all(re.fullmatch("[0-9a-f]{40}", s["commit"]) and all(re.fullmatch("[0-9a-f]{64}", h) for h in s["files"].values()) for s in OUTSIDE["sources"].values())
+
+
+def test_the_estimates_follow_from_the_outside_figures():
+    rows = E.estimate(OUTSIDE, *fake_estimate())
+    for n, r in rows.items():
+        for key in ("hash_cycles", "read_ns", "round_us", "memory_gb_s", "plain_read_gb_s", "walk_gb_s"):
+            if key in r:
+                assert r[key][1] <= r[key][0] <= r[key][2], (n, key)
+        assert all(b[1] <= b[0] <= b[2] for b in r.get("missing_at_most", {}).values())
+    assert rows["H200 SXM"]["hash_cycles"] == (5000, 0.98 * 4000, 1.02 * 5000) and rows["Rubin"]["hash_cycles"][1] == 0.98 * 5000
+    assert "round_us" not in rows["Rubin"] and rows["H100 NVL"]["round_us"][0] == pytest.approx(5000 / 1785 + 0.45, abs=0.001)
+    # 2,048 threads x 148 cores x 8 bytes on the way, for as long as the outside loop's 1,024 x 148 x 4 bytes took at 1,323.96 GB/s
+    assert rows["B300 SXM"]["plain_read_gb_s"][0] == pytest.approx(4 * 1323.96, rel=1e-3) and rows["H200 SXM"]["plain_read_gb_s"][0] == 4305.4
+    assert rows["B300 SXM"]["arithmetic_gb_s"] == pytest.approx((2 * 16 * 148 * 2.032, 4 * 16 * 148 * 2.032))
+    assert rows["T4"]["walk_gb_s"][0] == pytest.approx(0.6 * 250)
+    # the same formula and guesses as the H100 NVL's row in BULK.md, for a slightly larger arena
+    assert E.missing(OUTSIDE["gpus"]["H100 NVL"], 3900.0, (150e9, 0.2e9)) == pytest.approx(P.bound(3900.0), abs=0.002)
+
+
+def test_an_estimate_page_is_written_once_and_compared_with_the_right_gpu(tmp_path, capsys):
+    cycles, sim, t4 = fake_estimate()
+    for name, x in (("new", cycles[0]), ("old", cycles[1]), ("s", sim), ("t", t4)):
+        (tmp_path / f"{name}.json").write_text(json.dumps(x))
+    page = tmp_path / "page.md"
+    arg = ["--cycles", str(tmp_path / "new.json"), str(tmp_path / "old.json"), "--sim", str(tmp_path / "s.json"), "--t4", str(tmp_path / "t.json"), "--out", str(page)]
+    assert E.main(arg) == 0 and E.main(arg) == 2
+    real = {"gpu": "NVIDIA B300 SXM6 AC", "lookup_s": 500e-9, "round_s": 2.7e-6, "bulk_bytes_per_s": 1.0e12}
+    (tmp_path / "d.json").write_text(json.dumps(real))
+    (tmp_path / "b.json").write_text(json.dumps({"honest": {"bytes_per_s_median": 5.0e12}}))
+    capsys.readouterr()
+    ask = ["--compare", str(page.with_suffix(".json")), "--device", str(tmp_path / "d.json"), "--gpu"]
+    assert E.main([*ask, "B300 SXM", "--bulk", str(tmp_path / "b.json")]) == 0
+    assert [line.split()[0] for line in capsys.readouterr().out.splitlines()] == ["inside", "OUTSIDE", "inside", "inside"]
+    assert E.main([*ask, "H200 SXM"]) == 3
+    (tmp_path / "d.json").write_text(json.dumps({**real, "gpu": "NVIDIA H100 NVL"}))
+    assert E.main([*ask, "H100 SXM"]) == 3 and E.main([*ask, "H100 NVL"]) == 0
+    sim["timed"].pop()
+    (tmp_path / "s.json").write_text(json.dumps(sim))
+    assert E.main([*arg[:-1], str(tmp_path / "other.md")]) == 3            # a simulator run without the last chip's walk

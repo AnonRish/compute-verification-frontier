@@ -7,6 +7,8 @@ path of one round of `answer_kernel` gives the round's time in cycles, without i
 NVIDIA doesn't document that field (bits 105 to 108; found by others, see Jia et al., arXiv 1804.06826). The check on it is a
 measurement: for the Tesla T4 the sum has to agree with what the T4 needed (`--device`).
 
+It also counts the instructions of one step of the bulk check's walk, which waits for memory, so that count is no time: `estimate.py` turns it into a ceiling.
+
     python benchmarks/verification_arena/sim/cycles.py --cuda <folder with bin/nvcc and bin/cuobjdump> --device <device.json> --out cycles.json
 """
 from __future__ import annotations
@@ -21,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KERNELS = HERE.parent / "kernels"
-ARCHES = {"sm_75": "T4", "sm_90": "H100, H200", "sm_100": "B200", "sm_103": "B300"}
+ARCHES = {"sm_75": "T4", "sm_90": "H100, H200", "sm_100": "B200", "sm_103": "B300", "sm_107": "Rubin"}
 FIRST = re.compile(r"\s*/\*([0-9a-f]{4,})\*/\s+(.*?)\s*;?\s*/\* 0x([0-9a-f]{16}) \*/")
 SECOND = re.compile(r"\s*/\* 0x([0-9a-f]{16}) \*/")
 BRANCH = re.compile(r"\bBRA(?:\.\w+)*\s.*?(0x[0-9a-f]+)\s*$")
@@ -75,6 +77,31 @@ def round_path(code: list) -> list:
             raise ValueError("the path does not come back to the loop's end")
 
 
+def walk_step(code: list) -> list:
+    """The instructions of one step of `walk_kernel` over a granule of 512 words: its main loop (eight reads a lane) runs twice, and what is there for a
+    remainder is skipped."""
+    at = {a: i for i, (a, _, _) in enumerate(code)}
+    loops = sorted((a - t[0], at[t[0]], i) for i, (a, text, _) in enumerate(code) if (t := branch(text)) and t[0] < a)
+    reads = lambda i, j: sum(" LDG" in " " + code[k][1] for k in range(i, j))  # noqa: E731
+    _, head, end = loops[-1]
+    top, tail = min((h, e) for _, h, e in loops if head <= h and e < end and reads(h, e) == 8)
+    path, i, turns = [], head, 0
+    while i != end and len(path) < 2 * len(code):
+        path.append(code[i])
+        t = branch(code[i][1])
+        if i == tail:
+            turns += 1
+            i = top if turns < 2 else i + 1
+        elif t and (not t[1] or turns == 2 and reads(i, at[t[0]])):
+            i = at[t[0]]
+        else:
+            i += 1
+    path.append(code[end])
+    if sum("LDG" in text for _, text, _ in path) != 16:
+        raise ValueError("this path does not read a granule of 512 words with 32 lanes")
+    return path
+
+
 def count(path: list) -> dict:
     kinds = collections.Counter(t.split()[1 if t.startswith("@") else 0].split(".")[0] for _, t, _ in path)
     return {"instructions": len(path), "cycles": sum(max(1, s) for _, _, s in path), "kinds": dict(kinds.most_common(12))}
@@ -92,15 +119,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--cuda", type=Path, required=True)
     ap.add_argument("--device", type=Path, action="append", default=[], help="a T4's device.json, to check the method")
-    ap.add_argument("--arch", nargs="+", default=list(ARCHES))
+    ap.add_argument("--arch", nargs="+", default=[a for a in ARCHES if a != "sm_107"], help="sm_107 needs a newer nvcc than setup_sim.sh installs; 13.5 has it")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     nvcc = subprocess.run([a.cuda / "bin/nvcc", "--version"], check=True, capture_output=True, text=True).stdout
-    res = {"schema": "cvf-cycles/1", "tag": "[SIMULATED_ONLY]", "nvcc": re.search(r"V[\d.]+", nvcc)[0], "round": {}}
+    res = {"schema": "cvf-cycles/1", "tag": "[SIMULATED_ONLY]", "nvcc": re.search(r"V[\d.]+", nvcc)[0], "round": {}, "walk_step": {}}
     for arch in a.arch:
-        name, code = next((n, c) for n, c in functions(compile_sass(a.cuda, arch)).items() if "answer_kernel" in n)
-        res["round"][arch] = {"chips": ARCHES.get(arch, ""), **count(round_path(code))}
-        print(arch, res["round"][arch]["cycles"], "cycles in", res["round"][arch]["instructions"], "instructions")
+        code = functions(compile_sass(a.cuda, arch))
+        kernel = lambda name: next(c for n, c in code.items() if name in n)  # noqa: E731
+        res["round"][arch] = {"chips": ARCHES.get(arch, ""), **count(round_path(kernel("answer_kernel")))}
+        res["walk_step"][arch] = {"words": 512, "instructions": len(walk_step(kernel("walk_kernel")))}
+        print(arch, res["round"][arch]["cycles"], "cycles in", res["round"][arch]["instructions"], "instructions;",
+              res["walk_step"][arch]["instructions"], "instructions in a step of the walk")
     checks = []
     for p in a.device:
         d = json.loads(p.read_text(encoding="utf-8"))

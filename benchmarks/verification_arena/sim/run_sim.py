@@ -2,13 +2,13 @@
 it take? Needs setup_sim.sh first.
 
     python benchmarks/verification_arena/sim/run_sim.py --out evidence/benchmarks/verification_arena/sim.run1_<commit>.json
-    ... --time         adds two timing runs for a T4 and two for an H100 NVL (a few minutes)
+    ... --time         adds three timing runs for each of a T4, an H100 NVL, an H200 and a B300 (about twenty minutes)
 
 Every run compiles the kernels of this checkout first, and its file names them by SHA-256. Options that the compiler or the emulator would
 take from the environment are not passed on. The bytes are exact, for the sizes in BYTES and no others: the emulator executes every instruction. The times are a model `[SIMULATED_ONLY]`: it runs the compiler's
 portable code (PTX), not the chip's own, on settings that the Accel-Sim project tuned for other cards, and it has no address
-translation (TLB). So only code that mostly waits for memory is timed. A slice of a chip is simulated (its cores and memory
-channels in proportion) and scaled up.
+translation (TLB) and, except for the T4, no rows in its memory. So only code that mostly waits for memory is timed. A slice of a chip is simulated
+(its cores and memory channels in proportion) and scaled up.
 """
 from __future__ import annotations
 
@@ -29,12 +29,25 @@ ROOT = HERE.parents[2]
 LAUNCH = 5000                                             # -gpgpu_kernel_launch_latency of both models, in core cycles
 
 # The simulator's tested settings, changed to the chip and to a slice of it: (folder, slice, core MHz, changes).
-# T4: 40 cores, 256-bit GDDR6 at 10 Gb/s, 1,590 MHz. H100 NVL: 132 cores, 94 GB of HBM3 at 3.9 TB/s, 1,785 MHz at most.
+# T4: 40 cores, 256-bit GDDR6 at 10 Gb/s, 1,590 MHz. H100 NVL: 132 cores, HBM3 at 3.9 TB/s, 1,785 MHz at most. H200 SXM: 132 cores, 4.8 TB/s, 1,980 MHz.
+# B300 SXM: 148 cores, 8 TB/s, 2,032 MHz; the simulator has no settings for Blackwell, so everything else is the H200's.
+# A memory part of the last three delivers 32 bytes in each memory clock, so 48 parts need 2,539 MHz for 3.9 TB/s. Until Phase 21 the H100 NVL had 48 parts and
+# the clock for 40 (3,042 MHz), which is 20% too fast; sim.run1.json and h100_prediction.md were made with that.
+# The tested settings leave out the sixth number of two options, for the shuffle, and the simulator then takes whatever is in memory. Its own defaults are 32 and 4.
+SHUFFLE = {"ptx_opcode_latency_int": "4,4,4,4,21,32", "ptx_opcode_initiation_int": "2,2,2,2,2,4"}
+
+
+def hbm(folder: str, slice_: int, mhz: int, cores: int, parts: int, memory_mhz: int) -> tuple:
+    return folder, slice_, mhz, {"gpgpu_n_clusters": str(cores), "gpgpu_n_mem": str(parts), "gpgpu_n_chiplet_partition": "1", "gpgpu_perf_sim_memcpy": "0",
+                                 "gpgpu_clock_domains": f"{mhz}:{2 * mhz}:{2 * mhz}:{memory_mhz}", **SHUFFLE}
+
+
 CHIPS = {
     "T4": ("SM75_RTX2060", 4, 1590, {"gpgpu_n_clusters": "10", "gpgpu_n_mem": "4", "gpgpu_perf_sim_memcpy": "0",
-                                     "gpgpu_clock_domains": "1590:1590:1590:2500.5"}),
-    "H100 NVL": ("SM90_H100", 6, 1785, {"gpgpu_n_clusters": "22", "gpgpu_n_mem": "8", "gpgpu_n_chiplet_partition": "1",
-                                        "gpgpu_perf_sim_memcpy": "0", "gpgpu_clock_domains": "1785:3570:3570:3042"}),
+                                     "gpgpu_clock_domains": "1590:1590:1590:2500.5", **SHUFFLE}),
+    "H100 NVL": hbm("SM90_H100", 6, 1785, 22, 8, 2539),
+    "H200 SXM": hbm("SM90_H200", 6, 1980, 22, 8, 3106),
+    "B300 SXM": hbm("SM90_H200", 4, 2032, 37, 16, 3906),
 }
 FAST = ("SM75_RTX2060", 1, 0, {"gpgpu_ptx_sim_mode": "1"})  # executes the instructions, models no time
 
@@ -46,11 +59,19 @@ BYTES = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["answer", "1024"
          ["far_walk", "22949218", "512", "16", "128"], ["far_walk", "78125000", "128", "16", "64"],
          ["fill", "2048", "8", "2937497856"], ["far_answer", "1048576", "2801", "200"],
          # a label's usual cost (64) and one above it, 40 walks, and a session five times as long (RB10 of Phase 20)
-         ["fill", "256", "64"], ["fill", "64", "67"], ["walk", "64", "96", "40", "2"], ["answer", "1024", "1000", "1"]]
+         ["fill", "256", "64"], ["fill", "64", "67"], ["walk", "64", "96", "40", "2"], ["answer", "1024", "1000", "1"],
+         # the same three over 310 GB, more than any GPU here has (a Rubin: 288 GB). Above 137 GB a label's number needs more than 32 bits
+         ["far_walk", "75683594", "512", "16", "128"], ["fill", "2048", "8", "9687497952"], ["far_answer", "1048576", "9239", "200"],
+         ["pace", "96", "512", "16", "3"]]
 CONTROLS = [["label", "8", "64"], ["answer", "1024", "200", "1"], ["bulk", "1048576", "1024"], ["fill", "2048", "8"], ["walk", "64", "96", "8", "3"],
-            ["far_walk", "78125000", "128", "16", "64"], ["far_answer", "1048576", "2801", "200"]]    # one of each kind, with one byte changed
-TIMED = {"T4": [["answer", "4096", "100", "0"], ["bulk", "524288", "10240"]],
-         "H100 NVL": [["answer", "4096", "100", "0"], ["bulk", "2097152", "22528"]]}
+            ["far_walk", "78125000", "128", "16", "64"], ["far_answer", "1048576", "2801", "200"],
+            ["pace", "96", "512", "16", "3"]]                                                          # one of each kind, with one byte changed
+# One dependent read at a time; a plain read with every core full (2,048 threads; until Phase 21 half as many); and the walks, as many as a real answer runs at
+# once, over the whole memory. Two steps of a walk include its start, so its rate comes out a tenth to a fifth low.
+TIMED = {"T4": [["answer", "4096", "100", "0"], ["bulk", "983040", "20480"], ["pace", "3900000", "512", "640", "2"]],
+         "H100 NVL": [["answer", "4096", "100", "0"], ["bulk", "2162688", "45056"], ["pace", "24000000", "512", "1408", "2"]],
+         "H200 SXM": [["answer", "4096", "100", "0"], ["bulk", "2162688", "45056"], ["pace", "34000000", "512", "1408", "2"]],
+         "B300 SXM": [["answer", "4096", "100", "0"], ["bulk", "3637248", "75776"], ["pace", "70000000", "512", "2368", "2"]]}
 
 
 def environment(**more) -> dict:
@@ -87,7 +108,7 @@ def rate(kind: list, cycles: int, mhz: float, slice_: int) -> dict:
     seconds = busy / (mhz * 1e6)
     if kind[0] == "answer":
         return {"cycles_a_read": round(busy / int(kind[2]), 1), "read_us": round(seconds / int(kind[2]) * 1e6, 4)}
-    size = 8 * int(kind[1])
+    size = 8 * (int(kind[1]) if kind[0] == "bulk" else int(kind[2]) * int(kind[3]) * int(kind[4]))
     return {"bytes": size, "gb_per_s_whole_chip": round(size * slice_ / seconds / 1e9, 1)}
 
 

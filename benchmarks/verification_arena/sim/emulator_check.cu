@@ -7,6 +7,7 @@
 //   emulator_check walk   GRANULES WORDS WALKS STEPS   the bulk check's walks
 //   emulator_check far_walk    GRANULES WORDS WALKS STEPS   the same walks over a buffer as large as a real GPU's memory
 //   emulator_check far_answer  NODES INSTANCES ROUNDS       a chained session of the last instance, over labels as large as that
+//   emulator_check pace        GRANULES WORDS WALKS STEPS   the walks' memory loop alone, for the timing model
 // The two far checks write only what the CPU path reads. The emulator stores just that; everywhere else it reads 0.
 // With CVF_FLIP=1 one byte of the CPU path's answer is changed first, so the comparison has to fail.
 #include "cvf_arena_cuda.cu"
@@ -24,6 +25,30 @@ template <class T> int verdict(const char* what, const std::vector<T>& gpu, std:
     const bool same = gpu == cpu;
     printf("CVF %s: %s\n", what, same ? "bytes equal the CPU path" : "BYTES DIFFER");
     return same ? 0 : 1;
+}
+// The loop of walk_kernel, for timing. It starts from a plain number, because the simulator takes too long over a SHA-256 in every thread. Its eight reads come
+// before their mixes, as in the chips' own code; the portable code, which is what the simulator runs, would wait for each read. The buffer is never written, so
+// the emulator reads zeros.
+__global__ void pace_kernel(const uint64_t* dev, uint64_t granules, uint32_t words, uint64_t walks, uint64_t steps, uint64_t* out) {
+    const uint64_t w = ((uint64_t)blockIdx.x * blockDim.x + threadIdx.x) / cvf::kWalkLanes;
+    const uint32_t lane = threadIdx.x % cvf::kWalkLanes;
+    if (w >= walks) return;
+    uint64_t s = (w + 1) * 0x9e3779b97f4a7c15ull;
+    for (uint64_t r = 0; r < steps; ++r) {
+        const uint64_t* p = dev + cvf::granule_index(s, granules) * words + lane;
+        uint64_t u = s + (uint64_t)(lane + 1) * 0xd6e8feb86659fd93ull, d[8];
+        for (uint32_t i = 0; i < words; i += 8 * cvf::kWalkLanes) {
+#pragma unroll
+            for (int j = 0; j < 8; ++j) d[j] = p[i + j * cvf::kWalkLanes];
+            asm volatile("" : "+l"(d[0]), "+l"(d[1]), "+l"(d[2]), "+l"(d[3]), "+l"(d[4]), "+l"(d[5]), "+l"(d[6]), "+l"(d[7]));
+#pragma unroll
+            for (int j = 0; j < 8; ++j) u = cvf::walk_mix(u, d[j]);
+        }
+        uint64_t x = u, a = u;
+        for (int o = 16; o > 0; o >>= 1) { x ^= __shfl_xor_sync(0xffffffffu, x, o); a += __shfl_xor_sync(0xffffffffu, a, o); }
+        s = cvf::step_combine(s, x, a);
+    }
+    if (lane == 0) out[w] = s;
 }
 int main(int c, char** v) {
     if (c < 2) return 2;
@@ -115,6 +140,20 @@ int main(int c, char** v) {
         }
         cvf_cuda_answer_chain(nonce, root, d, false, n, m, t, 1, q, true, o, 0);
         return verdict("far_answer", back(o, q + 1), cpu);
+    }
+    if (k == "pace") {                                    // pace GRANULES WORDS WALKS STEPS
+        uint64_t g = A(v, 2); uint32_t w = (uint32_t)A(v, 3); uint64_t n = A(v, 4), st = A(v, 5);
+        if (w % (8 * cvf::kWalkLanes)) return 2;
+        std::vector<uint64_t> zero(w), cpu(n);
+        for (uint64_t j = 0; j < n; ++j) {
+            uint64_t s = (j + 1) * 0x9e3779b97f4a7c15ull;
+            for (uint64_t r = 0; r < st; ++r) s = cvf::granule_step(s, zero.data(), w);
+            cpu[j] = s;
+        }
+        uint64_t* o = dev<uint64_t>(n); uint64_t* d = dev<uint64_t>(w);
+        pace_kernel<<<blocks_for(n * cvf::kWalkLanes, 256), 256>>>(d, g, w, n, st, o);
+        check(cudaDeviceSynchronize(), "sync");
+        return verdict("pace", back(o, n), cpu);
     }
     return 2;
 }

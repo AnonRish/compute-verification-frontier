@@ -59,6 +59,8 @@ def test_a_t4_as_root_runs_every_step_without_the_fp8_variant():
 @pytest.mark.parametrize("name,cap,arch,watts", [("NVIDIA H100 80GB HBM3", (9, 0), "Hopper", 700),
                                                 ("NVIDIA H200", (9, 0), "Hopper", 700),
                                                 ("NVIDIA B200", (10, 0), "Blackwell", 1000),
+                                                ("NVIDIA B300 SXM6 AC", (10, 3), "Blackwell Ultra", 1100),
+                                                ("a Rubin", (10, 7), "Rubin", 1800),
                                                 ("NVIDIA L40S", (8, 9), "Ada Lovelace", 350),
                                                 ("NVIDIA GeForce RTX 5090", (12, 0), "Blackwell (RTX)", 575)])
 def test_newer_gpus_get_the_fp8_variant_and_are_said_to_be_new_to_the_kit(name, cap, arch, watts):

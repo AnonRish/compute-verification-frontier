@@ -30,7 +30,7 @@ from pathlib import Path
 
 # CUDA compute capability to architecture (developer.nvidia.com/cuda/gpus). Named so a reader knows what was met.
 ARCHITECTURES = {(7, 0): "Volta", (7, 5): "Turing", (8, 0): "Ampere", (8, 6): "Ampere", (8, 7): "Ampere (Jetson)",
-                 (8, 9): "Ada Lovelace", (9, 0): "Hopper", (10, 0): "Blackwell", (10, 3): "Blackwell Ultra",
+                 (8, 9): "Ada Lovelace", (9, 0): "Hopper", (10, 0): "Blackwell", (10, 3): "Blackwell Ultra", (10, 7): "Rubin",
                  (11, 0): "Blackwell (Jetson)", (12, 0): "Blackwell (RTX)", (12, 1): "Blackwell (DGX Spark)"}
 FP8_FROM = (8, 9)                # torch._scaled_mm, the probe's fp8 variant
 ON_RECORD = "Tesla T4"           # the only GPU model with hardware runs published under results/

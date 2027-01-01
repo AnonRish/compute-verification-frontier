@@ -1,0 +1,321 @@
+{
+ "schema": "cvf-outside/1",
+ "read": "2026-12-31",
+ "note": "Other people's measurements of these GPUs. Nothing here was measured by this project.",
+ "sources": {
+  "mt4g": {
+   "repo": "https://github.com/caps-tum/mt4g",
+   "commit": "0362943de2ade52371028800461d80b357fdfb70",
+   "licence": "Apache-2.0",
+   "files": {
+    "sample_results/NVIDIA H100 NVL.json": "da13e8e8c53aba3a1914a79e5363138ecd379206ee6beccbf3d2a3178512c60d",
+    "sample_results/NVIDIA H100 80GB HBM3.json": "6559b34f41857d3c808d6e437943464ea8ccdcab6b3f8953ec6ba356f0a9abf5"
+   }
+  },
+  "ubenchX": {
+   "repo": "https://github.com/SemiAnalysisAI/InferenceX",
+   "commit": "320db5aa31addff428c59c69dbd2e96e423220c3",
+   "licence": "Apache-2.0",
+   "files": {
+    "ubenchX/mem_bw/results/h100_sxm_2026-10-09.csv": "db443ced7d53ab4f01456e23ecd9970f5cc761ee412b264661afed25dc7d144f",
+    "ubenchX/mem_bw/results/h200_2026-10-09.csv": "f73134fa43ab375afe809e65837942988314d8b2d5023c60b8bd793d5763ed3d",
+    "ubenchX/mem_bw/results/b200_2026-10-09.csv": "77f7dccb0119602f47424c53de7f60432ba7ed1ab23a02a8163b70062f85c0ad",
+    "ubenchX/mem_bw/results/gb200_2026-10-09.csv": "6ae78fa6730f2405ed9e64003a96691c257046d4f1c3a2a7c9689dca8ab2ad45",
+    "ubenchX/mem_bw/results/b300_2026-10-09.csv": "401c5035557be69e0bc1d481510e3afae8ffbf9ba34d1bea635b548fb87ed017"
+   }
+  },
+  "hbm-bench": {
+   "repo": "https://github.com/manishklach/hbm-bench",
+   "commit": "2252a9e902190c55d0f5cce5a981253e3612c031",
+   "licence": "MIT",
+   "files": {
+    "README.md": "692aff6893dde0e2c7c26b5eb781f48771ad2757ff1480adb7b7108792dabf2b",
+    "results/suite-b300/README.md": "5d5c6a8f73ccea5c5950a2bf4145e0b9b321f4f2fc6e44626d84f2a9ef45559d"
+   }
+  },
+  "b300-benchmarks": {
+   "repo": "https://github.com/ricardojacomini/b300-benchmarks",
+   "commit": "838332e438bc8007566f222b88e0e132e5f1381a",
+   "licence": "none stated",
+   "files": {
+    "report/b300_benchmark_report.md": "d8336293e0422f44824187cd2b7a3fbf1cb4bdb07369f58735fd02fa5751a4c4"
+   }
+  },
+  "kempner": {
+   "repo": "https://github.com/KempnerInstitute/nvidia-hpc-benchmarks",
+   "commit": "4fae97702eaf94cc5a6bf163be189e38171bcb6e",
+   "licence": "see its LICENSE",
+   "files": {
+    "p4_nvidia_stream/README.md": "69a0a035e0c5617c561ef5c3df567d3e469deab57feb4238ee355e472cd44831"
+   }
+  },
+  "arena": {
+   "repo": "https://github.com/sg-ai-safety-hub/verification-arena",
+   "commit": "9dfbc91469c4c4e388fab4827f72da4813d04164",
+   "licence": "see its LICENSE",
+   "files": {
+    "schemes/memory_link_exhaustion/docs/DESIGN.md": "036855d83ce1693d2cefa867afba757b39dfe940c0d0ee12a2c945fdbe01e943"
+   }
+  }
+ },
+ "gpus": {
+  "H100 NVL": {
+   "arch": "sm_90",
+   "sms": 132,
+   "mhz": 1785,
+   "memory_bytes": 99960750080,
+   "spec_gb_s": 3900,
+   "link_gb_s": 63,
+   "facts": "MT4G's file for clock and memory; NVIDIA's data sheet for 3.9 TB/s; PCIe 5.0 x16",
+   "measured": [
+    {
+     "what": "bulk",
+     "value": 3063.5,
+     "unit": "GB/s",
+     "source": "mt4g",
+     "file": "sample_results/NVIDIA H100 NVL.json",
+     "written": "2853.0717133773824",
+     "how": "reads, given in GiB/s"
+    },
+    {
+     "what": "read",
+     "value": 449.9,
+     "unit": "ns",
+     "source": "mt4g",
+     "file": "sample_results/NVIDIA H100 NVL.json",
+     "written": "803.0302882266732",
+     "how": "2,047 dependent reads after the caches were emptied, the mean, in cycles at 1,785 MHz"
+    }
+   ]
+  },
+  "H100 SXM": {
+   "arch": "sm_90",
+   "sms": 132,
+   "mhz": 1980,
+   "memory_bytes": 85176483840,
+   "spec_gb_s": 3350,
+   "link_gb_s": 63,
+   "facts": "MT4G's file for clock and memory; NVIDIA's data sheet for 3.35 TB/s; PCIe 5.0 x16",
+   "measured": [
+    {
+     "what": "bulk",
+     "value": 3053.1,
+     "unit": "GB/s",
+     "source": "ubenchX",
+     "file": "ubenchX/mem_bw/results/h100_sxm_2026-10-09.csv",
+     "written": "3053.14",
+     "how": "a copy of 16 GiB, reads and writes counted"
+    },
+    {
+     "what": "bulk",
+     "value": 2749.9,
+     "unit": "GB/s",
+     "source": "mt4g",
+     "file": "sample_results/NVIDIA H100 80GB HBM3.json",
+     "written": "2561.031719280527",
+     "how": "reads, given in GiB/s"
+    },
+    {
+     "what": "bulk",
+     "value": 3121.2,
+     "unit": "GB/s",
+     "source": "kempner",
+     "file": "p4_nvidia_stream/README.md",
+     "written": "3121150.5004",
+     "how": "NVIDIA's STREAM, triad, FP32"
+    },
+    {
+     "what": "read",
+     "value": 421.5,
+     "unit": "ns",
+     "source": "mt4g",
+     "file": "sample_results/NVIDIA H100 80GB HBM3.json",
+     "written": "834.4758182706399",
+     "how": "2,047 dependent reads after the caches were emptied, the mean, in cycles at 1,980 MHz"
+    }
+   ]
+  },
+  "H200 SXM": {
+   "arch": "sm_90",
+   "sms": 132,
+   "mhz": 1980,
+   "memory_bytes": 150754820096,
+   "spec_gb_s": 4800,
+   "link_gb_s": 63,
+   "facts": "hbm-bench for clock and memory; NVIDIA's data sheet for 4.8 TB/s; PCIe 5.0 x16",
+   "measured": [
+    {
+     "what": "bulk",
+     "value": 4305.4,
+     "unit": "GB/s",
+     "source": "ubenchX",
+     "file": "ubenchX/mem_bw/results/h200_2026-10-09.csv",
+     "written": "4305.39",
+     "how": "a copy of 16 GiB, reads and writes counted"
+    },
+    {
+     "what": "bulk",
+     "value": 4245.0,
+     "unit": "GB/s",
+     "source": "hbm-bench",
+     "file": "README.md",
+     "written": "4,245.0",
+     "how": "NVIDIA's bandwidthTest, a copy of 1 GiB"
+    },
+    {
+     "what": "read",
+     "value": 331.2,
+     "unit": "ns",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "331.25 / 336.67",
+     "how": "one chain of dependent reads through 256 MiB, the mean; a part of them is served by the L2 cache"
+    },
+    {
+     "what": "near",
+     "value": 142.6,
+     "unit": "ns",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "142.63 / 150.10",
+     "how": "the same through 4 MiB, which the L2 cache holds"
+    },
+    {
+     "what": "loop",
+     "value": 1347.6,
+     "unit": "GB/s",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "1,347.57 / 1,323.96",
+     "how": "a loop of plain reads over 256 MiB: 1,024 threads a core, 4 bytes each at a time"
+    },
+    {
+     "what": "random",
+     "value": 42.0,
+     "unit": "G/s",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "503.95 / 722.33",
+     "how": "random reads of 4 bytes from 256 MiB, billions a second (their figure counts 12 bytes for each); the L2 cache can have served up to 23% of them"
+    },
+    {
+     "what": "random",
+     "value": 12.8,
+     "unit": "G/s",
+     "source": "arena",
+     "file": "schemes/memory_link_exhaustion/docs/DESIGN.md",
+     "written": "3.16 ms on an idle",
+     "how": "random reads of 128 bytes over all of the memory that it seals, billions a second: 4,224 chains x 1,200 rounds x 8 reads in 3.16 ms"
+    }
+   ],
+   "l2_bytes": 62914560,
+   "chase_bytes": 268435456
+  },
+  "B200 SXM": {
+   "arch": "sm_100",
+   "sms": 148,
+   "mhz": 1965,
+   "memory_bytes": 180000000000,
+   "spec_gb_s": 8000,
+   "link_gb_s": 63,
+   "facts": "148 SMs: arXiv 2512.02189v3; 180 GB and 8 TB/s: Lenovo Press LP2226 and NVIDIA; 1,965 MHz: a specification site (technical.city), not a measurement; PCIe 5.0 x16",
+   "measured": [
+    {
+     "what": "bulk",
+     "value": 6604.8,
+     "unit": "GB/s",
+     "source": "ubenchX",
+     "file": "ubenchX/mem_bw/results/b200_2026-10-09.csv",
+     "written": "6604.83",
+     "how": "a copy of 16 GiB, reads and writes counted"
+    },
+    {
+     "what": "bulk",
+     "value": 6892.1,
+     "unit": "GB/s",
+     "source": "ubenchX",
+     "file": "ubenchX/mem_bw/results/gb200_2026-10-09.csv",
+     "written": "6892.07",
+     "how": "a copy of 16 GiB, reads and writes counted; a GB200 board"
+    }
+   ]
+  },
+  "B300 SXM": {
+   "arch": "sm_103",
+   "sms": 148,
+   "mhz": 2032,
+   "memory_bytes": 288400343040,
+   "spec_gb_s": 8000,
+   "link_gb_s": 126,
+   "facts": "hbm-bench for clock and memory; 148 SMs: b300-benchmarks; NVIDIA's data sheet for 8 TB/s; PCIe 6.0 x16 (copies over it were measured at 55 to 57 GB/s)",
+   "measured": [
+    {
+     "what": "bulk",
+     "value": 6655.8,
+     "unit": "GB/s",
+     "source": "ubenchX",
+     "file": "ubenchX/mem_bw/results/b300_2026-10-09.csv",
+     "written": "6655.80",
+     "how": "a copy of 16 GiB, reads and writes counted"
+    },
+    {
+     "what": "bulk",
+     "value": 6850.6,
+     "unit": "GB/s",
+     "source": "b300-benchmarks",
+     "file": "report/b300_benchmark_report.md",
+     "written": "6,850,640 MB/s",
+     "how": "NVIDIA's STREAM, triad"
+    },
+    {
+     "what": "read",
+     "value": 336.7,
+     "unit": "ns",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "331.25 / 336.67",
+     "how": "one chain of dependent reads through 256 MiB, the mean; a part of them is served by the L2 cache"
+    },
+    {
+     "what": "near",
+     "value": 150.1,
+     "unit": "ns",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "142.63 / 150.10",
+     "how": "the same through 4 MiB, which the L2 cache holds"
+    },
+    {
+     "what": "loop",
+     "value": 1324.0,
+     "unit": "GB/s",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "1,347.57 / 1,323.96",
+     "how": "a loop of plain reads over 256 MiB: 1,024 threads a core, 4 bytes each at a time"
+    },
+    {
+     "what": "random",
+     "value": 60.2,
+     "unit": "G/s",
+     "source": "hbm-bench",
+     "file": "results/suite-b300/README.md",
+     "written": "503.95 / 722.33",
+     "how": "random reads of 4 bytes from 256 MiB, billions a second (their figure counts 12 bytes for each); the L2 cache can have served up to 49% of them"
+    }
+   ],
+   "l2_bytes": 132644864,
+   "chase_bytes": 268435456
+  },
+  "Rubin": {
+   "arch": "sm_107",
+   "sms": 224,
+   "mhz": null,
+   "memory_bytes": 288000000000,
+   "spec_gb_s": 19200,
+   "link_gb_s": 126,
+   "facts": "288 GB and 19.2 TB/s: the shipping specification (ServeTheHome); at most 224 SMs and PCIe 6.0 x16: TechPowerUp, 21 July 2026; no clock and no outside measurement found on 31 December 2026",
+   "measured": []
+  }
+ }
+}
